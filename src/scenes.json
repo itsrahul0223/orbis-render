@@ -1,0 +1,904 @@
+{
+ "total": 1137.05,
+ "scenes": [
+  {
+   "clip": "5758048",
+   "kick": "India \u00b7 March 2026",
+   "head": "Petrol never ran dry.\nCooking gas did.",
+   "start": 0.0,
+   "end": 8.05,
+   "para": 0,
+   "words": 19
+  },
+  {
+   "clip": "30279182",
+   "kick": "Delhi \u00b7 Mumbai \u00b7 Lucknow",
+   "head": "Queues for\nan empty cylinder",
+   "body": "Second week of March 2026",
+   "start": 8.05,
+   "end": 24.1,
+   "para": 1,
+   "words": 39
+  },
+  {
+   "clip": "34197266",
+   "kick": "Meanwhile",
+   "head": "Petrol pumps\nstayed open",
+   "start": 24.1,
+   "end": 34.15,
+   "para": 2,
+   "words": 24
+  },
+  {
+   "clip": "8093760",
+   "kick": "The common assumption",
+   "head": "The shock hit\nthe kitchen, not\nthe highway",
+   "start": 34.15,
+   "end": 51.0,
+   "para": 3,
+   "words": 41
+  },
+  {
+   "clip": "34816958",
+   "kick": "Chennai \u00b7 Patna \u00b7 Ranchi",
+   "head": "The queues\nspread",
+   "start": 51.0,
+   "end": 64.2,
+   "para": 4,
+   "words": 33
+  },
+  {
+   "clip": "36718864",
+   "kick": "The red LPG cylinder",
+   "count": {
+    "value": 330,
+    "suffix": " million",
+    "label": "households depend on it"
+   },
+   "start": 64.2,
+   "end": 68.2,
+   "para": 4,
+   "words": 8
+  },
+  {
+   "clip": "36718864",
+   "kick": "The cause",
+   "head": "Far from\nIndian streets",
+   "start": 68.2,
+   "end": 80.2,
+   "para": 5,
+   "words": 30
+  },
+  {
+   "clip": "28801896",
+   "g": "StraitMap",
+   "gp": {},
+   "kick": "Between Oman and Iran",
+   "head": "21 miles\nat its tightest",
+   "start": 80.2,
+   "end": 86.65,
+   "para": 5,
+   "words": 15
+  },
+  {
+   "clip": "10386895",
+   "kick": "Within days",
+   "head": "From a blockade\nto a burner",
+   "start": 86.65,
+   "end": 101.5,
+   "para": 6,
+   "words": 36
+  },
+  {
+   "clip": "19621044",
+   "kick": "The question",
+   "head": "How a 21-mile\nstrait emptied\nIndia\u2019s cylinders",
+   "start": 101.5,
+   "end": 117.1,
+   "para": 7,
+   "words": 39
+  },
+  {
+   "clip": "10386901",
+   "kick": "This video answers",
+   "body": "Why cooking gas broke before crude oil\nWhy ships could not sail around\nWhy new suppliers were hard to find\nWhat India built in response",
+   "start": 117.1,
+   "end": 128.75,
+   "para": 7,
+   "words": 28
+  },
+  {
+   "clip": "854913",
+   "g": "StraitMap",
+   "gp": {},
+   "kick": "The map",
+   "head": "Where Hormuz\nsits",
+   "start": 128.75,
+   "end": 148.4,
+   "para": 8,
+   "words": 48
+  },
+  {
+   "clip": "28575665",
+   "g": "LaneScale",
+   "gp": {},
+   "kick": "The geometry",
+   "head": "21 miles wide.\nLanes of two.",
+   "start": 148.4,
+   "end": 170.05,
+   "para": 9,
+   "words": 53
+  },
+  {
+   "clip": "13379259",
+   "kick": "Daily flow, 2024 to 2025",
+   "count": {
+    "value": 20,
+    "suffix": " million",
+    "label": "barrels of oil a day"
+   },
+   "start": 170.05,
+   "end": 181.25,
+   "para": 10,
+   "words": 28
+  },
+  {
+   "clip": "19621044",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 25,
+    "label": "of all seaborne oil trade",
+    "sub": "About 20% of world petroleum liquids consumption"
+   },
+   "kick": "Share of world oil",
+   "head": "A quarter of\nseaborne oil",
+   "start": 181.25,
+   "end": 187.7,
+   "para": 10,
+   "words": 15
+  },
+  {
+   "clip": "854225",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 80,
+    "label": "of Hormuz oil is destined for Asia"
+   },
+   "kick": "Where it goes",
+   "head": "Mostly\nto Asia",
+   "start": 187.7,
+   "end": 197.3,
+   "para": 11,
+   "words": 24
+  },
+  {
+   "clip": "33302243",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 20,
+    "label": "of global LNG trade, mainly from Qatar",
+    "color": "#6fe0d8"
+   },
+   "kick": "And gas",
+   "head": "One fifth of\nworld LNG",
+   "start": 197.3,
+   "end": 205.75,
+   "para": 11,
+   "words": 20
+  },
+  {
+   "clip": "28575665",
+   "kick": "Why not go around?",
+   "head": "There is no other\nsea exit",
+   "start": 205.75,
+   "end": 218.6,
+   "para": 12,
+   "words": 31
+  },
+  {
+   "clip": "12891229",
+   "g": "StraitMap",
+   "gp": {
+    "mode": "pipelines"
+   },
+   "kick": "Overland bypass",
+   "head": "Only two\npipelines",
+   "start": 218.6,
+   "end": 241.05,
+   "para": 13,
+   "words": 55
+  },
+  {
+   "clip": "10396407",
+   "g": "FlowCompare",
+   "gp": {},
+   "kick": "EIA and IEA estimates",
+   "head": "A fraction\nof the flow",
+   "start": 241.05,
+   "end": 271.1,
+   "para": 14,
+   "words": 74
+  },
+  {
+   "clip": "10396407",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 87.5,
+    "valueText": "85\u201390%",
+    "label": "of India\u2019s crude oil is imported",
+    "sub": "About 5 million barrels a day"
+   },
+   "kick": "India\u2019s exposure",
+   "head": "Import\ndependence",
+   "start": 271.1,
+   "end": 287.95,
+   "para": 15,
+   "words": 41
+  },
+  {
+   "clip": "19621044",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 51,
+    "valueText": "50\u201352%",
+    "label": "of India\u2019s crude passed through Hormuz in early 2026",
+    "sub": "41% in 2025",
+    "color": "#ff4a3a"
+   },
+   "kick": "The share rose",
+   "head": "Half of\nall crude",
+   "start": 287.95,
+   "end": 302.35,
+   "para": 16,
+   "words": 36
+  },
+  {
+   "clip": "10458402",
+   "kick": "Why it rose",
+   "head": "Less Russian\ncrude",
+   "body": "1.7 to 1.15 million barrels a day\nJanuary and February 2026",
+   "start": 302.35,
+   "end": 318.4,
+   "para": 16,
+   "words": 39
+  },
+  {
+   "clip": "34720127",
+   "kick": "Cooking gas, 2025",
+   "count": {
+    "value": 33,
+    "suffix": " million",
+    "label": "tonnes of LPG consumed"
+   },
+   "body": "About 60 to 62% of it imported",
+   "start": 318.4,
+   "end": 333.2,
+   "para": 17,
+   "words": 37
+  },
+  {
+   "clip": "35907892",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 87.33,
+    "dec": 2,
+    "label": "of India\u2019s LPG imports came from the Middle East",
+    "sub": "January 2026",
+    "color": "#ffb347"
+   },
+   "kick": "Even steeper",
+   "head": "LPG: almost\nall one region",
+   "start": 333.2,
+   "end": 346.0,
+   "para": 17,
+   "words": 32
+  },
+  {
+   "clip": "33302243",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 80,
+    "label": "of India\u2019s LNG imports transit the strait",
+    "sub": "Kpler data",
+    "color": "#6fe0d8"
+   },
+   "kick": "And LNG",
+   "head": "The same\nchokepoint",
+   "start": 346.0,
+   "end": 356.85,
+   "para": 17,
+   "words": 26
+  },
+  {
+   "clip": "28575665",
+   "g": "Timeline",
+   "gp": {
+    "upto": 1
+   },
+   "kick": "28 February 2026",
+   "head": "The crisis\nbegins",
+   "start": 356.85,
+   "end": 370.5,
+   "para": 18,
+   "words": 33
+  },
+  {
+   "clip": "10386895",
+   "g": "Timeline",
+   "gp": {
+    "upto": 2
+   },
+   "kick": "2 March",
+   "count": {
+    "value": 77,
+    "suffix": " Mt",
+    "label": "a year: Ras Laffan LNG capacity, halted",
+    "size": 170
+   },
+   "start": 370.5,
+   "end": 386.55,
+   "para": 19,
+   "words": 39
+  },
+  {
+   "clip": "11268971",
+   "g": "Timeline",
+   "gp": {
+    "upto": 4
+   },
+   "kick": "April",
+   "head": "Diplomacy\nflickers",
+   "start": 386.55,
+   "end": 402.2,
+   "para": 20,
+   "words": 38
+  },
+  {
+   "clip": "11498480",
+   "g": "Timeline",
+   "gp": {
+    "upto": 5
+   },
+   "kick": "13 April to June",
+   "head": "Blockade,\nthen a deal",
+   "start": 402.2,
+   "end": 424.65,
+   "para": 21,
+   "words": 55
+  },
+  {
+   "clip": "11287848",
+   "g": "Timeline",
+   "gp": {
+    "upto": 9
+   },
+   "kick": "June to September",
+   "head": "The pause\ndid not hold",
+   "start": 424.65,
+   "end": 445.1,
+   "para": 22,
+   "words": 50
+  },
+  {
+   "clip": "19621044",
+   "g": "TankerWar",
+   "gp": {},
+   "kick": "A different scale",
+   "head": "Not the 1980s",
+   "start": 445.1,
+   "end": 468.35,
+   "para": 23,
+   "words": 57
+  },
+  {
+   "clip": "34432942",
+   "g": "TankerWar",
+   "gp": {},
+   "kick": "1981 to 1987",
+   "head": "Ships kept\nmoving",
+   "start": 468.35,
+   "end": 479.55,
+   "para": 24,
+   "words": 28
+  },
+  {
+   "clip": "35907908",
+   "g": "TransitDots",
+   "gp": {
+    "showNow": false
+   },
+   "kick": "2026",
+   "head": "85 ships\na day",
+   "start": 479.55,
+   "end": 492.0,
+   "para": 24,
+   "words": 30
+  },
+  {
+   "clip": "10458402",
+   "g": "PremiumBars",
+   "gp": {
+    "showCallout": false
+   },
+   "kick": "War-risk insurance",
+   "head": "The cost of\nsailing in",
+   "start": 492.0,
+   "end": 515.25,
+   "para": 25,
+   "words": 57
+  },
+  {
+   "clip": "30893940",
+   "kick": "One transit, one tanker",
+   "count": {
+    "value": 6,
+    "prefix": "$",
+    "suffix": " million",
+    "label": "extra premium at 6% on a $100 million ship",
+    "size": 210
+   },
+   "body": "Yet safety, not insurance, was the real blocker (Lloyd\u2019s Market Association)",
+   "start": 515.25,
+   "end": 535.3,
+   "para": 26,
+   "words": 49
+  },
+  {
+   "clip": "11498480",
+   "g": "DotCrowd",
+   "gp": {},
+   "kick": "Early March",
+   "head": "Seafarers\nstuck in the Gulf",
+   "start": 535.3,
+   "end": 551.75,
+   "para": 27,
+   "words": 40
+  },
+  {
+   "clip": "5417154",
+   "g": "DotCrowd",
+   "gp": {
+    "n": 20000,
+    "dotsPerUnit": 50,
+    "label": "seafarers stranded on about 2,500 ships (April)",
+    "color": "#ff4a3a"
+   },
+   "kick": "April",
+   "head": "A wider\nstandstill",
+   "start": 551.75,
+   "end": 567.75,
+   "para": 28,
+   "words": 40
+  },
+  {
+   "clip": "11287848",
+   "kick": "Indian seafarers worldwide",
+   "count": {
+    "value": 311936,
+    "label": "a human story, not just an energy one",
+    "size": 200
+   },
+   "start": 567.75,
+   "end": 577.4,
+   "para": 28,
+   "words": 23
+  },
+  {
+   "clip": "10386901",
+   "kick": "Not just oil",
+   "head": "Crude, LPG, LNG,\nfertiliser and\nfeedstock",
+   "body": "All at once",
+   "start": 577.4,
+   "end": 595.05,
+   "para": 29,
+   "words": 43
+  },
+  {
+   "clip": "31552133",
+   "kick": "Why cooking gas broke first",
+   "head": "It comes down\nto storage",
+   "start": 595.05,
+   "end": 606.3,
+   "para": 30,
+   "words": 27
+  },
+  {
+   "clip": "33682118",
+   "kick": "Crude: rock caverns",
+   "count": {
+    "value": 5.33,
+    "dec": 2,
+    "suffix": " Mt",
+    "label": "strategic reserve: Visakhapatnam, Mangaluru, Padur",
+    "size": 210
+   },
+   "start": 606.3,
+   "end": 623.5,
+   "para": 31,
+   "words": 43
+  },
+  {
+   "clip": "4324072",
+   "g": "CoverLadder",
+   "gp": {
+    "upto": 2
+   },
+   "kick": "Days of cover",
+   "head": "Crude has\na cushion",
+   "start": 623.5,
+   "end": 640.35,
+   "para": 31,
+   "words": 41
+  },
+  {
+   "clip": "4324072",
+   "kick": "LPG: a different animal",
+   "head": "Pressure or\ndeep cold",
+   "body": "Costly to store.\nNo national strategic reserve.",
+   "start": 640.35,
+   "end": 657.95,
+   "para": 32,
+   "words": 44
+  },
+  {
+   "clip": "31552133",
+   "kick": "Underground LPG",
+   "count": {
+    "value": 140000,
+    "label": "tonnes in two small caverns: about 1.5 to 2 days of demand",
+    "size": 170
+   },
+   "start": 657.95,
+   "end": 668.4,
+   "para": 32,
+   "words": 25
+  },
+  {
+   "clip": "4324072",
+   "g": "CoverLadder",
+   "gp": {
+    "upto": 5,
+    "hi": 3
+   },
+   "kick": "Just in time",
+   "head": "Days of cover:\ncrude vs LPG",
+   "start": 668.4,
+   "end": 690.05,
+   "para": 33,
+   "words": 53
+  },
+  {
+   "clip": "34197266",
+   "kick": "Why pumps stayed open",
+   "head": "Petrol and diesel\nhad a safety net",
+   "body": "India refines them at home from stored and re-routed crude",
+   "start": 690.05,
+   "end": 702.9,
+   "para": 34,
+   "words": 31
+  },
+  {
+   "clip": "20131338",
+   "g": "BlendBar",
+   "gp": {},
+   "kick": "The blend problem",
+   "head": "Butane vs\npropane",
+   "start": 702.9,
+   "end": 718.5,
+   "para": 35,
+   "words": 39
+  },
+  {
+   "clip": "19621044",
+   "kick": "And the distance",
+   "head": "A much longer\nvoyage",
+   "body": "US Gulf Coast cargoes: higher freight and insurance",
+   "start": 718.5,
+   "end": 735.75,
+   "para": 35,
+   "words": 42
+  },
+  {
+   "clip": "30279182",
+   "kick": "7 to 13 March",
+   "head": "Queues in\nsix cities",
+   "start": 735.75,
+   "end": 753.75,
+   "para": 36,
+   "words": 45
+  },
+  {
+   "clip": "34816958",
+   "kick": "14.2 kg cylinder, 7 March",
+   "count": {
+    "value": 928.5,
+    "dec": 2,
+    "prefix": "\u20b9",
+    "label": "top of the range: \u20b9913 to \u20b9928.50 by city",
+    "size": 190
+   },
+   "start": 753.75,
+   "end": 761.8,
+   "para": 36,
+   "words": 19
+  },
+  {
+   "clip": "10396407",
+   "kick": "8 March",
+   "head": "Refineries told\nto maximise LPG",
+   "start": 761.8,
+   "end": 776.6,
+   "para": 37,
+   "words": 37
+  },
+  {
+   "clip": "32665228",
+   "kick": "Natural Gas (Supply Regulation) Order 2026",
+   "head": "Refill gap:\n21 \u2192 25 days",
+   "start": 776.6,
+   "end": 782.6,
+   "para": 37,
+   "words": 15
+  },
+  {
+   "clip": "34720127",
+   "kick": "Commercial LPG",
+   "count": {
+    "value": 20,
+    "suffix": "%",
+    "label": "of normal supply, at first"
+   },
+   "start": 782.6,
+   "end": 787.85,
+   "para": 37,
+   "words": 12
+  },
+  {
+   "clip": "34197266",
+   "kick": "The official line",
+   "head": "Panic booking,\nnot shortage",
+   "body": "None of about 1.07 lakh fuel outlets ran dry (Minister Puri)",
+   "start": 787.85,
+   "end": 800.7,
+   "para": 38,
+   "words": 31
+  },
+  {
+   "clip": "8480232",
+   "g": "BrentLine",
+   "gp": {},
+   "kick": "Dated Brent",
+   "head": "Peak: about\n$140",
+   "start": 800.7,
+   "end": 817.1,
+   "para": 39,
+   "words": 41
+  },
+  {
+   "clip": "10458402",
+   "kick": "FY2025\u201326",
+   "count": {
+    "value": 174.9,
+    "dec": 1,
+    "prefix": "$",
+    "suffix": " billion",
+    "label": "spent on crude and product imports",
+    "size": 190
+   },
+   "start": 817.1,
+   "end": 828.7,
+   "para": 39,
+   "words": 29
+  },
+  {
+   "clip": "38656963",
+   "kick": "Every $10 a barrel",
+   "count": {
+    "value": 13,
+    "suffix": "\u201315 billion",
+    "prefix": "$",
+    "label": "added to the annual import bill",
+    "size": 170
+   },
+   "body": "Private estimates, not official figures",
+   "start": 828.7,
+   "end": 843.55,
+   "para": 39,
+   "words": 36
+  },
+  {
+   "clip": "10396407",
+   "kick": "India fights back",
+   "head": "A three-part\nresponse",
+   "body": "Refineries \u00b7 Suppliers \u00b7 Diplomacy",
+   "start": 843.55,
+   "end": 851.2,
+   "para": 40,
+   "words": 18
+  },
+  {
+   "clip": "18692266",
+   "g": "OutputBars",
+   "gp": {
+    "showTradeoff": false
+   },
+   "kick": "1. Refineries",
+   "head": "More LPG from\nthe same crude",
+   "start": 851.2,
+   "end": 875.65,
+   "para": 41,
+   "words": 60
+  },
+  {
+   "clip": "4177966",
+   "kick": "The trade-off",
+   "count": {
+    "value": 80,
+    "suffix": "%",
+    "label": "of polypropylene output hit by feedstock curbs",
+    "size": 230
+   },
+   "body": "Policy eased in late June",
+   "start": 875.65,
+   "end": 894.9,
+   "para": 42,
+   "words": 47
+  },
+  {
+   "clip": "10458402",
+   "g": "SupplierGrid",
+   "gp": {},
+   "kick": "2. New suppliers",
+   "head": "From 27 to\n41 countries",
+   "start": 894.9,
+   "end": 920.95,
+   "para": 43,
+   "words": 64
+  },
+  {
+   "clip": "35907910",
+   "g": "ShareDonut",
+   "gp": {
+    "value": 34,
+    "label": "Middle East share of India\u2019s LPG imports",
+    "sub": "Week to 19 March. Weekly imports: 322,000 t to 265,000 t",
+    "color": "#ffb347"
+   },
+   "kick": "The map bends",
+   "head": "Trade routes\nshift",
+   "start": 920.95,
+   "end": 949.0,
+   "para": 44,
+   "words": 69
+  },
+  {
+   "clip": "35907908",
+   "kick": "3. Direct diplomacy",
+   "count": {
+    "value": 92000,
+    "label": "tonnes of LPG: Shivalik and Nanda Devi, about one day of demand",
+    "size": 190
+   },
+   "body": "Iran allowed India-flagged gas carriers through after bilateral talks",
+   "start": 949.0,
+   "end": 976.65,
+   "para": 45,
+   "words": 68
+  },
+  {
+   "clip": "5417154",
+   "kick": "Bringing crews home",
+   "count": {
+    "value": 3639,
+    "suffix": "+",
+    "label": "Indian seafarers repatriated"
+   },
+   "body": "July: an attack on two tankers killed one Indian seafarer",
+   "start": 976.65,
+   "end": 991.9,
+   "para": 46,
+   "words": 37
+  },
+  {
+   "clip": "33682118",
+   "kick": "Minister Puri, 19 November",
+   "count": {
+    "value": 60,
+    "label": "days of crude and gas, even if imports and production both stopped",
+    "size": 240
+   },
+   "start": 991.9,
+   "end": 1002.35,
+   "para": 47,
+   "words": 25
+  },
+  {
+   "clip": "854225",
+   "kick": "Today \u00b7 21 November 2026",
+   "head": "Open or closed?\nThe data\ndisagree",
+   "start": 1002.35,
+   "end": 1014.8,
+   "para": 48,
+   "words": 30
+  },
+  {
+   "clip": "35907908",
+   "g": "TransitDots",
+   "gp": {
+    "showNow": true
+   },
+   "kick": "Tracking firms",
+   "head": "A strait still\nlargely shut",
+   "start": 1014.8,
+   "end": 1038.8,
+   "para": 49,
+   "words": 60
+  },
+  {
+   "clip": "34432942",
+   "kick": "Windward, 13 November",
+   "count": {
+    "value": 240,
+    "label": "ships blacklisted by Iran",
+    "size": 230
+   },
+   "body": "Tanker attacks: about one a day",
+   "start": 1038.8,
+   "end": 1054.45,
+   "para": 49,
+   "words": 38
+  },
+  {
+   "clip": "38656963",
+   "g": "BrentLine",
+   "gp": {},
+   "kick": "Markets tell\nanother story",
+   "head": "Prices have\nfallen",
+   "start": 1054.45,
+   "end": 1082.9,
+   "para": 50,
+   "words": 70
+  },
+  {
+   "clip": "8847933",
+   "kick": "Hardeep Singh Puri, 19 November",
+   "head": "Talks continue.\nRisks persist.",
+   "start": 1082.9,
+   "end": 1091.75,
+   "para": 51,
+   "words": 21
+  },
+  {
+   "clip": "33682128",
+   "kick": "What India is building",
+   "count": {
+    "value": 1.75,
+    "dec": 2,
+    "suffix": " Mt",
+    "label": "ONGC strategic reserve planned at Mangaluru",
+    "size": 210
+   },
+   "body": "Plus a 30-day LPG reserve under consideration",
+   "start": 1091.75,
+   "end": 1113.0,
+   "para": 52,
+   "words": 52
+  },
+  {
+   "clip": "5758048",
+   "kick": "",
+   "head": "One flame.\n21 miles of water.",
+   "start": 1113.0,
+   "end": 1123.05,
+   "para": 53,
+   "words": 24
+  },
+  {
+   "end_card": true,
+   "start": 1123.05,
+   "end": 1137.05,
+   "para": -1,
+   "words": 0
+  }
+ ]
+}
