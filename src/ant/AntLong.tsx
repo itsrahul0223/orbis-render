@@ -235,7 +235,8 @@ const SceneBody: React.FC<{ scene: LongSceneDef; durationInFrames: number }> = (
             flex: '1 1 54%',
             display: 'flex',
             justifyContent: 'flex-end',
-            transform: `translate3d(0, ${interpolate(frame, [0, durationInFrames], [6, -6])}px, 0)`,
+            transform: `translate3d(0, ${interpolate(frame, [0, durationInFrames], [6, -6])}px, 0) scale(1.2)`,
+            transformOrigin: 'right center',
           }}
         >
           {renderVisual()}

@@ -8,6 +8,9 @@ import {FontLoader, W, H, FPS, C} from './lib';
 import {G} from './graphics';
 import {Video, TOTAL_FRAMES} from './Video';
 import {Proto} from './math/Proto';
+import {AntLong} from './ant/AntLong';
+import {AntShort} from './ant/AntShort';
+import {ANT_LONG_FRAMES, ANT_SHORT_FRAMES} from './ant/shared';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -29,5 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="GtaP1" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA_TOTAL} defaultProps={{part: 1}} />
     <Composition id="GtaP2" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA2_TOTAL} defaultProps={{part: 2}} />
     <Composition id="Video" component={Video} width={W} height={H} fps={FPS} durationInFrames={TOTAL_FRAMES} />
+    <Composition id="AntLong" component={AntLong} durationInFrames={ANT_LONG_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="AntShort" component={AntShort} durationInFrames={ANT_SHORT_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

@@ -1,2 +1,6 @@
 node_modules
 out
+public/ant/raw/
+public/ant/logo_raw.jpg
+node_modules/
+public/ant/clip_*.mp4

@@ -132,7 +132,7 @@ const ShortSceneBody: React.FC<{ scene: ShortSceneDef; durationInFrames: number 
           </div>
         </div>
 
-        <div style={{ transform: `translate3d(0, ${floatY}px, 0)` }}>
+        <div style={{ transform: `translate3d(0, ${floatY}px, 0) scale(1.1)`, transformOrigin: "center bottom" }}>
           {renderGraphic()}
         </div>
       </div>
