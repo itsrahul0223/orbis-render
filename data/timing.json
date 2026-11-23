@@ -1,0 +1,117 @@
+{
+ "total": 301.1,
+ "scenes": [
+  {
+   "id": "S1",
+   "title": "Hook and core fact",
+   "words": 60,
+   "start": 0.0,
+   "end": 22.12
+  },
+  {
+   "id": "S2",
+   "title": "Where the claim came from",
+   "words": 37,
+   "start": 22.12,
+   "end": 33.57
+  },
+  {
+   "id": "S3",
+   "title": "Why it feels true",
+   "words": 43,
+   "start": 33.57,
+   "end": 48.0
+  },
+  {
+   "id": "S4",
+   "title": "How the lymphatic system works",
+   "words": 45,
+   "start": 48.0,
+   "end": 64.74
+  },
+  {
+   "id": "S5",
+   "title": "What manual lymphatic drainage really is",
+   "words": 47,
+   "start": 64.74,
+   "end": 84.08
+  },
+  {
+   "id": "S6",
+   "title": "Where body fat actually goes",
+   "words": 66,
+   "start": 84.08,
+   "end": 108.98
+  },
+  {
+   "id": "S6b",
+   "title": "How fat is really burned",
+   "words": 55,
+   "start": 108.98,
+   "end": 126.74
+  },
+  {
+   "id": "S7",
+   "title": "The grain of truth",
+   "words": 44,
+   "start": 126.74,
+   "end": 142.9
+  },
+  {
+   "id": "S8",
+   "title": "The medical evidence",
+   "words": 51,
+   "start": 142.9,
+   "end": 167.65
+  },
+  {
+   "id": "S9",
+   "title": "Cellulite and inch loss",
+   "words": 74,
+   "start": 167.65,
+   "end": 198.45
+  },
+  {
+   "id": "S9b",
+   "title": "What a fair test would look like",
+   "words": 49,
+   "start": 198.45,
+   "end": 219.24
+  },
+  {
+   "id": "S10",
+   "title": "The detox myth",
+   "words": 37,
+   "start": 219.24,
+   "end": 231.7
+  },
+  {
+   "id": "S11",
+   "title": "Real uses and risks",
+   "words": 47,
+   "start": 231.7,
+   "end": 249.68
+  },
+  {
+   "id": "S12",
+   "title": "The bottom line",
+   "words": 48,
+   "start": 249.68,
+   "end": 270.75
+  },
+  {
+   "id": "S13",
+   "title": "How to read a before and after photo",
+   "words": 62,
+   "start": 270.75,
+   "end": 292.1
+  },
+  {
+   "id": "END",
+   "title": "End card",
+   "words": 0,
+   "start": 292.1,
+   "end": 301.1
+  }
+ ]
+}

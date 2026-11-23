@@ -1,3 +1,0 @@
-import StraitMap from './StraitMap'; import LaneScale from './LaneScale'; import FlowCompare from './FlowCompare'; import TransitDots from './TransitDots'; import TankerWar from './TankerWar'; import Timeline from './Timeline'; import DotCrowd from './DotCrowd';
-import CoverLadder from './CoverLadder'; import ShareDonut from './ShareDonut'; import PremiumBars from './PremiumBars'; import BlendBar from './BlendBar'; import OutputBars from './OutputBars'; import BrentLine from './BrentLine'; import SupplierGrid from './SupplierGrid';
-export const G: Record<string, React.FC<{p?: any}>> = {StraitMap, LaneScale, FlowCompare, TransitDots, TankerWar, Timeline, DotCrowd, CoverLadder, ShareDonut, PremiumBars, BlendBar, OutputBars, BrentLine, SupplierGrid};

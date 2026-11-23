@@ -1,1 +1,21 @@
-{"name":"orbis","version":"1.0.0","private":true,"dependencies":{"@fontsource/cormorant-garamond":"*","@fontsource/inter":"*","@remotion/cli":"4.0.544","@types/react":"19.0.0","animejs":"^4.0.0","ogl":"^1.0.11","react":"19.0.0","react-dom":"19.0.0","remotion":"4.0.544","typescript":"5.7.3"}}
+{
+  "name": "lymph",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@remotion/cli": "^4.0.544",
+    "animejs": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.544"
+  }
+}
