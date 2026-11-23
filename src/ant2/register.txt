@@ -1,0 +1,48 @@
+// Paste these imports at the top of src/Root.tsx:
+import { AntLong2 } from './ant2/AntLong2';
+import { AntShort2 } from './ant2/AntShort2';
+import { AntThumbA, AntThumbB, AntThumbC } from './ant2/Thumbnails';
+import { ANT_LONG_FRAMES, ANT_SHORT_FRAMES, FPS } from './ant2/shared';
+export { ANT_LONG_FRAMES, ANT_SHORT_FRAMES };
+
+// Paste these five Composition entries inside <RemotionRoot> in src/Root.tsx:
+<Composition
+  id="AntLong2"
+  component={AntLong2}
+  durationInFrames={ANT_LONG_FRAMES}
+  fps={FPS}
+  width={1920}
+  height={1080}
+/>
+<Composition
+  id="AntShort2"
+  component={AntShort2}
+  durationInFrames={ANT_SHORT_FRAMES}
+  fps={FPS}
+  width={1080}
+  height={1920}
+/>
+<Composition
+  id="AntThumbA"
+  component={AntThumbA}
+  durationInFrames={1}
+  fps={FPS}
+  width={1280}
+  height={720}
+/>
+<Composition
+  id="AntThumbB"
+  component={AntThumbB}
+  durationInFrames={1}
+  fps={FPS}
+  width={1280}
+  height={720}
+/>
+<Composition
+  id="AntThumbC"
+  component={AntThumbC}
+  durationInFrames={1}
+  fps={FPS}
+  width={1280}
+  height={720}
+/>
