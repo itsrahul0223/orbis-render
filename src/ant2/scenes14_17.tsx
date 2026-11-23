@@ -43,7 +43,7 @@ export const Scene14BeltScale: React.FC<{ duration: number }> = ({ duration }) =
           strokeDasharray="2200"
           strokeDashoffset={2200 * (1 - draw)}
         />
-        <text x={150} y={320} fill={PALETTE.gold} fontFamily={FONTS.serif} fontSize={108} fontVariantNumeric="tabular-nums">
+        <text x={150} y={320} fill={PALETTE.gold} fontFamily={FONTS.serif} fontSize={108} style={{fontVariantNumeric:"tabular-nums"}}>
           ~20,000 km
         </text>
         <text x={154} y={362} fill={PALETTE.chalk} fontFamily={FONTS.sans} fontSize={20} letterSpacing={2.2}>
