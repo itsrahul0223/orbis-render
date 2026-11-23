@@ -14,7 +14,8 @@ export const PANEL = {x: 880, y: 150, w: 920, h: 780};
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 export const expo = Easing.out(Easing.exp);
 
-export const useS = () => useCurrentFrame() / FPS; // seconds since scene start
+export const ScaleCtx = React.createContext(1);
+export const useS = () => (useCurrentFrame() * React.useContext(ScaleCtx)) / FPS; // seconds since scene start (time-scaled to narration)
 export const ease = (a: number, b: number, t: number, e: (x: number) => number = Easing.out(Easing.cubic)) => interpolate(t, [a, b], [0, 1], {...clamp, easing: e});
 
 export const FontLoader: React.FC = () => {

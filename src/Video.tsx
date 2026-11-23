@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, Img, staticFile, spring, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import data from './scenes.json';
 import {G} from './graphics';
-import {C, FPS, SANS, SERIF, Footage, Kicker, Rise, Body, Count, SceneWrap, LogoIcon, FontLoader, useS, ease, W, H} from './lib';
+import {C, FPS, SANS, SERIF, Footage, Kicker, Rise, Body, Count, SceneWrap, LogoIcon, FontLoader, useS, ScaleCtx, ease, W, H} from './lib';
 
 export const TOTAL_FRAMES = Math.round(data.total * FPS);
 
@@ -73,10 +73,10 @@ export const Video: React.FC = () => (
     {(data.scenes as any[]).map((s, i) => {
       const pre = i === 0 ? 0 : 6;
       const from = Math.round(s.start * FPS) - pre; const dur = Math.round((s.end - s.start) * FPS) + pre;
-      return <Sequence key={i} from={from} durationInFrames={dur}><SceneWrap>{s.end_card ? <EndCard /> : <Beat s={s} />}</SceneWrap></Sequence>;
+      return <Sequence key={i} from={from} durationInFrames={dur}><SceneWrap><ScaleCtx.Provider value={s.od ? s.od / (s.end - s.start) : 1}>{s.end_card ? <EndCard /> : <Beat s={s} />}</ScaleCtx.Provider></SceneWrap></Sequence>;
     })}
     <Sequence from={0} durationInFrames={TOTAL_FRAMES - Math.round(14 * FPS)}><LogoIcon /></Sequence>
-    <Sequence from={Math.round(330 * FPS)} durationInFrames={120}><MidCta kind="sub" /></Sequence>
-    <Sequence from={Math.round(760 * FPS)} durationInFrames={120}><MidCta kind="share" /></Sequence>
+    <Sequence from={Math.round(331.97 * FPS)} durationInFrames={120}><MidCta kind="sub" /></Sequence>
+    <Sequence from={Math.round(764.98 * FPS)} durationInFrames={120}><MidCta kind="share" /></Sequence>
   </AbsoluteFill>
 );
