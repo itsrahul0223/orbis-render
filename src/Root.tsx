@@ -10,6 +10,7 @@ import {Video, TOTAL_FRAMES} from './Video';
 import {Proto} from './math/Proto';
 import {AntLong} from './ant/AntLong';
 import {AntShort} from './ant/AntShort';
+import {AntThumb} from './ant/Thumb';
 import {ANT_LONG_FRAMES, ANT_SHORT_FRAMES} from './ant/shared';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -34,5 +35,6 @@ export const Root: React.FC = () => (
     <Composition id="Video" component={Video} width={W} height={H} fps={FPS} durationInFrames={TOTAL_FRAMES} />
     <Composition id="AntLong" component={AntLong} durationInFrames={ANT_LONG_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="AntShort" component={AntShort} durationInFrames={ANT_SHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="AntThumb" component={AntThumb as any} durationInFrames={1} fps={30} width={1280} height={720} />
   </>
 );
