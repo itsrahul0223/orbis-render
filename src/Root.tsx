@@ -13,6 +13,7 @@ import {AntShort} from './ant/AntShort';
 import {AntThumb} from './ant/Thumb';
 import {ANT_LONG_FRAMES, ANT_SHORT_FRAMES} from './ant/shared';
 import {AntLong2} from './ant2/AntLong2';
+import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 
@@ -39,6 +40,8 @@ export const Root: React.FC = () => (
     <Composition id="AntLong" component={AntLong} durationInFrames={ANT_LONG_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="AntShort" component={AntShort} durationInFrames={ANT_SHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AntThumb" component={AntThumb as any} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="AntLong3" component={AntLong3} durationInFrames={6300} fps={30} width={1920} height={1080} />
+    <Composition id="AntShort3" component={AntShort3} durationInFrames={1890} fps={30} width={1080} height={1920} />
     <Composition id="AntLong2" component={AntLong2} durationInFrames={ANT_LONG_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="AntShort2" component={AntShort2} durationInFrames={ANT_SHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="AntThumbA" component={AntThumbA} durationInFrames={1} fps={30} width={1280} height={720} />
