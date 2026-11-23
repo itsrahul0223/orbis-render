@@ -1,12 +1,15 @@
 import React from 'react';
 import { Img, staticFile } from 'remotion';
+const NEWDUR: Record<string, number> = {"hook-timeline": 871, "hook-three-cards": 687, "ch1-weighted-meter": 638, "ch1-aggregators": 887, "ch1-outlets": 554, "ch1-scale-comparison": 1166, "ch1-embargo": 773, "ch2-quote": 495, "ch2-budget-range": 1022, "ch2-flow-diagram": 509, "ch2-payroll-curve": 912, "ch2-icon-grid": 1051, "ch2-balance-scale": 613, "ch3-legend": 356, "ch3-preorder-timeline": 908, "ch3-newzoo-projection": 648, "ch3-sensor-tower-steps": 676, "ch3-official-announce": 1069, "ch3-launch-benchmarks": 1208, "ch3-analytics-funnel": 1012, "ch4-spec-card": 1126, "ch4-no-disc-comparison": 1070, "ch4-pc-gap": 1265, "ch4-price-step": 801, "ch5-attach-waffle": 1411, "ch5-revenue-funnel": 394, "ch5-checklist": 1478, "ch6-split-99": 385, "ch6-city-grid": 657, "ch6-narrative-curve": 411, "ch6-score-distribution": 754, "ch7-ripple": 393, "ch7-pricing-pressure": 781, "ch7-retail-crossover": 577, "ch7-industry-pyramid": 1282, "ch8-three-truths": 1410, "ch8-stress-test": 671};
+const TimeScaleCtx = React.createContext(1);
+const useCurrentFrame = () => useRemotionFrame() * React.useContext(TimeScaleCtx);
 import {
 AbsoluteFill,
 Easing,
 Sequence,
 interpolate,
 spring,
-useCurrentFrame,
+useCurrentFrame as useRemotionFrame,
 } from 'remotion';
 
 const FPS = 30;
@@ -1669,6 +1672,7 @@ return (
 // ============================================================================
 
 export interface SceneItem2 {
+d0?: number;
 id: string;
 start: number;
 dur: number;
@@ -1707,12 +1711,12 @@ const RAW_SCENES2: Array<{ id: string; dur: number; Component: React.FC }> = [
 
 export const SCENES2: SceneItem2[] = RAW_SCENES2.reduce<SceneItem2[]>((acc, item) => {
 const start = acc.length === 0 ? 0 : acc[acc.length - 1].start + acc[acc.length - 1].dur;
-acc.push({ ...item, start });
+acc.push({ ...item, dur: NEWDUR[item.id] ?? item.dur, d0: item.dur, start });
 return acc;
 }, []);
 
 const SceneFadeWrapper: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
-const frame = useCurrentFrame();
+const frame = useRemotionFrame();
 const fadeIn = interpolate(frame, [0, 14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 const fadeOut = interpolate(frame, [dur - 14, dur], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 return (
@@ -1725,10 +1729,10 @@ return (
 export const GtaVideo2: React.FC = () => {
 return (
 <AbsoluteFill style={{ backgroundColor: 'transparent', fontFamily: FONTS.body, color: COLORS.white }}>
-{SCENES2.map(({ id, start, dur, Component }) => (
+{SCENES2.map(({ id, start, dur, d0, Component }: any) => (
 <Sequence key={id} from={start} durationInFrames={dur} name={id}>
 <SceneFadeWrapper dur={dur}>
-<Component />
+<TimeScaleCtx.Provider value={d0 / dur}><Component /></TimeScaleCtx.Provider>
 </SceneFadeWrapper>
 </Sequence>
 ))}

@@ -99,8 +99,8 @@ export const GtaFull: React.FC<{part?: 1 | 2 | 0}> = ({part = 0}) => {
       <Backdrop offset={0} />
       {<Sequence from={0} durationInFrames={GTA_TOTAL}><Drift><GtaVideo /></Drift></Sequence>}
       {part !== 1 && <Sequence from={part === 2 ? 0 : GTA_TOTAL} durationInFrames={GTA2_TOTAL}><Drift><GtaVideo2 /></Drift></Sequence>}
-      <Seq2 from={9900} durationInFrames={120}><MidCta kind="sub" /></Seq2>
-      <Seq2 from={22800} durationInFrames={120}><MidCta kind="share" /></Seq2>
+      <Seq2 from={10186} durationInFrames={120}><MidCta kind="sub" /></Seq2>
+      <Seq2 from={23994} durationInFrames={120}><MidCta kind="share" /></Seq2>
       <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', left: 64, bottom: 44, width: 72, height: 72, borderRadius: 16, opacity: o * 0.95, boxShadow: '0 4px 24px rgba(0,0,0,.6)'}} />
     </AbsoluteFill>
   );
