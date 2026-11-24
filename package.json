@@ -1,0 +1,1 @@
+{"name":"gym","version":"1.0.0","private":true,"dependencies":{"@remotion/cli":"4.0.544","@types/react":"19.0.0","react":"19.0.0","react-dom":"19.0.0","remotion":"4.0.544","typescript":"5.7.3"}}
