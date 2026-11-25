@@ -15,7 +15,7 @@ export const ST = [0, 15.4, 26.5, 39.3, 55.7, 69.1, 86.2, 103.2, 116.9, 138.9, 1
 export const END = 339.7;
 export const TOTAL = Math.round(END * FPS);
 
-const FontLoader: React.FC = () => {
+export const FontLoader: React.FC = () => {
   const [h] = React.useState(() => delayRender('fonts'));
   React.useEffect(() => {
     const f = (n: string) => staticFile('fonts/' + n);
@@ -27,7 +27,7 @@ const FontLoader: React.FC = () => {
 };
 
 // ---------- footage: crossfading segments of real clips, slow push, legibility scrim
-const Clips: React.FC<{list: [string, number][]; dim?: number; side?: 'left' | 'full' | 'dark'}> = ({list, dim = 0.45, side = 'full'}) => {
+export const Clips: React.FC<{list: [string, number][]; dim?: number; side?: 'left' | 'full' | 'dark'}> = ({list, dim = 0.45, side = 'full'}) => {
   const f = useCurrentFrame();
   let at = 0; const xf = 12;
   return (
@@ -64,11 +64,11 @@ const Backdrop: React.FC<{hue?: string}> = ({hue = GOLD}) => {
 };
 
 // ---------- type + cards
-const Txt: React.FC<{t: string; x: number; y: number; size?: number; c?: string; d?: number; w?: number; font?: string; weight?: number; align?: 'left' | 'center' | 'right'; ls?: number; lh?: number}> = ({t, x, y, size = 64, c = INK, d = 0, w = 1000, font = CD, weight = 700, align = 'left', ls = 0, lh = 1.08}) => {
+export const Txt: React.FC<{t: string; x: number; y: number; size?: number; c?: string; d?: number; w?: number; font?: string; weight?: number; align?: 'left' | 'center' | 'right'; ls?: number; lh?: number}> = ({t, x, y, size = 64, c = INK, d = 0, w = 1000, font = CD, weight = 700, align = 'left', ls = 0, lh = 1.08}) => {
   const s = useS(); const p = ease(d, d + 0.7, s);
   return <div style={{position: 'absolute', left: align === 'center' ? x - w / 2 : align === 'right' ? x - w : x, top: y, width: w, textAlign: align, fontFamily: font, fontWeight: weight, fontSize: size, color: c, letterSpacing: ls, lineHeight: lh, opacity: p, transform: `translateY(${(1 - p) * 30}px)`, textShadow: '0 4px 24px rgba(0,0,0,.55)'}}>{t}</div>;
 };
-const Card: React.FC<{x: number; y: number; w: number; h: number; d?: number; accent?: string; children?: React.ReactNode; pad?: number}> = ({x, y, w, h, d = 0, accent = GOLD, children, pad = 26}) => {
+export const Card: React.FC<{x: number; y: number; w: number; h: number; d?: number; accent?: string; children?: React.ReactNode; pad?: number}> = ({x, y, w, h, d = 0, accent = GOLD, children, pad = 26}) => {
   const s = useS(); const p = ease(d, d + 0.6, s); const bob = Math.sin(s * 1.3 + x) * 3;
   return (
     <div style={{position: 'absolute', left: x, top: y + (1 - p) * 40 + bob, width: w, height: h, opacity: p, borderRadius: 20, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(145deg, rgba(26,24,18,.93), rgba(12,12,15,.93))', border: `1.5px solid ${accent}66`, boxShadow: `0 18px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04), 0 0 34px ${accent}1f`}}>
@@ -77,13 +77,13 @@ const Card: React.FC<{x: number; y: number; w: number; h: number; d?: number; ac
     </div>
   );
 };
-const Chip: React.FC<{x: number; y: number; w?: number; d: number; text: string; sub?: string; accent?: string; size?: number}> = ({x, y, w = 560, d, text, sub, accent = GOLD, size = 34}) => (
+export const Chip: React.FC<{x: number; y: number; w?: number; d: number; text: string; sub?: string; accent?: string; size?: number}> = ({x, y, w = 560, d, text, sub, accent = GOLD, size = 34}) => (
   <Card x={x} y={y} w={w} h={sub ? 118 : 88} d={d} accent={accent} pad={20}>
     <div style={{marginLeft: 14, fontFamily: CD, fontWeight: 600, fontSize: size, color: INK, lineHeight: 1.1}}>{text}</div>
     {sub && <div style={{marginLeft: 14, marginTop: 8, fontFamily: SW, fontWeight: 500, fontSize: 24, color: DIM}}>{sub}</div>}
   </Card>
 );
-const Kicker: React.FC<{t: string}> = ({t}) => {
+export const Kicker: React.FC<{t: string}> = ({t}) => {
   const s = useS();
   return <div style={{position: 'absolute', left: 160, top: 58, fontFamily: SW, fontWeight: 600, fontSize: 22, letterSpacing: 6, color: GOLD, opacity: ease(0, 0.6, s)}}>{t}</div>;
 };
@@ -114,7 +114,7 @@ const Persist: React.FC = () => {
 
 const GREEN = '#4fd37f', AMBER = '#f5b942';
 const Lbl: React.FC<{t: string; x: number; y: number; c?: string; size?: number; d?: number; w?: number; align?: 'left' | 'center' | 'right'}> = ({t, x, y, c = DIM, size = 22, d = 0, w = 800, align = 'left'}) => <Txt t={t} x={x} y={y} size={size} c={c} d={d} w={w} font={SW} weight={500} align={align} />;
-const Big: React.FC<{children: React.ReactNode; accent?: string; x: number; y: number; w: number; h: number; d: number; size?: number}> = ({children, accent = GOLD, x, y, w, h, d, size = 36}) => (
+export const Big: React.FC<{children: React.ReactNode; accent?: string; x: number; y: number; w: number; h: number; d: number; size?: number}> = ({children, accent = GOLD, x, y, w, h, d, size = 36}) => (
   <Card x={x} y={y} w={w} h={h} d={d} accent={accent}><div style={{marginLeft: 14, fontFamily: CD, fontWeight: 600, fontSize: size, color: INK, lineHeight: 1.22}}>{children}</div></Card>
 );
 
@@ -143,7 +143,7 @@ const GlucoseChart: React.FC<{x: number; y: number; w: number; h: number; d?: nu
   );
 };
 // gut lanes: glucose dots race through juice lane; fibre net slows them in whole-fruit lane
-const GutLanes: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
+export const GutLanes: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
   const s = useS(); const lane = (yy: number, speed: number, net: boolean, label: string, col: string) => (
     <g transform={`translate(0 ${yy})`}>
       <rect x={0} y={0} width={w} height={150} rx={75} fill="#1a1510" stroke={col} strokeWidth={3} opacity={0.95} />
@@ -317,7 +317,7 @@ const F11: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const Zone: React.FC<{c: string; name: string; sub: string}> = ({c, name, sub}) => (
+export const Zone: React.FC<{c: string; name: string; sub: string}> = ({c, name, sub}) => (
   <div style={{position: 'absolute', right: 100, top: 130, display: 'flex', alignItems: 'center', gap: 18}}>
     <div style={{width: 46, height: 46, borderRadius: 46, background: c, boxShadow: `0 0 30px ${c}`}} />
     <div><div style={{fontFamily: CD, fontWeight: 700, fontSize: 44, color: c, letterSpacing: 3}}>{name}</div><div style={{fontFamily: SW, fontWeight: 500, fontSize: 22, color: DIM}}>{sub}</div></div>
@@ -406,3 +406,4 @@ export const Fruits: React.FC = () => (
     <Persist />
   </AbsoluteFill>
 );
+export {FPS, BG, GOLD, GOLD2, RED, INK, DIM, CD, SW, GREEN, AMBER, ease, useS};
