@@ -1,0 +1,27 @@
+name: collect-push
+on:
+  push:
+    branches: ['collect-*']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - id: r
+        run: echo "run=$(cat collect.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.r.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - run: |
+          set -e
+          mkdir -p out
+          for d in dl/chunk-*; do cp $d/out.mp4 out/$(basename $d).mp4; done
+          ls -la out
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add out; git commit -qm "chunks [skip ci]"; git push origin HEAD
