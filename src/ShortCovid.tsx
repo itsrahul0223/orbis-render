@@ -10,11 +10,11 @@ export const SHORT_TOTAL = Math.round(END * FPS);
 const X = 80, W = 920;
 const A: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['8335615', 2.2], ['6520283', 2.0], ['5973485', 2.2]]} dim={0.45} side="full" />
+    <Clips list={[['8335615', 2.2], ['3981738', 2.0], ['5973485', 2.2]]} dim={0.45} side="full" />
     <Kicker t="FACT CHECK · INDIA DATA" x={X} y={260} />
-    <Txt t="COVID VACCINE" x={X} y={420} size={104} w={W} />
-    <Txt t="BEHIND YOUNG" x={X} y={540} size={104} c={GOLD2} w={W} d={0.5} />
-    <Txt t="HEART ATTACKS?" x={X} y={660} size={104} c={RED} w={W} d={1} />
+    <Txt t="COVID VACCINE" x={X} y={420} size={90} w={W} />
+    <Txt t="BEHIND YOUNG" x={X} y={525} size={90} c={GOLD2} w={W} d={0.5} />
+    <Txt t="HEART ATTACKS?" x={X} y={630} size={90} c={RED} w={W} d={1} />
     <Card x={X} y={1180} w={W} h={130} d={3.6} accent={TEAL}><div style={{marginLeft: 14, fontFamily: CD, fontWeight: 600, fontSize: 44, color: INK}}>ICMR checked real hospital data</div></Card>
   </AbsoluteFill>
 );
@@ -55,7 +55,7 @@ const D: React.FC = () => (
     <Clips list={[['4310186', 4.6], ['6998170', 4.6], ['7039146', 5.4]]} dim={0.74} side="dark" />
     <Kicker t="WHAT ACTUALLY RAISED RISK" x={X} y={260} />
     <Txt t="So what did matter?" x={X} y={330} size={80} w={W} />
-    <OddsBars x={X} y={560} w={W} max={6} rowH={190} size={34} rows={[
+    <OddsBars x={X} y={560} w={W} max={6} rowH={190} size={38} rows={[
       {label: 'Smoking', v: 3.5, d: 1.4},
       {label: 'BP / sugar / lipids', v: 4.6, d: 4.9},
       {label: 'Binge drinking', v: 5.3, d: 9.6},

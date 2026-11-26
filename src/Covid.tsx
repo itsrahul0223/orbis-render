@@ -13,7 +13,7 @@ const L0: React.FC = () => (
   <AbsoluteFill>
     <Clips list={[['8335615', 2.4], ['6520283', 2.2], ['6611954', 2.5]]} dim={0.3} side="left" />
     <Kicker t="THE WHATSAPP FORWARD" />
-    <Txt t="“The Covid vaccine did it.”" x={110} y={330} size={100} w={1300} d={0.4} />
+    <Txt t="“The Covid vaccine did it.”" x={110} y={330} size={96} w={1700} d={0.4} />
     <Txt t="India tested that claim." x={110} y={600} size={64} c={GOLD2} w={1300} d={4.4} />
     <Txt t="TWICE." x={110} y={700} size={120} c={TEAL} w={900} d={6.2} />
   </AbsoluteFill>
@@ -118,8 +118,9 @@ const L6: React.FC = () => (
       <Txt t="Heart attack odds" x={110} y={150} size={66} w={1600} />
       <OddsBars x={110} y={290} w={1700} max={6} rowH={150} size={36} rows={[
         {label: 'Smoking', v: 3.5, d: 0.1},
-        {label: 'Existing condition (BP, diabetes, kidney, cholesterol)', v: 4.6, d: 0.9},
+        {label: 'Existing condition*', v: 4.6, d: 0.9},
       ]} />
+      <Txt t="*High BP, diabetes, kidney disease or high cholesterol" x={110} y={600} size={26} font={SW} weight={500} c={DIM} w={1400} d={1.2} />
       <Card x={110} y={680} w={1100} h={190} d={8.0} accent={RED}>
         <div style={{display: 'flex', alignItems: 'center', marginLeft: 14, height: '100%'}}>
           <div style={{fontFamily: CD, fontWeight: 700, fontSize: 120, color: RED, marginRight: 34}}>30×</div>
