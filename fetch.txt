@@ -1,0 +1,2 @@
+covid_long.mp3 https://elevenlabsusercontent.com/database/workspace/ff3f89241bb74be3983753c6de3232ed/content_generation/IeVBun49YiS6McWNifpK/aRMhlMFJIv0IO4jdkayv/content.mp3?Expires=1795701600&KeyName=assets-cdn-key-1&Signature=A8-wiiLeTnnbpVMk8zjSOC3k6WM=
+covid_short.mp3 https://elevenlabsusercontent.com/database/workspace/ff3f89241bb74be3983753c6de3232ed/content_generation/VTscNWiD3xZdYCB4PUCx/LXduzIE5lNXpNnQmpMch/content.mp3?Expires=1795701600&KeyName=assets-cdn-key-1&Signature=VRFnhfbix6VEBqkKw1fmdtJk0iw=
