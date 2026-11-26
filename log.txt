@@ -1,0 +1,42 @@
++ gh run download 45813573585 -R itsrahul0223/orbis-render -D dl
++ ls -laR dl
+dl:
+total 20
+drwxr-xr-x 5 runner runner 4096 Nov 26 12:01 .
+drwxr-xr-x 8 runner runner 4096 Nov 26 12:01 ..
+drwxr-xr-x 2 runner runner 4096 Nov 26 12:01 chunk-0
+drwxr-xr-x 2 runner runner 4096 Nov 26 12:01 chunk-1
+drwxr-xr-x 2 runner runner 4096 Nov 26 12:01 chunk-2
+
+dl/chunk-0:
+total 5052
+drwxr-xr-x 2 runner runner    4096 Nov 26 12:01 .
+drwxr-xr-x 5 runner runner    4096 Nov 26 12:01 ..
+-rw-r--r-- 1 runner runner 5160968 Nov 26 12:01 out.mp4
+
+dl/chunk-1:
+total 3204
+drwxr-xr-x 2 runner runner    4096 Nov 26 12:01 .
+drwxr-xr-x 5 runner runner    4096 Nov 26 12:01 ..
+-rw-r--r-- 1 runner runner 3268883 Nov 26 12:01 out.mp4
+
+dl/chunk-2:
+total 4196
+drwxr-xr-x 2 runner runner    4096 Nov 26 12:01 .
+drwxr-xr-x 5 runner runner    4096 Nov 26 12:01 ..
+-rw-r--r-- 1 runner runner 4284912 Nov 26 12:01 out.mp4
++ for d in dl/chunk-*
+++ basename dl/chunk-0
++ cp dl/chunk-0/out.mp4 out/chunk-0.mp4
++ for d in dl/chunk-*
+++ basename dl/chunk-1
++ cp dl/chunk-1/out.mp4 out/chunk-1.mp4
++ for d in dl/chunk-*
+++ basename dl/chunk-2
++ cp dl/chunk-2/out.mp4 out/chunk-2.mp4
+total 12436
+drwxr-xr-x 2 runner runner    4096 Nov 26 12:01 .
+drwxr-xr-x 8 runner runner    4096 Nov 26 12:01 ..
+-rw-r--r-- 1 runner runner 5160968 Nov 26 12:01 chunk-0.mp4
+-rw-r--r-- 1 runner runner 3268883 Nov 26 12:01 chunk-1.mp4
+-rw-r--r-- 1 runner runner 4284912 Nov 26 12:01 chunk-2.mp4
