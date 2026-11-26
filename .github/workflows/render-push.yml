@@ -1,0 +1,52 @@
+name: render-push
+on:
+  push:
+    branches: ['render-*']
+permissions:
+  contents: write
+jobs:
+  plan:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+      comp: ${{ steps.p.outputs.comp }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - id: p
+        run: |
+          read COMP TOTAL STEP < render.txt
+          echo "comp=$COMP" >> $GITHUB_OUTPUT
+          python3 -c "import json;t=$TOTAL;st=$STEP;print('m='+json.dumps({'include':[{'i':i,'s':s,'e':min(s+st,t)-1} for i,s in enumerate(range(0,t,st))]}))" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get update -y && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 || true
+      - run: npx remotion render ${{ needs.plan.outputs.comp }} out.mp4 --frames=${{ matrix.s }}-${{ matrix.e }} --concurrency=2 --crf=18 --pixel-format=yuv420p --gl=angle --muted
+      - uses: actions/upload-artifact@v4
+        with: {name: 'chunk-${{ matrix.i }}', path: out.mp4, retention-days: 3}
+  gather:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          set -e
+          mkdir -p out
+          for d in dl/chunk-*; do cp "$d/out.mp4" "out/$(basename $d).mp4"; done
+          ls -la out
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f out; git commit -qm "chunks [skip ci]"; git push origin HEAD:${GITHUB_REF_NAME}
