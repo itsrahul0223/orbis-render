@@ -11,17 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
-      - id: r
-        run: echo "run=$(cat collect.txt | tr -d '[:space:]')" >> $GITHUB_OUTPUT
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: ${{ steps.r.outputs.run }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: dl
-      - run: |
-          set -e
-          mkdir -p out
-          for d in dl/chunk-*; do cp $d/out.mp4 out/$(basename $d).mp4; done
-          ls -la out
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          RUN=$(tr -d '[:space:]' < collect.txt)
+          mkdir -p out dl
+          ( gh run download "$RUN" -R "$GITHUB_REPOSITORY" -D dl && ls -laR dl && for d in dl/chunk-*; do cp "$d/out.mp4" "out/$(basename $d).mp4"; done ) > log.txt 2>&1 || echo "FAILED $?" >> log.txt
+          ls -la out >> log.txt 2>&1
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add out; git commit -qm "chunks [skip ci]"; git push origin HEAD
+          git add -A out log.txt; git commit -qm "chunks [skip ci]"; git push origin HEAD:${GITHUB_REF_NAME}
