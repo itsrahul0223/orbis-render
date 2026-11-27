@@ -260,7 +260,7 @@ export const Verdict: React.FC<{x: number; y: number; d: number; text: string; c
 export const TermDecode: React.FC<{x: number; y: number; d: number; parts: {p: string; m: string}[]; size?: number; step?: number; vertical?: boolean}> = ({x, y, d, parts, size = 78, step = 0.55, vertical = false}) => {
   const s = useS();
   return (
-    <div style={{position: 'absolute', left: x, top: y, display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: vertical ? 18 : 10}}>
+    <div style={{position: 'absolute', left: x, top: y, display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: vertical ? 18 : 60}}>
       {parts.map((pt, i) => { const q = ease(d + i * step, d + i * step + 0.5, s); const lit = ease(d + parts.length * step + 0.2, d + parts.length * step + 0.8, s); return (
         <div key={i} style={{opacity: q, transform: `translateY(${(1 - q) * 24}px)`, textAlign: vertical ? 'left' : 'center'}}>
           <div style={{fontFamily: CD, fontWeight: 700, fontSize: size, color: i % 2 ? TEAL : GOLD2, borderBottom: `4px solid ${i % 2 ? TEAL : GOLD}`, paddingBottom: 6}}>{pt.p}</div>

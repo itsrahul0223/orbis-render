@@ -33,7 +33,7 @@ const TapTank: React.FC<{x: number; y: number; d: number; drainAt: number}> = ({
       <rect x={68} y={48 + 284 * (1 - lvl)} width={284} height={284 * lvl} rx={12} fill={lvl < 0.35 ? RED : TEAL} opacity={0.75} />
       <text x={210} y={385} textAnchor="middle" fill={INK} style={{fontFamily: 'CD', fontWeight: 700, fontSize: 40}}>FERRITIN</text>
       <text x={210} y={425} textAnchor="middle" fill={DIM} style={{fontFamily: 'SW', fontWeight: 600, fontSize: 24}}>the tank: iron stores</text>
-      <path d="M210 340 L210 470 L560 470 L560 520" stroke={GOLD} strokeWidth={14} fill="none" strokeLinecap="round" />
+      <path d="M360 300 L560 300 L560 520" stroke={GOLD} strokeWidth={14} fill="none" strokeLinecap="round" />
       <rect x={530} y={510} width={60} height={34} rx={8} fill={GOLD} />
       {[0, 1, 2, 3].map((k) => <circle key={k} cx={560} cy={560 + ((flow + k / 4) % 1) * 100} r={10} fill={RED} />)}
       <text x={560} y={705} textAnchor="middle" fill={INK} style={{fontFamily: 'CD', fontWeight: 700, fontSize: 40}}>HAEMOGLOBIN</text>

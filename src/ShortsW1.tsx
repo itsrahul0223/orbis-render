@@ -252,7 +252,7 @@ const A0: React.FC = () => (
 );
 const A1: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['855999', 3.5], ['5254562', 4], ['5839028', 4]]} dim={0.74} side="dark" />
+    <Clips list={[['5254562', 4], ['5839028', 4], ['6290494', 4]]} dim={0.74} side="dark" />
     <Kicker t="THE MISMATCH" x={X} y={260} />
     <Chip x={X} y={380} w={W} d={0.2} text="Cold = VIRUS" accent={TEAL} size={60} />
     <Chip x={X} y={520} w={W} d={2.3} text="Antibiotic = BACTERIA only" accent={GOLD} size={52} />
@@ -264,8 +264,9 @@ const A2: React.FC = () => (
   <AbsoluteFill>
     <Backdrop hue={RED} />
     <Kicker t="ANTIMICROBIAL RESISTANCE" x={X} y={260} />
-    <Stat x={X} y={420} w={W} d={6.3} to={1.27} dec={2} suffix=" million" label="DEATHS DIRECTLY CAUSED BY AMR, 2019" accent={RED} size={140} />
-    <Txt t="GRAM study · The Lancet, 2022" x={X} y={760} size={36} font={SW} weight={600} c={DIM} w={W} d={10.6} />
+    <Txt t="Antimicrobial resistance" x={X} y={330} size={76} c={GOLD2} w={W} d={0.3} />
+    <Stat x={X} y={560} w={W} d={6.3} to={1.27} dec={2} suffix=" million" label="DEATHS DIRECTLY CAUSED BY AMR, 2019" accent={RED} size={140} />
+    <Txt t="GRAM study · The Lancet, 2022" x={X} y={900} size={36} font={SW} weight={600} c={DIM} w={W} d={10.6} />
   </AbsoluteFill>
 );
 const A3: React.FC = () => (
