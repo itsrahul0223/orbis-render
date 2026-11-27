@@ -228,9 +228,11 @@ export const StudyCard: React.FC<{x: number; y: number; w: number; d: number; jo
       <div style={{fontFamily: SW, fontWeight: 700, fontSize: 20, letterSpacing: 3, color: '#8a6d1d', textTransform: 'uppercase'}}>{journal}</div>
       <div style={{fontFamily: SW, fontWeight: 700, fontSize: 30, lineHeight: 1.2, margin: '10px 0 18px'}}>{title}</div>
       {lines.map((l, i) => (
-        <div key={i} style={{position: 'relative', fontFamily: SW, fontWeight: 500, fontSize: 25, lineHeight: 1.55, opacity: i === hi ? 1 : 0.62}}>
-          {i === hi && <div style={{position: 'absolute', left: -6, top: 4, bottom: 2, width: `calc(${sweep * 100}% + 12px)`, background: 'rgba(245,214,72,.75)', borderRadius: 4, zIndex: 0}} />}
-          <span style={{position: 'relative', zIndex: 1, fontWeight: i === hi ? 700 : 500}}>{l}</span>
+        <div key={i} style={{fontFamily: SW, fontWeight: 500, fontSize: 25, lineHeight: 1.55, opacity: i === hi ? 1 : 0.62}}>
+          <span style={{position: 'relative', display: 'inline-block'}}>
+            {i === hi && <span style={{position: 'absolute', left: -6, top: 4, bottom: 2, width: `calc(${sweep * 100}% + 12px)`, background: 'rgba(245,214,72,.75)', borderRadius: 4}} />}
+            <span style={{position: 'relative', fontWeight: i === hi ? 700 : 500}}>{l}</span>
+          </span>
         </div>
       ))}
     </div>
