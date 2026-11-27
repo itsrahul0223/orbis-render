@@ -103,7 +103,7 @@ const P_ST = [0, 4.08, 12.75, 21.16, 29.92, 36.84];
 export const PANEER_TOTAL = tot(42.0);
 const P0: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['6004933', 2.2], ['6004922', 2.2]]} dim={0.5} side="full" />
+    <Clips list={[['4518619', 2.2], ['4518621', 2.2]]} dim={0.5} side="full" />
     <Kicker t="FSSAI DRAFT RULE" x={X} y={260} />
     <Txt t="Your paneer may have" x={X} y={480} size={92} w={W} />
     <Txt t="NO MILK." x={X} y={700} size={170} c={RED} w={W} d={2.6} />
@@ -111,7 +111,7 @@ const P0: React.FC = () => (
 );
 const P1: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['17603745', 4.5], ['9797433', 4.5]]} dim={0.74} side="dark" />
+    <Clips list={[['9574814', 4.5], ['17603745', 4.5]]} dim={0.74} side="dark" />
     <Kicker t="ANALOGUE PANEER" x={X} y={260} />
     <Chip x={X} y={380} w={W} d={1.9} text="Vegetable oil" accent={AMBER} size={56} />
     <Chip x={X} y={520} w={W} d={3.1} text="+ Starch" accent={AMBER} size={56} />
@@ -123,7 +123,8 @@ const P2: React.FC = () => (
   <AbsoluteFill>
     <Backdrop hue={TEAL} />
     <Kicker t="FSSAI DRAFT · SEP 2026" x={X} y={260} />
-    <Txt t="Not made from milk?" x={X} y={420} size={90} w={W} d={3.8} />
+    <Txt t="New draft rule" x={X} y={330} size={60} c={TEAL} w={W} d={0.3} />
+    <Txt t="Not made from milk?" x={X} y={440} size={90} w={W} d={3.8} />
     <Txt t="Can't be sold as" x={X} y={640} size={80} c={DIM} w={W} d={6.2} />
     <Txt t="“PANEER”" x={X} y={760} size={170} c={TEAL} w={W} d={6.6} />
     <Txt t="Still a draft, not final law" x={X} y={1080} size={40} font={SW} weight={600} c={AMBER} w={W} d={1.2} />
@@ -131,7 +132,7 @@ const P2: React.FC = () => (
 );
 const P3: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['6004922', 4.5], ['6004933', 4.5]]} dim={0.76} side="dark" />
+    <Clips list={[['4518621', 4.5], ['9574814', 4.5]]} dim={0.76} side="dark" />
     <Kicker t="READ THIS CAREFULLY" x={X} y={260} />
     <Row y={420} d={1.0} ok={false} t="NOT banned" size={64} />
     <Row y={580} d={3.6} ok={false} t="NOT poison" size={64} />
@@ -141,7 +142,7 @@ const P3: React.FC = () => (
 );
 const P4: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['855732', 3.4], ['6004922', 3.5]]} dim={0.72} side="dark" />
+    <Clips list={[['855732', 3.4], ['4518619', 3.5]]} dim={0.72} side="dark" />
     <Kicker t="FLIP THE PACKET" x={X} y={260} />
     <Card x={X} y={420} w={W} h={200} d={1.3} accent={GREEN}>
       <div style={{marginLeft: 14, fontFamily: CD, fontWeight: 700, fontSize: 64, color: GREEN}}>Real: MILK</div>
@@ -154,7 +155,7 @@ const P4: React.FC = () => (
 );
 const P5: React.FC = () => (
   <AbsoluteFill>
-    <Clips list={[['6004933', 5.5]]} dim={0.55} side="full" />
+    <Clips list={[['4518619', 5.5]]} dim={0.55} side="full" />
     <LoopBridge text="Your paneer may have NO MILK." at={0.3} x={X} y={520} size={100} w={W} />
     <Disc t="FSSAI draft Prohibition & Restrictions on Sales Amendment Regulations, 2026. Educational information." />
   </AbsoluteFill>
@@ -208,7 +209,8 @@ const N3: React.FC = () => (
   <AbsoluteFill>
     <Backdrop hue={TEAL} />
     <Kicker t="WHAT FORWARDS SKIP" x={X} y={260} />
-    <Txt t="Only the batch tested." x={X} y={400} size={86} c={TEAL} w={W} d={2.7} />
+    <Txt t="WhatsApp forwards skip this:" x={X} y={330} size={50} c={DIM} w={W} d={0.2} />
+    <Txt t="Only the batch tested." x={X} y={440} size={86} c={TEAL} w={W} d={2.7} />
     <Txt t="Not every strip of that medicine." x={X} y={620} size={70} w={W} d={5.0} />
     <Verdict x={X} y={950} d={6.0} text="ONE BATCH ≠ BRAND" c={GOLD2} size={64} rot={-4} />
   </AbsoluteFill>
