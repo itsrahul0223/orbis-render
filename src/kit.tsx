@@ -218,3 +218,44 @@ export const Scenes: React.FC<{st: number[]; end: number; scenes: React.FC[]}> =
     })}
   </>
 );
+
+// ===== v2 additions (growth plan 2026-11-27) =====
+// StudyCard: a paper-like abstract card with a highlighter sweep over the key line (show the real study on screen).
+export const StudyCard: React.FC<{x: number; y: number; w: number; d: number; journal: string; title: string; lines: string[]; hi: number; hiAt?: number; tilt?: number}> = ({x, y, w, d, journal, title, lines, hi, hiAt = 1.2, tilt = -2}) => {
+  const s = useS(); const p = ease(d, d + 0.7, s); const sweep = ease(d + hiAt, d + hiAt + 0.9, s, Easing.inOut(Easing.cubic));
+  return (
+    <div style={{position: 'absolute', left: x, top: y + (1 - p) * 50, width: w, opacity: p, transform: `rotate(${tilt * p}deg) scale(${0.96 + 0.04 * p})`, background: '#f4efe3', borderRadius: 10, padding: '30px 38px', boxSizing: 'border-box', boxShadow: '0 30px 80px rgba(0,0,0,.65)', color: '#1d1b16'}}>
+      <div style={{fontFamily: SW, fontWeight: 700, fontSize: 20, letterSpacing: 3, color: '#8a6d1d', textTransform: 'uppercase'}}>{journal}</div>
+      <div style={{fontFamily: SW, fontWeight: 700, fontSize: 30, lineHeight: 1.2, margin: '10px 0 18px'}}>{title}</div>
+      {lines.map((l, i) => (
+        <div key={i} style={{position: 'relative', fontFamily: SW, fontWeight: 500, fontSize: 25, lineHeight: 1.55, opacity: i === hi ? 1 : 0.62}}>
+          {i === hi && <div style={{position: 'absolute', left: -6, top: 4, bottom: 2, width: `calc(${sweep * 100}% + 12px)`, background: 'rgba(245,214,72,.75)', borderRadius: 4, zIndex: 0}} />}
+          <span style={{position: 'relative', zIndex: 1, fontWeight: i === hi ? 700 : 500}}>{l}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+// Verdict: rubber-stamp verdict (SAFE / RISKY / MYTH / TOXIC) that slams in.
+export const Verdict: React.FC<{x: number; y: number; d: number; text: string; c?: string; size?: number; rot?: number}> = ({x, y, d, text, c = RED, size = 92, rot = -8}) => {
+  const s = useS(); const p = ease(d, d + 0.35, s, Easing.out(Easing.back(2.2))); const o = ease(d, d + 0.12, s);
+  return <div style={{position: 'absolute', left: x, top: y, opacity: o, transform: `rotate(${rot}deg) scale(${2.2 - 1.2 * p})`, transformOrigin: 'left top', border: `8px solid ${c}`, borderRadius: 14, padding: '6px 26px', fontFamily: CD, fontWeight: 700, fontSize: size, letterSpacing: 6, color: c, textShadow: `0 0 24px ${c}66`, boxShadow: `0 0 40px ${c}33, inset 0 0 24px ${c}22`, background: 'rgba(11,12,15,.55)'}}>{text}</div>;
+};
+// TermDecode: splits a medical word into roots with plain meanings (Chubbyemu-style "feel smart" beat).
+export const TermDecode: React.FC<{x: number; y: number; d: number; parts: {p: string; m: string}[]; size?: number; step?: number; vertical?: boolean}> = ({x, y, d, parts, size = 78, step = 0.55, vertical = false}) => {
+  const s = useS();
+  return (
+    <div style={{position: 'absolute', left: x, top: y, display: 'flex', flexDirection: vertical ? 'column' : 'row', gap: vertical ? 18 : 10}}>
+      {parts.map((pt, i) => { const q = ease(d + i * step, d + i * step + 0.5, s); const lit = ease(d + parts.length * step + 0.2, d + parts.length * step + 0.8, s); return (
+        <div key={i} style={{opacity: q, transform: `translateY(${(1 - q) * 24}px)`, textAlign: vertical ? 'left' : 'center'}}>
+          <div style={{fontFamily: CD, fontWeight: 700, fontSize: size, color: i % 2 ? TEAL : GOLD2, borderBottom: `4px solid ${i % 2 ? TEAL : GOLD}`, paddingBottom: 6}}>{pt.p}</div>
+          <div style={{fontFamily: SW, fontWeight: 600, fontSize: size * 0.34, color: INK, marginTop: 10, opacity: 0.55 + 0.45 * lit}}>{pt.m}</div>
+        </div>); })}
+    </div>
+  );
+};
+// LoopBridge: for Shorts loops. Holds the opening hook frame's text over the last ~0.6s so the replay feels seamless.
+export const LoopBridge: React.FC<{text: string; at: number; x?: number; y?: number; size?: number; w?: number}> = ({text, at, x = 80, y = 420, size = 90, w = 920}) => {
+  const s = useS(); const o = ease(at, at + 0.4, s);
+  return <div style={{position: 'absolute', left: x, top: y, width: w, fontFamily: CD, fontWeight: 700, fontSize: size, lineHeight: 1.05, color: INK, opacity: o, textShadow: '0 4px 24px rgba(0,0,0,.55)'}}>{text}</div>;
+};
