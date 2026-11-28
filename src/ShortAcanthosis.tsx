@@ -13,17 +13,17 @@ const X = 80, W = 920;
 // 3D keyframes in global seconds.
 const kf = (pts: [number, number][]) => (t: number) => interpolate(t, pts.map((p) => p[0]), pts.map((p) => p[1]), {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
 const thick = kf([[0, 1], [7.9, 1], [9.4, 0], [21.0, 0], [24.6, 1], [37.6, 1], [39.6, 0.25], [44.0, 0.25], [48.6, 1]]);
-const dark = kf([[0, 0.9], [7.9, 0.9], [9.4, 0], [21.6, 0], [24.8, 0.9], [37.6, 0.9], [39.6, 0.2], [44.0, 0.2], [48.6, 0.9]]);
+const dark = kf([[0, 0.55], [7.9, 0.55], [9.4, 0], [21.6, 0], [24.8, 0.9], [37.6, 0.9], [39.6, 0.2], [44.0, 0.2], [48.6, 0.55]]);
 const ins = kf([[0, 0], [13.6, 0], [15.4, 1], [24.6, 1], [26.0, 0.3], [37.0, 0.3], [38.6, 0]]);
 const cam = kf([[0, 0], [7.9, 0], [10.2, 1], [44.0, 1], [48.6, 0]]);
-const dim = kf([[0, 0.15], [25.0, 0.15], [25.4, 0.55], [39.5, 0.55], [39.9, 0.7], [44.0, 0.7], [44.4, 0.2]]);
+const dim = kf([[0, 0], [25.0, 0], [25.4, 0.55], [39.5, 0.55], [39.9, 0.7], [44.0, 0.7], [44.4, 0.2]]);
 
 const B1: React.FC = () => (
   <AbsoluteFill>
     <Kicker t="SKIN SIGN · INSIDE YOUR BODY" x={X} y={260} />
-    <Txt t="That dark patch" x={X} y={420} size={86} w={W} />
-    <Txt t="on your neck?" x={X} y={515} size={86} w={W} d={0.4} />
-    <Txt t="NOT DIRT" x={X} y={1180} size={150} c={RED} w={W} d={1.9} />
+    <Txt t="That dark patch" x={X} y={420} size={86} w={W} d={-1} />
+    <Txt t="on your neck?" x={X} y={515} size={86} w={W} d={-1} />
+    <Verdict x={X + 20} y={1160} d={-1} text="NOT DIRT" size={120} />
   </AbsoluteFill>
 );
 const B2: React.FC = () => (
