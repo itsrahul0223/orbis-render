@@ -114,7 +114,7 @@ const B13: React.FC = () => (
 const B14: React.FC = () => (
   <AbsoluteFill>
     <Txt t="Before another scrub…" x={X} y={300} size={80} w={W} />
-    <Txt t="LOOK BENEATH THE SURFACE" x={X} y={400} size={92} c={GOLD2} w={W} d={1.9} />
+    <Txt t="LOOK BENEATH THE SURFACE" x={X} y={520} size={92} c={GOLD2} w={W} d={1.9} />
     <Card x={X} y={1150} w={W} h={200} d={2.6} accent={TEAL}>
       <div style={{marginLeft: 14, fontFamily: CD, fontWeight: 600, fontSize: 42, color: INK, lineHeight: 1.2}}>Check your HbA1c or fasting sugar numbers free</div>
       <div style={{marginLeft: 14, marginTop: 10, fontFamily: SW, fontWeight: 700, fontSize: 36, color: TEAL}}>app.luminamedical.in</div>
