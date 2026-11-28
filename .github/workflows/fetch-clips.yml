@@ -1,0 +1,29 @@
+name: fetch-clips
+on:
+  push:
+    branches: ['fetch-money*']
+permissions:
+  contents: write
+jobs:
+  f:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: |
+          mkdir -p public/money fetched
+          while read -r name url; do [ -n "$name" ] && curl -fsSL --retry 3 "$url" -o "public/money/$name" || echo "FAIL $name"; done < fetch.txt
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+          while read -r id; do
+            [ -z "$id" ] && continue
+            [ -f "public/money/c$id.mp4" ] && continue
+            if curl -fsSL --retry 2 -A "$UA" -L "https://www.pexels.com/download/video/$id/" -o raw.mp4; then
+              ffmpeg -nostdin -loglevel error -y -i raw.mp4 -t 16 -an -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 22 "public/money/c$id.mp4" && echo "OK $id" || echo "ENCFAIL $id"
+            else echo "DLFAIL $id"; fi
+            rm -f raw.mp4
+          done < clips.txt
+          ls -la public/money | tail -60
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add public/money; git commit -qm "money assets [skip ci]"; git push origin HEAD
