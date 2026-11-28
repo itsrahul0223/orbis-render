@@ -1,1 +1,1 @@
-Test3D 150 75
+ShortAcanthosis 1485 150

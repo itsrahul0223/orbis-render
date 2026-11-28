@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
+import {useThree} from '@react-three/fiber';
 
 // ===== Lumina 3D-lite kit. Procedural models only (no external assets = no licence risk).
 // Renders on GitHub runners without a GPU: low poly, no shadows, 1 key + 1 ambient light.
@@ -71,4 +72,36 @@ export const SkinScene: React.FC<{from?: number; thickAt?: [number, number]; ins
       </ThreeCanvas>
     </AbsoluteFill>
   );
+};
+
+// Whole-video 3D stage driven by global time. thick/dark/ins/cam are functions of seconds (0..1).
+// cam: 0 = close top view of the surface, 1 = pulled-back side view showing all layers.
+export const SkinStage: React.FC<{thick: (t: number) => number; dark: (t: number) => number; ins: (t: number) => number; cam: (t: number) => number; dim?: (t: number) => number; spin?: number}> = ({thick, dark, ins, cam, dim = () => 0, spin = 0.12}) => {
+  const f = useCurrentFrame();
+  const {width, height, fps} = useVideoConfig();
+  const t = f / fps;
+  const c = cam(t);
+  const pos: [number, number, number] = [0, 4.6 - 2.2 * c, 2.4 + 6.4 * c];
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #1a1c22 0%, #0b0c0f 70%)'}}>
+      <ThreeCanvas linear width={width} height={height} camera={{position: pos, fov: 40}}>
+        <CamLook pos={pos} y={-0.4} />
+        <ambientLight intensity={0.55} />
+        <directionalLight position={[3, 6, 4]} intensity={1.6} />
+        <group rotation={[0, 0.5 * c + t * spin * c, 0]} position={[0, -0.4, 0]}>
+          <SkinBlock thick={thick(t)} dark={dark(t)} />
+          <Insulin n={ins(t)} t={t} />
+        </group>
+      </ThreeCanvas>
+      <AbsoluteFill style={{background: '#0b0c0f', opacity: dim(t)}} />
+    </AbsoluteFill>
+  );
+};
+
+// Re-aim the camera every frame (camera position comes from props).
+const CamLook: React.FC<{pos: [number, number, number]; y: number}> = ({pos, y}) => {
+  const {camera} = useThree();
+  camera.position.set(pos[0], pos[1], pos[2]);
+  camera.lookAt(0, y, 0);
+  return null;
 };
