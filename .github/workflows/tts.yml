@@ -20,7 +20,7 @@ jobs:
         timeout-minutes: 120
         run: python tts/voice_st.py
       - name: trim + join
-        run: pip install -q faster-whisper && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
+        run: pip install -q faster-whisper && CUT_OVERRIDE='hi/part02=12.64' PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
       - name: commit outputs (also after a quota stop, so finished parts are kept)
         if: always()
         run: |

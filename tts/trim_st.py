@@ -23,6 +23,9 @@ for lang in os.environ.get("LANGS", "en hi").split():
                                  capture_output=True, text=True).stderr
             ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", det) if start - 1.5 <= float(x) <= start + 0.2]
             if ends: start = max(0.0, max(ends) - 0.05)
+        ov = dict(x.split("=") for x in os.environ.get("CUT_OVERRIDE", "").split() if "=" in x)
+        key = f"{lang}/{os.path.basename(f)[:-4]}"
+        if key in ov: start = float(ov[key])  # manual cut, checked by ear/transcript (check_st.py)
         print(f"{lang} {f}: cut {start:.2f}s")
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-i", f, "-af", "afade=t=in:d=0.04",
                         f"{td}/{os.path.basename(f)}"], check=True)
