@@ -1,0 +1,52 @@
+name: fetch-ep02
+on:
+  push:
+    branches: ['fetch-ep02*']
+permissions:
+  contents: write
+jobs:
+  f:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core unzip
+      - name: words (faster-whisper)
+        run: |
+          pip install -q faster-whisper
+          curl -fsSL https://raw.githubusercontent.com/itsrahul0223/orbis-render/tts-ep02/tts/out/voice.mp3 -o ep02/voice.mp3
+          python ep02/words.py
+      - name: fonts
+        run: |
+          mkdir -p public/fonts/mm && cd public/fonts/mm
+          for f in cabinet-grotesk satoshi; do curl -fsSL "https://api.fontshare.com/v2/fonts/download/$f" -o $f.zip && unzip -oq $f.zip -d $f || echo "FONTFAIL $f"; done
+          find . -name "*.woff2" | head -40
+          curl -fsSL https://github.com/JetBrains/JetBrainsMono/raw/master/fonts/webfonts/JetBrainsMono-Bold.woff2 -o JetBrainsMono-Bold.woff2 || echo FONTFAIL jb
+          curl -fsSL https://github.com/JetBrains/JetBrainsMono/raw/master/fonts/webfonts/JetBrainsMono-Medium.woff2 -o JetBrainsMono-Medium.woff2 || echo FONTFAIL jbm
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf" -o InstrumentSerif-Italic.ttf || echo FONTFAIL is
+          ls -la
+      - name: clips (download, grade, 1080p30)
+        run: |
+          mkdir -p public/ep02 raw sheet
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+          GRADE="eq=contrast=1.06:brightness=-0.02:saturation=0.85,colorbalance=bs=0.06:bm=0.03:rh=0.03,curves=preset=medium_contrast"
+          while read -r id tag; do
+            [ -z "$id" ] && continue
+            if curl -fsSL --retry 2 -A "$UA" -L "https://www.pexels.com/download/video/$id/" -o raw/$id.mp4; then
+              wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 raw/$id.mp4); w=${wh%,*}; h=${wh#*,}
+              if [ "$h" -gt "$w" ]; then echo "VERT $id $tag $wh"; rm raw/$id.mp4; continue; fi
+              ffmpeg -nostdin -loglevel error -y -i raw/$id.mp4 -t 16 -an -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE,format=yuv420p" -c:v libx264 -preset veryfast -crf 20 public/ep02/c$id.mp4 \
+                && ffmpeg -nostdin -loglevel error -y -ss 2 -i public/ep02/c$id.mp4 -frames:v 1 -vf "scale=384:216,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$id $tag':x=6:y=6:fontsize=14:fontcolor=white:box=1:boxcolor=black@0.6" sheet/$id.jpg \
+                && echo "OK $id $tag $wh" || echo "ENCFAIL $id"
+              rm -f raw/$id.mp4
+            else echo "DLFAIL $id $tag"; fi
+          done < ep02/clips.txt
+          ffmpeg -nostdin -loglevel error -y -pattern_type glob -i 'sheet/*.jpg' -vf "tile=6x14:padding=4" -frames:v 1 ep02/contact.jpg || true
+      - name: commit
+        run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f public/ep02 public/fonts/mm ep02; git commit -qm "ep02 assets [skip ci]"; git push origin HEAD
