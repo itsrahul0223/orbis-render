@@ -218,8 +218,8 @@ export const RingCallout: React.FC<{x: number; y: number; r?: number; d?: number
       <circle cx={x} cy={y} r={r} fill="none" stroke={C.accent} strokeWidth={4} strokeDasharray={circ} strokeDashoffset={circ * (1 - p)} transform={`rotate(-90 ${x} ${y})`} />
       <circle cx={x} cy={y} r={r + 10 + 8 * Math.sin(f / 9)} fill="none" stroke={C.accentDim} strokeWidth={2} opacity={p} />
       <line x1={side === 'right' ? x + r : x - r} y1={y} x2={lerp(side === 'right' ? x + r : x - r, lx, l)} y2={y} stroke={C.accent} strokeWidth={2.5} />
-      <text x={side === 'right' ? lx + 16 : lx - 16} y={y + 4} textAnchor={side === 'right' ? 'start' : 'end'} fontFamily={HEAD} fontWeight={700} fontSize={40} fill={C.ink.primary} opacity={l}>{label}</text>
-      {sub ? <text x={side === 'right' ? lx + 16 : lx - 16} y={y + 46} textAnchor={side === 'right' ? 'start' : 'end'} fontFamily={BODY} fontWeight={500} fontSize={28} fill={C.ink.secondary} opacity={l}>{sub}</text> : null}
+      <text x={side === 'right' ? lx + 16 : lx - 16} y={y + 4} textAnchor={side === 'right' ? 'start' : 'end'} fontFamily={HEAD} fontWeight={700} fontSize={40} fill={C.ink.primary} opacity={l} paintOrder="stroke" stroke={C.bg.base} strokeWidth={8} strokeOpacity={0.6}>{label}</text>
+      {sub ? <text x={side === 'right' ? lx + 16 : lx - 16} y={y + 46} textAnchor={side === 'right' ? 'start' : 'end'} fontFamily={BODY} fontWeight={500} fontSize={28} fill={C.ink.primary} opacity={l} paintOrder="stroke" stroke={C.bg.base} strokeWidth={7} strokeOpacity={0.6}>{sub}</text> : null}
     </svg>
   );
 };
@@ -273,10 +273,25 @@ export const AltitudeLadder: React.FC<{x?: number; y?: number; h?: number; w?: n
   const f = useCurrentFrame(); const yk = (km: number) => y + h - (km / maxKm) * h; const axis = ein(d, d + 10, f);
   return (
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-      {band ? <rect x={x} y={yk(band[1])} width={w * ein(d + 6, d + 6 + M.l, f)} height={yk(band[0]) - yk(band[1])} fill={C.down} opacity={0.16} /> : null}
-      {band ? <text x={x + 24} y={yk(band[0]) - 18} textAnchor="start" fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.down} opacity={ein(d + 20, d + 34, f)}>INNER BELT DIPS TO ~{band[0]} KM</text> : null}
+      {band ? (() => {
+        // belt lower edge: high above orbit at the sides, sagging to band[0] over the South Atlantic (middle)
+        const g = ein(d + 6, d + 6 + M.l, f); const N = 60; const sm = (t: number) => t * t * (3 - 2 * t);
+        const edge = (t: number) => { const u = t < 0.22 ? sm(t / 0.22) : t > 0.78 ? sm((1 - t) / 0.22) : 1; return band[1] + 60 - (band[1] + 60 - (band[1] - (band[1] - band[0]) * g)) * u; };
+        const pts = Array.from({length: N + 1}, (_, i) => { const t = i / N; return [x + t * w, Math.max(y - 20, yk(edge(t)))] as [number, number]; });
+        const dd = `M${x},${y - 20} ` + pts.map(([a, b]) => `L${a},${b}`).join(' ') + ` L${x + w},${y - 20} Z`;
+        return (<g>
+          <path d={dd} fill={C.down} opacity={0.18} />
+          <path d={pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a},${b}`).join(' ')} fill="none" stroke={C.down} strokeWidth={3} opacity={0.9} />
+          <g opacity={ein(d + 20, d + 34, f)}>
+            <rect x={x} y={y - 74} width={34} height={14} rx={3} fill={C.down} opacity={0.5} />
+            <text x={x + 48} y={y - 60} fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.down}>INNER RADIATION BELT · DIPS TO ~{band[0]} KM</text>
+            <text x={x + w / 2} y={y + h + 40} textAnchor="middle" fontFamily={HEAD} fontWeight={600} fontSize={24} fill={C.accent}>OVER THE SOUTH ATLANTIC</text>
+            <text x={x + w} y={y + h + 40} textAnchor="end" fontFamily={HEAD} fontWeight={600} fontSize={24} fill={C.ink.tertiary}>ELSEWHERE</text>
+          </g>
+        </g>);
+      })() : null}
       <line x1={x} y1={y + h} x2={x + w * axis} y2={y + h} stroke={C.ink.secondary} strokeWidth={2} />
-      <text x={x} y={y + h + 40} fontFamily={HEAD} fontWeight={600} fontSize={24} fill={C.ink.tertiary} opacity={axis}>EARTH'S SURFACE</text>
+      <text x={x} y={y + h + 40} fontFamily={HEAD} fontWeight={600} fontSize={24} fill={C.ink.tertiary} opacity={axis}>ELSEWHERE</text>
       {[0, 200, 400, 600, 800].filter((k) => k <= maxKm).map((k) => (
         <g key={k} opacity={axis * 0.9}>
           <line x1={x} y1={yk(k)} x2={x + w} y2={yk(k)} stroke={C.stroke} strokeWidth={1} />
@@ -284,7 +299,7 @@ export const AltitudeLadder: React.FC<{x?: number; y?: number; h?: number; w?: n
         </g>
       ))}
       {items.map((it, i) => {
-        const p = ein(d + 10 + i * 6, d + 10 + i * 6 + M.m, f); const yy = yk(it.km * p); const xx = x + 120 + i * ((w - 200) / Math.max(1, items.length - 1));
+        const p = ein(d + 10 + i * 6, d + 10 + i * 6 + M.m, f); const yy = yk(it.km * p); const xx = x + w * 0.36 + i * ((w * 0.28) / Math.max(1, items.length - 1));
         return (
           <g key={i}>
             <line x1={xx} y1={y + h} x2={xx} y2={yy} stroke={it.hot ? C.accent : C.signal} strokeWidth={3} strokeDasharray="2 8" strokeLinecap="round" />

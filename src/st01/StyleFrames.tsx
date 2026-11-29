@@ -5,9 +5,9 @@ import {geoOrthographic} from 'd3-geo';
 import {color as C, space, type as TY} from '../brand/science-today';
 import {Fonts, Room, Camera, Finish, LogoBug, Globe, RegionMap, Kicker, Headline, Body, SourceTag, BigStat, RingCallout, ChapterCard, DocCard, AltitudeLadder, FieldLegend, useField, ringPath, ein, HEAD, BODY, TNUM, W, H} from './kit';
 
-const Orbit: React.FC<{cx: number; cy: number; rx: number; ry: number; rot: number; d?: number; label?: string}> = ({cx, cy, rx, ry, rot, d = 0, label}) => {
+const Orbit: React.FC<{cx: number; cy: number; rx: number; ry: number; rot: number; d?: number; label?: string; phase?: number}> = ({cx, cy, rx, ry, rot, d = 0, label, phase = 0}) => {
   const f = useCurrentFrame(); const p = ein(d, d + 40, f); const c = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2);
-  const a = (f / 90) * Math.PI * 2 * 0.35 + 0.6; const sx = cx + rx * Math.cos(a), sy = cy + ry * Math.sin(a);
+  const a = (f / 90) * Math.PI * 2 * 0.35 + 0.6 + phase * Math.PI * 2; const sx = cx + rx * Math.cos(a), sy = cy + ry * Math.sin(a);
   const r = (rot * Math.PI) / 180; const X = cx + (sx - cx) * Math.cos(r) - (sy - cy) * Math.sin(r), Y = cy + (sx - cx) * Math.sin(r) + (sy - cy) * Math.cos(r);
   return (
     <svg width={W} height={H} style={{position: 'absolute'}}>
@@ -27,12 +27,12 @@ const Frame0: React.FC = () => {
         <Globe cx={cx} cy={cy} r={r} rot={rot} rings={['26000']} ringYear="2025">
           {(p) => { const m = fd?.years['2025'].min; const xy = m ? p([m[0], m[1]]) : null; return xy ? <circle cx={xy[0]} cy={xy[1]} r={7} fill={C.ink.primary} /> : null; }}
         </Globe>
-        <Orbit cx={cx} cy={cy} rx={r + 120} ry={150} rot={-14} d={10} label="Hubble" />
+        <Orbit cx={cx} cy={cy} rx={r + 120} ry={150} rot={-14} d={10} label="Hubble" phase={0.45} />
       </Camera>
-      {fd ? (() => { const p = geoOrthographic().scale(r).translate([cx, cy]).rotate(rot); const m = fd.years['2025'].min; const xy = p([m[0], m[1]])!; return <RingCallout x={xy[0]} y={xy[1]} r={58} d={30} label="22,094 nT" sub="weakest point, 2025" side="left" />; })() : null}
+      {fd ? (() => { const p = geoOrthographic().scale(r).translate([cx, cy]).rotate(rot); const m = fd.years['2025'].min; const xy = p([m[0], m[1]])!; return <RingCallout x={xy[0]} y={xy[1]} r={58} d={30} label="22,094 nT" sub="weakest point, 2025" side="right" />; })() : null}
       <Kicker t="Science Today · Earth" y={150} />
       <Headline t="A growing dent in Earth's magnetic shield" y={210} w={760} size={TY.head.size} hi={[2, 3]} d={4} />
-      <Body t="Since 2014 it has grown by nearly half the size of continental Europe." y={560} w={640} d={20} />
+      <Body t="Since 2014 it has grown by nearly half the size of continental Europe." y={560} w={560} d={20} />
       <FieldLegend x={space.margin} y={820} d={26} />
       <SourceTag t="ESA Swarm · Finlay et al. 2025 · map: IGRF-14 model (IAGA)" y={H - 60} d={30} />
     </>
@@ -73,7 +73,7 @@ const Frame3: React.FC = () => (
     <Kicker t="Chapter 2 · Where radiation touches orbit" y={150} />
     <Headline t="The radiation belt sags into orbit" y={210} w={760} size={84} hi={[3]} d={2} />
     <Body t="Over the South Atlantic the inner Van Allen belt comes down to about 200 km — right through the orbits of telescopes and the space station." y={600} w={680} d={16} />
-    <AltitudeLadder items={[{km: 420, label: 'ISS'}, {km: 650, label: 'AstroSat', hot: true}]} band={[200, 800]} maxKm={800} d={6} y={250} h={660} />
+    <AltitudeLadder items={[{km: 420, label: 'ISS'}, {km: 650, label: 'AstroSat', hot: true}]} band={[200, 800]} maxKm={800} d={6} y={290} h={620} />
     <SourceTag t="NASA; HEASARC (AstroSat 650 km, 6°); NASA ISS facts" d={30} />
   </>
 );
@@ -92,7 +92,7 @@ const Frame4: React.FC = () => (
 
 const Frame5: React.FC = () => {
   const fd = useField(); const f = useCurrentFrame(); const p = ein(10, 60, f);
-  const pins: [number, number, string][] = [[-43.2, -22.9, 'Brazil'], [18.42, -33.92, 'Cape Town'], [-5.72, -15.95, 'Saint Helena']];
+  const pins: [number, number, string, number][] = [[-43.2, -22.9, 'Rio de Janeiro', 1], [18.42, -33.92, 'Cape Town', 2], [-5.72, -15.95, 'Saint Helena', 1]];
   return (
     <>
       <RegionMap x={space.margin} y={150} w={1150} h={780} yearMix={1} ext={[[-95, -62], [40, 12]]}>
@@ -101,7 +101,7 @@ const Frame5: React.FC = () => {
             {(fd.years['2014'].rings['26000'] || []).map((s, i) => <path key={'a' + i} d={ringPath(proj, s)} fill="none" stroke={C.ink.primary} strokeWidth={2.5} strokeDasharray="10 8" opacity={0.85} />)}
             {(fd.years['2025'].rings['26000'] || []).map((s, i) => { const d = ringPath(proj, s); return <path key={'b' + i} d={d} fill="none" stroke={C.accent} strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />; })}
             {Object.keys(fd.years).map((y) => { const m = fd.years[y].min; const xy = proj([m[0], m[1]])!; return <circle key={y} cx={xy[0]} cy={xy[1]} r={y === '2025' ? 9 : 4} fill={y === '2025' ? C.accent : C.ink.secondary} />; })}
-            {pins.map(([lo, la, t]) => { const xy = proj([lo, la])!; return <g key={t}><circle cx={xy[0]} cy={xy[1]} r={7} fill={C.ink.primary} /><text x={xy[0] + 14} y={xy[1] + 8} fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.ink.primary}>{t}</text></g>; })}
+            {pins.map(([lo, la, t, side]) => { const xy = proj([lo, la])!; const lx = side === 2 ? xy[0] + 10 : xy[0] + 14; const ly = side === 2 ? xy[1] - 62 : xy[1] + 8; return <g key={t}><circle cx={xy[0]} cy={xy[1]} r={7} fill={C.ink.primary} stroke={C.bg.base} strokeWidth={2} />{side === 2 ? <line x1={xy[0]} y1={xy[1] - 8} x2={xy[0]} y2={xy[1] - 54} stroke={C.ink.primary} strokeWidth={1.5} /> : null}<text x={lx} y={ly} fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={5} strokeOpacity={0.55}>{t}</text></g>; })}
           </g>
         ) : null}
       </RegionMap>
