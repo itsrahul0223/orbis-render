@@ -77,12 +77,12 @@ export const MapScrub: React.FC<SceneProps & {id: string}> = ({cues, dur, id}) =
         Area below 26,000 nT<br /><span style={{fontFamily: HEAD, fontWeight: 700, fontSize: 48, color: C.accent, ...TNUM}}>{area.toFixed(1)}</span> million km²
       </div>
       <Tag t="+ 4.7 million km² ≈ half of continental Europe" x={1340} y={480} p={cue(cues, 'half', f)} c={C.accent} size={26} />
-      {id === 'hook_growth' ? <div style={{position: 'absolute', left: 1340, top: 600, width: 480, opacity: split}}>
+      {id === 'hook_growth' ? <div style={{position: 'absolute', left: 1340, top: 590, width: 480, opacity: split}}>
         <div style={{fontFamily: HEAD, fontWeight: 600, fontSize: 24, letterSpacing: '0.1em', color: C.down}}>NOW SPLITTING IN TWO</div>
         <div style={{marginTop: 14, fontFamily: HEAD, fontWeight: 700, fontSize: 64, lineHeight: 1.02, color: C.ink.primary, letterSpacing: '-0.02em'}}>The South Atlantic Anomaly</div>
       </div> : null}
       {id === 'ch5_map' ? <Tag t="2014 map · out of date" x={1340} y={600} p={old} c={C.down} /> : null}
-      <div style={{position: 'absolute', left: 1344, top: 770, fontFamily: BODY, fontWeight: 600, fontSize: 24, color: C.ink.secondary, lineHeight: 1.7}}>
+      <div style={{position: 'absolute', left: 1344, top: 770, fontFamily: BODY, fontWeight: 600, fontSize: 24, color: C.ink.secondary, lineHeight: 1.7, opacity: 1 - split}}>
         <div><span style={{display: 'inline-block', width: 36, borderTop: `3px dashed ${C.ink.primary}`, marginRight: 12, verticalAlign: 'middle'}} />2014 edge</div>
         <div><span style={{display: 'inline-block', width: 36, borderTop: `4px solid ${C.accent}`, marginRight: 12, verticalAlign: 'middle'}} />{ys} edge (26,000 nT)</div>
       </div>
@@ -383,8 +383,8 @@ export const Leo: React.FC<SceneProps> = ({cues, dur}) => {
       </Camera>
       <Kicker t="Low Earth orbit · a few hundred km up" y={150} />
       <Headline t="Modern life runs through orbit" y={210} w={620} size={84} hi={[3]} d={2} />
-      {[['Weather satellites', 'a'], ['Earth-observation cameras', 'b'], ['Space telescopes', 'c'], ['The space station', 'd']].map(([t, k], i) => <Tag key={k} t={t} x={space.margin} y={470 + i * 76} p={cue(cues, k, f)} />)}
-      <Tag t="Every orbit here crosses the anomaly" x={space.margin} y={800} p={e} c={C.down} />
+      {[['Weather satellites', 'a'], ['Earth-observation cameras', 'b'], ['Space telescopes', 'c'], ['The space station', 'd']].map(([t, k], i) => <Tag key={k} t={t} x={space.margin} y={580 + i * 70} p={cue(cues, k, f)} />)}
+      <Tag t="Every orbit here crosses the anomaly" x={space.margin} y={880} p={e} c={C.down} />
       <SourceTag t="Orbits illustrative · field: IGRF-14 (IAGA)" d={10} />
     </AbsoluteFill>
   );
@@ -469,7 +469,7 @@ const useCmb = () => {
 export const CmbMap: React.FC<SceneProps> = ({cues, dur}) => {
   const f = useCurrentFrame(); const cm = useCmb(); const fd = useField(); const ref = useRef<HTMLCanvasElement>(null);
   const x0 = space.margin, y0 = 170, w = 1240, h = 720;
-  const proj = geoEquirectangular().fitExtent([[0, 0], [w, h]], {type: 'MultiPoint', coordinates: [[-100, -70], [60, 20]]} as any); const path = geoPath(proj);
+  const proj = geoEquirectangular().fitExtent([[0, 0], [w, h]], {type: 'MultiPoint', coordinates: [[-100, -72], [60, -6]]} as any); const path = geoPath(proj);
   const rev = cue(cues, 'rev', f, 30);
   useEffect(() => {
     const cv = ref.current; if (!cv || !cm) return; const k = 0.5; const cw = Math.round(w * k), ch = Math.round(h * k); cv.width = cw; cv.height = ch;
@@ -480,7 +480,7 @@ export const CmbMap: React.FC<SceneProps> = ({cues, dur}) => {
       const y0i = Math.floor(fy), x0i = Math.floor(fx), ty = fy - y0i, tx = fx - x0i, x1 = (x0i + 1) % cm.nlon; const g = cm.grid;
       const v = lerp(lerp(g[y0i * cm.nlon + x0i], g[y0i * cm.nlon + x1], tx), lerp(g[(y0i + 1) * cm.nlon + x0i], g[(y0i + 1) * cm.nlon + x1], tx), ty);
       const normal = Math.sign(v) === (ll[1] < 0 ? cm.south_sign : -cm.south_sign); const a = Math.min(1, Math.abs(v) / 900);
-      const rv = !normal && ll[1] < -5; const i = (y * cw + x) * 4;
+      const rv = !normal; const i = (y * cw + x) * 4;
       const col = normal ? [24, 188, 163] : rv ? [255, 107, 90] : [245, 200, 76];
       const base = [10, 44, 53]; const mix = normal ? a * 0.85 : Math.min(1, a * (1.2 + 0.6 * rev));
       img.data[i] = lerp(base[0], col[0], mix); img.data[i + 1] = lerp(base[1], col[1], mix); img.data[i + 2] = lerp(base[2], col[2], mix); img.data[i + 3] = 255;

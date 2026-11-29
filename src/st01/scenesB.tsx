@@ -140,7 +140,7 @@ export const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
         {id === 'syn_bermuda' ? <svg width={W} height={H} style={{position: 'absolute'}}><path d="M1300,180 L1720,700 L980,700 Z" fill="none" stroke={C.accent} strokeWidth={4} strokeDasharray={1800} strokeDashoffset={1800 * (1 - tri)} opacity={1 - sub * 0.7} /></svg> : null}
         <Words t={s.t} y={id === 'syn_clock' || id === 'syn_bermuda' ? 360 : 380} w={1400} size={id === 'syn_clock' ? 140 : 96} hi={s.hi} d={3} />
         {id === 'syn_bermuda' ? <div style={{position: 'absolute', left: space.margin, top: 560, height: 8, width: 1100 * sub, background: C.down}} /> : null}
-        {s.sub ? <div style={{position: 'absolute', left: space.margin, top: id === 'syn_clock' ? 620 : 680, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
+        {s.sub ? <div style={{position: 'absolute', left: space.margin, top: id === 'syn_clock' ? 720 : 680, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
       </Camera>
     </AbsoluteFill>
   );
@@ -263,7 +263,7 @@ export const BitFlip: React.FC<SceneProps> = ({cues, dur}) => {
           <line x1={lerp(tx + 700, tx, hit) + 0} y1={lerp(ty - 520, ty, hit)} x2={lerp(tx + 760, tx + 30, hit)} y2={lerp(ty - 590, ty - 35, hit)} stroke={C.down} strokeWidth={6} strokeLinecap="round" opacity={hit > 0 && f < fl + 6 ? 1 : 0} />
           <circle cx={tx} cy={ty} r={20 + 120 * ein(fl, fl + 14, f)} fill="none" stroke={C.accent} strokeWidth={4} opacity={f >= fl ? 1 - ein(fl, fl + 14, f) : 0} />
         </svg>
-        <div style={{position: 'absolute', left: x0 + cols * s - 250, top: y0 + rows * s + 60, padding: '16px 24px', borderRadius: radius.sm, border: `2px solid ${cpu > 0 && Math.floor(f / 4) % 2 ? C.down : C.stroke}`, background: C.bg.raised, opacity: cpu, fontFamily: HEAD, fontWeight: 700, fontSize: 28, color: C.ink.primary}}>FLIGHT COMPUTER</div>
+        <div style={{position: 'absolute', left: x0, top: y0 + rows * s + 50, padding: '16px 24px', borderRadius: radius.sm, border: `2px solid ${cpu > 0 && Math.floor(f / 4) % 2 ? C.down : C.stroke}`, background: C.bg.raised, opacity: cpu, fontFamily: HEAD, fontWeight: 700, fontSize: 28, color: C.ink.primary}}>FLIGHT COMPUTER</div>
       </Camera>
       <Kicker t="When a proton hits a chip" y={150} />
       <Words t={flipped ? '0 → 1' : 'One bit'} y={220} w={600} size={120} d={flipped ? fl : 0} c={flipped ? C.accent : C.ink.primary} />
@@ -430,8 +430,8 @@ export const Recur: React.FC<SceneProps> = ({cues}) => {
 
 // ---------- Earth cutaway ----------
 export const Cutaway: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
-  const f = useCurrentFrame(); const cx = 1220, cy = 560;
-  const zoomIn = id === 'ch4_cmb' ? emove(0, 60, f) : 0; const R = lerp(400, 560, zoomIn);
+  const f = useCurrentFrame(); const cy = 560;
+  const zoomIn = id === 'ch4_cmb' ? emove(0, 60, f) : 0; const cx = 1220 + 130 * zoomIn; const R = lerp(400, 500, zoomIn);
   const rc = R * (3485 / 6371), ri = R * (1220 / 6371);
   const swirl = id === 'ch3_core' ? Math.max(cue(cues, 'gen', f), 0.3) : 1; const churn = cue(cues, 'churn', f);
   const blob = id === 'ch4_llsvp' ? ein(0, 40, f) : 0; const edges = cue(cues, 'edges', f); const heat = cue(cues, 'heat', f); const spawn = cue(cues, 'spawn', f); const quake = cue(cues, 'quake', f, 50);
@@ -512,8 +512,8 @@ export const Dipole: React.FC<SceneProps> = ({cues, dur}) => {
           <g opacity={cen * (1 - sh)}><line x1={cx - 40} y1={cy} x2={cx + 40} y2={cy} stroke={C.accent} strokeWidth={3} /><line x1={cx} y1={cy - 40} x2={cx} y2={cy + 40} stroke={C.accent} strokeWidth={3} /></g>
           {sh > 0 ? <circle cx={cx} cy={cy} r={8} fill={C.accent} opacity={sh} /> : null}
           <g opacity={push}><line x1={cx + 90} y1={cy - 26} x2={cx + 240} y2={cy - 60} stroke={C.accent} strokeWidth={4} /><path d={`M${cx + 222},${cy - 76} L${cx + 240},${cy - 60} L${cx + 218},${cy - 50}`} fill="none" stroke={C.accent} strokeWidth={4} /></g>
-          <text x={cx + R - 20} y={cy + R + 60} textAnchor="end" fontFamily={HEAD} fontWeight={700} fontSize={30} fill={C.signal} opacity={sh}>Pacific side →</text>
-          <text x={cx - R + 20} y={cy + R + 60} fontFamily={HEAD} fontWeight={700} fontSize={30} fill={C.down} opacity={weak}>← South Atlantic side: weaker</text>
+          <text x={cx + R + 40} y={cy - R + 20} textAnchor="end" fontFamily={HEAD} fontWeight={700} fontSize={30} fill={C.signal} opacity={sh}>Pacific side →</text>
+          <text x={cx - R - 40} y={cy + R + 50} fontFamily={HEAD} fontWeight={700} fontSize={30} fill={C.down} opacity={weak}>← South Atlantic side: weaker</text>
         </svg>
       </Camera>
       <Kicker t="What is established" y={150} />
