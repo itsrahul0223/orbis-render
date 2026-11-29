@@ -23,6 +23,12 @@ for i, f in enumerate(sorted(glob.glob("tts/out/part*.wav"))):
             start = max(0.0, words[k][1] - 0.12); break
     else:
         print("WARN no match", f, target, [w for w, _ in words[:25]])
+    # whisper word starts run late: snap back to the end of the pause before the first word
+    det = subprocess.run(["ffmpeg", "-hide_banner", "-t", f"{start + 2:.2f}", "-i", f, "-af", "silencedetect=n=-45dB:d=0.1", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", det)]
+    ends = [e for e in ends if start - 1.5 <= e <= start + 0.2]
+    if start > 0 and ends: start = max(0.0, max(ends) - 0.05)
     print(f"{f}: cut {start:.2f}s  heard-before: {' '.join(w for w, t in words if t < start)}")
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", f"{start:.2f}", "-i", f,
                     "-af", "afade=t=in:d=0.04", f"tts/out/trim/{os.path.basename(f)}"], check=True)
