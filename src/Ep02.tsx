@@ -387,7 +387,7 @@ const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; d: number
 const s9: SC = ({i}) => (<>
   <Slate />
   <Kicker t="Buffett’s float" d={0.1} />
-  <Head t="Collect today. Pay years later." y={180} size={84} d={kw(i, 'insurer', 4)} w={1400} />
+  <Head t="Collect today. Pay years later." y={180} size={84} d={0.3} w={1400} />
   <Node x={120} y={470} d={kw(i, 'premiums', 5.5)} t="Premiums in" sub="today" />
   <Arrow x1={545} y1={540} x2={735} y2={540} d={kw(i, 'premiums', 5.5) + 0.4} />
   <Node x={740} y={470} d={kw(i, 'invests', 8.5)} t="Invested pool" sub="someone else’s money" accent />
@@ -463,6 +463,7 @@ const s15: SC = ({i}) => {
   return (<>
     <Slate />
     <Kicker t="FY2026 · the closed loop" d={0.1} />
+    <Head t="Money in. Money out. The pool stays." y={170} size={60} d={0.3} w={1400} />
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
       <rect x={760} y={300} width={400} height={480} rx={30} fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.2)" strokeWidth={2} />
       <rect x={762} y={780 - 300 * lvl} width={396} height={300 * lvl} rx={26} fill={RED} opacity={0.35} />
@@ -792,7 +793,7 @@ const s38: SC = ({i}) => {
 };
 
 const s39: SC = ({i}) => (<>
-  <Bg ids={['31148463', '19276639', '6615304']} len={L(i)} dim={0.55} side="left" />
+  <Bg ids={['19276639', '6615304']} len={L(i)} dim={0.55} side="left" />
   <Kicker t="Next episode" d={0.1} />
   <Head t="McDonald’s doesn’t make its billions flipping burgers." y={200} size={80} d={kw(i, 'mcdonalds', 2)} w={1100} />
   <Head t="It may be one of the biggest real estate businesses on earth." y={520} size={56} d={kw(i, 'real', 7)} w={1000} c={SOFT} hi={['real', 'estate']} />
