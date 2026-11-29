@@ -265,7 +265,7 @@ const s2: SC = ({i}) => {
     <Bg ids={['4832152', '19276639']} len={L(i)} dim={0.45} side="full" />
     <Head t="Not a story about coffee beans or milk foam." y={260} size={64} d={0.2} w={1300} c={SOFT} />
     <div style={{opacity: 1 - out}}>
-      <Head t="A bank that is not legally a bank." y={470} size={110} d={tb} w={1500} hi={['bank']} />
+      <Head t="A bank that is not legally a bank." y={470} size={110} d={tb} w={1500} hi={['legally']} />
     </div>
     <div style={{position: 'absolute', left: 120, top: 760, fontFamily: MN, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: ICE, opacity: ease(tb + 1, tb + 1.6, s) * (1 - out)}}>MONEY MACHINE · EPISODE 02</div>
   </>);
@@ -479,7 +479,7 @@ const s15: SC = ({i}) => {
 const s16: SC = ({i}) => {
   const s = useS(); const r = kw(i, 'reload', 8); const m = ease(r + 0.6, r + 1.4, s);
   return (<>
-    <Bg ids={['5226464', '6529570']} len={L(i)} dim={0.65} side="dark" />
+    <Bg ids={['5226464', '4109600']} len={L(i)} dim={0.65} side="dark" />
     <Head t="$15.1 billion through a coffee company’s payment system." y={140} size={72} d={0.2} w={1600} align="center" hi={['billion']} />
     {[0, 1, 2, 3, 4].map((k) => (
       <div key={k} style={{position: 'absolute', left: 300 + k * 270 + (960 - 120 - (300 + k * 270)) * m, top: 520, width: 240, height: 120, borderRadius: 18, border: '2px solid rgba(255,255,255,.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MN, fontWeight: 700, fontSize: 40, color: WHITE, opacity: ease(r - 1.2 + k * 0.1, r - 0.8 + k * 0.1, s) * (1 - m)}}>$5</div>
