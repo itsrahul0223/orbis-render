@@ -4,7 +4,7 @@
 #   hi = Devanagari Hinglish       (tts/script_hi.txt)
 # Writes tts/out/<lang>/partNN.wav. Finished parts are kept and skipped on re-run (quota-safe).
 import os, json, base64, wave, time, urllib.request, urllib.error
-KEY = os.environ["GEMINI_API_KEY"]; H = {"x-goog-api-key": KEY, "Content-Type": "application/json"}
+KEY = os.environ.get("GEMINI_API_KEY", ""); H = {"x-goog-api-key": KEY, "Content-Type": "application/json"}
 MODEL = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
 CH = int(os.environ.get("CHUNK", "3600"))  # bigger chunks = fewer requests (free tier: 10/day)
 STYLE = {
