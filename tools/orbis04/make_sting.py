@@ -24,6 +24,12 @@ t0=data['endAt']+.3; d=min(9,total-t0)
 sub(t0,min(5,d),.4); pad([38,50,57,62,66,69],t0,d,1.2)
 for k,(m,t) in enumerate(((74,.4),(69,.95),(66,1.5),(62,2.2),(57,3.0))): bell(m,t0+t,.2,2.6)
 bell(50,t0+3.0,.28,4.5)
+# short transition accents: chapter cards + long voice pauses (no continuous music)
+for t in data.get('sfx',[]):
+    i=int((t-.25)*SR); L=int(.9*SR); tt=np.arange(L)/SR
+    wh=np.cumsum(rng.standard_normal(L)); wh-=np.convolve(wh,np.ones(64)/64,'same'); wh/=np.abs(wh).max()
+    y[i:i+L]+=(wh*np.sin(np.pi*np.clip(tt/.9,0,1))**2*.10).astype(np.float32)
+    bell(74,t,.12,1.0)
 L=int(2.2*SR); ir=rng.standard_normal(L)*np.exp(-np.arange(L)/SR*2.4); ir/=np.abs(ir).sum()*.35
 y=(y*.6+oaconvolve(y,ir)[:n]*.9).astype(np.float32); y/=max(1e-6,np.abs(y).max())/0.8
 wavfile.write(sys.argv[2],SR,np.stack([y,y],1)[:int(total*SR)])

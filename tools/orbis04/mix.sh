@@ -2,7 +2,7 @@
 # Usage: tools/orbis04/mix.sh <out.m4a>  : voice mastered to -14 LUFS + opening/closing sting
 set -e
 cd "$(dirname "$0")/../.."
-python3 -c "import json;p=json.load(open('src/orbis04/plan.json'));f=p['fps'];json.dump({'total':p['total']/f,'endAt':p['endFrom']/f},open('/tmp/st.json','w'))"
+python3 -c "import json;p=json.load(open('src/orbis04/plan.json'));f=p['fps'];json.dump({'total':p['total']/f,'endAt':p['endFrom']/f,'sfx':sorted([s['from_']/f for s in p['scenes'] if s['comp']=='Chapter' and s['from_']>0]+[32.45,86.75])},open('/tmp/st.json','w'))"
 python3 tools/orbis04/make_sting.py /tmp/st.json /tmp/sting.wav
 T=$(python3 -c "import json;print(json.load(open('/tmp/st.json'))['total'])")
 FC="[0]highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160,apad,aresample=48000,aformat=channel_layouts=stereo[v];[1]volume=-12dB,aresample=48000[s];[v][s]amix=inputs=2:duration=longest:normalize=0,atrim=0:$T[m]"
