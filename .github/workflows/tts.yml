@@ -17,8 +17,12 @@ jobs:
       - run: pip install -q "kokoro>=0.9.4" soundfile
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python tts/run.py
-      - run: |
-          cd tts/out && for f in *.wav; do ffmpeg -nostdin -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -c:a libmp3lame -b:a 160k "${f%.wav}.mp3" && rm "$f"; done; ls -la
-          cd ../.. && git config user.name bot && git config user.email bot@users.noreply.github.com
+        run: if [ -f tts/SCORE_ONLY ]; then echo skip; else python tts/run.py; fi
+      - env:
+          GK: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cd tts/out && for f in $(ls *.wav 2>/dev/null); do ffmpeg -nostdin -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -c:a libmp3lame -b:a 160k "${f%.wav}.mp3" && rm "$f"; done; ls -la
+          cd ../..
+          if [ -f tts/SCORE_ONLY ]; then GEMINI_API_KEY="$GK" python tts/score.py; fi
+          git config user.name bot && git config user.email bot@users.noreply.github.com
           git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD
