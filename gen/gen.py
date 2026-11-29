@@ -13,6 +13,6 @@ for model, extra in tries:
     except Exception as e:
         print("FAIL", model, extra, type(e).__name__)
 txt = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
-open("gen/ep02_draft.md", "w").write(txt)
+open("gen/ep02_tight.md", "w").write(txt)
 narr = [l for l in txt.splitlines() if l.strip() and not l.startswith("[") and not l.startswith("WORD COUNT") and not l.startswith("#")]
 print("model", model, "words", len(" ".join(narr).split()))
