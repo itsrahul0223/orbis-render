@@ -1,0 +1,39 @@
+{
+ "script": {
+  "gemini_retention_score": 8.5,
+  "chat": "https://gemini.google.com/app/d88fd3fdbc4b2712",
+  "hook_seconds": 29
+ },
+ "style_frames": {
+  "gemini_score": null,
+  "chat": "",
+  "date": ""
+ },
+ "stills_review": {
+  "score": null,
+  "by": "",
+  "must_fix_open": null,
+  "chat": ""
+ },
+ "packaging": {
+  "title_score": null,
+  "thumbnail_score": null,
+  "description_score": null,
+  "chat": "",
+  "thumbnail": "",
+  "description_file": ""
+ },
+ "upload": {
+  "channel_id_verified": "",
+  "expected_channel_id": "UC7mXjg6JEl0o26DiI3p6x3w",
+  "checklist": {
+   "ai_label": null,
+   "not_for_kids": null,
+   "category": "",
+   "language": "",
+   "location": ""
+  }
+ },
+ "audio_checked_by_ear": false,
+ "waivers": []
+}

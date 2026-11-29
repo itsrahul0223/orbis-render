@@ -1,0 +1,13 @@
+{
+  "id": "orbis-04-sr1",
+  "channel": "orbis",
+  "format": "long",
+  "title_working": "Why NASA Is Finally Putting a Nuclear Reactor in Space",
+  "composition": "Orbis04",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "ep/orbis-04-sr1/voice.mp3",
+  "planned_silences": [],
+  "notes": "Topic picked by Gemini score 91/100: https://gemini.google.com/app/4a7b583c2b13506f"
+}

@@ -1,0 +1,14 @@
+{
+  "facts": [
+    {
+      "id": "example",
+      "claim": "What the fact says in plain words",
+      "value": 1758.4,
+      "unit": "USD million",
+      "forms": ["$1.76B", "$1.7B", "1.7 billion", "1,758.4"],
+      "source": "https://www.sec.gov/...",
+      "checked": "2026-11-29"
+    }
+  ],
+  "allow_numbers": ["2026", "1", "2", "3", "4", "5", "01", "02", "03", "04", "05"]
+}
