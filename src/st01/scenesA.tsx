@@ -98,7 +98,7 @@ export const MagReveal: React.FC<SceneProps> = ({cues, dur}) => {
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.04}>
         <RegionMap x={space.margin} y={120} w={W - 2 * space.margin} h={800} ext={[[-90, -55], [40, 5]]} field={b}>
-          {(proj) => <g>{[['South America', -62, -12], ['Africa', 20, -2], ['South Atlantic Ocean', -22, -30]].map(([t, lo, la]) => { const xy = proj([lo as number, la as number])!; return <text key={t as string} x={xy[0]} y={xy[1]} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={t === 'South Atlantic Ocean' ? 40 : 32} fontStyle={t === 'South Atlantic Ocean' ? 'italic' : 'normal'} fill={C.ink.primary} opacity={0.85} paintOrder="stroke" stroke={C.bg.base} strokeWidth={6} strokeOpacity={0.4}>{t}</text>; })}</g>}
+          {(proj) => <g>{[['South America', -62, -12], ['Africa', 20, -2], ['South Atlantic Ocean', -22, -30]].map(([t, lo, la]) => { const xy = proj([lo as number, la as number])!; return <text key={t as string} x={xy[0]} y={xy[1]} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={t === 'South Atlantic Ocean' ? 40 : 32} fontStyle={t === 'South Atlantic Ocean' ? 'italic' : 'normal'} fill={C.ink.primary} opacity={1} paintOrder="stroke" stroke={C.bg.base} strokeWidth={10} strokeOpacity={0.85} strokeLinejoin="round">{t}</text>; })}</g>}
         </RegionMap>
       </Camera>
       <Tag t={b > 0.3 ? 'Magnetic map · field strength at the surface' : 'Regular map'} x={space.margin + 30} y={150} p={1} c={b > 0.3 ? C.accent : C.ink.primary} />
@@ -158,8 +158,8 @@ export const YearGrid: React.FC<SceneProps> = ({cues}) => {
       {years.map((y, i) => { const col = i % 6, row = Math.floor(i / 6); const p = ein(at(cues, 'grid') + i * 2, at(cues, 'grid') + i * 2 + M.m, f) * (g > 0 ? 1 : 0); const lit = ein(fill0 + i * 6, fill0 + i * 6 + 10, f);
         return (
           <div key={y} style={{position: 'absolute', left: gx + col * (tw + 30), top: gy + row * (th + 70), width: tw, height: th, opacity: p, transform: `translateY(${(1 - p) * 20}px)`, borderRadius: radius.sm, background: C.bg.raised, border: `1.5px solid ${lit > 0.5 ? C.accentDim : C.stroke}`, overflow: 'hidden'}}>
-            <svg width={tw} height={th}><path d={land} fill="rgba(244,251,248,0.06)" stroke={C.ink.tertiary} strokeWidth={1} />
-              {fd ? (fd.years[y].rings['26000'] || []).map((s, k) => <path key={k} d={ringPath(proj, s)} fill={C.accentDim} fillOpacity={lit * 0.5} stroke={C.accent} strokeWidth={2} opacity={lit} />) : null}</svg>
+            <svg width={tw} height={th}><path d={land} fill="rgba(244,251,248,0.10)" stroke={C.ink.secondary} strokeWidth={1.2} />
+              {fd ? (fd.years[y].rings['26000'] || []).map((s, k) => <path key={k} d={ringPath(proj, s)} fill={C.accentDim} fillOpacity={lit * 0.5} stroke={C.accent} strokeWidth={2} opacity={Math.max(lit, 0.45)} />) : null}</svg>
             <div style={{position: 'absolute', left: 12, bottom: -44, fontFamily: HEAD, fontWeight: 700, fontSize: 30, color: lit > 0.5 ? C.accent : C.ink.secondary, ...TNUM}}>{y}</div>
           </div>);
       })}
@@ -298,7 +298,7 @@ export const Dose: React.FC<SceneProps> = ({cues, dur}) => {
         </div>
         <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 40, color: C.ink.secondary, marginTop: 6}}>average dose per day, measured in silicon</div>
       </div>
-      <div style={{position: 'absolute', left: space.margin, top: 600, opacity: sp}}>
+      <div style={{position: 'absolute', left: space.margin, top: 600, opacity: Math.max(0.6 * ein(0, 20, f), sp)}}>
         <RegionMap x={0} y={0} w={900} h={380} ext={[[-180, -60], [180, 60]]} field={0.55}>
           {(proj) => { const segs: React.ReactNode[] = []; if (!fd) return null; const g = fd.years['2025'].grid!;
             for (let o = 0; o < 4; o++) { let prev: [number, number] | null = null;
@@ -383,7 +383,7 @@ export const Leo: React.FC<SceneProps> = ({cues, dur}) => {
       </Camera>
       <Kicker t="Low Earth orbit · a few hundred km up" y={150} />
       <Headline t="Modern life runs through orbit" y={210} w={620} size={84} hi={[3]} d={2} />
-      {[['Weather satellites', 'a'], ['Earth-observation cameras', 'b'], ['Space telescopes', 'c'], ['The space station', 'd']].map(([t, k], i) => <Tag key={k} t={t} x={space.margin} y={580 + i * 70} p={cue(cues, k, f)} />)}
+      {[['Weather satellites', 'a'], ['Earth-observation cameras', 'b'], ['Space telescopes', 'c'], ['The space station', 'd']].map(([t, k], i) => <Tag key={k} t={t} x={space.margin} y={570 + i * 74} p={cue(cues, k, f)} size={32} />)}
       <Tag t="Every orbit here crosses the anomaly" x={space.margin} y={880} p={e} c={C.down} />
       <SourceTag t="Orbits illustrative · field: IGRF-14 (IAGA)" d={10} />
     </AbsoluteFill>

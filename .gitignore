@@ -3,3 +3,4 @@ out
 public/ant/raw/
 public/ant/logo_raw.jpg
 node_modules/
+.g5/

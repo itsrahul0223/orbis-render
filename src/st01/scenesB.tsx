@@ -342,7 +342,7 @@ export const Chain: React.FC<SceneProps> = ({cues}) => {
           {i > 0 ? <div style={{position: 'absolute', left: x - 70, top: 538, width: 60 * p, height: 4, background: C.accent}} /> : null}
           <div style={{position: 'absolute', left: x, top: 420, width: 360, height: 240, borderRadius: radius.lg, padding: 28, boxSizing: 'border-box', background: C.bg.raised, border: `2px solid ${p > 0.5 ? (i === 3 ? C.down : C.accent) : C.stroke}`, opacity: 0.25 + 0.75 * p, transform: `translateY(${(1 - p) * 20}px)`}}>
             <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 64, color: i === 3 ? C.down : C.accent, ...TNUM}}>{i + 1}</div>
-            <div style={{marginTop: 10, fontFamily: BODY, fontWeight: 600, fontSize: 32, lineHeight: 1.25, color: C.ink.primary}}>{n}</div>
+            <div style={{marginTop: 10, fontFamily: BODY, fontWeight: 600, fontSize: 38, lineHeight: 1.2, color: C.ink.primary}}>{n}</div>
           </div>
         </React.Fragment>; })}
       <SourceTag t="JAXA Hitomi anomaly investigation (2016) · simplified" d={10} />
@@ -532,7 +532,7 @@ export const Triad: React.FC<SceneProps> = ({cues}) => {
       <Kicker t="One explanation ties together" y={170} />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1={480} y1={560} x2={960} y2={560} stroke={C.accent} strokeWidth={3} opacity={ps[1]} /><line x1={960} y1={560} x2={1440} y2={560} stroke={C.accent} strokeWidth={3} opacity={ps[2]} />
-        {[480, 960, 1440].map((x, i) => <g key={i} opacity={ps[i]}><circle cx={x} cy={560} r={110} fill={C.bg.raised} stroke={C.accent} strokeWidth={3} />
+        {[480, 960, 1440].map((x, i) => <g key={i} opacity={0.18 + 0.82 * ps[i]}><circle cx={x} cy={560} r={110} fill={C.bg.raised} stroke={C.accent} strokeWidth={3} />
           {i === 0 ? <g><circle cx={x} cy={560} r={70} fill="#5a2e22" /><circle cx={x} cy={560} r={38} fill="#e07b2d" /></g> : i === 1 ? <path d={`M${x - 70},600 L${x - 20},520 L${x + 10},560 L${x + 40},500 L${x + 70},600 Z`} fill="#e07b2d" /> : <g><circle cx={x} cy={560} r={62} fill="none" stroke={C.signal} strokeWidth={3} /><rect x={x + 44} y={500} width={22} height={22} rx={4} fill={C.ink.primary} transform={`rotate(45 ${x + 55} 511)`} /></g>}
           <text x={x} y={730} textAnchor="middle" fontFamily={HEAD} fontWeight={700} fontSize={34} fill={C.ink.primary}>{items[i]}</text></g>)}
       </svg>
