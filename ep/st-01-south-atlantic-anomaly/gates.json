@@ -4,7 +4,7 @@
     "gemini_hook_score": 8.5,
     "chat": "https://gemini.google.com/app/fb817e6493bce219",
     "hook_seconds": 23.8,
-    "hook_seconds_method": "65-word hook \u00d7 measured narration pace (1718 words / 628.6 s); not timed by ear",
+    "hook_seconds_method": "65-word hook × measured narration pace (1718 words / 628.6 s); not timed by ear",
     "fixes_applied": [
       "'very low orbit' -> 'low-inclination orbit' (Gemini)",
       "hook cut 81 -> 65 words to fit 30 s"
@@ -78,12 +78,35 @@
     ]
   },
   "packaging": {
-    "title_score": null,
-    "thumbnail_score": null,
-    "description_score": null,
-    "chat": "",
-    "thumbnail": "",
-    "description_file": ""
+    "thumbnail": "thumb_a.jpg",
+    "title_score": 9.0,
+    "thumbnail_score": 8.5,
+    "description_file": "description.txt",
+    "by": "gemini",
+    "chat": "https://gemini.google.com/app/fb817e6493bce219",
+    "date": "2026-11-29",
+    "title": "Why Space Telescopes Go Quiet Over the South Atlantic",
+    "title_history": [
+      {
+        "title": "Why Satellites Switch Off Over the South Atlantic",
+        "score": 9,
+        "note": "replaced after honesty check: no satellite switches off"
+      }
+    ],
+    "thumbnails": {
+      "a": 8.5,
+      "b": 8.0,
+      "c": {
+        "score": 5.5,
+        "status": "dropped (must-fix: does not read as Earth; over-promises hypothesis)"
+      }
+    },
+    "must_fix_open": 0,
+    "edits_by_claude": [
+      "chapter 0:00 label aligned to final title",
+      "Hindi title aligned to final title (चुप)",
+      "Hindi description: करोड़ों साल → 1.1 करोड़ साल तक (lava is 8–11 million years)"
+    ]
   },
   "upload": {
     "channel_id_verified": "",

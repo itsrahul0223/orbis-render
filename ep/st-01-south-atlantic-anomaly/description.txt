@@ -1,0 +1,33 @@
+Every day, India's AstroSat lowers its instrument voltage and NASA's Hubble Space Telescope pauses observations while crossing the same patch of sky over the South Atlantic. Using 11 years of ESA Swarm data and lava up to 11 million years old, here is why Earth's magnetic shield has a growing dent—and why it is not the start of a pole flip.
+
+0:00 Space telescopes that go quiet over the ocean
+0:26 The dent in the shield
+2:13 Where radiation touches orbit
+5:09 The myth and the ancient lava
+7:10 The engine beneath Africa
+9:03 Living with a growing dent
+10:21 A window into the engine
+
+🔊 Audio: English (default) · हिन्दी — choose in Settings ⚙ › Audio track.
+
+SOURCES
+ESA – Swarm reveals growing weak spot in Earth's magnetic field (2025): https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Swarm_reveals_growing_weak_spot_in_Earth_s_magnetic_field
+Finlay, Kloss & Gillet (2025), Physics of the Earth and Planetary Interiors 368, 107447: https://doi.org/10.1016/j.pepi.2025.107447
+Eos – A weak spot in Earth's magnetic field is going from bad to worse: https://eos.org/articles/a-weak-spot-in-earths-magnetic-field-is-going-from-bad-to-worse
+NASA – Researchers track slowly splitting dent in Earth's magnetic field: https://www.nasa.gov/science-research/heliophysics/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/
+NOAA NCEI – International Geomagnetic Reference Field (IGRF-14): https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field
+NASA OSDR RadLab – South Atlantic Anomaly: https://visualization.osdr.nasa.gov/radlab/kb/South_Atlantic_Anomaly
+STScI – HST Primer, orbital constraints: https://hst-docs.stsci.edu/hsp/the-hubble-space-telescope-primer-for-cycle-34/hst-primer-orbital-constraints
+NASA – Hubble by the numbers: https://science.nasa.gov/mission/hubble/overview/hubble-by-the-numbers/
+NASA – ISS facts (2023): https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf
+NASA HEASARC – AstroSat: https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/astrosat.html
+Journal of Astrophysics and Astronomy (2017), AstroSat instrument paper: https://doi.org/10.1007/s12036-017-9450-0
+Nature News (2016) – Hitomi loss: https://www.nature.com/articles/nature.2016.19835
+JAXA – Hitomi anomaly investigation (2016): https://global.jaxa.jp/projects/sat/astro_h/files/topics_20160608.pdf
+Meier et al. (2023), Scientific Reports 13:9348: https://doi.org/10.1038/s41598-023-36190-5
+Engbers, Biggin & Bono (2020), PNAS 117(31):18258: https://doi.org/10.1073/pnas.2001217117
+Tarduno et al. (2015), Nature Communications 6:7865: https://doi.org/10.1038/ncomms8865
+Footage: Pexels (free licence). Music and sound effects: original, made for this video.
+
+Educational content. Sources in the description.
+Disclosure: Narration voice and some visual elements were created with AI tools; all scientific claims and data were checked against primary peer-reviewed sources and space-agency records.
