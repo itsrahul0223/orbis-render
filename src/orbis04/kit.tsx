@@ -24,7 +24,7 @@ export const Fonts: React.FC = () => {
 };
 
 const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-export const Room: React.FC<{clip?: string; dur?: number}> = ({clip, dur = 300}) => {
+export const Room: React.FC<{clip?: string; dur?: number; rings?: boolean}> = ({clip, dur = 300, rings = true}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at ${72 + 8 * Math.sin(f / 140)}% ${30 + 6 * Math.cos(f / 170)}%, #1d2a55 0%, ${C.bg.overlay} 26%, ${C.bg.base} 70%)`}}>
@@ -38,7 +38,7 @@ export const Room: React.FC<{clip?: string; dur?: number}> = ({clip, dur = 300})
           {Array.from({length: 9}).map((_, i) => { const t = ((i + (f / 40) % 1) / 9); return <line key={'h' + i} x1={0} x2={W} y1={760 + 320 * t * t} y2={760 + 320 * t * t} opacity={t} />; })}
         </g>
         {/* orbit rings and radar sweep */}
-        <g transform={`rotate(${-14 + f * 0.01} 1380 520)`} fill="none">
+        <g transform={`rotate(${-14 + f * 0.01} 1380 520)`} fill="none" display={rings ? undefined : 'none'}>
           <ellipse cx={1380} cy={520} rx={900} ry={330} stroke={C.accent} strokeOpacity={0.2} strokeWidth={1.5} />
           <ellipse cx={1380} cy={520} rx={620} ry={228} stroke={C.accent} strokeOpacity={0.26} strokeDasharray="3 11" />
           <ellipse cx={1380} cy={520} rx={760} ry={280} stroke={C.ink.primary} strokeOpacity={0.1} strokeDasharray="1 22" strokeWidth={10} />
@@ -53,6 +53,7 @@ export const Hud: React.FC<{chapter: string; progress: number}> = ({chapter, pro
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 620px 260px at 100% 0%, rgba(6,10,18,0.9), rgba(6,10,18,0.5) 55%, transparent 100%)'}} />
       <svg width={W} height={H}>
         <g stroke={C.accent} strokeWidth={3} fill="none" opacity={0.75}>
           <path d="M44,100 V44 H100" /><path d="M1820,44 H1876 V100" /><path d="M44,980 V1036 H100" /><path d="M1820,1036 H1876 V980" />

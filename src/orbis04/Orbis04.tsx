@@ -15,7 +15,7 @@ const Orbis04: React.FC = () => (
       const Comp = REG[s.comp];
       return (
         <Sequence key={i} from={s.from_} durationInFrames={s.dur} name={`${i} ${s.comp}`}>
-          <Settle tr={s.tr}>{s.comp !== 'Clip' ? <Room clip={['Hero', 'End', 'MapScene', 'Helis', 'MoonBase', 'Chapter'].includes(s.comp) ? undefined : s.p.clip || BACK[i % BACK.length]} dur={s.dur} /> : null}<Comp {...s.p} clip={s.comp === 'Clip' || s.comp === 'Stat' ? s.p.clip : undefined} dur={s.dur} at={s.at} />
+          <Settle tr={s.tr}>{s.comp !== 'Clip' ? <Room rings={s.comp !== 'MapScene'} clip={['Hero', 'End', 'MapScene', 'Helis', 'MoonBase', 'Chapter'].includes(s.comp) ? undefined : s.p.clip || BACK[i % BACK.length]} dur={s.dur} /> : null}<Comp {...s.p} clip={s.comp === 'Clip' || s.comp === 'Stat' ? s.p.clip : undefined} dur={s.dur} at={s.at} />
             <Hud chapter={CH[s.ch]} progress={(s.from_ + s.dur / 2) / (plan as any).total} /></Settle>
           {s.tr === 'wipe' ? <Wipe /> : null}
         </Sequence>

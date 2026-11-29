@@ -163,7 +163,7 @@ export const Doc: React.FC<P> = (p) => {
             ))}
           </div>
         </div>
-        <Text t="Summary card of the public record" x={1300} y={880} w={500} size={26} fam={MONO} c={C.ink.tertiary} />
+        <Text t="Summary card of the public record" x={1300} y={880} w={500} size={26} fam={MONO} c="rgba(255,255,255,0.7)" />
         {p.big ? <><div style={{position: 'absolute', left: 1320, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, width: 520, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><Text t={p.bigSub} x={1320} y={640} w={500} size={40} c={C.ink.primary} d={a(p, 0) + 10} /></> : null}
       </Camera>
       <Source t={p.src} />
@@ -174,6 +174,7 @@ export const Doc: React.FC<P> = (p) => {
 export const Hero: React.FC<P> = (p) => (
   <AbsoluteFill>
     <Footage src={p.media} dur={p.dur} start={p.mstart || 0} end={p.mend} zoom={p.zoom || 1} origin={p.origin} credit />
+    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(6,10,18,0.88) 0%, rgba(6,10,18,0.7) 30%, transparent 55%)'}} />
     <Kicker t={p.kicker!} />
     <Headline t={p.title!} y={175} w={820} size={84} d={4} />
     {(p.items || []).map((it: any, i: number) => <Item key={i} it={it} y={520 + i * 124} d={a(p, i)} />)}
@@ -224,7 +225,7 @@ export const Traj: React.FC<P> = (p) => {
 export const MapScene: React.FC<P> = (p) => {
   const f = useCurrentFrame(); const m = emove(0, 60, f);
   const rot: [number, number] = [lerp(p.from[0], p.to[0], m) + f * 0.012, lerp(p.from[1], p.to[1], m)];
-  const cx = 1300, cy = 560, r = lerp(360, p.zoom || 470, m);
+  const cx = 1300, cy = 595, r = lerp(340, (p.zoom || 470) * 0.95, m);
   const proj = geoOrthographic().scale(r).translate([cx, cy]).rotate([-rot[0], -rot[1]]).clipAngle(90); const path = geoPath(proj);
   return (
     <AbsoluteFill>
