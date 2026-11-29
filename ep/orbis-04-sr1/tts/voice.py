@@ -29,6 +29,6 @@ for i, c in enumerate(chunks):
             raise SystemExit(f"STOPPED at part {i}: HTTP {e.code}. No retries, to protect the daily quota.")
     pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-    print("OK part", i, flush=True); time.sleep(25)
+    print("OK part", i, flush=True); time.sleep(30)
 open("tts/out/l.txt", "w").write("".join(f"file 'part{i:02d}.wav'\n" for i in range(len(chunks))))
 subprocess.run("ffmpeg -y -f concat -safe 0 -i tts/out/l.txt -b:a 192k tts/out/voice.mp3", shell=True, check=True)
