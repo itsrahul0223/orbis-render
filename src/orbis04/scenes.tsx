@@ -151,6 +151,8 @@ export const Doc: React.FC<P> = (p) => {
   const f = useCurrentFrame(); const q = ein(0, 34, f); const t = lerp(-9, -2.5, q);
   return (
     <AbsoluteFill>
+      <AbsoluteFill style={{background: 'rgba(7,8,16,0.55)'}} />
+      <Text t="Our summary of the public record, not an original document" x={900} y={H - 76} w={900} align="right" size={20} fam={MONO} c="rgba(255,255,255,0.7)" />
       <Camera len={p.dur} to={1.05}>
         <Kicker t={p.kicker!} />
         <div style={{position: 'absolute', left: 120, top: 190, width: 1100, perspective: 1600}}>
@@ -165,11 +167,10 @@ export const Doc: React.FC<P> = (p) => {
                 <span style={{position: 'relative'}}>{l}</span>
               </div>
             ))}
-            <div style={{fontFamily: MONO, fontSize: 20, color: '#63667A', marginTop: 10}}>OUR SUMMARY · NOT AN ORIGINAL DOCUMENT</div>
             <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.12, mixBlendMode: 'multiply', pointerEvents: 'none'}}><filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#pg)" /></svg>
           </div>
         </div>
-        {p.big ? <><div style={{position: 'absolute', left: 1320, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, width: 520, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><Text t={p.bigSub} x={1320} y={640} w={500} size={40} c={C.ink.primary} d={a(p, 0) + 10} /></> : null}
+        {p.big ? <><div style={{position: 'absolute', left: 1320, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, width: 520, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><Text t={p.bigSub} x={1320} y={490} w={500} size={40} c={C.ink.primary} d={a(p, 0) + 10} /></> : null}
       </Camera>
       <Source t={p.src} />
     </AbsoluteFill>
@@ -245,7 +246,7 @@ export const MapScene: React.FC<P> = (p) => {
           const d = a(p, pin.i ?? i); const q = ein(d, 18, f); const xy = proj(pin.ll); if (!xy) return null;
           return <g key={i} opacity={q}>
             <circle cx={xy[0]} cy={xy[1]} r={12} fill={C.heat} /><circle cx={xy[0]} cy={xy[1]} r={20 + ((f - d) % 30)} fill="none" stroke={C.heat} strokeWidth={2} opacity={1 - ((f - d) % 30) / 30} />
-            <text x={xy[0] + 24} y={xy[1] - 14} fontFamily={MONO} fontWeight={600} fontSize={34} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={18} strokeLinejoin="round">{pin.label}</text>
+            <text x={xy[0] + (pin.left ? -28 : 24)} y={xy[1] + (pin.left ? 40 : -14)} textAnchor={pin.left ? 'end' : 'start'} fontFamily={MONO} fontWeight={600} fontSize={34} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={18} strokeLinejoin="round">{pin.left ? pin.label.split(' ').map((w: string, k: number) => <tspan key={k} x={xy[0] - 28} dy={k ? 40 : 0}>{w}</tspan>) : pin.label}</text>
           </g>;
         })}
       </svg>

@@ -1,12 +1,12 @@
 # QC — orbis-04-sr1  ·  FAIL
-Stage: pre · video: — · run 2026-11-29 20:17
+Stage: pre · video: — · run 2026-11-29 20:50
 
 | Gate | Status |
 |---|---|
 | G0 Channel & brief | PASS |
 | G1 Facts | PASS |
 | G2 Script | PASS |
-| G3 Style frames | FAIL |
+| G3 Style frames | PASS |
 | G4 Beat sheet | PASS |
 | G5 Stills review | FAIL |
 
@@ -48,8 +48,9 @@ Stage: pre · video: — · run 2026-11-29 20:17
 - **PASS** Gemini chat link recorded
 - **PASS** hook ≤ 30 s (got 29)
 
-## G3 Style frames — FAIL
-- **FAIL** style frames Gemini score ≥ 8.0 (got None)
+## G3 Style frames — PASS
+- **PASS** style frames Gemini score ≥ 8.0 (got 8.5)
+- **PASS** style frames reviewed within 35 days (age 0 d)
 
 ## G4 Beat sheet — PASS
 - **PASS** beats.md exists with rows

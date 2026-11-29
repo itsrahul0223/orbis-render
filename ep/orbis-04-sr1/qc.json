@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "pre",
- "run": "2026-11-29 20:17",
+ "run": "2026-11-29 20:50",
  "gates": [
   {
    "id": "G0",
@@ -155,11 +155,15 @@
   {
    "id": "G3",
    "name": "Style frames",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
-     "FAIL",
-     "style frames Gemini score ≥ 8.0 (got None)"
+     "PASS",
+     "style frames Gemini score ≥ 8.0 (got 8.5)"
+    ],
+    [
+     "PASS",
+     "style frames reviewed within 35 days (age 0 d)"
     ]
    ]
   },
