@@ -5,7 +5,7 @@ import {geoOrthographic, geoPath, geoGraticule10} from 'd3-geo';
 import {feature} from 'topojson-client';
 import land50 from 'world-atlas/land-50m.json';
 import {color as C, logo} from '../brand/orbis';
-import {W, H, HEAD, BODY, MONO, TNUM, ein, emove, lerp, Camera, Kicker, Headline, Text, Source, Panel, Count, Footage} from './kit';
+import {W, H, HEAD, BODY, MONO, TNUM, ein, emove, lerp, Camera, Kicker, Headline, Text, Source, Panel, Count, Footage, creditFor} from './kit';
 
 export type P = {dur: number; at: number[]; kicker?: string; title?: string; src?: string; clip?: string; [k: string]: any};
 const a = (p: P, i: number) => p.at[i] ?? 0;
@@ -13,10 +13,13 @@ const LAND = feature(land50 as any, (land50 as any).objects.land) as any;
 
 export const Clip: React.FC<P> = (p) => (
   <AbsoluteFill>
-    <Footage src={p.clip!} dur={p.dur} start={p.start || 0} credit />
+    <Footage src={p.clip!} dur={p.dur} start={p.start || 0} />
+    <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(6,10,18,0.92) 0%, rgba(6,10,18,0.68) 32%, transparent 62%)'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 1200px 460px at 0% 74%, rgba(6,10,18,0.82), transparent 100%)'}} />
     {p.kicker ? <Kicker t={p.kicker} y={560} /> : null}
-    {p.title ? <Headline t={p.title} y={620} w={1250} size={86} d={4} /> : null}
+    {p.title ? <Headline t={p.title} y={620} w={p.tw || 1250} size={86} d={4} /> : null}
     {(p.chips || []).map((t: string, i: number) => <Chip key={i} t={t} x={1800} y={200 + i * 96} d={a(p, i + 1)} />)}
+    <div style={{position: 'absolute', right: 150, bottom: 58, fontFamily: MONO, fontWeight: 600, fontSize: 22, letterSpacing: '0.08em', color: C.ink.primary, textShadow: '0 2px 10px #000'}}>{creditFor(p.clip!)}</div>
     <Source t={p.src} />
   </AbsoluteFill>
 );
@@ -76,7 +79,7 @@ export const Bars: React.FC<P> = (p) => {
           );
         })}
         {p.badge ? <div style={{position: 'absolute', left: 1150, top: 400 + rowH + 40, padding: '14px 30px', border: `3px solid ${C.accent}`, borderRadius: 12, background: 'rgba(10,12,28,0.9)', fontFamily: HEAD, fontWeight: 700, fontSize: 60, color: C.accent, opacity: ein(a(p, n), 18, f)}}>{p.badge}</div> : null}
-        {p.note ? <Text t={p.note} x={120} y={950} w={1500} size={38} c={C.ink.primary} d={a(p, n)} /> : null}
+        {p.note ? <Text t={p.note} x={120} y={912} w={1500} size={38} c={C.ink.primary} d={a(p, n)} /> : null}
       </Camera>
       <Source t={p.src} />
     </AbsoluteFill>
@@ -131,7 +134,7 @@ export const Chapter: React.FC<P> = (p) => {
   return (
     <AbsoluteFill>
       <Camera len={p.dur}>
-        <Img src={staticFile('nasa/mars.png')} style={{position: 'absolute', left: 1440 - 215, top: 540 - 215, width: 430, height: 430, opacity: ein(0, 24, f), transform: `scale(${0.92 + 0.08 * ein(0, 40, f)}) rotate(${f * 0.04}deg)`, filter: 'drop-shadow(0 0 60px rgba(255,150,80,0.45))'}} />
+        <Img src={staticFile(p.n === 7 ? 'nasa/moon.png' : 'nasa/mars.png')} style={{position: 'absolute', left: 1440 - 215, top: 540 - 215, width: 430, height: 430, opacity: ein(0, 24, f), transform: `scale(${0.92 + 0.08 * ein(0, 40, f)}) rotate(${f * 0.04}deg)`, filter: `drop-shadow(0 0 60px ${p.n === 7 ? 'rgba(180,200,255,0.4)' : 'rgba(255,150,80,0.45)'})`}} />
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <mask id="behind" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect width={W} height={H} fill="white" /><path d="M1228,540 A212,212 0 0 1 1652,540 Z" fill="black" /></mask>
           <g mask="url(#behind)">
@@ -155,7 +158,7 @@ export const Doc: React.FC<P> = (p) => {
       <Text t="Our summary of the public record, not an original document" x={900} y={H - 76} w={900} align="right" size={20} fam={MONO} c="rgba(255,255,255,0.7)" />
       <Camera len={p.dur} to={1.05}>
         <Kicker t={p.kicker!} />
-        <div style={{position: 'absolute', left: 120, top: 190, width: 1100, perspective: 1600}}>
+        <div style={{position: 'absolute', left: p.big ? 120 : (W - 1300) / 2, top: 190, width: p.big ? 1100 : 1300, perspective: 1600}}>
           <div style={{position: 'relative', background: C.paper, borderRadius: 8, padding: '52px 58px', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', transform: `rotateY(${t}deg) rotateZ(${t * 0.18}deg) translateY(${(1 - q) * 60}px)`, opacity: q}}>
             <div style={{fontFamily: MONO, fontWeight: 600, fontSize: 26, letterSpacing: '0.1em', color: '#27607A'}}>{p.org}</div>
             <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 22, color: '#63667A', marginTop: 8}}>{p.meta}</div>
@@ -170,7 +173,7 @@ export const Doc: React.FC<P> = (p) => {
             <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.12, mixBlendMode: 'multiply', pointerEvents: 'none'}}><filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#pg)" /></svg>
           </div>
         </div>
-        {p.big ? <><div style={{position: 'absolute', left: 1320, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, width: 520, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><Text t={p.bigSub} x={1320} y={490} w={500} size={40} c={C.ink.primary} d={a(p, 0) + 10} /></> : null}
+        {p.big ? <div style={{position: 'absolute', left: 1320, top: 330, width: 520}}><div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><div style={{fontFamily: BODY, fontWeight: 500, fontSize: 40, lineHeight: 1.35, marginTop: 18, color: C.ink.primary, opacity: ein(a(p, 0) + 10, 18, f)}}>{p.bigSub}</div></div> : null}
       </Camera>
       <Source t={p.src} />
     </AbsoluteFill>
@@ -252,7 +255,9 @@ export const MapScene: React.FC<P> = (p) => {
       </svg>
       <Kicker t={p.kicker!} />
       <Headline t={p.title!} y={175} w={720} size={74} d={4} />
-      <div style={{position: "absolute", left: 120, top: 540, width: 4, height: (p.items || []).length * 90, background: C.accent}} />{(p.items || []).map((t: string, i: number) => <Text key={i} t={t} x={150} y={550 + i * 90} w={640} size={40} c={C.ink.primary} d={a(p, i)} />)}
+      <div style={{position: 'absolute', left: 120, top: 540, width: 640, borderLeft: `4px solid ${C.accent}`, paddingLeft: 26, display: 'flex', flexDirection: 'column', gap: 26}}>
+        {(p.items || []).map((t: string, i: number) => <div key={i} style={{fontFamily: BODY, fontWeight: 500, fontSize: 40, lineHeight: 1.25, color: C.ink.primary, opacity: ein(a(p, i), 18, f)}}>{t}</div>)}
+      </div>
       <Source t={p.src} />
     </AbsoluteFill>
   );
