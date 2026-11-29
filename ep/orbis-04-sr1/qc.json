@@ -1,7 +1,7 @@
 {
- "overall": "FAIL",
+ "overall": "PASS",
  "stage": "all",
- "run": "2026-11-29 22:12",
+ "run": "2026-11-29 23:38",
  "gates": [
   {
    "id": "G0",
@@ -385,31 +385,31 @@
   {
    "id": "G9",
    "name": "Upload",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
-     "FAIL",
-     "Studio channel ID verified = UC7mXjg6JEl0o26DiI3p6x3w (recorded —)"
+     "PASS",
+     "Studio channel ID verified = UC7mXjg6JEl0o26DiI3p6x3w (recorded UC7mXjg6JEl0o26DiI3p6x3w)"
     ],
     [
-     "FAIL",
+     "PASS",
      "AI / altered-content label = Yes"
     ],
     [
-     "FAIL",
+     "PASS",
      "Not made for kids"
     ],
     [
-     "FAIL",
-     "category set (got —)"
+     "PASS",
+     "category set (got News and politics)"
     ],
     [
-     "FAIL",
-     "language set (got —)"
+     "PASS",
+     "language set (got English)"
     ],
     [
-     "FAIL",
-     "location set (got —)"
+     "PASS",
+     "location set (got India)"
     ]
    ]
   }

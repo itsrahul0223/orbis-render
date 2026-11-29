@@ -1,5 +1,5 @@
-# QC — orbis-04-sr1  ·  FAIL
-Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 22:12
+# QC — orbis-04-sr1  ·  PASS
+Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 23:38
 
 | Gate | Status |
 |---|---|
@@ -12,7 +12,7 @@ Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 22:12
 | G6 Render technical | WARN |
 | G7 Visual QC | PASS |
 | G8 Packaging | PASS |
-| G9 Upload | FAIL |
+| G9 Upload | PASS |
 
 ## G0 Channel & brief — PASS
 - **PASS** episode.json present
@@ -111,12 +111,12 @@ Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 22:12
 - **PASS** footer present: “Educational explainer. Sources in description. Stock footage: Pexels.”
 - **PASS** AI disclosure line present
 
-## G9 Upload — FAIL
-- **FAIL** Studio channel ID verified = UC7mXjg6JEl0o26DiI3p6x3w (recorded —)
-- **FAIL** AI / altered-content label = Yes
-- **FAIL** Not made for kids
-- **FAIL** category set (got —)
-- **FAIL** language set (got —)
-- **FAIL** location set (got —)
+## G9 Upload — PASS
+- **PASS** Studio channel ID verified = UC7mXjg6JEl0o26DiI3p6x3w (recorded UC7mXjg6JEl0o26DiI3p6x3w)
+- **PASS** AI / altered-content label = Yes
+- **PASS** Not made for kids
+- **PASS** category set (got News and politics)
+- **PASS** language set (got English)
+- **PASS** location set (got India)
 
 _Written by tools/gates/gates.py — do not edit by hand. Rules: GATES.md_
