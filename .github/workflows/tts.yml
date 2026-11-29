@@ -17,11 +17,14 @@ jobs:
       - run: pip install -q "kokoro>=0.9.4" soundfile
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: if [ -f tts/SCORE_ONLY ]; then echo skip; else python tts/run.py; fi
+        run: |
+          if [ -f tts/script.txt ]; then python tts/voice.py
+            cd tts/out && ls part*.wav | sed "s/^/file '/;s/$/'/" > l.txt && ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i l.txt -af "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5" -c:a libmp3lame -b:a 192k voice.mp3 && rm l.txt
+          else python tts/run.py; fi
       - env:
           GK: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          cd tts/out && for f in $(ls *.wav 2>/dev/null); do ffmpeg -nostdin -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -c:a libmp3lame -b:a 160k "${f%.wav}.mp3" && rm "$f"; done; ls -la
+          cd tts/out && for f in $(ls *.wav 2>/dev/null | grep -v '^part'); do ffmpeg -nostdin -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -c:a libmp3lame -b:a 160k "${f%.wav}.mp3" && rm "$f"; done; ls -la
           cd ../..
           if [ -f tts/SCORE_ONLY ]; then GEMINI_API_KEY="$GK" python tts/score.py; fi
           git config user.name bot && git config user.email bot@users.noreply.github.com
