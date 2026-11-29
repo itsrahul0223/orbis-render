@@ -78,9 +78,9 @@
     ]
   },
   "packaging": {
-    "thumbnail": "thumb_a.jpg",
+    "thumbnail": "thumb_b.jpg",
     "title_score": 9.0,
-    "thumbnail_score": 8.5,
+    "thumbnail_score": 8.0,
     "description_file": "description.txt",
     "by": "gemini",
     "chat": "https://gemini.google.com/app/fb817e6493bce219",
@@ -106,18 +106,30 @@
       "chapter 0:00 label aligned to final title",
       "Hindi title aligned to final title (चुप)",
       "Hindi description: करोड़ों साल → 1.1 करोड़ साल तक (lava is 8–11 million years)"
-    ]
+    ],
+    "thumbnail_choice": {
+      "by": "Rahul",
+      "date": "2026-11-29",
+      "note": "Rahul picked B (HALF OF EUROPE, Gemini 8.0) over A (POWER DOWN, Gemini 8.5) as default"
+    }
   },
   "upload": {
-    "channel_id_verified": "",
-    "expected_channel_id": "",
+    "video_id": "0mXxNzbZV2M",
+    "url": "https://youtu.be/0mXxNzbZV2M",
+    "date": "2026-11-29",
+    "visibility": "public",
     "checklist": {
-      "ai_label": null,
-      "not_for_kids": null,
-      "category": "",
-      "language": "",
-      "location": ""
-    }
+      "ai_label": true,
+      "category": "Education",
+      "language": "English (India)",
+      "thumbnail": "thumb_b.jpg",
+      "hindi_audio_track": "published",
+      "hindi_title_description": "published",
+      "youtube_checks": "no issues found",
+      "not_for_kids": true,
+      "location": "not applicable (animated, no filming location; Studio field left empty)"
+    },
+    "channel_id_verified": "UCKsyW9ttHdloHiz01ePyGpw"
   },
   "audio_checked_by_ear": false,
   "waivers": [],

@@ -22,10 +22,10 @@
   "made_for_kids": false,
   "altered_content": true,
   "thumbnails": {
-    "default": "thumb_a.jpg",
+    "default": "thumb_b.jpg",
     "test": [
-      "thumb_a.jpg",
-      "thumb_b.jpg"
+      "thumb_b.jpg",
+      "thumb_a.jpg"
     ]
   }
 }
