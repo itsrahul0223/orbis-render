@@ -1,0 +1,25 @@
+name: stills
+on:
+  push:
+    branches: ['still-*']
+permissions:
+  contents: write
+jobs:
+  s:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get update -y && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 || true
+      - run: |
+          read COMP FRAMES < stills.txt
+          mkdir -p out/stills
+          npx remotion bundle --out-dir=build 2>&1 | tail -3
+          for f in $FRAMES; do npx remotion still build $COMP out/stills/f$f.jpg --frame=$f --gl=angle --image-format=jpeg --jpeg-quality=85 2>&1 | tail -1; done
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -f out/stills; git commit -qm "stills [skip ci]"; git push origin HEAD
