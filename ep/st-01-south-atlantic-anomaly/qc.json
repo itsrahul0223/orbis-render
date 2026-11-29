@@ -1,7 +1,7 @@
 {
- "overall": "FAIL",
+ "overall": "PASS",
  "stage": "pre",
- "run": "2026-11-29 17:10",
+ "run": "2026-11-29 17:45",
  "gates": [
   {
    "id": "G0",
@@ -125,6 +125,14 @@
     ],
     [
      "PASS",
+     "fact 'igrf_area' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'igrf_cell2' has a source URL"
+    ],
+    [
+     "PASS",
      "every number in script.md is in facts.json"
     ],
     [
@@ -233,15 +241,15 @@
   {
    "id": "G5",
    "name": "Stills review",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
-     "FAIL",
-     "stills review score ≥ 8.0 (got None, by ?)"
+     "PASS",
+     "stills review score ≥ 8.0 (got 8.7, by gemini)"
     ],
     [
-     "FAIL",
-     "no open must-fix items (got None)"
+     "PASS",
+     "no open must-fix items (got 0)"
     ]
    ]
   }
