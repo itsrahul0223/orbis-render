@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "pre",
- "run": "2026-11-29 17:05",
+ "run": "2026-11-29 17:10",
  "gates": [
   {
    "id": "G0",
@@ -33,7 +33,7 @@
   {
    "id": "G1",
    "name": "Facts",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
      "PASS",
@@ -121,11 +121,15 @@
     ],
     [
      "PASS",
+     "fact 'canada_strong' has a source URL"
+    ],
+    [
+     "PASS",
      "every number in script.md is in facts.json"
     ],
     [
-     "FAIL",
-     "every on-screen number in beats.md is in facts.json — unmatched: 0:00:$1.7B"
+     "PASS",
+     "every on-screen number in beats.md is in facts.json"
     ]
    ]
   },
@@ -170,7 +174,7 @@
   {
    "id": "G4",
    "name": "Beat sheet",
-   "status": "WARN",
+   "status": "PASS",
    "items": [
     [
      "PASS",
@@ -210,19 +214,19 @@
     ],
     [
      "PASS",
-     "≤ 3 transition kinds besides cuts (got [])"
+     "≤ 3 transition kinds besides cuts (got ['wipe', 'zoom'])"
     ],
     [
      "PASS",
-     "LITERAL footage ≤ 50% of beats (got 0%)"
+     "LITERAL footage ≤ 50% of beats (got 4%)"
     ],
     [
-     "WARN",
+     "PASS",
      "enough METAPHOR/HERO beats (≥ 1 per chapter)"
     ],
     [
      "INFO",
-     "1 beats, 0 chapters, mix: HERO 1"
+     "216 beats, 5 chapters, mix: DATA 38, EVIDENCE 18, HERO 22, LITERAL 8, MAP 33, METAPHOR 52, STATEMENT 45"
     ]
    ]
   },

@@ -259,6 +259,20 @@
       ],
       "source": "https://www.nasa.gov/science-research/heliophysics/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/",
       "checked": "2026-11-29"
+    },
+    {
+      "id": "canada_strong",
+      "claim": "Over northern Canada the field intensity is greater than 57,000 nT (strongest spot 58,031 nT)",
+      "value": 57000,
+      "unit": "nT",
+      "forms": [
+        "57,000",
+        "57000",
+        "57,000 nT",
+        "> 57,000 nT"
+      ],
+      "source": "https://eos.org/articles/a-weak-spot-in-earths-magnetic-field-is-going-from-bad-to-worse",
+      "checked": "2026-11-29"
     }
   ],
   "allow_numbers": [
