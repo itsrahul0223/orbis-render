@@ -26,33 +26,7 @@ def kok(lang, text, voices, tag):
         except Exception as e:
             print("FAIL kokoro", tag, v, type(e).__name__, str(e)[:200])
 kok("h", HI, ["hm_omega", "hm_psi", "hf_alpha", "hf_beta"], "hi")
-kok("b", EN, ["bm_george", "bm_fable"], "en")  # Kokoro has no Indian-English voice; British as the closest free option
+kok("b", EN, ["bm_george", "bm_fable", "bm_lewis"], "en")
+kok("a", EN, ["am_michael", "am_onyx"], "en")  # Kokoro has no Indian-English voice; British as the closest free option
 
-# --- Gemini Flash TTS (free tier: 3/min, 10/day) ---
-key = os.environ.get("GEMINI_API_KEY")
-if not key:
-    print("SKIP gemini: no secret"); sys.exit(0)
-H = {"x-goog-api-key": key, "Content-Type": "application/json"}
-model = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts")
-STY = {
- "en": "Read in a clear, warm Indian English accent, like a premium Indian science documentary narrator. "
-       "Curious, confident, measured pace; let numbers land with a tiny pause: ",
- "hi": "Read in natural conversational Hindi as spoken in Delhi, mixing the English words exactly as Indians say them "
-       "(Hinglish), like a premium Indian science documentary narrator. Curious, confident, measured pace: ",
-}
-for v in ["Charon", "Fenrir"]:
-    for lang, text in (("en", EN), ("hi", HI)):
-        body = {"contents": [{"parts": [{"text": STY[lang] + text}]}],
-                "generationConfig": {"responseModalities": ["AUDIO"],
-                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}}}}
-        try:
-            r = json.load(urllib.request.urlopen(urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/{model}:generateContent",
-                data=json.dumps(body).encode(), headers=H), timeout=300))
-            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
-            with wave.open(f"tts/out/{lang}_gemini_{v}.wav", "wb") as w:
-                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-            print("OK gemini", lang, v)
-        except Exception as e:
-            print("FAIL gemini", lang, v, type(e).__name__, str(e)[:300])
-        time.sleep(25)
+# Gemini TTS deliberately NOT called here (Rahul, 29 Nov: do not spend the shared free quota on bake-offs).
