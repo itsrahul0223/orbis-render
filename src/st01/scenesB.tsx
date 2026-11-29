@@ -351,7 +351,7 @@ export const Chain: React.FC<SceneProps> = ({cues}) => {
 };
 
 // ---------- two claims ----------
-export const Claims: React.FC<SceneProps & {id: string}> = ({id, cues}) => {
+export const Claims: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const two = id === 'ch3_claim2';
   const c1 = two ? 1 : ein(0, M.l, f); const c2 = two ? 1 : cue(cues, 'c2', f, M.l); const test = cue(cues, 'test', f); const f1 = cue(cues, 'f1', f);
   const card = (n: number, t: string, p: number, x: number, dim: number, hl: number) => (
@@ -363,8 +363,10 @@ export const Claims: React.FC<SceneProps & {id: string}> = ({id, cues}) => {
   return (
     <AbsoluteFill>
       <Kicker t="What social media says" y={150} />
+      <Camera len={dur} from={1} to={1.05}><div style={{position: 'absolute', inset: 0, transform: `translateY(${Math.sin(f / 40) * 6}px)`}}>
       {card(1, '“Passengers flying between South America and Africa soak up dangerous space radiation”', c1, 160, two ? 1 : 0, cue(cues, 'c1', f, 40))}
       {card(2, '“The growing weak spot is the start of a magnetic pole flip”', c2, 1000, f1, 0)}
+      </div></Camera>
       <div style={{position: 'absolute', left: W / 2 - 330, top: 840, padding: '14px 30px', border: `4px solid ${C.accent}`, borderRadius: radius.sm, fontFamily: HEAD, fontWeight: 700, fontSize: 40, letterSpacing: '0.08em', color: C.accent, opacity: test, transform: `scale(${lerp(1.3, 1, test)}) rotate(-3deg)`}}>TEST AGAINST THE EVIDENCE</div>
       <SourceTag t="Claims paraphrased; no real accounts shown" d={10} />
     </AbsoluteFill>

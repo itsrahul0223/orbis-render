@@ -16,9 +16,9 @@ jobs:
         with: {fetch-depth: 1}
       - id: p
         run: |
-          read COMP TOTAL STEP < render.txt
+          read COMP TOTAL STEP START < render.txt; START=${START:-0}
           echo "comp=$COMP" >> $GITHUB_OUTPUT
-          python3 -c "import json;t=$TOTAL;st=$STEP;print('m='+json.dumps({'include':[{'i':i,'s':s,'e':min(s+st,t)-1} for i,s in enumerate(range(0,t,st))]}))" >> $GITHUB_OUTPUT
+          python3 -c "import json;t=$TOTAL;st=$STEP;print('m='+json.dumps({'include':[{'i':s//st,'s':s,'e':min(s+st,t)-1} for s in range($START,t,st)]}))" >> $GITHUB_OUTPUT
   render:
     needs: plan
     runs-on: ubuntu-latest
