@@ -17,6 +17,8 @@ jobs:
       - run: pip install -q "kokoro>=0.9.4" soundfile
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WAIT_UNTIL_UTC: '2026-11-29 08:05'
+        timeout-minutes: 120
         run: |
           if [ -f tts/script.txt ]; then python tts/voice.py
             cd tts/out && ls part*.wav | sed "s/^/file '/;s/$/'/" > l.txt && ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i l.txt -af "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5" -c:a libmp3lame -b:a 192k voice.mp3 && rm l.txt
