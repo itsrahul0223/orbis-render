@@ -1,0 +1,31 @@
+{
+  "title": "Why Space Telescopes Go Quiet Over the South Atlantic",
+  "tags": [
+    "South Atlantic Anomaly",
+    "Earth magnetic field",
+    "ESA Swarm",
+    "AstroSat ISRO",
+    "Hubble Space Telescope",
+    "Van Allen radiation belt",
+    "magnetic pole flip",
+    "space radiation",
+    "geophysics explained",
+    "Science Today",
+    "African LLSVP",
+    "why satellites glitch"
+  ],
+  "hi": {
+    "title": "साउथ अटलांटिक के ऊपर स्पेस टेलिस्कोप चुप क्यों हो जाते हैं?",
+    "description": "हर दिन भारत का एस्ट्रोसैट अपना वोल्टेज कम करता है और नासा का हबल टेलिस्कोप तस्वीरें लेना रोक देता है—साउथ अटलांटिक के ऊपर धरती के मैग्नेटिक फील्ड में बढ़ते हुए डेंट की वजह से। जानिए ईएसए स्वॉर्म डेटा और 1.1 करोड़ साल तक पुराने लावा से इस रहस्य की असली वैज्ञानिक कहानी।"
+  },
+  "category": "Education",
+  "made_for_kids": false,
+  "altered_content": true,
+  "thumbnails": {
+    "default": "thumb_a.jpg",
+    "test": [
+      "thumb_a.jpg",
+      "thumb_b.jpg"
+    ]
+  }
+}
