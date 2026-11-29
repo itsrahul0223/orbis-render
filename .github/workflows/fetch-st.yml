@@ -18,11 +18,12 @@ jobs:
       - name: IGRF-14 field maps
         run: |
           mkdir -p public/st01
-          if [ ! -f public/st01/field.json ]; then
+          if [ ! -f public/st01/cmb.json ]; then
             pip install -q numpy scipy matplotlib
             curl -fsSL https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt -o igrf14coeffs.txt || curl -fsSL https://www.ncei.noaa.gov/sites/default/files/2024-11/igrf14coeffs.txt -o igrf14coeffs.txt
             head -5 igrf14coeffs.txt
-            python tools/st01/igrf_field.py igrf14coeffs.txt public/st01/field.json
+            [ -f public/st01/field.json ] || python tools/st01/igrf_field.py igrf14coeffs.txt public/st01/field.json
+            python tools/st01/cmb_field.py igrf14coeffs.txt public/st01/cmb.json
           fi
       - name: word timings (faster-whisper)
         run: |

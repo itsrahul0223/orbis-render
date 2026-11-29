@@ -1,0 +1,13 @@
+19302786 ocean_dark
+32760154 ocean_calm
+18420377 rio_copacabana
+13326452 rio_beach
+5664987 capetown_sunset
+5664969 capetown_road
+1793508 compass
+9843125 plane_window
+3372015 plane_wing
+854913 earth_night
+8295518 earth_sunrise
+30401545 lava_flow
+13456698 lava_close
