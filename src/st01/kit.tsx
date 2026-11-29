@@ -112,7 +112,7 @@ export const Globe: React.FC<{cx: number; cy: number; r: number; rot: [number, n
 
 // ---------- flat regional map (South Atlantic) ----------
 export const RegionMap: React.FC<{x: number; y: number; w: number; h: number; ext?: [[number, number], [number, number]]; yearMix?: number; children?: (p: GeoProjection) => React.ReactNode}> = ({x, y, w, h, ext = [[-100, -62], [45, 22]], yearMix = 1, children}) => {
-  const proj = geoEquirectangular().fitExtent([[0, 0], [w, h]], {type: 'Polygon', coordinates: [[[ext[0][0], ext[0][1]], [ext[1][0], ext[0][1]], [ext[1][0], ext[1][1]], [ext[0][0], ext[1][1]], [ext[0][0], ext[0][1]]]]} as any);
+  const proj = geoEquirectangular().fitExtent([[0, 0], [w, h]], {type: 'MultiPoint', coordinates: [[ext[0][0], ext[0][1]], [ext[1][0], ext[1][1]]]} as any);
   const path = geoPath(proj);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: radius.sm, boxShadow: shadow, border: `1.5px solid ${C.stroke}`}}>
@@ -203,7 +203,7 @@ export const BigStat: React.FC<{v: number; unit: string; label: string; x?: numb
         <Odometer v={v} d={d} size={size} dec={dec} c={c} />
         <span style={{fontFamily: HEAD, fontWeight: 600, fontSize: size * 0.32, color: C.accent, opacity: u, transform: `translateX(${(1 - u) * 20}px)`, display: 'inline-block'}}>{unit}</span>
       </div>
-      <div style={{marginTop: 18, width: 640 * l, height: 3, background: C.accent}} />
+      <div style={{marginTop: 44, width: 640 * l, height: 3, background: C.accent}} />
       <div style={{marginTop: 22, fontFamily: BODY, fontWeight: 500, fontSize: TY.body.size, color: C.ink.secondary, opacity: l}}>{label}</div>
     </div>
   );
@@ -235,8 +235,8 @@ export const ChapterCard: React.FC<{n: number; title: string; total?: number}> =
           const rr = R + k * 70; const c = 2 * Math.PI * rr;
           return <ellipse key={k} cx={cx} cy={cy} rx={rr} ry={rr * 0.38} fill="none" stroke={k === 1 ? C.signal : 'rgba(24,188,163,0.35)'} strokeWidth={k === 1 ? 2.5 : 1.5} strokeDasharray={c} strokeDashoffset={c * (1 - sweep)} transform={`rotate(${-18 + k * 8} ${cx} ${cy})`} />;
         })}
-        <circle cx={cx} cy={cy} r={64 * p} fill={C.bg.overlay} stroke={C.signal} strokeWidth={2} />
       </svg>
+      <div style={{position: 'absolute', inset: 0, opacity: p}}><Globe cx={cx} cy={cy} r={150} rot={[40 - f * 0.25, 20]} rings={['26000']} /></div>
       <div style={{position: 'absolute', left: space.margin, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 150, color: C.accent, ...TNUM, opacity: p, transform: `translateY(${(1 - p) * 30}px)`, letterSpacing: '-0.04em'}}>{String(n).padStart(2, '0')}</div>
       <Headline t={title} x={space.margin} y={520} w={960} size={TY.head.size} d={6} />
       <div style={{position: 'absolute', left: space.margin, top: 760, display: 'flex', gap: 14, opacity: ein(14, 14 + M.m, f)}}>
@@ -274,7 +274,7 @@ export const AltitudeLadder: React.FC<{x?: number; y?: number; h?: number; w?: n
   return (
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       {band ? <rect x={x} y={yk(band[1])} width={w * ein(d + 6, d + 6 + M.l, f)} height={yk(band[0]) - yk(band[1])} fill={C.down} opacity={0.16} /> : null}
-      {band ? <text x={x + w - 12} y={yk(band[0]) - 14} textAnchor="end" fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.down} opacity={ein(d + 20, d + 34, f)}>INNER BELT DIPS TO ~{band[0]} KM</text> : null}
+      {band ? <text x={x + 24} y={yk(band[0]) - 18} textAnchor="start" fontFamily={HEAD} fontWeight={600} fontSize={26} fill={C.down} opacity={ein(d + 20, d + 34, f)}>INNER BELT DIPS TO ~{band[0]} KM</text> : null}
       <line x1={x} y1={y + h} x2={x + w * axis} y2={y + h} stroke={C.ink.secondary} strokeWidth={2} />
       <text x={x} y={y + h + 40} fontFamily={HEAD} fontWeight={600} fontSize={24} fill={C.ink.tertiary} opacity={axis}>EARTH'S SURFACE</text>
       {[0, 200, 400, 600, 800].filter((k) => k <= maxKm).map((k) => (

@@ -42,7 +42,7 @@ const Frame0: React.FC = () => {
 const Frame1: React.FC = () => <ChapterCard n={1} title="The dent in the shield" />;
 
 const Frame2: React.FC = () => {
-  const f = useCurrentFrame(); const bw = 820;
+  const f = useCurrentFrame(); const bw = 640;
   const bar = (v: number, max: number, y: number, label: string, hot: boolean, d: number) => {
     const p = ein(d, d + 30, f);
     return (
@@ -50,7 +50,7 @@ const Frame2: React.FC = () => {
         <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 30, color: hot ? C.accent : C.ink.secondary, marginBottom: 12}}>{label}</div>
         <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
           <div style={{width: (bw * v * p) / max, height: 54, borderRadius: 6, background: hot ? C.down : C.signal, opacity: hot ? 1 : 0.55}} />
-          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 40, color: C.ink.primary, ...TNUM, opacity: p}}>{Math.round(v * p).toLocaleString('en-US')} nT</div>
+          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 40, color: C.ink.primary, ...TNUM, opacity: p}}>{v > 50000 ? '> ' : ''}{Math.round(v * p).toLocaleString('en-US')} nT</div>
         </div>
       </div>
     );
@@ -60,10 +60,10 @@ const Frame2: React.FC = () => {
       <Kicker t="Chapter 1 · The dent in the shield" y={150} />
       <BigStat v={22094} unit="nT" label="Field strength at its weakest point, 2025" y={300} d={6} size={220} />
       {bar(22094, 60000, 360, 'South Atlantic Anomaly · minimum', true, 20)}
-      {bar(57000, 60000, 560, 'Northern Canada · strong-field region', false, 28)}
+      {bar(57000, 60000, 560, 'Over northern Canada · strong-field region', false, 28)}
       <div style={{position: 'absolute', left: 980, top: 760, width: 820, height: 2, background: C.stroke}} />
       <div style={{position: 'absolute', left: 980, top: 780, fontFamily: BODY, fontWeight: 500, fontSize: 26, color: C.ink.tertiary}}>Bars start at zero · same scale</div>
-      <SourceTag t="Finlay et al. 2025, Physics of the Earth and Planetary Interiors (ESA Swarm)" d={30} />
+      <SourceTag t="Finlay et al. 2025, Phys. Earth Planet. Inter. (ESA Swarm), via Eos" d={30} />
     </>
   );
 };
@@ -71,9 +71,9 @@ const Frame2: React.FC = () => {
 const Frame3: React.FC = () => (
   <>
     <Kicker t="Chapter 2 · Where radiation touches orbit" y={150} />
-    <Headline t="The radiation belt sags into orbit" y={210} w={720} hi={[3]} d={2} />
-    <Body t="Over the South Atlantic the inner Van Allen belt comes down to about 200 km — right through the orbits of telescopes and the space station." y={480} w={680} d={16} />
-    <AltitudeLadder items={[{km: 420, label: 'ISS'}, {km: 650, label: 'AstroSat', hot: true}]} band={[200, 800]} maxKm={800} d={6} />
+    <Headline t="The radiation belt sags into orbit" y={210} w={760} size={84} hi={[3]} d={2} />
+    <Body t="Over the South Atlantic the inner Van Allen belt comes down to about 200 km — right through the orbits of telescopes and the space station." y={600} w={680} d={16} />
+    <AltitudeLadder items={[{km: 420, label: 'ISS'}, {km: 650, label: 'AstroSat', hot: true}]} band={[200, 800]} maxKm={800} d={6} y={250} h={660} />
     <SourceTag t="NASA; HEASARC (AstroSat 650 km, 6°); NASA ISS facts" d={30} />
   </>
 );
@@ -81,8 +81,8 @@ const Frame3: React.FC = () => (
 const Frame4: React.FC = () => (
   <>
     <Kicker t="Chapter 3 · The myth" y={150} />
-    <Headline t="At cruising altitude, nothing extra" y={210} w={760} hi={[3, 4]} d={2} />
-    <Body t="A 2023 flight straight through the anomaly at 13 km found no rise in radiation. The atmosphere soaks up the protons first." y={480} w={700} d={16} />
+    <Headline t="At cruising altitude, nothing extra" y={210} w={780} size={84} hi={[3, 4]} d={2} />
+    <Body t="A 2023 flight straight through the anomaly at 13 km found no rise in radiation. The atmosphere soaks up the protons first." y={600} w={700} d={16} />
     <DocCard d={8} journal="Scientific Reports" meta="Meier et al. · 2023 · 13:9348 · doi.org/10.1038/s41598-023-36190-5"
       title="Impact of the South Atlantic Anomaly on radiation exposure at flight altitudes during solar minimum"
       lines={['… an altitude of 13 km in a unique', 'flight mission—Atlantic Kiss.', 'No indication of increased radiation', 'exposure was found.']} hi={[2, 3]} hiAt={30} />
@@ -95,7 +95,7 @@ const Frame5: React.FC = () => {
   const pins: [number, number, string][] = [[-43.2, -22.9, 'Brazil'], [18.42, -33.92, 'Cape Town'], [-5.72, -15.95, 'Saint Helena']];
   return (
     <>
-      <RegionMap x={space.margin} y={150} w={1150} h={780} yearMix={1}>
+      <RegionMap x={space.margin} y={150} w={1150} h={780} yearMix={1} ext={[[-95, -62], [40, 12]]}>
         {(proj) => fd ? (
           <g>
             {(fd.years['2014'].rings['26000'] || []).map((s, i) => <path key={'a' + i} d={ringPath(proj, s)} fill="none" stroke={C.ink.primary} strokeWidth={2.5} strokeDasharray="10 8" opacity={0.85} />)}
