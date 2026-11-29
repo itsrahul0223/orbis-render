@@ -9,26 +9,26 @@ onscreen: exact on-screen text/numbers (numbers are checked against facts.json)
 | 0:00.00 | 1 | NASA is racing a December 2028 deadline | Hero: A race to December 2028 | HERO | Hero | 3D primitives | cut | tick | yes | SR-1 Freedom · December 2028 |
 | 0:03.00 | 1 | to launch humanity's | Hero: A race to December 2028 (reveal 2) | HERO | Hero | 3D primitives | cut | tick | yes |  |
 | 0:04.66 | 1 | first nuclear -efficient spacecraft beyond Earth orbit, | Hero: A race to December 2028 (reveal 3) | HERO | Hero | 3D primitives | cut | tick | yes |  |
-| 0:08.74 | 1 | a 12 ,000 -kilogram machine | Stat: bound for Mars with three autonomous helicopters | DATA | Stat | code-built | zoom | whoosh | yes | 12,000 kg · 3 helicopters |
-| 0:10.46 | 1 | bound for Mars | Stat: bound for Mars with three autonomous helicopters (reveal 2) | DATA | Stat | code-built | cut | tick | yes |  |
-| 0:11.40 | 1 | with three autonomous helicopters. | Stat: bound for Mars with three autonomous helicopters (reveal 3) | DATA | Stat | code-built | cut | tick | yes |  |
+| 0:08.74 | 1 | a 12 ,000 -kilogram machine | Stat: bound for Mars with three autonomous helicopters | DATA | Stat | Pexels:n:sr1_right | zoom | whoosh | yes | 12,000 kg · 3 helicopters |
+| 0:10.46 | 1 | bound for Mars | Stat: bound for Mars with three autonomous helicopters (reveal 2) | DATA | Stat | Pexels:n:sr1_right | cut | tick | yes |  |
+| 0:11.40 | 1 | with three autonomous helicopters. | Stat: bound for Mars with three autonomous helicopters (reveal 3) | DATA | Stat | Pexels:n:sr1_right | cut | tick | yes |  |
 | 0:14.30 | 1 | The catch? | Statement: Decades of work. One reactor flown. | STATEMENT | Statement | code-built | cut | tick | yes | $20 billion · 1965 |
 | 0:15.58 | 1 | After six decades | Statement: Decades of work. One reactor flown. (reveal 2) | STATEMENT | Statement | code-built | cut | tick | yes |  |
 | 0:16.22 | 1 | and more than $20 billion, | Statement: Decades of work. One reactor flown. (reveal 3) | STATEMENT | Statement | code-built | cut | tick | yes |  |
 | 0:18.42 | 1 | America has flown only one space reactor in 1965, | Doc: Space nuclear power: the track record | EVIDENCE | Doc | code-built | wipe | whoosh | yes | SNAP-10A 1965 · $20 billion · SR-1 |
 | 0:22.76 | 1 | and SR -1 Freedom's | Doc: Space nuclear power: the track record (reveal 2) | EVIDENCE | Doc | code-built | cut | tick | yes |  |
 | 0:23.96 | 1 | final power output is still being decided. | Doc: Space nuclear power: the track record (reveal 3) | EVIDENCE | Doc | code-built | cut | tick | yes |  |
-| 0:27.04 | 1 | Mars is the headline, | Clip: Mars is the headline. The prize is closer. | LITERAL | Clip | Pexels:planet | cut | tick | yes | Mars |
-| 0:28.48 | 1 | but the reason NASA does not want to miss this window | Clip: Mars is the headline. The prize is closer. (reveal 2) | LITERAL | Clip | Pexels:planet | cut | tick | yes |  |
-| 0:30.62 | 1 | is much closer to home. | Clip: Mars is the headline. The prize is closer. (reveal 3) | LITERAL | Clip | Pexels:planet | cut | tick | yes |  |
+| 0:27.04 | 1 | Mars is the headline, | Clip: Mars is the headline. The prize is closer. | LITERAL | Clip | Pexels:v:sr1_anim | cut | tick | yes | Mars |
+| 0:28.48 | 1 | but the reason NASA does not want to miss this window | Clip: Mars is the headline. The prize is closer. (reveal 2) | LITERAL | Clip | Pexels:v:sr1_anim | cut | tick | yes |  |
+| 0:30.62 | 1 | is much closer to home. | Clip: Mars is the headline. The prize is closer. (reveal 3) | LITERAL | Clip | Pexels:v:sr1_anim | cut | tick | yes |  |
 | 0:32.98 | 1 | This is not a small laboratory experiment. SR -1 Freedom wei | Hero: A very large machine | HERO | Hero | 3D primitives | zoom | whoosh | yes | 12,000 kg · 26,455 lb |
 | 0:36.56 | 1 | approximately 12 ,000 kilograms | Hero: A very large machine (reveal 2) | HERO | Hero | 3D primitives | cut | tick | yes |  |
 | 0:38.24 | 1 | or 26 ,455 pounds. | Hero: A very large machine (reveal 3) | HERO | Hero | 3D primitives | cut | tick | yes |  |
-| 0:41.56 | 1 | To save time, NASA is repurposing its nearly -built | Flow: Reuse the bus. Add a reactor. | DATA | Flow | code-built | cut | tick | yes | 48 kW · 1 year |
-| 0:44.66 | 1 | power and propulsion element spacecraft pass, | Flow: Reuse the bus. Add a reactor. (reveal 2) | DATA | Flow | code-built | cut | tick | yes |  |
-| 0:47.58 | 1 | which already generates up to 48 kilowatts of solar electric | Flow: Reuse the bus. Add a reactor. (reveal 3) | DATA | Flow | code-built | cut | tick | yes |  |
-| 0:51.52 | 1 | and pairing it with nuclear -fission reactor | Flow: Reuse the bus. Add a reactor. (reveal 4) | DATA | Flow | code-built | cut | tick | yes |  |
-| 0:53.54 | 1 | designed for a one -year operational lifetime. | Flow: Reuse the bus. Add a reactor. (reveal 5) | DATA | Flow | code-built | cut | tick | yes |  |
+| 0:41.56 | 1 | To save time, NASA is repurposing its nearly -built | Flow: Reuse the bus. Add a reactor. | DATA | Flow | Pexels:n:ppe1 | cut | tick | yes | 48 kW · 1 year |
+| 0:44.66 | 1 | power and propulsion element spacecraft pass, | Flow: Reuse the bus. Add a reactor. (reveal 2) | DATA | Flow | Pexels:n:ppe1 | cut | tick | yes |  |
+| 0:47.58 | 1 | which already generates up to 48 kilowatts of solar electric | Flow: Reuse the bus. Add a reactor. (reveal 3) | DATA | Flow | Pexels:n:ppe1 | cut | tick | yes |  |
+| 0:51.52 | 1 | and pairing it with nuclear -fission reactor | Flow: Reuse the bus. Add a reactor. (reveal 4) | DATA | Flow | Pexels:n:ppe1 | cut | tick | yes |  |
+| 0:53.54 | 1 | designed for a one -year operational lifetime. | Flow: Reuse the bus. Add a reactor. (reveal 5) | DATA | Flow | Pexels:n:ppe1 | cut | tick | yes |  |
 | 0:57.14 | 1 | Inside rides Skyfall, | Helis: SkyFall: three Mars helicopters | METAPHOR | Helis | code-built | wipe | whoosh | yes | 3 helicopters |
 | 0:59.06 | 1 | a capsule of three autonomous Mars helicopters | Helis: SkyFall: three Mars helicopters (reveal 2) | METAPHOR | Helis | code-built | cut | tick | yes |  |
 | 1:01.34 | 1 | evolved from NASA's Ingenuity Rotocraft, | Helis: SkyFall: three Mars helicopters (reveal 3) | METAPHOR | Helis | code-built | cut | tick | yes |  |
@@ -77,9 +77,9 @@ onscreen: exact on-screen text/numbers (numbers are checked against facts.json)
 | 2:43.92 | 2 | dust storms can blanket the sky | Clip: Dust can block the Sun (reveal 2) | LITERAL | Clip | Pexels:dust | cut | tick | yes |  |
 | 2:45.78 | 2 | and block sunlight | Clip: Dust can block the Sun (reveal 3) | LITERAL | Clip | Pexels:dust | cut | tick | yes |  |
 | 2:46.62 | 2 | for weeks at a time. | Clip: Dust can block the Sun (reveal 4) | LITERAL | Clip | Pexels:dust | cut | tick | yes |  |
-| 2:48.44 | 2 | Push further to Jupiter, and | Stat: of the sunlight available at Earth | DATA | Stat | Pexels:sun | zoom | whoosh | yes | 4% |
-| 2:49.94 | 2 | sunlight collapses to | Stat: of the sunlight available at Earth (reveal 2) | DATA | Stat | Pexels:sun | cut | tick | yes |  |
-| 2:51.06 | 2 | just 4 % of Earth's level. | Stat: of the sunlight available at Earth (reveal 3) | DATA | Stat | Pexels:sun | cut | tick | yes |  |
+| 2:48.44 | 2 | Push further to Jupiter, and | Stat: of the sunlight available at Earth | DATA | Stat | Pexels:n:europa | zoom | whoosh | yes | 4% |
+| 2:49.94 | 2 | sunlight collapses to | Stat: of the sunlight available at Earth (reveal 2) | DATA | Stat | Pexels:n:europa | cut | tick | yes |  |
+| 2:51.06 | 2 | just 4 % of Earth's level. | Stat: of the sunlight available at Earth (reveal 3) | DATA | Stat | Pexels:n:europa | cut | tick | yes |  |
 | 2:53.24 | 2 | Imagine trying to run a busy factory | Clip: A power supply that shrinks and flickers | METAPHOR | Clip | Pexels:machine | cut | tick | yes |  |
 | 2:55.24 | 2 | on a power supply that shrinks | Clip: A power supply that shrinks and flickers (reveal 2) | METAPHOR | Clip | Pexels:machine | cut | tick | yes |  |
 | 2:57.12 | 2 | by more than half before | Clip: A power supply that shrinks and flickers (reveal 3) | METAPHOR | Clip | Pexels:machine | cut | tick | yes |  |
@@ -127,17 +127,17 @@ onscreen: exact on-screen text/numbers (numbers are checked against facts.json)
 | 4:31.62 | 3 | That is more than 6 times | Bars: More than 6 times the fuel efficiency | DATA | Bars | code-built | cut | tick | yes | 6 times · 450 s · 2,740 s |
 | 4:33.80 | 3 | the fuel efficiency of the | Bars: More than 6 times the fuel efficiency (reveal 2) | DATA | Bars | code-built | cut | tick | yes |  |
 | 4:35.14 | 3 | best chemical engines. | Bars: More than 6 times the fuel efficiency (reveal 3) | DATA | Bars | code-built | cut | tick | yes |  |
-| 4:37.02 | 3 | And still, the reactor will not run | Statement: And the reactor will not run all the way to Mars. | STATEMENT | Statement | code-built | cut | tick | yes |  |
-| 4:38.80 | 3 | all the way to Mars. | Statement: And the reactor will not run all the way to Mars. (reveal 2) | STATEMENT | Statement | code-built | cut | tick | yes |  |
+| 4:37.02 | 3 | And still, the reactor will not run | Statement: And the reactor will not run all the way to Mars. | STATEMENT | Statement | Pexels:v:sr1_anim | cut | tick | yes |  |
+| 4:38.80 | 3 | all the way to Mars. | Statement: And the reactor will not run all the way to Mars. (reveal 2) | STATEMENT | Statement | Pexels:v:sr1_anim | cut | tick | yes |  |
 | 4:41.02 | 3 | Under NASA's updated mission architecture, the reactor does | Traj: Switch on, off, then on again | MAP | Traj | code-built | wipe | whoosh | yes |  |
 | 4:44.08 | 3 | not simply switch on at full blast right | Traj: Switch on, off, then on again (reveal 2) | MAP | Traj | code-built | cut | tick | yes |  |
 | 4:46.40 | 3 | after launch. Instead, | Traj: Switch on, off, then on again (reveal 3) | MAP | Traj | code-built | cut | tick | yes |  |
 | 4:48.10 | 3 | power rises gradually. The reactor | Traj: Switch on, off, then on again (reveal 4) | MAP | Traj | code-built | cut | tick | yes |  |
 | 4:50.02 | 3 | shuts down for the cruise to Mars, and it | Traj: Switch on, off, then on again (reveal 5) | MAP | Traj | code-built | cut | tick | yes |  |
 | 4:52.32 | 3 | restarts later in the mission. | Traj: Switch on, off, then on again (reveal 6) | MAP | Traj | code-built | cut | tick | yes |  |
-| 4:54.42 | 3 | Throughout the journey, ex -band transheivers | Clip: X-band radio, all the way | LITERAL | Clip | Pexels:telescope | cut | tick | yes |  |
-| 4:56.50 | 3 | keep the spacecraft linked to Earth | Clip: X-band radio, all the way (reveal 2) | LITERAL | Clip | Pexels:telescope | cut | tick | yes |  |
-| 4:58.30 | 3 | through NASA's deep space network. | Clip: X-band radio, all the way (reveal 3) | LITERAL | Clip | Pexels:telescope | cut | tick | yes |  |
+| 4:54.42 | 3 | Throughout the journey, ex -band transheivers | Clip: X-band radio, all the way | LITERAL | Clip | Pexels:n:dsn | cut | tick | yes |  |
+| 4:56.50 | 3 | keep the spacecraft linked to Earth | Clip: X-band radio, all the way (reveal 2) | LITERAL | Clip | Pexels:n:dsn | cut | tick | yes |  |
+| 4:58.30 | 3 | through NASA's deep space network. | Clip: X-band radio, all the way (reveal 3) | LITERAL | Clip | Pexels:n:dsn | cut | tick | yes |  |
 | 5:00.90 | 3 | Generating 20 kilowatts of nuclear electricity is an impress | Doc: What is on board | EVIDENCE | Doc | code-built | cut | tick | yes | 20 kWe · 12 kW |
 | 5:04.40 | 3 | feat of engineering, yet in the | Doc: What is on board (reveal 2) | EVIDENCE | Doc | code-built | cut | tick | yes |  |
 | 5:06.68 | 3 | emptiness of space, making the heat is | Doc: What is on board (reveal 3) | EVIDENCE | Doc | code-built | cut | tick | yes |  |
@@ -183,16 +183,16 @@ onscreen: exact on-screen text/numbers (numbers are checked against facts.json)
 | 6:18.52 | 4 | frees up mass for | Flow: Lighter panels, more mission (reveal 2) | DATA | Flow | code-built | cut | tick | yes |  |
 | 6:19.54 | 4 | propellant and science, | Flow: Lighter panels, more mission (reveal 3) | DATA | Flow | code-built | cut | tick | yes |  |
 | 6:21.08 | 4 | including those three skyfall helicopters. | Flow: Lighter panels, more mission (reveal 4) | DATA | Flow | code-built | cut | tick | yes |  |
-| 6:23.98 | 4 | That saved mass matters at the | Clip: At the end of the road: Mars | LITERAL | Clip | Pexels:planet | cut | tick | yes | 2029 |
-| 6:25.62 | 4 | end of the journey. When SR -1th Freedom | Clip: At the end of the road: Mars (reveal 2) | LITERAL | Clip | Pexels:planet | cut | tick | yes |  |
-| 6:28.08 | 4 | reaches Mars in 2029, | Clip: At the end of the road: Mars (reveal 3) | LITERAL | Clip | Pexels:planet | cut | tick | yes |  |
+| 6:23.98 | 4 | That saved mass matters at the | Clip: At the end of the road: Mars | LITERAL | Clip | Pexels:n:sr1_right | cut | tick | yes | 2029 |
+| 6:25.62 | 4 | end of the journey. When SR -1th Freedom | Clip: At the end of the road: Mars (reveal 2) | LITERAL | Clip | Pexels:n:sr1_right | cut | tick | yes |  |
+| 6:28.08 | 4 | reaches Mars in 2029, | Clip: At the end of the road: Mars (reveal 3) | LITERAL | Clip | Pexels:n:sr1_right | cut | tick | yes |  |
 | 6:30.18 | 4 | it will release the skyfall capsule, | Helis: Three helicopters, deployed in mid-air | METAPHOR | Helis | code-built | wipe | whoosh | yes | 3 |
 | 6:32.18 | 4 | which is designed to deploy its three | Helis: Three helicopters, deployed in mid-air (reveal 2) | METAPHOR | Helis | code-built | cut | tick | yes |  |
 | 6:33.76 | 4 | autonomous helicopters mid -air. | Helis: Three helicopters, deployed in mid-air (reveal 3) | METAPHOR | Helis | code-built | cut | tick | yes |  |
-| 6:36.02 | 4 | Those photographs will scout future human landing sites, | List: What they will look for | DATA | List | Pexels:planet | cut | tick | yes |  |
-| 6:39.12 | 4 | study Martian geology | List: What they will look for (reveal 2) | DATA | List | Pexels:planet | cut | tick | yes |  |
-| 6:40.28 | 4 | and climate history | List: What they will look for (reveal 3) | DATA | List | Pexels:planet | cut | tick | yes |  |
-| 6:41.18 | 4 | and search for subsurface water ice. | List: What they will look for (reveal 4) | DATA | List | Pexels:planet | cut | tick | yes |  |
+| 6:36.02 | 4 | Those photographs will scout future human landing sites, | List: What they will look for | DATA | List | Pexels:n:pia24581 | cut | tick | yes |  |
+| 6:39.12 | 4 | study Martian geology | List: What they will look for (reveal 2) | DATA | List | Pexels:n:pia24581 | cut | tick | yes |  |
+| 6:40.28 | 4 | and climate history | List: What they will look for (reveal 3) | DATA | List | Pexels:n:pia24581 | cut | tick | yes |  |
+| 6:41.18 | 4 | and search for subsurface water ice. | List: What they will look for (reveal 4) | DATA | List | Pexels:n:pia24581 | cut | tick | yes |  |
 | 6:43.92 | 5 | Still, whenever the words nuclear reactor | Chapter: The Meltdown Myth | HERO | Chapter | code-built | wipe | whoosh | yes | 05 |
 | 6:46.72 | 5 | and rocket launch appear in the same sentence, a very old | Statement: If it explodes at liftoff, is it a meltdown? | STATEMENT | Statement | Pexels:countdown | cut | tick | yes |  |
 | 6:50.46 | 5 | public fear returns. | Statement: If it explodes at liftoff, is it a meltdown? (reveal 2) | STATEMENT | Statement | Pexels:countdown | cut | tick | yes |  |
@@ -291,17 +291,17 @@ onscreen: exact on-screen text/numbers (numbers are checked against facts.json)
 | 10:27.80 | 6 | miss that window, the mission cannot | Traj: Earth and Mars must line up (reveal 7) | MAP | Traj | code-built | cut | tick | yes |  |
 | 10:29.72 | 6 | simply leave a few weeks late. It may have to | Traj: Earth and Mars must line up (reveal 8) | MAP | Traj | code-built | cut | tick | yes |  |
 | 10:32.58 | 6 | wait for the planets to line up again. | Traj: Earth and Mars must line up (reveal 9) | MAP | Traj | code-built | cut | tick | yes |  |
-| 10:34.96 | 6 | Money is another open question. | Clip: Money is an open question | METAPHOR | Clip | Pexels:drill | cut | tick | yes |  |
-| 10:37.36 | 6 | Programs that run late and over budget | Clip: Money is an open question (reveal 2) | METAPHOR | Clip | Pexels:drill | cut | tick | yes |  |
-| 10:38.96 | 6 | become easy targets and | Clip: Money is an open question (reveal 3) | METAPHOR | Clip | Pexels:drill | cut | tick | yes |  |
-| 10:40.94 | 6 | space nuclear history is full of them. | Clip: Money is an open question (reveal 4) | METAPHOR | Clip | Pexels:drill | cut | tick | yes |  |
+| 10:34.96 | 6 | Money is another open question. | Clip: Money is an open question | METAPHOR | Clip | Pexels:n:ppe2 | cut | tick | yes |  |
+| 10:37.36 | 6 | Programs that run late and over budget | Clip: Money is an open question (reveal 2) | METAPHOR | Clip | Pexels:n:ppe2 | cut | tick | yes |  |
+| 10:38.96 | 6 | become easy targets and | Clip: Money is an open question (reveal 3) | METAPHOR | Clip | Pexels:n:ppe2 | cut | tick | yes |  |
+| 10:40.94 | 6 | space nuclear history is full of them. | Clip: Money is an open question (reveal 4) | METAPHOR | Clip | Pexels:n:ppe2 | cut | tick | yes |  |
 | 10:43.76 | 6 | Yet even if SR -1 freedom faces delays, | Hero: Delay or not, there is another reason | HERO | Hero | 3D primitives | zoom | whoosh | yes | SR-1 |
 | 10:46.46 | 6 | Washington has another reason to | Hero: Delay or not, there is another reason (reveal 2) | HERO | Hero | 3D primitives | cut | tick | yes |  |
 | 10:47.94 | 6 | push this technology through. | Hero: Delay or not, there is another reason (reveal 3) | HERO | Hero | 3D primitives | cut | tick | yes |  |
 | 10:49.74 | 7 | Mars is only the proving ground. | Chapter: The Lunar Race and India | HERO | Chapter | code-built | wipe | whoosh | yes | 07 |
-| 10:51.64 | 7 | The 2030 prize is closer to home | Clip: Closer to home: the Moon | LITERAL | Clip | Pexels:moon | cut | tick | yes | 2030 |
-| 10:53.54 | 7 | and China and Russia are reported | Clip: Closer to home: the Moon (reveal 2) | LITERAL | Clip | Pexels:moon | cut | tick | yes |  |
-| 10:55.72 | 7 | to want it to. | Clip: Closer to home: the Moon (reveal 3) | LITERAL | Clip | Pexels:moon | cut | tick | yes |  |
+| 10:51.64 | 7 | The 2030 prize is closer to home | Clip: Closer to home: the Moon | LITERAL | Clip | Pexels:n:moonbase | cut | tick | yes | 2030 |
+| 10:53.54 | 7 | and China and Russia are reported | Clip: Closer to home: the Moon (reveal 2) | LITERAL | Clip | Pexels:n:moonbase | cut | tick | yes |  |
+| 10:55.72 | 7 | to want it to. | Clip: Closer to home: the Moon (reveal 3) | LITERAL | Clip | Pexels:n:moonbase | cut | tick | yes |  |
 | 10:57.34 | 7 | SR -1 freedom is the Pathfinder for | MoonBase: Next: Lunar Reactor-1 | HERO | MoonBase | code-built | zoom | whoosh | yes | SR-1 · LR-1 · 20 kW |
 | 10:59.46 | 7 | Lunar Reactor 1 or LR -1, a | MoonBase: Next: Lunar Reactor-1 (reveal 2) | HERO | MoonBase | code-built | cut | tick | yes |  |
 | 11:02.00 | 7 | 20 -kilowatt fission system meant to power NASA's | MoonBase: Next: Lunar Reactor-1 (reveal 3) | HERO | MoonBase | code-built | cut | tick | yes |  |

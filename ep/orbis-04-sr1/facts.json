@@ -284,7 +284,13 @@
  "allow_numbers": [
   "10",
   "4",
-  "7"
+  "7",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07"
  ],
- "allow_note": "SNAP-10A name and section headings"
+ "allow_note": "SNAP-10A name and section headings; chapter card numbers"
 }

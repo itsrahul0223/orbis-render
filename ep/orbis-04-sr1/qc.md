@@ -1,13 +1,13 @@
 # QC — orbis-04-sr1  ·  FAIL
-Stage: pre · video: — · run 2026-11-29 20:01
+Stage: pre · video: — · run 2026-11-29 20:17
 
 | Gate | Status |
 |---|---|
 | G0 Channel & brief | PASS |
-| G1 Facts | FAIL |
+| G1 Facts | PASS |
 | G2 Script | PASS |
 | G3 Style frames | FAIL |
-| G4 Beat sheet | WARN |
+| G4 Beat sheet | PASS |
 | G5 Stills review | FAIL |
 
 ## G0 Channel & brief — PASS
@@ -17,7 +17,7 @@ Stage: pre · video: — · run 2026-11-29 20:01
 - **PASS** design tokens file src/brand/orbis.ts exists
 - **PASS** style guide docs/style/orbis.md exists
 
-## G1 Facts — FAIL
+## G1 Facts — PASS
 - **PASS** facts.json has facts
 - **PASS** fact 'program_history' has a source URL
 - **PASS** fact 'snap10a' has a source URL
@@ -39,8 +39,8 @@ Stage: pre · video: — · run 2026-11-29 20:01
 - **PASS** fact 'lr1' has a source URL
 - **PASS** fact 'ilrs' has a source URL
 - **PASS** fact 'india' has a source URL
-- **FAIL** every number in script.md is in facts.json — unmatched: 10, 4, 7
-- **FAIL** every on-screen number in beats.md is in facts.json — unmatched: 0:00:$1.7B
+- **PASS** every number in script.md is in facts.json
+- **PASS** every on-screen number in beats.md is in facts.json
 
 ## G2 Script — PASS
 - **PASS** word count 1884 within (1200, 1900)
@@ -51,7 +51,7 @@ Stage: pre · video: — · run 2026-11-29 20:01
 ## G3 Style frames — FAIL
 - **FAIL** style frames Gemini score ≥ 8.0 (got None)
 
-## G4 Beat sheet — WARN
+## G4 Beat sheet — PASS
 - **PASS** beats.md exists with rows
 - **PASS** every row has a valid time
 - **PASS** rows are in time order
@@ -61,10 +61,10 @@ Stage: pre · video: — · run 2026-11-29 20:01
 - **PASS** designed-graphic layer on ≥ 60% of runtime (got 100%)
 - **PASS** ≥ 1 HERO beat per chapter
 - **PASS** ≥ 1 EVIDENCE beat per chapter
-- **PASS** ≤ 3 transition kinds besides cuts (got [])
-- **PASS** LITERAL footage ≤ 50% of beats (got 0%)
-- **WARN** enough METAPHOR/HERO beats (≥ 1 per chapter)
-- **INFO** 1 beats, 0 chapters, mix: HERO 1
+- **PASS** ≤ 3 transition kinds besides cuts (got ['wipe', 'zoom'])
+- **PASS** LITERAL footage ≤ 50% of beats (got 11%)
+- **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
+- **INFO** 345 beats, 7 chapters, mix: ARCHIVE 7, DATA 90, EVIDENCE 45, HERO 48, LITERAL 37, MAP 26, METAPHOR 49, STATEMENT 43
 
 ## G5 Stills review — FAIL
 - **FAIL** stills review score ≥ 8.0 (got None, by ?)

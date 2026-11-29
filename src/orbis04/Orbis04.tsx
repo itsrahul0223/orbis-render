@@ -2,7 +2,10 @@ import React from 'react';
 import {AbsoluteFill, Sequence, Composition, registerRoot} from 'remotion';
 import plan from './plan.json';
 import {REG, Cta} from './scenes';
-import {Fonts, Room, Finish, LogoBug, Settle, Wipe} from './kit';
+import {Fonts, Room, Finish, LogoBug, Settle, Wipe, Hud} from './kit';
+const CH: Record<string, string> = {'1': 'The race', '2': 'The physics wall', '3': 'Inside SR-1', '4': 'Cooling', '5': 'The meltdown myth', '6': 'Uncertainty', '7': 'Moon and India', end: 'Orbis Report'};
+// real footage used as a soft backdrop behind designed scenes
+const BACK = ['n:ppe1', 'earth1', 'n:dsn', 'n:sr1_hero', 'earth2', 'n:ppe2', 'n:pia24581', 'n:moonbase'];
 
 const Orbis04: React.FC = () => (
   <AbsoluteFill>
@@ -12,7 +15,8 @@ const Orbis04: React.FC = () => (
       const Comp = REG[s.comp];
       return (
         <Sequence key={i} from={s.from_} durationInFrames={s.dur} name={`${i} ${s.comp}`}>
-          <Settle tr={s.tr}>{s.comp !== 'Clip' ? <Room /> : null}<Comp {...s.p} dur={s.dur} at={s.at} /></Settle>
+          <Settle tr={s.tr}>{s.comp !== 'Clip' ? <Room clip={['Hero', 'End', 'MapScene', 'Helis', 'MoonBase', 'Chapter'].includes(s.comp) ? undefined : s.p.clip || BACK[i % BACK.length]} dur={s.dur} /> : null}<Comp {...s.p} clip={s.comp === 'Clip' || s.comp === 'Stat' ? s.p.clip : undefined} dur={s.dur} at={s.at} />
+            <Hud chapter={CH[s.ch]} progress={(s.from_ + s.dur / 2) / (plan as any).total} /></Settle>
           {s.tr === 'wipe' ? <Wipe /> : null}
         </Sequence>
       );

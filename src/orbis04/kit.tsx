@@ -24,18 +24,51 @@ export const Fonts: React.FC = () => {
 };
 
 const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-export const Room: React.FC = () => {
+export const Room: React.FC<{clip?: string; dur?: number}> = ({clip, dur = 300}) => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${42 + 8 * Math.sin(f / 140)}% ${40 + 6 * Math.cos(f / 170)}%, ${C.bg.overlay} 0%, ${C.bg.base} 62%)`}}>
-      <svg width={W} height={H}>
-        {Array.from({length: 150}).map((_, i) => <circle key={i} cx={(rnd(i) * W + f * (0.05 + rnd(i + 9) * 0.12)) % W} cy={rnd(i + 3) * H} r={0.6 + rnd(i + 5) * 1.3} fill={C.ink.primary} opacity={0.12 + rnd(i + 7) * 0.35} />)}
-        <ellipse cx={W * 0.72} cy={H * 0.5} rx={900} ry={330} fill="none" stroke={C.stroke} strokeWidth={1.5} transform={`rotate(${-14 + f * 0.008} ${W * 0.72} ${H * 0.5})`} />
-        <ellipse cx={W * 0.72} cy={H * 0.5} rx={620} ry={228} fill="none" stroke={C.stroke} strokeWidth={1} strokeDasharray="4 12" transform={`rotate(${-14 + f * 0.008} ${W * 0.72} ${H * 0.5})`} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${72 + 8 * Math.sin(f / 140)}% ${30 + 6 * Math.cos(f / 170)}%, #1d2a55 0%, ${C.bg.overlay} 26%, ${C.bg.base} 70%)`}}>
+      {clip ? <AbsoluteFill style={{opacity: 0.3, filter: 'blur(6px) saturate(0.8) brightness(0.8)'}}><Footage src={clip} dur={dur} scrim={false} /></AbsoluteFill> : null}
+      <AbsoluteFill style={{background: `radial-gradient(ellipse at 88% 92%, rgba(255,122,69,0.22), transparent 46%), radial-gradient(ellipse at 6% 4%, rgba(79,216,255,0.2), transparent 40%)`, mixBlendMode: 'screen'}} />
+      <svg width={W} height={H} style={{position: 'absolute'}}>
+        {Array.from({length: 220}).map((_, i) => <circle key={i} cx={(rnd(i) * W + f * (0.08 + rnd(i + 9) * 0.5)) % W} cy={rnd(i + 3) * H} r={0.6 + Math.pow(rnd(i + 5), 4) * 2.8} fill={C.ink.primary} opacity={(0.15 + rnd(i + 7) * 0.55) * (0.8 + 0.2 * Math.sin(f / 11 + i))} />)}
+        {/* perspective grid floor */}
+        <g stroke={C.accent} strokeWidth={1.2} opacity={0.16}>
+          {Array.from({length: 25}).map((_, i) => <line key={i} x1={960 + (i - 12) * 46} y1={760} x2={960 + (i - 12) * 330} y2={1080} />)}
+          {Array.from({length: 9}).map((_, i) => { const t = ((i + (f / 40) % 1) / 9); return <line key={'h' + i} x1={0} x2={W} y1={760 + 320 * t * t} y2={760 + 320 * t * t} opacity={t} />; })}
+        </g>
+        {/* orbit rings and radar sweep */}
+        <g transform={`rotate(${-14 + f * 0.01} 1380 520)`} fill="none">
+          <ellipse cx={1380} cy={520} rx={900} ry={330} stroke={C.accent} strokeOpacity={0.2} strokeWidth={1.5} />
+          <ellipse cx={1380} cy={520} rx={620} ry={228} stroke={C.accent} strokeOpacity={0.26} strokeDasharray="3 11" />
+          <ellipse cx={1380} cy={520} rx={760} ry={280} stroke={C.ink.primary} strokeOpacity={0.1} strokeDasharray="1 22" strokeWidth={10} />
+          <ellipse cx={1380} cy={520} rx={900} ry={330} stroke={C.accent} strokeOpacity={0.8} strokeWidth={3} pathLength={1} strokeDasharray="0.06 0.94" strokeDashoffset={-f / 420} />
+        </g>
       </svg>
     </AbsoluteFill>
   );
 };
+// broadcast frame: corner brackets, edge ruler, programme label, progress, drifting flare
+export const Hud: React.FC<{chapter: string; progress: number}> = ({chapter, progress}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width={W} height={H}>
+        <g stroke={C.accent} strokeWidth={3} fill="none" opacity={0.75}>
+          <path d="M44,100 V44 H100" /><path d="M1820,44 H1876 V100" /><path d="M44,980 V1036 H100" /><path d="M1820,1036 H1876 V980" />
+        </g>
+        <g stroke={C.ink.primary} opacity={0.28}>{Array.from({length: 49}).map((_, i) => <line key={i} x1={1876} x2={1876 - (i % 6 === 0 ? 20 : 10)} y1={180 + i * 15} y2={180 + i * 15} />)}</g>
+        <path d={`M1850,${180 + ((f * 0.7) % 720)} l14,-7 v14 z`} fill={C.accent} opacity={0.8} />
+        <rect x={140} y={1040} width={1640} height={2} fill={C.ink.primary} opacity={0.12} />
+        <rect x={140} y={1040} width={1640 * progress} height={2} fill={C.accent} />
+        <circle cx={140 + 1640 * progress} cy={1041} r={5} fill={C.accent} />
+      </svg>
+      <div style={{position: 'absolute', right: 150, top: 58, fontFamily: MONO, fontWeight: 600, fontSize: 22, letterSpacing: '0.18em', color: C.ink.secondary, textTransform: 'uppercase'}}>{chapter}</div>
+      <div style={{position: 'absolute', left: ((f * 3) % 3200) - 800, top: -200, width: 520, height: 1500, background: 'linear-gradient(90deg, transparent, rgba(160,220,255,0.055), transparent)', transform: 'rotate(18deg)', mixBlendMode: 'screen'}} />
+    </AbsoluteFill>
+  );
+};
+export const GLOW = '0 0 38px rgba(79,216,255,0.55), 0 8px 30px rgba(0,0,0,0.55)';
 export const Camera: React.FC<{len: number; children: React.ReactNode; from?: number; to?: number}> = ({len, children, from = 1, to = 1.05}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{transform: `translate(${4 * Math.sin(f / 47)}px, ${3 * Math.cos(f / 61)}px) scale(${lerp(from, to, Math.min(1, f / Math.max(1, len)))})`}}>{children}</AbsoluteFill>;
@@ -73,7 +106,7 @@ export const Headline: React.FC<{t: string; x?: number; y?: number; w?: number; 
         const p = ein(d + i * M.stagger, M.m, f);
         return (
           <React.Fragment key={i}><span style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.12em', marginBottom: '-0.04em'}}>
-            <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 105}%)`, filter: `blur(${(1 - p) * 6}px)`, color: hi ? accent : undefined}}>{raw.replace(/\*/g, '')}</span>
+            <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 105}%)`, filter: `blur(${(1 - p) * 6}px)`, color: hi ? accent : undefined, textShadow: hi ? `0 0 34px ${accent}99` : '0 6px 28px rgba(0,0,0,0.6)'}}>{raw.replace(/\*/g, '')}</span>
           </span>{' '}</React.Fragment>
         );
       })}
@@ -91,7 +124,7 @@ export const Source: React.FC<{t?: string; d?: number}> = ({t, d = 8}) => {
 export const Panel: React.FC<{x: number; y: number; w: number; h: number; d?: number; hot?: boolean; children?: React.ReactNode; c?: string}> = ({x, y, w, h, d = 0, hot, children, c = C.accent}) => {
   const f = useCurrentFrame(); const p = ein(d, M.m, f);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', background: hot ? C.bg.overlay : C.bg.raised, border: `1.5px solid ${hot ? c : C.stroke}`, borderRadius: 12, boxShadow: shadow, opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.96 + 0.04 * p})`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', background: hot ? 'linear-gradient(160deg, rgba(48,66,120,0.92), rgba(20,22,48,0.92))' : 'linear-gradient(160deg, rgba(30,36,70,0.82), rgba(12,13,28,0.85))', border: `1.5px solid ${hot ? c : 'rgba(255,255,255,0.16)'}`, borderRadius: 12, boxShadow: hot ? `0 0 44px ${c}66, ${shadow}` : shadow, opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.96 + 0.04 * p})`}}>
       <div style={{position: 'absolute', left: 0, top: 0, height: 4, width: `${ein(d + 4, M.l, f) * 100}%`, background: c, opacity: hot ? 1 : 0.4, borderRadius: 2}} />
       {children}
     </div>
@@ -100,18 +133,24 @@ export const Panel: React.FC<{x: number; y: number; w: number; h: number; d?: nu
 export const Count: React.FC<{v: number; d?: number; dec?: number; size?: number; c?: string; comma?: boolean}> = ({v, d = 0, dec = 0, size = 270, c = C.ink.primary, comma = true}) => {
   const f = useCurrentFrame(); const p = ein(d, M.l, f);
   const s = (v * p).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: comma});
-  return <span style={{fontFamily: HEAD, fontWeight: 700, fontSize: size, letterSpacing: '-0.04em', color: c, lineHeight: 1, ...TNUM, display: 'inline-block', transform: `scale(${1 + 0.02 * Math.max(0, 1 - Math.abs(f - d - M.l) / 3)})`, transformOrigin: 'left bottom'}}>{s}</span>;
+  return <span style={{fontFamily: HEAD, fontWeight: 700, fontSize: size, letterSpacing: '-0.04em', color: c, lineHeight: 1, textShadow: GLOW, ...TNUM, display: 'inline-block', transform: `scale(${1 + 0.02 * Math.max(0, 1 - Math.abs(f - d - M.l) / 3)})`, transformOrigin: 'left bottom'}}>{s}</span>;
 };
-// graded stock footage with slow push and scrim
-export const Footage: React.FC<{src: string; dur: number; start?: number; scrim?: boolean}> = ({src, dur, start = 0, scrim = true}) => {
-  const f = useCurrentFrame();
+// footage layer: Pexels clip ("dust"), NASA still ("n:ppe1") or NASA video ("v:sr1_anim")
+export const creditFor = (src: string) => src.startsWith('v:') ? (src.includes('skyfall') ? 'ANIMATION: NASA/JPL-CALTECH' : 'ANIMATION: NASA') : src.startsWith('n:') ? (/sr1_|fsp|moonbase|europa/.test(src) ? "ARTIST'S CONCEPT: NASA" : /info_|flight/.test(src) ? 'GRAPHIC: NASA' : 'PHOTO: NASA') : 'STOCK FOOTAGE · ILLUSTRATIVE';
+export const Footage: React.FC<{src: string; dur: number; start?: number; scrim?: boolean; zoom?: number; origin?: string; credit?: boolean; end?: number}> = ({src, dur, start = 0, scrim = true, zoom = 1, origin = '50% 50%', credit = false, end}) => {
+  const f = useCurrentFrame(); const t = f / Math.max(1, dur);
+  const isImg = src.startsWith('n:'), isNv = src.startsWith('v:'), name = src.replace(/^[nv]:/, '');
+  const fill: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover'};
   return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${lerp(1.02, 1.1, f / Math.max(1, dur))})`}}>
-        <Loop durationInFrames={src === 'sun' || src === 'launch_night' ? 290 - start : 260 - start}><OffthreadVideo muted src={staticFile(`clips/orbis04/${src}.mp4`)} startFrom={start} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Loop>
+    <AbsoluteFill style={{overflow: 'hidden', background: C.bg.base}}>
+      <AbsoluteFill style={{transform: `scale(${zoom * lerp(1.02, isImg ? 1.13 : 1.08, t)})`, transformOrigin: origin}}>
+        {isImg ? <Img src={staticFile(`nasa/${name}.jpg`)} style={{...fill, objectPosition: origin}} />
+          : isNv ? <OffthreadVideo muted src={staticFile(`nasa/${name}.mp4`)} startFrom={start} playbackRate={Math.min(1, ((end || (name === 'skyfall' ? 228 : 565)) - start) / Math.max(1, dur))} style={fill} />
+          : <Loop durationInFrames={src === 'sun' ? 290 - start : 260 - start}><OffthreadVideo muted src={staticFile(`clips/orbis04/${src}.mp4`)} startFrom={start} style={fill} /></Loop>}
       </AbsoluteFill>
-      <AbsoluteFill style={{background: C.accent, mixBlendMode: 'soft-light', opacity: 0.18}} />
-      {scrim ? <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,7,15,0.9) 0%, rgba(7,7,15,0.55) 45%, rgba(7,7,15,0.15) 100%), linear-gradient(0deg, rgba(7,7,15,0.75), transparent 38%)'}} /> : null}
+      {!isImg && !isNv ? <AbsoluteFill style={{background: C.accent, mixBlendMode: 'soft-light', opacity: 0.18}} /> : null}
+      {scrim ? <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,7,15,0.92) 0%, rgba(7,7,15,0.55) 38%, rgba(7,7,15,0.0) 62%, transparent), linear-gradient(0deg, rgba(7,7,15,0.7), transparent 34%)'}} /> : null}
+      {credit ? <div style={{position: 'absolute', right: 150, bottom: 58, fontFamily: MONO, fontWeight: 600, fontSize: 22, letterSpacing: '0.08em', color: C.ink.primary, textShadow: '0 2px 10px #000'}}>{creditFor(src)}</div> : null}
     </AbsoluteFill>
   );
 };

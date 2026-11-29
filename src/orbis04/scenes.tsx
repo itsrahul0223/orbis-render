@@ -6,7 +6,6 @@ import {feature} from 'topojson-client';
 import land50 from 'world-atlas/land-50m.json';
 import {color as C, logo} from '../brand/orbis';
 import {W, H, HEAD, BODY, MONO, TNUM, ein, emove, lerp, Camera, Kicker, Headline, Text, Source, Panel, Count, Footage} from './kit';
-import {Spacecraft, Focus} from './hero3d';
 
 export type P = {dur: number; at: number[]; kicker?: string; title?: string; src?: string; clip?: string; [k: string]: any};
 const a = (p: P, i: number) => p.at[i] ?? 0;
@@ -14,11 +13,10 @@ const LAND = feature(land50 as any, (land50 as any).objects.land) as any;
 
 export const Clip: React.FC<P> = (p) => (
   <AbsoluteFill>
-    <Footage src={p.clip!} dur={p.dur} start={p.start || 0} />
+    <Footage src={p.clip!} dur={p.dur} start={p.start || 0} credit />
     {p.kicker ? <Kicker t={p.kicker} y={560} /> : null}
     {p.title ? <Headline t={p.title} y={620} w={1250} size={86} d={4} /> : null}
     {(p.chips || []).map((t: string, i: number) => <Chip key={i} t={t} x={1800} y={200 + i * 96} d={a(p, i + 1)} />)}
-    <Text t="STOCK FOOTAGE · ILLUSTRATIVE" x={1300} y={H - 76} w={500} align="right" size={20} fam={MONO} c={C.ink.tertiary} />
     <Source t={p.src} />
   </AbsoluteFill>
 );
@@ -27,17 +25,30 @@ const Chip: React.FC<{t: string; x: number; y: number; d: number}> = ({t, x, y, 
   return <div style={{position: 'absolute', right: W - x, top: y, padding: '16px 28px', background: 'rgba(16,17,31,0.88)', borderLeft: `4px solid ${C.accent}`, borderRadius: 8, fontFamily: MONO, fontWeight: 600, fontSize: 34, color: C.ink.primary, opacity: q, transform: `translateX(${(1 - q) * 50}px)`, ...TNUM, whiteSpace: 'nowrap'}}>{t}</div>;
 };
 
+const Reticle: React.FC<{x: number; y: number}> = ({x, y}) => {
+  const f = useCurrentFrame(); const q = ein(0, 40, f);
+  return (
+    <svg width={W} height={H} style={{position: 'absolute', opacity: 0.85 * q}} fill="none" stroke={C.accent}>
+      {[150, 230, 320].map((r, i) => <circle key={r} cx={x} cy={y} r={r} strokeOpacity={0.5 - i * 0.12} strokeWidth={i === 1 ? 14 : 1.5} strokeDasharray={i === 1 ? '2 16' : i === 2 ? '120 40' : undefined} transform={`rotate(${f * (i % 2 ? -0.4 : 0.25)} ${x} ${y})`} />)}
+      <circle cx={x} cy={y} r={150} pathLength={1} strokeWidth={6} strokeDasharray={`${0.7 * q} 1`} transform={`rotate(-90 ${x} ${y})`} />
+      <path d={`M${x - 360},${y}h90 M${x + 270},${y}h90 M${x},${y - 360}v90 M${x},${y + 270}v90`} strokeOpacity={0.6} />
+      <line x1={x} y1={y} x2={x + 320 * Math.cos(f / 26)} y2={y + 320 * Math.sin(f / 26)} strokeOpacity={0.55} strokeWidth={2} />
+    </svg>
+  );
+};
+
 export const Stat: React.FC<P> = (p) => (
   <AbsoluteFill>
-    {p.clip ? <Footage src={p.clip} dur={p.dur} /> : null}
+    {p.clip ? <Footage src={p.clip} dur={p.dur} credit /> : null}
+    {!p.clip ? <Reticle x={1520} y={560} /> : null}
     <Camera len={p.dur}>
       <Kicker t={p.kicker!} y={170} />
       <div style={{position: 'absolute', left: 120, top: 270, display: 'flex', alignItems: 'baseline', gap: 22, whiteSpace: 'nowrap'}}>
         {p.prefix ? <span style={{fontFamily: HEAD, fontSize: 120, color: C.ink.secondary}}>{p.prefix}</span> : null}
-        <Count v={p.value} dec={p.dec || 0} d={a(p, 0)} comma={p.comma !== false} size={p.size || 280} />
+        <Count v={p.value} dec={p.dec || 0} d={a(p, 0)} comma={p.comma !== false} size={p.size || 260} />
         <span style={{fontFamily: HEAD, fontWeight: 700, fontSize: 80, color: C.accent}}>{p.unit}</span>
       </div>
-      <Text t={p.title!} x={120} y={610} w={1300} size={52} c={C.ink.primary} d={a(p, 0) + 10} />
+      <Text t={p.title!} x={120} y={610} w={900} size={52} c={C.ink.primary} d={a(p, 0) + 10} />
       {(p.subs || []).map((s: string, i: number) => <Chip key={i} t={s} x={1800} y={300 + i * 120} d={a(p, i + 1)} />)}
     </Camera>
     <Source t={p.src} />
@@ -46,22 +57,24 @@ export const Stat: React.FC<P> = (p) => (
 
 export const Bars: React.FC<P> = (p) => {
   const f = useCurrentFrame(); const max = p.max || Math.max(...p.items.map((i: any) => i.v));
-  const n = p.items.length; const rowH = Math.min(190, 560 / n);
+  const n = p.items.length; const rowH = Math.min(230, 560 / n);
   return (
     <AbsoluteFill>
       <Camera len={p.dur} to={1.03}>
         <Kicker t={p.kicker!} />
         <Headline t={p.title!} y={165} w={1600} size={76} />
+        <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 11}).map((_, i) => <line key={i} x1={120 + i * 130} x2={120 + i * 130} y1={360} y2={920} stroke={C.ink.primary} strokeOpacity={0.09} strokeDasharray="4 8" />)}</svg>
         {p.items.map((it: any, i: number) => {
           const d = a(p, i); const g = ein(d, 36, f); const y = 400 + i * rowH; const c = it.hot ? C.accent : C.ink.tertiary;
           return (
             <div key={i} style={{opacity: ein(d, 10, f)}}>
               <div style={{position: 'absolute', left: 120, top: y, fontFamily: BODY, fontWeight: 600, fontSize: 36, color: C.ink.primary}}>{it.label}</div>
-              <div style={{position: 'absolute', left: 120, top: y + 54, height: 60, width: Math.max(6, (it.v / max) * 1300 * g), background: c, borderRadius: 6}} />
-              <div style={{position: 'absolute', left: 140 + Math.max(6, (it.v / max) * 1300 * g), top: y + 54, fontFamily: HEAD, fontWeight: 700, fontSize: 52, lineHeight: '60px', color: it.hot ? C.accent : C.ink.primary, whiteSpace: 'nowrap', ...TNUM}}>{it.text}</div>
+              <div style={{position: 'absolute', left: 120, top: y + 54, height: 84, width: Math.max(6, (it.v / max) * 1300 * g), background: it.hot ? `linear-gradient(90deg, #1b6f9c, ${C.accent}, #d9f7ff)` : 'linear-gradient(90deg, rgba(120,130,170,0.45), rgba(200,206,232,0.85))', boxShadow: it.hot ? `0 0 40px ${C.accent}aa` : '0 0 18px rgba(180,190,230,0.25)', borderRadius: 6}} />
+              <div style={{position: 'absolute', left: 140 + Math.max(6, (it.v / max) * 1300 * g), top: y + 54, fontFamily: HEAD, fontWeight: 700, fontSize: 52, lineHeight: '84px', color: it.hot ? C.accent : C.ink.primary, whiteSpace: 'nowrap', ...TNUM}}>{it.text}</div>
             </div>
           );
         })}
+        {p.badge ? <div style={{position: 'absolute', left: 1150, top: 400 + rowH + 40, padding: '14px 30px', border: `3px solid ${C.accent}`, borderRadius: 12, background: 'rgba(10,12,28,0.9)', fontFamily: HEAD, fontWeight: 700, fontSize: 60, color: C.accent, opacity: ein(a(p, n), 18, f)}}>{p.badge}</div> : null}
         {p.note ? <Text t={p.note} x={120} y={950} w={1500} size={38} c={C.ink.primary} d={a(p, n)} /> : null}
       </Camera>
       <Source t={p.src} />
@@ -117,9 +130,9 @@ export const Chapter: React.FC<P> = (p) => {
   return (
     <AbsoluteFill>
       <Camera len={p.dur}>
-        <svg width={W} height={H}>
+        <Img src={staticFile('nasa/mars.png')} style={{position: 'absolute', left: 1440 - 215, top: 540 - 215, width: 430, height: 430, opacity: ein(0, 24, f), transform: `scale(${0.92 + 0.08 * ein(0, 40, f)}) rotate(${f * 0.04}deg)`, filter: 'drop-shadow(0 0 60px rgba(255,150,80,0.45))'}} />
+        <svg width={W} height={H} style={{position: 'absolute'}}>
           {[0, 1, 2].map((k) => { const r = 250 + k * 80; return <ellipse key={k} cx={1440} cy={540} rx={r} ry={r * 0.42} fill="none" stroke={k === 1 ? C.accent : C.stroke} strokeWidth={k === 1 ? 3 : 1.5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - s} transform={`rotate(${-22 + k * 11} 1440 540)`} />; })}
-          <circle cx={1440} cy={540} r={96 * ein(0, 24, f)} fill={C.mars} />
           <circle cx={1440 + 330 * Math.cos(f / 38)} cy={540 + 138 * Math.sin(f / 38)} r={12} fill={C.accent} />
         </svg>
         <div style={{position: 'absolute', left: 120, top: 250, fontFamily: MONO, fontWeight: 600, fontSize: 190, color: C.accent, opacity: ein(0, 20, f), transform: `translateY(${(1 - ein(0, 24, f)) * 40}px)`, ...TNUM}}>{String(p.n).padStart(2, '0')}</div>
@@ -158,26 +171,22 @@ export const Doc: React.FC<P> = (p) => {
   );
 };
 
-export const Hero: React.FC<P> = (p) => {
-  const f = useCurrentFrame();
+export const Hero: React.FC<P> = (p) => (
+  <AbsoluteFill>
+    <Footage src={p.media} dur={p.dur} start={p.mstart || 0} end={p.mend} zoom={p.zoom || 1} origin={p.origin} credit />
+    <Kicker t={p.kicker!} />
+    <Headline t={p.title!} y={175} w={820} size={84} d={4} />
+    {(p.items || []).map((it: any, i: number) => <Item key={i} it={it} y={520 + i * 124} d={a(p, i)} />)}
+    <Source t={p.src} />
+  </AbsoluteFill>
+);
+const Item: React.FC<{it: any; y: number; d: number}> = ({it, y, d}) => {
+  const f = useCurrentFrame(); const q = ein(d, 18, f);
   return (
-    <AbsoluteFill>
-      <Spacecraft focus={(p.focus || 'full') as Focus} dur={p.dur} plume={p.plume ? ein(p.plumeAt || 20, 30, f) : 0} shiftX={p.focus === 'reactor' || p.focus === 'radiator' ? 460 : p.shift ?? 330} />
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(7,7,15,0.96) 0%, rgba(7,7,15,0.85) 32%, transparent 52%)'}} />
-      <Kicker t={p.kicker!} />
-      <Headline t={p.title!} y={175} w={760} size={78} d={4} />
-      {(p.items || []).map((it: any, i: number) => {
-        const q = ein(a(p, i), 18, f); const y = 530 + i * 112;
-        return (
-          <div key={i} style={{position: 'absolute', left: 120, top: y, opacity: q, transform: `translateX(${(1 - q) * -30}px)`, borderLeft: `3px solid ${C.accent}`, paddingLeft: 22}}>
-            <div style={{fontFamily: MONO, fontWeight: 600, fontSize: 38, color: C.ink.primary, ...TNUM}}>{it.h}</div>
-            <div style={{fontFamily: BODY, fontWeight: 500, fontSize: 34, color: C.ink.secondary}}>{it.s}</div>
-          </div>
-        );
-      })}
-      <Text t="ORIGINAL 3D ILLUSTRATION · NOT TO SCALE · NOT NASA CAD" x={920} y={H - 76} w={880} align="right" size={20} fam={MONO} c={C.ink.tertiary} />
-      <Source t={p.src} />
-    </AbsoluteFill>
+    <div style={{position: 'absolute', left: 120, top: y, opacity: q, transform: `translateX(${(1 - q) * -30}px)`, borderLeft: `3px solid ${C.accent}`, padding: '8px 28px 10px 22px', background: 'linear-gradient(90deg, rgba(10,12,28,0.86), rgba(10,12,28,0.2))'}}>
+      <div style={{fontFamily: MONO, fontWeight: 600, fontSize: 38, color: C.ink.primary, ...TNUM}}>{it.h}</div>
+      <div style={{fontFamily: BODY, fontWeight: 500, fontSize: 34, color: C.ink.secondary}}>{it.s}</div>
+    </div>
   );
 };
 
@@ -220,10 +229,12 @@ export const MapScene: React.FC<P> = (p) => {
   return (
     <AbsoluteFill>
       <svg width={W} height={H}>
-        <circle cx={cx} cy={cy} r={r + 26} fill={C.accentDim} opacity={0.35} />
-        <circle cx={cx} cy={cy} r={r} fill={C.bg.raised} stroke={C.accent} strokeWidth={2} />
+        <defs><radialGradient id="oc" cx="0.36" cy="0.3" r="0.82"><stop offset="0" stopColor="#25477e" /><stop offset="0.6" stopColor="#101c40" /><stop offset="1" stopColor="#05060f" /></radialGradient><radialGradient id="halo"><stop offset="0.82" stopColor="#4FD8FF" stopOpacity="0.5" /><stop offset="1" stopColor="#4FD8FF" stopOpacity="0" /></radialGradient></defs>
+        <circle cx={cx} cy={cy} r={r * 1.2} fill="url(#halo)" />
+        <circle cx={cx} cy={cy} r={r} fill="url(#oc)" stroke={C.accent} strokeWidth={2.5} />
         <path d={path(geoGraticule10()) || ''} fill="none" stroke={C.stroke} />
-        <path d={path(LAND) || ''} fill={C.bg.overlay} stroke={C.ink.secondary} strokeWidth={1.3} />
+        <path d={path(LAND) || ''} fill="rgba(79,216,255,0.2)" stroke="#9fe8ff" strokeWidth={1.6} />
+        {p.arc ? (() => { const xy = proj(p.pins[0].ll)!; const g = ein(a(p, 1), 40, f); return <path d={`M${xy[0] - 520},${xy[1] - 330} Q${xy[0] - 120},${xy[1] - 330} ${xy[0]},${xy[1]}`} fill="none" stroke={C.heat} strokeWidth={5} pathLength={1} strokeDasharray={`${g} 1`} style={{filter: 'drop-shadow(0 0 10px #FF7A45)'}} />; })() : null}
         {(p.pins || []).map((pin: any, i: number) => {
           const d = a(p, pin.i ?? i); const q = ein(d, 18, f); const xy = proj(pin.ll); if (!xy) return null;
           return <g key={i} opacity={q}>
@@ -290,61 +301,28 @@ export const Timeline: React.FC<P> = (p) => {
   );
 };
 
-// capsule release → three helicopters (schematic)
-export const Helis: React.FC<P> = (p) => {
-  const f = useCurrentFrame(); const open = ein(a(p, 1), 40, f);
-  const heli = (x: number, y: number, k: number) => (
-    <g key={k} transform={`translate(${x},${y + 6 * Math.sin(f / 14 + k * 2)})`}>
-      <ellipse cx={0} cy={-34} rx={110 * Math.abs(Math.cos(f * 0.9 + k))+14} ry={7} fill={C.ink.primary} opacity={0.75} />
-      <line x1={0} y1={-34} x2={0} y2={0} stroke={C.ink.primary} strokeWidth={6} />
-      <rect x={-34} y={0} width={68} height={48} rx={9} fill={C.accent} />
-      {[-1, 1].map((s) => <line key={s} x1={s * 24} y1={44} x2={s * 66} y2={96} stroke={C.ink.primary} strokeWidth={5} />)}
-    </g>
-  );
-  return (
-    <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.bg.base} 0%, #2a1512 70%, ${C.mars} 130%)`}}>
-      <Camera len={p.dur}>
-        <svg width={W} height={H}>
-          <path d="M0,980 Q300,900 620,955 T1240,935 T1920,965 V1080 H0 Z" fill={C.mars} opacity={0.85} />
-          <g transform={`translate(1300,${lerp(130, 270, ein(0, 60, f))})`} opacity={1 - open * 0.55}><path d="M-120,40 Q0,-110 120,40 Z" fill="#d8d4cb" /><rect x={-120} y={40} width={240} height={22} fill="#b8924f" /></g>
-          {open > 0 ? [0, 1, 2].map((k) => heli(lerp(1300, 940 + k * 360, open), lerp(330, 520 + (k % 2) * 130, open), k)) : null}
-        </svg>
-        <Kicker t={p.kicker!} />
-        <Headline t={p.title!} y={175} w={760} size={74} />
-        {(p.items || []).map((t: string, i: number) => <div key={i} style={{position: 'absolute', left: 120, top: 520 + i * 86, fontFamily: MONO, fontWeight: 600, fontSize: 34, color: C.ink.primary, borderLeft: `4px solid ${C.accent}`, paddingLeft: 20, opacity: ein(a(p, i), 18, f)}}>{t}</div>)}
-        <Text t="SCHEMATIC ILLUSTRATION" x={1300} y={H - 76} w={500} align="right" size={20} fam={MONO} c={C.ink.tertiary} />
-      </Camera>
-      <Source t={p.src} />
-    </AbsoluteFill>
-  );
+export const Helis: React.FC<P> = (p) => (
+  <AbsoluteFill>
+    <Footage src="v:skyfall" dur={p.dur} credit />
+    <Kicker t={p.kicker!} />
+    <Headline t={p.title!} y={175} w={800} size={74} />
+    {(p.items || []).map((t: string, i: number) => <Tag key={i} t={t} y={520 + i * 86} d={a(p, i)} />)}
+    <Source t={p.src} />
+  </AbsoluteFill>
+);
+const Tag: React.FC<{t: string; y: number; d: number}> = ({t, y, d}) => {
+  const f = useCurrentFrame(); const q = ein(d, 18, f);
+  return <div style={{position: 'absolute', left: 120, top: y, fontFamily: MONO, fontWeight: 600, fontSize: 34, color: C.ink.primary, borderLeft: `4px solid ${C.accent}`, padding: '8px 24px', background: 'rgba(10,12,28,0.8)', opacity: q, transform: `translateX(${(1 - q) * -30}px)`}}>{t}</div>;
 };
-
-export const MoonBase: React.FC<P> = (p) => {
-  const f = useCurrentFrame(); const night = ein(p.nightAt ?? 9999, 50, f);
-  return (
-    <AbsoluteFill>
-      <Camera len={p.dur}>
-        <svg width={W} height={H}>
-          <circle cx={1500} cy={200} r={64} fill="#4f8dff" opacity={0.9} />
-          <path d="M0,830 Q480,730 960,800 T1920,770 V1080 H0 Z" fill="#6d6e7c" />
-          {[[300, 930, 90], [820, 1000, 130], [1650, 900, 70]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.24} fill="#4b4c59" />)}
-          <g transform="translate(1260,690)"><rect x={-60} y={0} width={120} height={110} rx={14} fill="#d8d4cb" /><rect x={-76} y={-24} width={152} height={26} rx={8} fill="#8f96a6" />
-            {[-1, 1].map((s) => <g key={s}><rect x={s * 80 - (s < 0 ? 150 : 0)} y={-50} width={150} height={120} fill="#e6e3dc" opacity={0.85} /></g>)}
-            <rect x={-40} y={30} width={80} height={10} fill={C.accent} opacity={0.6 + 0.4 * Math.sin(f / 8)} />
-          </g>
-          <path d="M1260,800 Q1420,880 1620,800" fill="none" stroke={C.accent} strokeWidth={5} strokeDasharray="14 10" strokeDashoffset={-f * 1.4} opacity={ein(a(p, 1), 20, f)} />
-          <g transform="translate(1650,720)" opacity={ein(a(p, 1), 20, f)}><path d="M-80,80 Q-80,-20 0,-20 T80,80 Z" fill="#b9bccb" /><rect x={-18} y={40} width={36} height={40} fill={C.accent} /></g>
-        </svg>
-        <AbsoluteFill style={{background: C.bg.base, opacity: night * 0.45}} />
-        <Kicker t={p.kicker!} />
-        <Headline t={p.title!} y={175} w={900} size={76} />
-        {(p.items || []).map((t: string, i: number) => <div key={i} style={{position: 'absolute', left: 120, top: 450 + i * 80, fontFamily: MONO, fontWeight: 600, fontSize: 34, color: C.ink.primary, borderLeft: `4px solid ${C.accent}`, paddingLeft: 20, opacity: ein(a(p, i), 18, f)}}>{t}</div>)}
-        <Text t="CONCEPT ILLUSTRATION" x={1300} y={H - 76} w={500} align="right" size={20} fam={MONO} c={C.ink.primary} />
-      </Camera>
-      <Source t={p.src} />
-    </AbsoluteFill>
-  );
-};
+export const MoonBase: React.FC<P> = (p) => (
+  <AbsoluteFill>
+    <Footage src={p.photo} dur={p.dur} credit />
+    <Kicker t={p.kicker!} />
+    <Headline t={p.title!} y={175} w={900} size={76} />
+    {(p.items || []).map((t: string, i: number) => <Tag key={i} t={t} y={470 + i * 86} d={a(p, i)} />)}
+    <Source t={p.src} />
+  </AbsoluteFill>
+);
 
 export const End: React.FC<P> = (p) => {
   const f = useCurrentFrame(); const q = ein(0, 30, f);

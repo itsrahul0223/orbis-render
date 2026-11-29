@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "pre",
- "run": "2026-11-29 20:01",
+ "run": "2026-11-29 20:17",
  "gates": [
   {
    "id": "G0",
@@ -33,7 +33,7 @@
   {
    "id": "G1",
    "name": "Facts",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
      "PASS",
@@ -120,12 +120,12 @@
      "fact 'india' has a source URL"
     ],
     [
-     "FAIL",
-     "every number in script.md is in facts.json — unmatched: 10, 4, 7"
+     "PASS",
+     "every number in script.md is in facts.json"
     ],
     [
-     "FAIL",
-     "every on-screen number in beats.md is in facts.json — unmatched: 0:00:$1.7B"
+     "PASS",
+     "every on-screen number in beats.md is in facts.json"
     ]
    ]
   },
@@ -166,7 +166,7 @@
   {
    "id": "G4",
    "name": "Beat sheet",
-   "status": "WARN",
+   "status": "PASS",
    "items": [
     [
      "PASS",
@@ -206,19 +206,19 @@
     ],
     [
      "PASS",
-     "≤ 3 transition kinds besides cuts (got [])"
+     "≤ 3 transition kinds besides cuts (got ['wipe', 'zoom'])"
     ],
     [
      "PASS",
-     "LITERAL footage ≤ 50% of beats (got 0%)"
+     "LITERAL footage ≤ 50% of beats (got 11%)"
     ],
     [
-     "WARN",
+     "PASS",
      "enough METAPHOR/HERO beats (≥ 1 per chapter)"
     ],
     [
      "INFO",
-     "1 beats, 0 chapters, mix: HERO 1"
+     "345 beats, 7 chapters, mix: ARCHIVE 7, DATA 90, EVIDENCE 45, HERO 48, LITERAL 37, MAP 26, METAPHOR 49, STATEMENT 43"
     ]
    ]
   },
