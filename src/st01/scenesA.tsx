@@ -144,7 +144,7 @@ export const NameCard: React.FC<SceneProps> = ({dur}) => {
 // ---------- year grid (decades known, yearly view new) ----------
 export const YearGrid: React.FC<SceneProps> = ({cues}) => {
   const f = useCurrentFrame(); const fd = useField(); const g = cue(cues, 'grid', f); const fill0 = at(cues, 'fill', 9999);
-  const tw = 300, th = 200, gx = 180, gy = 300;
+  const tw = 252, th = 168, gx = 150, gy = 320;
   const proj = geoEquirectangular().fitExtent([[0, 0], [tw, th]], {type: 'MultiPoint', coordinates: [[-95, -62], [40, 12]]} as any);
   const path = geoPath(proj); const land = path(LAND_GEO) || '';
   const years = Array.from({length: 12}, (_, i) => String(2014 + i));
@@ -152,12 +152,12 @@ export const YearGrid: React.FC<SceneProps> = ({cues}) => {
     <AbsoluteFill>
       <Kicker t="Known for decades · measured year by year" y={150} />
       <div style={{position: 'absolute', left: W / 2 - 360, top: 330, width: 720, height: 480, opacity: (1 - g) * 0.8, border: `1.5px solid ${C.stroke}`, borderRadius: radius.sm, background: C.bg.raised}}>
-        <svg width={720} height={480}><g transform="scale(2.4)"><path d={land} fill="rgba(244,251,248,0.06)" stroke={C.ink.tertiary} strokeWidth={0.6} /></g></svg>
+        <svg width={720} height={480}><g transform="scale(2.857)"><path d={land} fill="rgba(244,251,248,0.06)" stroke={C.ink.tertiary} strokeWidth={0.6} /></g></svg>
         <div style={{position: 'absolute', left: 24, top: 20, fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink.secondary}}>A known weak spot — but how fast is it changing?</div>
       </div>
       {years.map((y, i) => { const col = i % 6, row = Math.floor(i / 6); const p = ein(at(cues, 'grid') + i * 2, at(cues, 'grid') + i * 2 + M.m, f) * (g > 0 ? 1 : 0); const lit = ein(fill0 + i * 6, fill0 + i * 6 + 10, f);
         return (
-          <div key={y} style={{position: 'absolute', left: gx + col * (tw + 30), top: gy + row * (th + 70), width: tw, height: th, opacity: p, transform: `translateY(${(1 - p) * 20}px)`, borderRadius: radius.sm, background: C.bg.raised, border: `1.5px solid ${lit > 0.5 ? C.accentDim : C.stroke}`, overflow: 'hidden'}}>
+          <div key={y} style={{position: 'absolute', left: gx + col * (tw + 22), top: gy + row * (th + 90), width: tw, height: th, opacity: p, transform: `translateY(${(1 - p) * 20}px)`, borderRadius: radius.sm, background: C.bg.raised, border: `1.5px solid ${lit > 0.5 ? C.accentDim : C.stroke}`, overflow: 'hidden'}}>
             <svg width={tw} height={th}><path d={land} fill="rgba(244,251,248,0.10)" stroke={C.ink.secondary} strokeWidth={1.2} />
               {fd ? (fd.years[y].rings['26000'] || []).map((s, k) => <path key={k} d={ringPath(proj, s)} fill={C.accentDim} fillOpacity={lit * 0.5} stroke={C.accent} strokeWidth={2} opacity={Math.max(lit, 0.45)} />) : null}</svg>
             <div style={{position: 'absolute', left: 12, bottom: -44, fontFamily: HEAD, fontWeight: 700, fontSize: 30, color: lit > 0.5 ? C.accent : C.ink.secondary, ...TNUM}}>{y}</div>

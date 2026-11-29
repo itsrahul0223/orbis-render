@@ -337,10 +337,10 @@ export const Chain: React.FC<SceneProps> = ({cues}) => {
   return (
     <AbsoluteFill>
       <Kicker t="Hitomi · a chain of failures" y={150} />
-      {nodes.map((n, i) => { const t0 = i === 0 ? c0 : ch + (i - 1) * 24; const p = ein(t0, t0 + M.m, f); const x = 150 + i * 430;
+      {nodes.map((n, i) => { const t0 = i === 0 ? c0 : ch + (i - 1) * 24; const p = ein(t0, t0 + M.m, f); const x = 130 + i * 430;
         return <React.Fragment key={i}>
-          {i > 0 ? <div style={{position: 'absolute', left: x - 70, top: 538, width: 60 * p, height: 4, background: C.accent}} /> : null}
-          <div style={{position: 'absolute', left: x, top: 420, width: 360, height: 240, borderRadius: radius.lg, padding: 28, boxSizing: 'border-box', background: C.bg.raised, border: `2px solid ${p > 0.5 ? (i === 3 ? C.down : C.accent) : C.stroke}`, opacity: 0.25 + 0.75 * p, transform: `translateY(${(1 - p) * 20}px)`}}>
+          {i > 0 ? <div style={{position: 'absolute', left: x - 30, top: 538, width: 30 * p, height: 4, background: C.accent}} /> : null}
+          <div style={{position: 'absolute', left: x, top: 400, width: 400, height: 280, borderRadius: radius.lg, padding: 30, boxSizing: 'border-box', background: C.bg.raised, border: `2px solid ${p > 0.5 ? (i === 3 ? C.down : C.accent) : C.stroke}`, opacity: 0.25 + 0.75 * p, transform: `translateY(${(1 - p) * 20}px)`}}>
             <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 64, color: i === 3 ? C.down : C.accent, ...TNUM}}>{i + 1}</div>
             <div style={{marginTop: 10, fontFamily: BODY, fontWeight: 600, fontSize: 38, lineHeight: 1.2, color: C.ink.primary}}>{n}</div>
           </div>
