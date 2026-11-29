@@ -1,0 +1,11 @@
+{
+  "id": "mm-02-starbucks",
+  "channel": "money-machine",
+  "format": "long",
+  "title_working": "Starbucks Isn't a Coffee Shop. It's a $1.7B Bank.",
+  "composition": "Ep02",
+  "fps": 30, "width": 1920, "height": 1080,
+  "voice": "tts/out/voice.mp3 (branch tts-ep02)",
+  "planned_silences": [],
+  "notes": "Built before gates existed; this folder is the retroactive audit. YouTube VWg5owOVqs8."
+}

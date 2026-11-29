@@ -1,0 +1,15 @@
+{
+  "facts": [
+    {"id": "svc_liability", "claim": "Stored value card liability + current deferred revenue FY2026", "value": 1758.4, "unit": "USD m",
+     "forms": ["$1.7B", "$1.76B", "1,758.4", "1.7 billion"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "svc_prior", "claim": "Same, FY2025", "value": 1840.6, "unit": "USD m", "forms": ["1,840.6"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "svc_balance", "claim": "Stored value cards & loyalty balance", "value": 1678.7, "unit": "USD m", "forms": ["$1.68B", "1,678.7"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "loaded", "claim": "FY2026 loaded/earned", "value": 15130.7, "unit": "USD m", "forms": ["$15.1B", "15,130.7"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "recognized", "claim": "FY2026 recognized", "value": 14995.1, "unit": "USD m", "forms": ["$15.0B", "14,995.1"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "breakage", "claim": "FY2026 breakage", "value": 222.2, "unit": "USD m", "forms": ["$222.2M", "$222M", "222.2", "$198.2M", "$24.0M"], "source": "https://investor.starbucks.com/financial-data/sec-filings/", "checked": "2026-11-29"},
+    {"id": "members", "claim": "90-day active Rewards members", "value": 36, "unit": "million", "forms": ["36M", "36 million"], "source": "https://investor.starbucks.com/news-releases/", "checked": "2026-11-29"},
+    {"id": "revenue", "claim": "FY2026 revenue", "value": 37.9, "unit": "USD bn", "forms": ["$37.9B"], "source": "https://investor.starbucks.com/news-releases/", "checked": "2026-11-29"},
+    {"id": "stores", "claim": "Coffeehouses", "value": 41607, "unit": "stores", "forms": ["41,607"], "source": "https://investor.starbucks.com/news-releases/", "checked": "2026-11-29"}
+  ],
+  "allow_numbers": ["2026", "2025", "2024", "0", "0%", "01", "02", "03", "04", "05", "$25.00", "$25"]
+}

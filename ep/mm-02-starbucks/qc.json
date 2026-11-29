@@ -1,0 +1,321 @@
+{
+ "overall": "FAIL",
+ "stage": "all",
+ "run": "2026-11-29 15:46",
+ "gates": [
+  {
+   "id": "G0",
+   "name": "Channel & brief",
+   "status": "PASS",
+   "items": [
+    [
+     "PASS",
+     "episode.json present"
+    ],
+    [
+     "PASS",
+     "channel 'money-machine' is registered in tools/gates/channels.json"
+    ],
+    [
+     "PASS",
+     "format 'long' is long|short"
+    ],
+    [
+     "PASS",
+     "design tokens file src/brand/money-machine.ts exists"
+    ],
+    [
+     "PASS",
+     "style guide docs/style/money-machine.md exists"
+    ]
+   ]
+  },
+  {
+   "id": "G1",
+   "name": "Facts",
+   "status": "PASS",
+   "items": [
+    [
+     "PASS",
+     "facts.json has facts"
+    ],
+    [
+     "PASS",
+     "fact 'svc_liability' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'svc_prior' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'svc_balance' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'loaded' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'recognized' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'breakage' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'members' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'revenue' has a source URL"
+    ],
+    [
+     "PASS",
+     "fact 'stores' has a source URL"
+    ],
+    [
+     "PASS",
+     "every number in script.md is in facts.json"
+    ],
+    [
+     "PASS",
+     "every on-screen number in beats.md is in facts.json"
+    ]
+   ]
+  },
+  {
+   "id": "G2",
+   "name": "Script",
+   "status": "FAIL",
+   "items": [
+    [
+     "PASS",
+     "word count 1418 within (1200, 1900)"
+    ],
+    [
+     "FAIL",
+     "Gemini retention score ≥ 8.0 recorded (got None)"
+    ],
+    [
+     "PASS",
+     "Gemini chat link recorded"
+    ],
+    [
+     "PASS",
+     "hook ≤ 30 s (got 30)"
+    ]
+   ]
+  },
+  {
+   "id": "G3",
+   "name": "Style frames",
+   "status": "FAIL",
+   "items": [
+    [
+     "FAIL",
+     "style frames Gemini score ≥ 8.0 (got None)"
+    ]
+   ]
+  },
+  {
+   "id": "G4",
+   "name": "Beat sheet",
+   "status": "FAIL",
+   "items": [
+    [
+     "FAIL",
+     "beats.md exists with rows"
+    ]
+   ]
+  },
+  {
+   "id": "G5",
+   "name": "Stills review",
+   "status": "FAIL",
+   "items": [
+    [
+     "FAIL",
+     "stills review score ≥ 8.0 (got None, by ?)"
+    ],
+    [
+     "FAIL",
+     "no open must-fix items (got None)"
+    ]
+   ]
+  },
+  {
+   "id": "G6",
+   "name": "Render technical",
+   "status": "FAIL",
+   "items": [
+    [
+     "PASS",
+     "video file exists (/home/claude/out/ep02/MoneyMachine_02_Starbucks.mp4)"
+    ],
+    [
+     "INFO",
+     "1920x1080 @ 30.00 fps, 565.22 s"
+    ],
+    [
+     "PASS",
+     "resolution allowed for profile [(1920, 1080), (2560, 1440)]"
+    ],
+    [
+     "PASS",
+     "frame rate matches episode.json"
+    ],
+    [
+     "PASS",
+     "duration within (480, 900) s"
+    ],
+    [
+     "PASS",
+     "duration = composition (16957 f) ±0.5 s"
+    ],
+    [
+     "PASS",
+     "has an audio track"
+    ],
+    [
+     "PASS",
+     "integrated loudness −14 ±1 LUFS (got -14.0)"
+    ],
+    [
+     "PASS",
+     "true peak ≤ −1 dBTP (got -0.9)"
+    ],
+    [
+     "PASS",
+     "LRA ≤ 11 LU (got 2.7)"
+    ],
+    [
+     "PASS",
+     "no unplanned silence > 1 s"
+    ],
+    [
+     "FAIL",
+     "no black / near-black run ≥ 0.5 s — at 529.8s"
+    ],
+    [
+     "WARN",
+     "mix NOT yet checked by ear (phone speaker) — meters only"
+    ]
+   ]
+  },
+  {
+   "id": "G7",
+   "name": "Visual QC",
+   "status": "FAIL",
+   "items": [
+    [
+     "FAIL",
+     "no near-empty frame run > 1.5 s — at 296.5–298.5s"
+    ],
+    [
+     "PASS",
+     "no frozen (no-motion) run > 8 s — camera always alive"
+    ],
+    [
+     "WARN",
+     "no near-static run > 4 s (ambient motion layer present) — at 164.5–170.0s, 215.5–221.0s, 308.0–313.0s, 362.5–368.5s, 385.5–391.0s, 434.0–438.5s, 444.0–448.0s, 510.5–517.5s"
+    ],
+    [
+     "INFO",
+     "sampled 1130 frames @ 2 fps; median detail 9.01, median motion 2.28"
+    ],
+    [
+     "PASS",
+     "contact sheet written (qc_contact.jpg)"
+    ]
+   ]
+  },
+  {
+   "id": "G8",
+   "name": "Packaging",
+   "status": "FAIL",
+   "items": [
+    [
+     "PASS",
+     "thumbnail file present (thumb.jpg)"
+    ],
+    [
+     "PASS",
+     "thumbnail is 1280×720 (got 1280,720)"
+    ],
+    [
+     "PASS",
+     "thumbnail < 2 MB"
+    ],
+    [
+     "PASS",
+     "Gemini title_score ≥ 8.0 (got 9)"
+    ],
+    [
+     "FAIL",
+     "Gemini thumbnail_score ≥ 8.0 (got None)"
+    ],
+    [
+     "PASS",
+     "description file present (description.txt)"
+    ],
+    [
+     "PASS",
+     "chapters start at 0:00"
+    ],
+    [
+     "PASS",
+     "≥ 3 chapters (got 7)"
+    ],
+    [
+     "PASS",
+     "chapters ≥ 10 s apart and ascending"
+    ],
+    [
+     "PASS",
+     "all chapters inside the video length"
+    ],
+    [
+     "PASS",
+     "footer present: “Not financial advice. Educational content only.”"
+    ],
+    [
+     "WARN",
+     "AI disclosure line present"
+    ]
+   ]
+  },
+  {
+   "id": "G9",
+   "name": "Upload",
+   "status": "PASS",
+   "items": [
+    [
+     "PASS",
+     "Studio channel ID verified = UCXpFxSdrrqU3oIL41l4SCZA (recorded UCXpFxSdrrqU3oIL41l4SCZA)"
+    ],
+    [
+     "PASS",
+     "AI / altered-content label = Yes"
+    ],
+    [
+     "PASS",
+     "Not made for kids"
+    ],
+    [
+     "PASS",
+     "category set (got Education)"
+    ],
+    [
+     "PASS",
+     "language set (got English (United States))"
+    ],
+    [
+     "PASS",
+     "location set (got United States)"
+    ]
+   ]
+  }
+ ]
+}

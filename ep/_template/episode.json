@@ -1,0 +1,13 @@
+{
+  "id": "mm-03-mcdonalds",
+  "channel": "money-machine",
+  "format": "long",
+  "title_working": "",
+  "composition": "Ep03",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "ep/mm-03-mcdonalds/voice.mp3",
+  "planned_silences": [],
+  "notes": ""
+}
