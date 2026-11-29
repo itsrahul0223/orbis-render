@@ -55,10 +55,10 @@ export const Hud: React.FC<{chapter: string; progress: number}> = ({chapter, pro
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 620px 260px at 100% 0%, rgba(6,10,18,0.9), rgba(6,10,18,0.5) 55%, transparent 100%)'}} />
       <svg width={W} height={H}>
-        <g stroke={C.accent} strokeWidth={3} fill="none" opacity={0.75}>
+        <g stroke={C.accent} strokeWidth={3} fill="none" opacity={0.3}>
           <path d="M44,100 V44 H100" /><path d="M1820,44 H1876 V100" /><path d="M44,980 V1036 H100" /><path d="M1820,1036 H1876 V980" />
         </g>
-        <g stroke={C.ink.primary} opacity={0.28}>{Array.from({length: 49}).map((_, i) => <line key={i} x1={1876} x2={1876 - (i % 6 === 0 ? 20 : 10)} y1={180 + i * 15} y2={180 + i * 15} />)}</g>
+        <g stroke={C.ink.primary} opacity={0.1}>{Array.from({length: 49}).map((_, i) => <line key={i} x1={1876} x2={1876 - (i % 6 === 0 ? 20 : 10)} y1={180 + i * 15} y2={180 + i * 15} />)}</g>
         <path d={`M1850,${180 + ((f * 0.7) % 720)} l14,-7 v14 z`} fill={C.accent} opacity={0.8} />
         <rect x={140} y={1040} width={1640} height={2} fill={C.ink.primary} opacity={0.12} />
         <rect x={140} y={1040} width={1640 * progress} height={2} fill={C.accent} />
@@ -69,7 +69,7 @@ export const Hud: React.FC<{chapter: string; progress: number}> = ({chapter, pro
     </AbsoluteFill>
   );
 };
-export const GLOW = '0 0 38px rgba(79,216,255,0.55), 0 8px 30px rgba(0,0,0,0.55)';
+export const GLOW = '0 8px 30px rgba(0,0,0,0.45)';
 export const Camera: React.FC<{len: number; children: React.ReactNode; from?: number; to?: number}> = ({len, children, from = 1, to = 1.05}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{transform: `translate(${4 * Math.sin(f / 47)}px, ${3 * Math.cos(f / 61)}px) scale(${lerp(from, to, Math.min(1, f / Math.max(1, len)))})`}}>{children}</AbsoluteFill>;
@@ -107,7 +107,7 @@ export const Headline: React.FC<{t: string; x?: number; y?: number; w?: number; 
         const p = ein(d + i * M.stagger, M.m, f);
         return (
           <React.Fragment key={i}><span style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.12em', marginBottom: '-0.04em'}}>
-            <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 105}%)`, filter: `blur(${(1 - p) * 6}px)`, color: hi ? accent : undefined, textShadow: hi ? `0 0 34px ${accent}99` : '0 6px 28px rgba(0,0,0,0.6)'}}>{raw.replace(/\*/g, '')}</span>
+            <span style={{display: 'inline-block', transform: `translateY(${(1 - p) * 105}%)`, filter: `blur(${(1 - p) * 6}px)`, color: hi ? accent : undefined, textShadow: undefined}}>{raw.replace(/\*/g, '')}</span>
           </span>{' '}</React.Fragment>
         );
       })}

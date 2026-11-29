@@ -60,16 +60,17 @@ export const Bars: React.FC<P> = (p) => {
   const n = p.items.length; const rowH = Math.min(230, 560 / n);
   return (
     <AbsoluteFill>
+      <AbsoluteFill style={{background: 'rgba(7,8,16,0.6)'}} />
       <Camera len={p.dur} to={1.03}>
         <Kicker t={p.kicker!} />
         <Headline t={p.title!} y={165} w={1600} size={76} />
-        <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 11}).map((_, i) => <line key={i} x1={120 + i * 130} x2={120 + i * 130} y1={360} y2={920} stroke={C.ink.primary} strokeOpacity={0.09} strokeDasharray="4 8" />)}</svg>
+        <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 11}).map((_, i) => <line key={i} x1={120 + i * 130} x2={120 + i * 130} y1={360} y2={920} stroke={C.ink.primary} strokeOpacity={0.09} strokeDasharray="4 8" />)}<line x1={120} x2={120} y1={380} y2={920} stroke={C.ink.primary} strokeWidth={3} /></svg>
         {p.items.map((it: any, i: number) => {
           const d = a(p, i); const g = ein(d, 36, f); const y = 400 + i * rowH; const c = it.hot ? C.accent : C.ink.tertiary;
           return (
             <div key={i} style={{opacity: ein(d, 10, f)}}>
-              <div style={{position: 'absolute', left: 120, top: y, fontFamily: BODY, fontWeight: 600, fontSize: 36, color: C.ink.primary}}>{it.label}</div>
-              <div style={{position: 'absolute', left: 120, top: y + 54, height: 84, width: Math.max(6, (it.v / max) * 1300 * g), background: it.hot ? `linear-gradient(90deg, #1b6f9c, ${C.accent}, #d9f7ff)` : 'linear-gradient(90deg, rgba(120,130,170,0.45), rgba(200,206,232,0.85))', boxShadow: it.hot ? `0 0 40px ${C.accent}aa` : '0 0 18px rgba(180,190,230,0.25)', borderRadius: 6}} />
+              <div style={{position: 'absolute', left: 138, top: y, fontFamily: BODY, fontWeight: 600, fontSize: 36, color: C.ink.primary}}>{it.label}</div>
+              <div style={{position: 'absolute', left: 120, top: y + 54, height: 84, width: Math.max(6, (it.v / max) * 1300 * g), background: it.hot ? C.accent : '#9AA3C4', borderRadius: '0 6px 6px 0'}} />
               <div style={{position: 'absolute', left: 140 + Math.max(6, (it.v / max) * 1300 * g), top: y + 54, fontFamily: HEAD, fontWeight: 700, fontSize: 52, lineHeight: '84px', color: it.hot ? C.accent : C.ink.primary, whiteSpace: 'nowrap', ...TNUM}}>{it.text}</div>
             </div>
           );
@@ -132,8 +133,11 @@ export const Chapter: React.FC<P> = (p) => {
       <Camera len={p.dur}>
         <Img src={staticFile('nasa/mars.png')} style={{position: 'absolute', left: 1440 - 215, top: 540 - 215, width: 430, height: 430, opacity: ein(0, 24, f), transform: `scale(${0.92 + 0.08 * ein(0, 40, f)}) rotate(${f * 0.04}deg)`, filter: 'drop-shadow(0 0 60px rgba(255,150,80,0.45))'}} />
         <svg width={W} height={H} style={{position: 'absolute'}}>
+          <mask id="behind" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect width={W} height={H} fill="white" /><path d="M1228,540 A212,212 0 0 1 1652,540 Z" fill="black" /></mask>
+          <g mask="url(#behind)">
           {[0, 1, 2].map((k) => { const r = 250 + k * 80; return <ellipse key={k} cx={1440} cy={540} rx={r} ry={r * 0.42} fill="none" stroke={k === 1 ? C.accent : C.stroke} strokeWidth={k === 1 ? 3 : 1.5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - s} transform={`rotate(${-22 + k * 11} 1440 540)`} />; })}
           <circle cx={1440 + 330 * Math.cos(f / 38)} cy={540 + 138 * Math.sin(f / 38)} r={12} fill={C.accent} />
+          </g>
         </svg>
         <div style={{position: 'absolute', left: 120, top: 250, fontFamily: MONO, fontWeight: 600, fontSize: 190, color: C.accent, opacity: ein(0, 20, f), transform: `translateY(${(1 - ein(0, 24, f)) * 40}px)`, ...TNUM}}>{String(p.n).padStart(2, '0')}</div>
         <Headline t={p.title!} y={520} w={900} size={96} d={8} />
@@ -150,20 +154,21 @@ export const Doc: React.FC<P> = (p) => {
       <Camera len={p.dur} to={1.05}>
         <Kicker t={p.kicker!} />
         <div style={{position: 'absolute', left: 120, top: 190, width: 1100, perspective: 1600}}>
-          <div style={{background: C.paper, borderRadius: 8, padding: '52px 58px', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', transform: `rotateY(${t}deg) rotateZ(${t * 0.18}deg) translateY(${(1 - q) * 60}px)`, opacity: q}}>
+          <div style={{position: 'relative', background: C.paper, borderRadius: 8, padding: '52px 58px', boxShadow: '0 40px 90px rgba(0,0,0,0.5)', transform: `rotateY(${t}deg) rotateZ(${t * 0.18}deg) translateY(${(1 - q) * 60}px)`, opacity: q}}>
             <div style={{fontFamily: MONO, fontWeight: 600, fontSize: 26, letterSpacing: '0.1em', color: '#27607A'}}>{p.org}</div>
             <div style={{fontFamily: MONO, fontWeight: 500, fontSize: 22, color: '#63667A', marginTop: 8}}>{p.meta}</div>
             <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 48, lineHeight: 1.12, color: C.paperInk, marginTop: 26}}>{p.title}</div>
             <div style={{height: 2, background: '#C9C8C0', margin: '28px 0'}} />
             {p.items.map((l: string, i: number) => (
-              <div key={i} style={{position: 'relative', fontFamily: BODY, fontWeight: 500, fontSize: 36, lineHeight: 1.4, color: f >= a(p, i) ? C.paperInk : '#9A9BA6', marginBottom: 22}}>
+              <div key={i} style={{width: 'fit-content', paddingRight: 10, position: 'relative', fontFamily: BODY, fontWeight: 500, fontSize: 36, lineHeight: 1.4, color: f >= a(p, i) ? C.paperInk : '#9A9BA6', marginBottom: 22}}>
                 <span style={{position: 'absolute', left: -8, top: 0, bottom: 0, width: `${ein(a(p, i), 20, f) * 101}%`, background: C.highlighter, borderRadius: 4}} />
                 <span style={{position: 'relative'}}>{l}</span>
               </div>
             ))}
+            <div style={{fontFamily: MONO, fontSize: 20, color: '#63667A', marginTop: 10}}>OUR SUMMARY · NOT AN ORIGINAL DOCUMENT</div>
+            <svg style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.12, mixBlendMode: 'multiply', pointerEvents: 'none'}}><filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#pg)" /></svg>
           </div>
         </div>
-        <Text t="Summary card of the public record" x={1300} y={880} w={500} size={26} fam={MONO} c="rgba(255,255,255,0.7)" />
         {p.big ? <><div style={{position: 'absolute', left: 1320, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: C.accent, width: 520, opacity: ein(a(p, 0), 20, f), ...TNUM}}>{p.big}</div><Text t={p.bigSub} x={1320} y={640} w={500} size={40} c={C.ink.primary} d={a(p, 0) + 10} /></> : null}
       </Camera>
       <Source t={p.src} />
@@ -240,13 +245,13 @@ export const MapScene: React.FC<P> = (p) => {
           const d = a(p, pin.i ?? i); const q = ein(d, 18, f); const xy = proj(pin.ll); if (!xy) return null;
           return <g key={i} opacity={q}>
             <circle cx={xy[0]} cy={xy[1]} r={12} fill={C.heat} /><circle cx={xy[0]} cy={xy[1]} r={20 + ((f - d) % 30)} fill="none" stroke={C.heat} strokeWidth={2} opacity={1 - ((f - d) % 30) / 30} />
-            <text x={xy[0] + 24} y={xy[1] - 14} fontFamily={MONO} fontWeight={600} fontSize={34} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={9}>{pin.label}</text>
+            <text x={xy[0] + 24} y={xy[1] - 14} fontFamily={MONO} fontWeight={600} fontSize={34} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={18} strokeLinejoin="round">{pin.label}</text>
           </g>;
         })}
       </svg>
       <Kicker t={p.kicker!} />
       <Headline t={p.title!} y={175} w={720} size={74} d={4} />
-      {(p.items || []).map((t: string, i: number) => <Text key={i} t={t} x={120} y={560 + i * 110} w={640} size={40} c={C.ink.primary} d={a(p, i)} />)}
+      <div style={{position: "absolute", left: 120, top: 540, width: 4, height: (p.items || []).length * 90, background: C.accent}} />{(p.items || []).map((t: string, i: number) => <Text key={i} t={t} x={150} y={550 + i * 90} w={640} size={40} c={C.ink.primary} d={a(p, i)} />)}
       <Source t={p.src} />
     </AbsoluteFill>
   );
