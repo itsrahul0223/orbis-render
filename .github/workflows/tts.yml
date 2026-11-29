@@ -13,22 +13,16 @@ jobs:
         with: {fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -y && sudo apt-get install -y espeak-ng ffmpeg
-      - run: pip install -q "kokoro>=0.9.4" soundfile
-      - env:
+      - run: sudo apt-get update -y -q && sudo apt-get install -y -q ffmpeg
+      - name: voice (Gemini Charon, en + hi)
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          WAIT_UNTIL_UTC: '2026-11-29 08:05'
         timeout-minutes: 120
+        run: python tts/voice_st.py
+      - name: trim + join
+        run: pip install -q faster-whisper && PYTHONPATH=tts python tts/trim_st.py
+      - name: commit outputs (also after a quota stop, so finished parts are kept)
+        if: always()
         run: |
-          if [ -f tts/script.txt ]; then python tts/voice.py
-            pip install -q faster-whisper && python tts/trim.py
-            cd tts/out/trim && ls part*.wav | sed "s/^/file '/;s/$/'/" > l.txt && ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i l.txt -af "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5" -c:a libmp3lame -b:a 192k ../voice.mp3 && rm l.txt && cd ..
-          else python tts/run.py; fi
-      - env:
-          GK: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          cd tts/out && for f in $(ls *.wav 2>/dev/null | grep -v '^part'); do ffmpeg -nostdin -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -c:a libmp3lame -b:a 160k "${f%.wav}.mp3" && rm "$f"; done; ls -la
-          cd ../..
-          if [ -f tts/SCORE_ONLY ]; then GEMINI_API_KEY="$GK" python tts/score.py; fi
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD
+          git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD || echo "nothing to commit"
