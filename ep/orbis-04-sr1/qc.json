@@ -1,7 +1,7 @@
 {
- "overall": "FAIL",
+ "overall": "PASS",
  "stage": "pre",
- "run": "2026-11-29 20:50",
+ "run": "2026-11-29 21:01",
  "gates": [
   {
    "id": "G0",
@@ -229,15 +229,15 @@
   {
    "id": "G5",
    "name": "Stills review",
-   "status": "FAIL",
+   "status": "PASS",
    "items": [
     [
-     "FAIL",
-     "stills review score ≥ 8.0 (got None, by ?)"
+     "PASS",
+     "stills review score ≥ 8.0 (got 8.5, by Gemini)"
     ],
     [
-     "FAIL",
-     "no open must-fix items (got None)"
+     "PASS",
+     "no open must-fix items (got 0)"
     ]
    ]
   }

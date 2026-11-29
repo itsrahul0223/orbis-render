@@ -10,10 +10,10 @@
   "date": "2026-11-29"
  },
  "stills_review": {
-  "score": null,
-  "by": "",
-  "must_fix_open": null,
-  "chat": ""
+  "score": 8.5,
+  "by": "Gemini",
+  "must_fix_open": 0,
+  "chat": "https://aistudio.google.com/prompts/16RI7BQ_1CjKEj4clitdjuOB91qiJ-wBI"
  },
  "packaging": {
   "title_score": null,
