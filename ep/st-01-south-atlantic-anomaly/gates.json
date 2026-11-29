@@ -1,11 +1,59 @@
 {
-  "script": {"gemini_retention_score": null, "chat": "", "hook_seconds": null},
-  "style_frames": {"gemini_score": null, "chat": "", "date": ""},
-  "stills_review": {"score": null, "by": "", "must_fix_open": null, "chat": ""},
-  "packaging": {"title_score": null, "thumbnail_score": null, "description_score": null, "chat": "",
-                "thumbnail": "", "description_file": ""},
-  "upload": {"channel_id_verified": "", "expected_channel_id": "", "checklist": {
-      "ai_label": null, "not_for_kids": null, "category": "", "language": "", "location": ""}},
+  "script": {
+    "gemini_retention_score": 8.4,
+    "gemini_hook_score": 8.5,
+    "chat": "https://gemini.google.com/app/fb817e6493bce219",
+    "hook_seconds": 23.8,
+    "hook_seconds_method": "65-word hook × measured narration pace (1718 words / 628.6 s); not timed by ear",
+    "fixes_applied": [
+      "'very low orbit' -> 'low-inclination orbit' (Gemini)",
+      "hook cut 81 -> 65 words to fit 30 s"
+    ]
+  },
+  "style_frames": {
+    "gemini_score": null,
+    "chat": "",
+    "date": ""
+  },
+  "stills_review": {
+    "score": null,
+    "by": "",
+    "must_fix_open": null,
+    "chat": ""
+  },
+  "packaging": {
+    "title_score": null,
+    "thumbnail_score": null,
+    "description_score": null,
+    "chat": "",
+    "thumbnail": "",
+    "description_file": ""
+  },
+  "upload": {
+    "channel_id_verified": "",
+    "expected_channel_id": "",
+    "checklist": {
+      "ai_label": null,
+      "not_for_kids": null,
+      "category": "",
+      "language": "",
+      "location": ""
+    }
+  },
   "audio_checked_by_ear": false,
-  "waivers": []
+  "waivers": [],
+  "audio": {
+    "voice": "Gemini 3.8 Flash TTS, Charon (free tier)",
+    "en": {
+      "file": "voice_en.mp3",
+      "seconds": 628.6
+    },
+    "hi": {
+      "file": "voice_hi.mp3",
+      "seconds": 636.6,
+      "style": "Devanagari Hinglish"
+    },
+    "requests_used": 8,
+    "style_line_trims": "en p01 11.44s, en p02 11.70s, hi p02 12.64s (manual, verified by transcript)"
+  }
 }

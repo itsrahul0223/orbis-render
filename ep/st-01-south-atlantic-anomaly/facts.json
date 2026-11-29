@@ -1,14 +1,277 @@
 {
   "facts": [
     {
-      "id": "example",
-      "claim": "What the fact says in plain words",
-      "value": 1758.4,
+      "id": "saa_growth",
+      "claim": "SAA area grew by nearly half of continental Europe since 2014 (Swarm, 11 years)",
+      "value": null,
+      "unit": "",
+      "forms": [
+        "2014",
+        "2025",
+        "11",
+        "11 years",
+        "half of Europe",
+        "1%"
+      ],
+      "source": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Swarm_reveals_growing_weak_spot_in_Earth_s_magnetic_field",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "finlay2025",
+      "claim": "Finlay et al. 2025, Physics of the Earth and Planetary Interiors (Swarm 2014–2025)",
+      "value": null,
+      "unit": "",
+      "forms": [
+        "2025"
+      ],
+      "source": "https://doi.org/10.1016/j.pepi.2025.107447",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "saa_min",
+      "claim": "Weakest SAA field ~22,094 nT in 2025 (down 336 nT since 2014); SAA defined as < 26,000 nT",
+      "value": 22094,
+      "unit": "nT",
+      "forms": [
+        "22,094",
+        "22094",
+        "22,000",
+        "22000",
+        "336",
+        "26,000",
+        "26000",
+        "22,094 nT",
+        "22,000 nT"
+      ],
+      "source": "https://eos.org/articles/a-weak-spot-in-earths-magnetic-field-is-going-from-bad-to-worse",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "africa_cell",
+      "claim": "Since 2020 weakening sped up southwest of Africa",
+      "value": 2020,
+      "unit": "year",
+      "forms": [
+        "2020"
+      ],
+      "source": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Swarm_reveals_growing_weak_spot_in_Earth_s_magnetic_field",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "split",
+      "claim": "SAA minimum split into two lobes; NASA visualisation 2015–2025",
+      "value": null,
+      "unit": "",
+      "forms": [
+        "2015",
+        "2"
+      ],
+      "source": "https://www.nasa.gov/missions/icon/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "reverse_flux",
+      "claim": "Reverse flux patches beneath the SAA: field goes back into the core (Finlay, ESA/ScienceAlert)",
+      "value": null,
+      "unit": "",
+      "forms": [],
+      "source": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Swarm_reveals_growing_weak_spot_in_Earth_s_magnetic_field",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "belt_200",
+      "claim": "Inner Van Allen belt dips to ~200 km over the SAA",
+      "value": 200,
+      "unit": "km",
+      "forms": [
+        "200",
+        "200 km"
+      ],
+      "source": "https://visualization.osdr.nasa.gov/radlab/kb/South_Atlantic_Anomaly",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "seu",
+      "claim": "SAA particle radiation can knock out onboard computers",
+      "value": null,
+      "unit": "",
+      "forms": [],
+      "source": "https://www.nasa.gov/missions/icon/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "hubble_orbit",
+      "claim": "Hubble orbits about every 95 minutes, 15 orbits/day",
+      "value": 95,
+      "unit": "min",
+      "forms": [
+        "95",
+        "95 min",
+        "15"
+      ],
+      "source": "https://science.nasa.gov/mission/hubble/overview/hubble-by-the-numbers/",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "hubble_saa",
+      "claim": "No HST observations in SAA; SAA limits uninterrupted observation to 5–6 orbits per day",
+      "value": 6,
+      "unit": "orbits/day",
+      "forms": [
+        "5",
+        "6",
+        "5-6",
+        "5–6"
+      ],
+      "source": "https://hst-docs.stsci.edu/hsp/the-hubble-space-telescope-primer-for-cycle-34/hst-primer-orbital-constraints",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "iss_alt",
+      "claim": "ISS average altitude about 420 km",
+      "value": 420,
+      "unit": "km",
+      "forms": [
+        "420",
+        "420 km"
+      ],
+      "source": "https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "iss_dose",
+      "claim": "Meier et al.: ~280 µGy/day in silicon inside ISS; SAA spikes",
+      "value": 280,
+      "unit": "µGy/day",
+      "forms": [
+        "280",
+        "280 µGy"
+      ],
+      "source": "https://doi.org/10.1038/s41598-023-36190-5",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "astrosat_orbit",
+      "claim": "AstroSat: 650 km, 6° inclination, launched 28 Sep 2015",
+      "value": 650,
+      "unit": "km",
+      "forms": [
+        "650",
+        "650 km",
+        "6",
+        "6°",
+        "2015"
+      ],
+      "source": "https://heasarc.gsfc.nasa.gov/docs/heasarc/missions/astrosat.html",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "astrosat_saa",
+      "claim": "AstroSat low-inclination orbit avoids most intense SAA, CPM ramps down high voltage; ~2/3 of orbits spend 15–20 min in SAA (IUCAA)",
+      "value": 20,
+      "unit": "min",
+      "forms": [
+        "15",
+        "20",
+        "15-20",
+        "15–20",
+        "2/3"
+      ],
+      "source": "https://doi.org/10.1007/s12036-017-9450-0",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "hitomi",
+      "claim": "Hitomi: star tracker glitched in SAA, cascade; ¥31 billion (US$286M); root cause software/commanding error",
+      "value": 286,
       "unit": "USD million",
-      "forms": ["$1.76B", "$1.7B", "1.7 billion", "1,758.4"],
-      "source": "https://www.sec.gov/...",
+      "forms": [
+        "$286M",
+        "286",
+        "31",
+        "¥31B",
+        "¥31 billion",
+        "2016"
+      ],
+      "source": "https://www.nature.com/articles/nature.2016.19835",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "hitomi_jaxa",
+      "claim": "JAXA Hitomi anomaly investigation report",
+      "value": null,
+      "unit": "",
+      "forms": [],
+      "source": "https://global.jaxa.jp/projects/sat/astro_h/files/topics_20160608.pdf",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "atlantic_kiss",
+      "claim": "Atlantic Kiss flight at 13 km: no indication of increased radiation exposure (Sci Rep 2023 13:9348)",
+      "value": 13,
+      "unit": "km",
+      "forms": [
+        "13",
+        "13 km",
+        "2023"
+      ],
+      "source": "https://doi.org/10.1038/s41598-023-36190-5",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "engbers",
+      "claim": "Engbers et al. 2020 PNAS: Saint Helena lavas, 34 eruptions, 8–11 Myr, anomalous field — SAA likely recurrent",
+      "value": 11,
+      "unit": "Myr",
+      "forms": [
+        "8",
+        "11",
+        "8-11",
+        "8–11",
+        "34",
+        "2020",
+        "11 million"
+      ],
+      "source": "https://doi.org/10.1073/pnas.2001217117",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "tarduno",
+      "claim": "Tarduno et al. 2015 Nat Commun: African LLSVP linked to recurrent reverse flux (hypothesis)",
+      "value": 2015,
+      "unit": "year",
+      "forms": [
+        "2015"
+      ],
+      "source": "https://doi.org/10.1038/ncomms8865",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cmb",
+      "claim": "Core–mantle boundary ~2,900 km deep",
+      "value": 2900,
+      "unit": "km",
+      "forms": [
+        "2,900",
+        "2900",
+        "2,900 km",
+        "3,000"
+      ],
+      "source": "https://www.nasa.gov/science-research/heliophysics/nasa-researchers-track-slowly-splitting-dent-in-earths-magnetic-field/",
       "checked": "2026-11-29"
     }
   ],
-  "allow_numbers": ["2026", "1", "2", "3", "4", "5", "01", "02", "03", "04", "05"]
+  "allow_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "2026"
+  ]
 }
