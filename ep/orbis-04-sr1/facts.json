@@ -1,14 +1,290 @@
 {
-  "facts": [
-    {
-      "id": "example",
-      "claim": "What the fact says in plain words",
-      "value": 1758.4,
-      "unit": "USD million",
-      "forms": ["$1.76B", "$1.7B", "1.7 billion", "1,758.4"],
-      "source": "https://www.sec.gov/...",
-      "checked": "2026-11-29"
-    }
-  ],
-  "allow_numbers": ["2026", "1", "2", "3", "4", "5", "01", "02", "03", "04", "05"]
+ "facts": [
+  {
+   "id": "program_history",
+   "claim": "US spent >$20bn on >12 space nuclear flight programmes; one reactor launched",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "6",
+    "6 decades",
+    "$20 billion",
+    "12",
+    "1",
+    "60",
+    "60-year"
+   ],
+   "source": "https://www.nasa.gov/wp-content/uploads/2026/03/5-america-underway-in-space-on-nuclear-power.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "snap10a",
+   "claim": "SNAP-10A launched 3 April 1965; <950 lb; 500 W; ran 43 days; ~4,000-year orbit",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "3 April 1965",
+    "1965",
+    "950",
+    "500",
+    "43",
+    "43 days",
+    "4,000"
+   ],
+   "source": "https://www.energy.gov/etec/system-nuclear-auxiliary-power-snap-overview",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "timeline",
+   "claim": "Late-2028 (December 2028) launch, 2029 arrival; first fission spacecraft beyond Earth orbit",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "December 2028",
+    "2028",
+    "2029",
+    "1",
+    "1st",
+    "SR-1",
+    "2"
+   ],
+   "source": "https://www.nasa.gov/mission/space-reactor-1-freedom/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "mass",
+   "claim": "Mass about 12,000 kg / 26,455 lb",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "12,000",
+    "26,455"
+   ],
+   "source": "https://www.nasa.gov/mission/space-reactor-1-freedom/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "power",
+   "claim": "20 kWe closed Brayton; PPE bus 48 kW solar; HALEU",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "20",
+    "48",
+    "1"
+   ],
+   "source": "https://www.nasa.gov/mission/space-reactor-1-freedom/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "lifetime",
+   "claim": "Targeted 1-year operational lifetime (March 2026 NASA plan)",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "1",
+    "1-year"
+   ],
+   "source": "https://www.nasa.gov/wp-content/uploads/2026/03/5-america-underway-in-space-on-nuclear-power.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "arch",
+   "claim": "Oct 2026 design review; reactor shuts down for cruise, restarts later; 3 SkyFall helicopters; APL $39.3m radiator contract",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "2026",
+    "October 2026",
+    "3",
+    "$39.3 million",
+    "late 2026",
+    "late-2026"
+   ],
+   "source": "https://www.nasa.gov/general/nasa-locks-in-sr1-freedom-mission-architecture/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "chem",
+   "claim": "Chemical Isp <450 s; exhaust <4.4 km/s",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "450",
+    "4.4"
+   ],
+   "source": "https://ntrs.nasa.gov/citations/20220006853",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "solar",
+   "claim": "1,361 W/m2 at Earth; 590 at Mars (43%); Jupiter 4%",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "1,361",
+    "590",
+    "43%",
+    "4%"
+   ],
+   "source": "https://ntrs.nasa.gov/api/citations/19910005804/downloads/19910005804.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "aeps",
+   "claim": "AEPS 12 kW Hall thruster, 6 kW/300 V to 12 kW/600 V; Isp 2,740 s, ~2,800 at 600 mN; >6x",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "12",
+    "12-kilowatt",
+    "6",
+    "300",
+    "600",
+    "2,740",
+    "2,800",
+    "6 times"
+   ],
+   "source": "https://ntrs.nasa.gov/api/citations/20250008681/downloads/IEPC2025AEPSOverviewPaper128GRCreviewcopyUpdated.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "fuel",
+   "claim": "HALEU UO2 below 20% U-235; boron carbide shield",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "20%",
+    "235"
+   ],
+   "source": "https://www.nasa.gov/wp-content/uploads/2026/03/5-america-underway-in-space-on-nuclear-power.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "generic",
+   "claim": "No plant converts 100% of heat to electricity",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "100%"
+   ],
+   "source": "https://www.nasa.gov/wp-content/uploads/2026/03/5-america-underway-in-space-on-nuclear-power.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "rtg",
+   "claim": "Curiosity and Perseverance use plutonium-238 RTGs",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "238",
+    "2"
+   ],
+   "source": "https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "soviet",
+   "claim": "31 BES-5 Buk reactors flown",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "31",
+    "5",
+    "BES-5"
+   ],
+   "source": "https://ntrs.nasa.gov/api/citations/20210016143/downloads/NASA-TM-20210016143final.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "cosmos",
+   "claim": "Cosmos 954 re-entry over Canada 1978; 80 radioactive items recovered",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "954",
+    "1978",
+    "80",
+    "1"
+   ],
+   "source": "https://www.iaea.org/newscenter/news/ensuring-safety-on-earth-from-nuclear-sources-in-space",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "un",
+   "claim": "UNGA Resolution 47/68, 14 December 1992",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "47",
+    "68",
+    "14 December 1992",
+    "1992",
+    "14"
+   ],
+   "source": "https://www.unoosa.org/oosa/oosadoc/data/resolutions/1992/general_assembly_47th_session/res_4768.html",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "prometheus",
+   "claim": "Prometheus, Feb 2003, 100 kWe JIMO, 3 launches 2015, deferred after Phase A",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "2003",
+    "100",
+    "100-kilowatt",
+    "3",
+    "2015"
+   ],
+   "source": "https://ntrs.nasa.gov/api/citations/20120016895/downloads/20120016895.pdf",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "lr1",
+   "claim": "LR-1: 20 kWe; RFP 23 Nov 2026; due 21 Dec 2026; ready 2030; 5 years",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "LR-1",
+    "1",
+    "20",
+    "23 November 2026",
+    "21 December 2026",
+    "2030",
+    "5",
+    "23",
+    "21"
+   ],
+   "source": "https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "ilrs",
+   "claim": "Reports: China-Russia lunar station 2026-2035, nuclear plant targeted 2035",
+   "value": null,
+   "unit": "",
+   "forms": [
+    "2026",
+    "2035"
+   ],
+   "source": "https://en.wikipedia.org/wiki/International_Lunar_Research_Station",
+   "checked": "2026-11-29"
+  },
+  {
+   "id": "india",
+   "claim": "ISRO and DAE collaborating on RHUs and RTGs",
+   "value": null,
+   "unit": "",
+   "forms": [],
+   "source": "https://www.isro.gov.in/Achievements_Department_of_Space_2025.html",
+   "checked": "2026-11-29"
+  }
+ ],
+ "allow_numbers": [
+  "10",
+  "4",
+  "7"
+ ],
+ "allow_note": "SNAP-10A name and section headings"
 }
