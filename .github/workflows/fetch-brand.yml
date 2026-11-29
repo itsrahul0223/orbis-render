@@ -1,0 +1,27 @@
+name: fetch-brand
+on:
+  push:
+    branches: ['fetch-brand*']
+permissions:
+  contents: write
+jobs:
+  f:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: |
+          set -e
+          sudo apt-get update -y -q && sudo apt-get install -y -q imagemagick
+          d=public/brand/science-today; mkdir -p $d public/fonts
+          # Science Today channel logo + banner (UCKsyW9ttHdloHiz01ePyGpw), largest sizes YouTube serves
+          curl -fsSL -o $d/logo_900.jpg "https://yt3.googleusercontent.com/l9eNspg9nZ_rtb-EiA0OtaIWPHaVnLWNhHtaZqpYdGSEUeid7T1hyKF80PfzMUmu5uVw3JGh=s900-c-k-c0x00ffffff-no-rj"
+          curl -fsSL -o $d/banner_2560.jpg "https://yt3.googleusercontent.com/-M6m6PKfM_Y7woUxFoHQIO6IiaMDTR6sNwSIBZFqhV9LQNJjLSEb0cX4ZVAU7L73tEZSIZhL=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj"
+          # round logo bug with transparent corners (YouTube shows the avatar as a circle)
+          convert $d/logo_900.jpg \( -size 900x900 xc:none -fill white -draw "circle 450,450 450,2" \) -alpha off -compose CopyOpacity -composite $d/logo_900.png
+          # Mukta (SIL OFL) for Devanagari text
+          for w in 600 700; do curl -fsSL -o public/fonts/mukta-devanagari-$w-normal.woff2 "https://cdn.jsdelivr.net/npm/@fontsource/mukta@5/files/mukta-devanagari-$w-normal.woff2"; done
+          ls -la $d public/fonts | tail -8
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f $d public/fonts && git commit -qm "Science Today logo, banner, Mukta [skip ci]" && git push origin HEAD

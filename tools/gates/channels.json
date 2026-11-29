@@ -12,5 +12,14 @@
     "style_guide": "docs/style/lumina.md",
     "requires_evidence_per_chapter": true,
     "footer": "Educational content only, not medical advice."
+  },
+  "science-today": {
+    "youtube_channel_id": "UCKsyW9ttHdloHiz01ePyGpw",
+    "handle": "@ScienceSimplifiedNow",
+    "tokens": "src/brand/science-today.ts",
+    "style_guide": "docs/style/science-today.md",
+    "logo": "public/brand/science-today/logo_900.png",
+    "requires_evidence_per_chapter": true,
+    "footer": "Educational content. Sources in the description."
   }
 }

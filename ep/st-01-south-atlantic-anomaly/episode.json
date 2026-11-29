@@ -1,0 +1,13 @@
+{
+  "id": "st-01-south-atlantic-anomaly",
+  "channel": "science-today",
+  "format": "long",
+  "title_working": "The growing weak spot in Earth's magnetic field",
+  "composition": "St01",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "voice": "ep/st-01-south-atlantic-anomaly/voice_en.mp3",
+  "planned_silences": [],
+  "notes": "English master (Indian English narrator) + Hindi audio track (Devanagari Hinglish). Free TTS only. Logo bug from channel logo on every frame."
+}
