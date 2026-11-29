@@ -50,7 +50,7 @@ export const motion = {
 // Channel logo bug: on every frame of every video (Rahul, 29 Nov 2026)
 export const logo = {
   src: 'brand/science-today/logo_900.png',
-  bug: {size: 72, right: 56, top: 48, opacity: 0.85}, // top-right, clear of YouTube's own overlays
+  bug: {size: 72, right: 56, top: 48, opacity: 0.6}, // top-right, clear of YouTube's own overlays
   endCard: {size: 260},
 };
 

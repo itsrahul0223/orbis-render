@@ -113,9 +113,9 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 | 5:21.4 | 3 | Two, that this growing weak spot is… | Claim 2 card stacks in | METAPHOR | Claims | designed | cut |  | yes |  |
 | 5:26.3 | 3 | test both against the evidence. First, the… | “Test against the evidence” stamp | STATEMENT | Claims | designed | cut |  | yes |  |
 | 5:28.5 | 3 | First, the flights. In 2023, the same… | Claim 1 isolates | STATEMENT | Claims | designed | cut |  | yes |  |
-| 5:30.1 | 3 | In 2023, the same team led by… | Wing above clouds; tag “Atlantic Kiss flight · 13 km” | LITERAL | Clip | Pexels 3372015 | cut |  | yes | 13 km |
-| 5:31.7 | 3 | team led by Matthias Meyer published a… | Tag “Meier et al.” | STATEMENT | Clip | Pexels 3372015 | cut |  | yes |  |
-| 5:35.1 | 3 | Atlantic Kiss. They flew radiation instruments straight… | Flight name tag “Atlantic Kiss” | STATEMENT | Clip | Pexels 3372015 | cut |  | yes |  |
+| 5:30.1 | 3 | In 2023, the same team led by… | Wing above clouds; tag “Atlantic Kiss flight · 13 km” | LITERAL | Clip | Pexels 9843125 (later section) | cut |  | yes | 13 km |
+| 5:31.7 | 3 | team led by Matthias Meyer published a… | Tag “Meier et al.” | STATEMENT | Clip | Pexels 9843125 (later section) | cut |  | yes |  |
+| 5:35.1 | 3 | Atlantic Kiss. They flew radiation instruments straight… | Flight name tag “Atlantic Kiss” | STATEMENT | Clip | Pexels 9843125 (later section) | cut |  | yes |  |
 | 5:36.6 | 3 | They flew radiation instruments straight through the… | DocCard: Meier et al. 2023, Scientific Reports 13:9348 | EVIDENCE | Doc | doi.org/10.1038/s41598-023-36190-5 | cut |  | yes | 2023 · 13 |
 | 5:39.4 | 3 | 13 kilometers, normal cruising altitude for a… | Highlight: 13 km altitude | EVIDENCE | Doc | doi.org/10.1038/s41598-023-36190-5 | cut |  | yes |  |
 | 5:43.2 | 3 | conclusion was clear, no sign of increased… | Highlighter: no indication of increased radiation exposure | EVIDENCE | Doc | doi.org/10.1038/s41598-023-36190-5 | cut |  | yes |  |

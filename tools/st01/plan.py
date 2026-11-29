@@ -140,7 +140,7 @@ S('ch3_claims', '3', 819, 'METAPHOR', 'Claims', 'Two generic social-post cards (
     C('two@834', 'c2', 'Claim 2 card stacks in', 'METAPHOR'),
     C('test@848', 'test', '“Test against the evidence” stamp', 'STATEMENT'),
     C('first@855', 'f1', 'Claim 1 isolates', 'STATEMENT')])
-S('ch3_plane', '3', 858, 'LITERAL', 'Clip', 'Wing above clouds; tag “Atlantic Kiss flight · 13 km”', clip='plane_wing', asset='Pexels 3372015', onscreen='13 km')
+S('ch3_plane', '3', 858, 'LITERAL', 'Clip', 'Wing above clouds; tag “Atlantic Kiss flight · 13 km”', clip='plane_window', asset='Pexels 9843125 (later section)', onscreen='13 km')
 S('ch3_meier', '3', 877, 'EVIDENCE', 'Doc', 'DocCard: Meier et al. 2023, Scientific Reports 13:9348', [
     C('conclusion@895', 'hl', 'Highlighter: no indication of increased radiation exposure', 'EVIDENCE')], asset='doi.org/10.1038/s41598-023-36190-5', onscreen='2023 · 13')
 S('ch3_air', '3', 905, 'METAPHOR', 'AirShield', 'Altitude column: protons stop high in the thick atmosphere, far above the 13 km jet', onscreen='13 km · 200 km')

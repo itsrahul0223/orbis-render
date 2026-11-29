@@ -273,6 +273,36 @@
       ],
       "source": "https://eos.org/articles/a-weak-spot-in-earths-magnetic-field-is-going-from-bad-to-worse",
       "checked": "2026-11-29"
+    },
+    {
+      "id": "igrf_area",
+      "claim": "Computed from IGRF-14: surface area with total field < 26,000 nT grew from 6.73% of Earth (34.3 million km²) in 2014 to 7.65% (39.0 million km²) in 2025, +4.7 million km² (≈ half of Europe's ~10 million km²). Matches the ESA/Swarm statement.",
+      "value": 4.7,
+      "unit": "million km²",
+      "forms": [
+        "34.3",
+        "39.0",
+        "4.7",
+        "4.7 million km²",
+        "6.7%",
+        "7.7%"
+      ],
+      "source": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+      "method": "tools/st01/igrf_field.py (IGRF-14 coefficients, 0.5° grid)",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "igrf_cell2",
+      "claim": "Computed from IGRF-14: a second local minimum of surface field southwest of Africa near 0.5°W 40.5°S (23,624 nT in 2023, 23,537 nT in 2024)",
+      "value": 23537,
+      "unit": "nT",
+      "forms": [
+        "23,537",
+        "23,624"
+      ],
+      "source": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+      "method": "tools/st01/igrf_field.py",
+      "checked": "2026-11-29"
     }
   ],
   "allow_numbers": [

@@ -48,7 +48,7 @@ export const useField = (): Field | null => {
   }, [h]);
   return d;
 };
-const sample = (fd: Field, g: number[], lon: number, lat: number) => {
+export const sample = (fd: Field, g: number[], lon: number, lat: number) => {
   const fy = Math.max(0, Math.min(fd.nlat - 1.001, (lat - fd.lat0) / fd.step));
   let fx = (lon - fd.lon0) / fd.step; fx = ((fx % fd.nlon) + fd.nlon) % fd.nlon;
   const y0 = Math.floor(fy), x0 = Math.floor(fx), ty = fy - y0, tx = fx - x0, x1 = (x0 + 1) % fd.nlon;
@@ -67,7 +67,7 @@ export const ramp = (v: number): [number, number, number] => {
 };
 
 // raster of the field drawn through any d3 projection (inverse per pixel, half resolution)
-const FieldRaster: React.FC<{proj: GeoProjection; w: number; h: number; yearMix: number; clip?: (x: number, y: number) => number; alpha?: number}> = ({proj, w, h, yearMix, clip, alpha = 1}) => {
+export const FieldRaster: React.FC<{proj: GeoProjection; w: number; h: number; yearMix: number; clip?: (x: number, y: number) => number; alpha?: number}> = ({proj, w, h, yearMix, clip, alpha = 1}) => {
   const ref = useRef<HTMLCanvasElement>(null); const fd = useField(); const k = 0.5;
   useEffect(() => {
     const cv = ref.current; if (!cv || !fd) return;
@@ -111,12 +111,13 @@ export const Globe: React.FC<{cx: number; cy: number; r: number; rot: [number, n
 };
 
 // ---------- flat regional map (South Atlantic) ----------
-export const RegionMap: React.FC<{x: number; y: number; w: number; h: number; ext?: [[number, number], [number, number]]; yearMix?: number; children?: (p: GeoProjection) => React.ReactNode}> = ({x, y, w, h, ext = [[-100, -62], [45, 22]], yearMix = 1, children}) => {
+export const RegionMap: React.FC<{x: number; y: number; w: number; h: number; ext?: [[number, number], [number, number]]; yearMix?: number; field?: number; children?: (p: GeoProjection) => React.ReactNode}> = ({x, y, w, h, ext = [[-100, -62], [45, 22]], yearMix = 1, field = 1, children}) => {
   const proj = geoEquirectangular().fitExtent([[0, 0], [w, h]], {type: 'MultiPoint', coordinates: [[ext[0][0], ext[0][1]], [ext[1][0], ext[1][1]]]} as any);
   const path = geoPath(proj);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, overflow: 'hidden', borderRadius: radius.sm, boxShadow: shadow, border: `1.5px solid ${C.stroke}`}}>
-      <FieldRaster proj={proj} w={w} h={h} yearMix={yearMix} alpha={1} />
+      <div style={{position: 'absolute', inset: 0, background: C.bg.raised}} />
+      {field > 0 ? <div style={{position: 'absolute', inset: 0, opacity: field}}><FieldRaster proj={proj} w={w} h={h} yearMix={yearMix} alpha={1} /></div> : null}
       <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
         <path d={path(geoGraticule10()) || ''} fill="none" stroke={C.stroke} strokeWidth={1} />
         <path d={path(LAND) || ''} fill="rgba(5,24,30,0.35)" stroke="rgba(244,251,248,0.7)" strokeWidth={1.4} />
@@ -125,6 +126,7 @@ export const RegionMap: React.FC<{x: number; y: number; w: number; h: number; ex
     </div>
   );
 };
+export const LAND_GEO = LAND;
 export const ringPath = (proj: GeoProjection, seg: number[][]) => geoPath(proj)({type: 'LineString', coordinates: seg} as any) || '';
 
 // ---------- camera, finish, logo ----------
@@ -247,7 +249,7 @@ export const ChapterCard: React.FC<{n: number; title: string; total?: number}> =
 };
 
 // ---------- evidence: journal / agency page ----------
-export const DocCard: React.FC<{x?: number; y?: number; w?: number; d?: number; journal: string; meta: string; title: string; lines: string[]; hi: number[]; hiAt?: number}> = ({x = 980, y = 170, w = 760, d = 0, journal, meta, title, lines, hi, hiAt = 24}) => {
+export const DocCard: React.FC<{x?: number; y?: number; w?: number; d?: number; journal: string; meta: string; title: string; lines: string[]; hi: number[]; hiAt?: number; hiAts?: number[]}> = ({x = 980, y = 170, w = 760, d = 0, journal, meta, title, lines, hi, hiAt = 24, hiAts}) => {
   const f = useCurrentFrame(); const p = ein(d, d + M.l, f); const hp = ein(d + hiAt, d + hiAt + M.m, f);
   const tilt = lerp(-9, -2.5, p);
   return (
@@ -259,7 +261,7 @@ export const DocCard: React.FC<{x?: number; y?: number; w?: number; d?: number; 
         <div style={{height: 2, background: '#C9D4D1', margin: '24px 0'}} />
         {lines.map((l, i) => (
           <div key={i} style={{position: 'relative', fontFamily: BODY, fontWeight: 500, fontSize: 27, lineHeight: 1.45, color: hi.includes(i) ? '#0B1D1F' : '#7C8A87', marginBottom: 4}}>
-            {hi.includes(i) ? <span style={{position: 'absolute', left: -6, right: lerp(100, -6, hp) + '%', top: 4, bottom: 2, background: C.highlighter, borderRadius: 3}} /> : null}
+            {hi.includes(i) ? <span style={{position: 'absolute', left: -6, right: lerp(100, -6, hiAts ? ein(hiAts[hi.indexOf(i)], hiAts[hi.indexOf(i)] + M.m, f) : hp) + '%', top: 4, bottom: 2, background: C.highlighter, borderRadius: 3}} /> : null}
             <span style={{position: 'relative'}}>{l}</span>
           </div>
         ))}
