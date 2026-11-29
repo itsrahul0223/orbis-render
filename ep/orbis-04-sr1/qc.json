@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "all",
- "run": "2026-11-29 21:58",
+ "run": "2026-11-29 22:12",
  "gates": [
   {
    "id": "G0",
@@ -334,7 +334,7 @@
    "items": [
     [
      "PASS",
-     "thumbnail file present (thumb_a.jpg)"
+     "thumbnail file present (thumb_b.jpg)"
     ],
     [
      "PASS",
@@ -350,7 +350,7 @@
     ],
     [
      "PASS",
-     "Gemini thumbnail_score ≥ 8.0 (got 8.0)"
+     "Gemini thumbnail_score ≥ 8.0 (got 8.5)"
     ],
     [
      "PASS",

@@ -1,5 +1,5 @@
 # QC — orbis-04-sr1  ·  FAIL
-Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 21:58
+Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 22:12
 
 | Gate | Status |
 |---|---|
@@ -98,11 +98,11 @@ Stage: all · video: /home/claude/out/orbis04_sr1.mp4 · run 2026-11-29 21:58
 - **PASS** contact sheet written (qc_contact.jpg)
 
 ## G8 Packaging — PASS
-- **PASS** thumbnail file present (thumb_a.jpg)
+- **PASS** thumbnail file present (thumb_b.jpg)
 - **PASS** thumbnail is 1280×720 (got 1280,720)
 - **PASS** thumbnail < 2 MB
 - **PASS** Gemini title_score ≥ 8.0 (got 8.2)
-- **PASS** Gemini thumbnail_score ≥ 8.0 (got 8.0)
+- **PASS** Gemini thumbnail_score ≥ 8.0 (got 8.5)
 - **PASS** description file present (description.txt)
 - **PASS** chapters start at 0:00
 - **PASS** ≥ 3 chapters (got 7)
