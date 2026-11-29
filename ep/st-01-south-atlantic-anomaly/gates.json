@@ -11,9 +11,32 @@
     ]
   },
   "style_frames": {
-    "gemini_score": null,
-    "chat": "",
-    "date": ""
+    "gemini_score": 8.2,
+    "chat": "https://gemini.google.com/app/fb817e6493bce219",
+    "date": "2026-11-29",
+    "per_frame": {
+      "s0": 8,
+      "s1": 8,
+      "s2": 7,
+      "s3": 8,
+      "s4": 8,
+      "s5": 9
+    },
+    "must_fix_open": 0,
+    "history": [
+      {
+        "round": 1,
+        "score": 7.5,
+        "must_fix": 3
+      }
+    ],
+    "nice_to_have": [
+      "smoother belt sag curve s3",
+      "callout pill instead of text outline s0",
+      "texture/grid on s1 s2",
+      "logo bug opacity -30%",
+      "Hubble altitude on ladder if narrated"
+    ]
   },
   "stills_review": {
     "score": null,

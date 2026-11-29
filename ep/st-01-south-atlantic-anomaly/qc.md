@@ -1,12 +1,12 @@
 # QC — st-01-south-atlantic-anomaly  ·  FAIL
-Stage: pre · video: — · run 2026-11-29 16:37
+Stage: pre · video: — · run 2026-11-29 17:05
 
 | Gate | Status |
 |---|---|
 | G0 Channel & brief | PASS |
 | G1 Facts | FAIL |
 | G2 Script | PASS |
-| G3 Style frames | FAIL |
+| G3 Style frames | PASS |
 | G4 Beat sheet | WARN |
 | G5 Stills review | FAIL |
 
@@ -48,8 +48,9 @@ Stage: pre · video: — · run 2026-11-29 16:37
 - **PASS** Gemini chat link recorded
 - **PASS** hook ≤ 30 s (got 23.8)
 
-## G3 Style frames — FAIL
-- **FAIL** style frames Gemini score ≥ 8.0 (got None)
+## G3 Style frames — PASS
+- **PASS** style frames Gemini score ≥ 8.0 (got 8.2)
+- **PASS** style frames reviewed within 35 days (age 0 d)
 
 ## G4 Beat sheet — WARN
 - **PASS** beats.md exists with rows
