@@ -1,6 +1,8 @@
 # Orbis Report voice (G2b locked spec). Reads tts/script.txt, writes tts/out/part*.wav + voice.mp3. Re-runs keep finished parts.
 import os, json, base64, wave, time, subprocess, urllib.request, urllib.error
-H = {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"}
+KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]  # new account first
+assert KEYS, "no Gemini key secret set"
+k = 0
 MODEL = "models/gemini-3.8-flash-tts"; VOICE = "Charon"
 SPEC = ("Voice: Charon. Indian English, North-Indian educated newsreader accent, consistent throughout. "
         "Pace: measured, about 150 words per minute, short pause before key numbers. Tone: calm, sharp, curious documentary. ")
@@ -17,11 +19,14 @@ for i, c in enumerate(chunks):
     if os.path.exists(out): continue
     body = {"contents": [{"parts": [{"text": SPEC + (CONT if i else "") + "Read this:\n" + c}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
-    try:
-        r = json.load(urllib.request.urlopen(urllib.request.Request(
-            f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent", data=json.dumps(body).encode(), headers=H), timeout=300))
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"STOPPED at part {i}: HTTP {e.code}. No retries, to protect the daily quota.")
+    while True:
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent", data=json.dumps(body).encode(),
+                headers={"x-goog-api-key": KEYS[k], "Content-Type": "application/json"}), timeout=300)); break
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 401, 403, 429) and k + 1 < len(KEYS): k += 1; print("HTTP", e.code, "- switching to next key", flush=True); continue
+            raise SystemExit(f"STOPPED at part {i}: HTTP {e.code}. No retries, to protect the daily quota.")
     pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
     print("OK part", i, flush=True); time.sleep(25)
