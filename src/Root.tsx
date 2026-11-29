@@ -17,6 +17,7 @@ import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
+import {StyleFrame} from './st01/StyleFrames';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -49,5 +50,6 @@ export const Root: React.FC = () => (
     <Composition id="AntThumbB" component={AntThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AntThumbC" component={AntThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
+    {[0, 1, 2, 3, 4, 5].map((k) => <Composition key={k} id={`StStyle${k}`} component={StyleFrame as any} durationInFrames={150} fps={30} width={1920} height={1080} defaultProps={{k}} />)}
   </>
 );
