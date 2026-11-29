@@ -16,12 +16,14 @@
   "chat": "https://aistudio.google.com/prompts/16RI7BQ_1CjKEj4clitdjuOB91qiJ-wBI"
  },
  "packaging": {
-  "title_score": null,
-  "thumbnail_score": null,
+  "title": "NASA Is Launching a Nuclear Reactor to Mars \u2014 Here's the Catch",
+  "title_score": 8.2,
+  "thumbnail_score": 8.0,
   "description_score": null,
-  "chat": "",
-  "thumbnail": "",
-  "description_file": ""
+  "chat": "https://gemini.google.com/app/952ab9b81b511753",
+  "thumbnail": "thumb_a.jpg",
+  "thumbnail_variant_b": "thumb_b.jpg (v2 scored 7.8; text nudged after, not rescored)",
+  "description_file": "description.txt"
  },
  "upload": {
   "channel_id_verified": "",

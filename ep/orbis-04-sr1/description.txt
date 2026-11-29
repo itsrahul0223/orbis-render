@@ -1,0 +1,37 @@
+In December 2028, NASA plans to launch Space Reactor-1 Freedom, designed to be the first fission-powered spacecraft to travel beyond Earth orbit.
+Its payload is SkyFall: three helicopters bound for Mars.
+Here is the physics, the engineering risk and the geopolitical race behind the mission.
+
+We look at why chemical rockets and solar arrays hit limits, how a space reactor sheds heat in a vacuum, what the meltdown fear gets wrong, how tight the 2028 schedule is, the lunar reactor race with China and Russia, and where India stands.
+
+Chapters
+0:00 A race to December 2028
+1:27 The physics wall: chemical and solar limits
+3:12 Inside SR-1 Freedom and SkyFall
+5:10 Cooling a reactor in vacuum
+6:43 The meltdown myth
+9:22 Where the evidence is uncertain
+10:49 The lunar reactor race and India
+
+Sources
+https://en.wikipedia.org/wiki/International_Lunar_Research_Station
+https://ntrs.nasa.gov/api/citations/19910005804/downloads/19910005804.pdf
+https://ntrs.nasa.gov/api/citations/20120016895/downloads/20120016895.pdf
+https://ntrs.nasa.gov/api/citations/20210016143/downloads/NASA-TM-20210016143final.pdf
+https://ntrs.nasa.gov/api/citations/20250008681/downloads/IEPC2025AEPSOverviewPaper128GRCreviewcopyUpdated.pdf
+https://ntrs.nasa.gov/citations/20220006853
+https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/
+https://www.energy.gov/etec/system-nuclear-auxiliary-power-snap-overview
+https://www.iaea.org/newscenter/news/ensuring-safety-on-earth-from-nuclear-sources-in-space
+https://www.isro.gov.in/Achievements_Department_of_Space_2025.html
+https://www.nasa.gov/directorates/rtmd/nasa-seeks-partners-to-design-first-nuclear-reactor-for-the-moon/
+https://www.nasa.gov/general/nasa-locks-in-sr1-freedom-mission-architecture/
+https://www.nasa.gov/mission/space-reactor-1-freedom/
+https://www.nasa.gov/wp-content/uploads/2026/03/5-america-underway-in-space-on-nuclear-power.pdf
+https://www.unoosa.org/oosa/oosadoc/data/resolutions/1992/general_assembly_47th_session/res_4768.html
+
+Credits: NASA and NASA/JPL-Caltech images, animations and artist's concepts; Moon image NASA GSFC. NASA does not endorse this video. Spacecraft images are concepts, not photographs of a flown vehicle; the thumbnail is a composite illustration.
+AI disclosure: the narration is an AI-generated voice.
+Educational explainer. Sources in description. Stock footage: Pexels.
+
+#NASA #Mars #SpaceNuclear
