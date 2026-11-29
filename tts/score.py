@@ -4,7 +4,7 @@ ms = [m["name"] for m in json.load(urllib.request.urlopen(urllib.request.Request
     "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers=H)))["models"]
     if "generateContent" in m.get("supportedGenerationMethods", [])]
 ok = [n for n in ms if n.startswith("models/gemini-") and not any(x in n for x in ["tts","image","live","embed","lite","audio","robotics","computer"])]
-pro = sorted(n for n in ok if "pro" in n); model = (pro or sorted(ok))[-1]
+fl = sorted(n for n in ok if "flash" in n and "preview" not in n and "exp" not in n); model = (fl or sorted(ok))[-1]
 print("judge model:", model)
 files = sorted(glob.glob("tts/out/*.mp3")); random.seed(29); random.shuffle(files)
 labels = "ABCDEFG"; key_map = {labels[i]: os.path.basename(f) for i, f in enumerate(files)}
