@@ -19,15 +19,14 @@ jobs:
           mkdir -p raw
           if [ -f ep/lumina-50-propranolol/voice-urls.txt ]; then
             while read -r tag url; do
-              [ -z "$tag" ] && continue
+              case "$tag" in ""|"#"*) continue;; esac
               curl -fsSL --retry 3 -o "raw/$tag.mp3" "$url"
               echo "$tag $(stat -c %s raw/$tag.mp3) bytes"
             done < ep/lumina-50-propranolol/voice-urls.txt
           else
             cp ep/lumina-50-propranolol/*.mp3 raw/
           fi
-          cp raw/*.mp3 ep/lumina-50-propranolol/ 2>/dev/null || true
-          python3 tools/lumina/prep_voice.py raw
+          python3 tools/lumina/prep_voice.py raw ep/lumina-50-propranolol
           ls -la ep/*/voice.mp3
       - uses: actions/upload-artifact@v4
         with:

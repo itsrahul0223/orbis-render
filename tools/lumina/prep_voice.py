@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Map the 9 raw ElevenLabs MP3s (any file names that keep the first words) to the long + 3 Shorts voice tracks.
 Long = 6 parts joined with 0.6 s gaps (same recipe the silence analysis used). Writes ep/<id>/voice.mp3.
-usage: prep_voice.py RAW_DIR"""
+usage: prep_voice.py RAW_DIR [LONG_EP_DIR]"""
 import sys, os, re, subprocess, glob, tempfile
 raw = sys.argv[1]
 KEYS = [('doctors know ex', 'L1'), ('later that mont', 'L2'), ('that is the use', 'L3'), ('a convincing an', 'L4'),
@@ -15,7 +15,7 @@ for f in glob.glob(os.path.join(raw, '*.mp3')):
         if k in n: found[tag] = f
 missing = [t for _, t in KEYS if t not in found]
 if missing: sys.exit('MISSING parts: ' + ', '.join(missing) + ' (have ' + ', '.join(sorted(found)) + ')')
-base = os.path.abspath(raw.rstrip('/'))  # ep/lumina-50-propranolol
+base = os.path.abspath((sys.argv[2] if len(sys.argv) > 2 else raw).rstrip('/'))  # ep/lumina-50-propranolol
 def sh(*a): subprocess.run(a, check=True)
 with tempfile.TemporaryDirectory() as td:
     gap = os.path.join(td, 'gap.mp3')
