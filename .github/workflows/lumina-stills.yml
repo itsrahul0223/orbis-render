@@ -1,0 +1,52 @@
+name: lumina-stills
+# G5: one hold-frame still per beat (+ contact sheets at 480 px). Trigger: edit stills-lumina.txt on a lumina-* branch.
+on:
+  push:
+    branches: ['lumina-*']
+    paths: ['stills-lumina.txt']
+permissions:
+  contents: write
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {comp: PropranololLong, ep: lumina-50-propranolol, s: 0, e: 40, k: a}
+          - {comp: PropranololLong, ep: lumina-50-propranolol, s: 41, e: 81, k: b}
+          - {comp: PropranololLong, ep: lumina-50-propranolol, s: 82, e: 122, k: c}
+          - {comp: PropranololLong, ep: lumina-50-propranolol, s: 123, e: 999, k: d}
+          - {comp: PropranololS1, ep: lumina-50-propranolol-s1, s: 0, e: 999, k: a}
+          - {comp: PropranololS2, ep: lumina-50-propranolol-s2, s: 0, e: 999, k: a}
+          - {comp: PropranololS3, ep: lumina-50-propranolol-s3, s: 0, e: 999, k: a}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -y && sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 || true
+      - run: START=${{ matrix.s }} END=${{ matrix.e }} node tools/lumina/stills.mjs ${{ matrix.comp }} ${{ matrix.ep }} out/${{ matrix.ep }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'stills-${{ matrix.ep }}-${{ matrix.k }}', path: 'out/${{ matrix.ep }}', retention-days: 5}
+  collect:
+    needs: stills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: dl, pattern: 'stills-*'}
+      - run: pip install pillow
+      - run: |
+          set -e
+          mkdir -p st
+          for d in dl/stills-*; do n=$(basename $d); ep=$(echo $n | sed -E 's/^stills-(.*)-[a-d]$/\1/'); mkdir -p st/$ep; cp $d/*.jpg st/$ep/; done
+          for ep in st/*; do cols=4; per=16; case $ep in *-s?) cols=6; per=24;; esac; python3 tools/lumina/sheet.py $ep $ep/sheet $cols $per; done
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan still-lumina-50
+          git rm -rfq . || true
+          mkdir -p stills && cp -r st/* stills/
+          git add stills && git commit -qm "G5 stills: one hold frame per beat + contact sheets"
+          git push -f origin still-lumina-50

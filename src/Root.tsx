@@ -17,6 +17,7 @@ import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
+import {LuminaVideo, LUMINA} from './lumina/Video';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -49,5 +50,9 @@ export const Root: React.FC = () => (
     <Composition id="AntThumbB" component={AntThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AntThumbC" component={AntThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="PropranololLong" component={LuminaVideo as any} durationInFrames={LUMINA.long.frames} fps={30} width={1920} height={1080} defaultProps={{which: 'long'}} />
+    <Composition id="PropranololS1" component={LuminaVideo as any} durationInFrames={LUMINA.s1.frames} fps={30} width={1080} height={1920} defaultProps={{which: 's1'}} />
+    <Composition id="PropranololS2" component={LuminaVideo as any} durationInFrames={LUMINA.s2.frames} fps={30} width={1080} height={1920} defaultProps={{which: 's2'}} />
+    <Composition id="PropranololS3" component={LuminaVideo as any} durationInFrames={LUMINA.s3.frames} fps={30} width={1080} height={1920} defaultProps={{which: 's3'}} />
   </>
 );

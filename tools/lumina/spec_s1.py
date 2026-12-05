@@ -1,0 +1,21 @@
+from spec_long import B, SMPC_NO, STEENEN, NICE
+SPEC = [
+ B(0, 'HERO', 'HeartHero', 'Pulsing heart + ECG: the hook', dict(bpm=104, t='Doctors are taking a heart medicine before exams', hl=['heart'])),
+ B('0+4', 'STATEMENT', 'Statement', 'Heart medicine before exams', dict(l1='a heart medicine before exams', hl=['medicine'])),
+ B(1, 'STATEMENT', 'Statement', 'November 2026', dict(l1='November 2026', hl=['2026'])),
+ B(2, 'EVIDENCE', 'Source', 'BMJ source card', dict(journal='The BMJ · 6 Nov 2026', title='Doctors taking propranolol for stressful exams and shifts', lines=['Reported amid rising concern over the risks', 'BMJ 2026;395:e101372'], hi=1, l='The BMJ reported')),
+ B('2+5', 'STATEMENT', 'Statement', 'Stressful exams and shifts', dict(l1='stressful exams and shifts', hl=['exams', 'shifts'])),
+ B(3, 'STATEMENT', 'Statement', 'Rising concern over the risks', dict(l1='amid rising concern over the risks', hl=['risks'], hlc='#ee3b52')),
+ B(4, 'STATEMENT', 'Statement', 'Licensed for anxiety in the UK', dict(l1='Licensed for anxiety in the UK', hl=['Licensed'])),
+ B(5, 'STATEMENT', 'Statement', 'The regulator is looking again', dict(l1='yet the regulator is looking at it again', hl=['again'], hlc='#ee3b52')),
+ B(6, 'HERO', 'Timeline', 'Timeline: 2026 review begins', dict(upto=2, focus=1), 'wipe', on='15 Jul 2026 / 6 Aug'),
+ B('6+5', 'STATEMENT', 'Statement', 'Harm from overdose', dict(l1='harm from overdose', hl=['overdose'], hlc='#ee3b52')),
+ B(7, 'METAPHOR', 'Split', 'Benefit vs risk in anxiety', dict(kicker='In anxiety', lt='BENEFIT', lb='What it may do', rt='RISK', rb='What it may cost', hl='both', rd=0.4)),
+ B(8, 'STATEMENT', 'Statement', 'Warnings stronger?', dict(l1='Should warnings be stronger?', hl=['stronger'])),
+ B(9, 'EVIDENCE', 'Source', 'Steenen 2016 card', dict(STEENEN, hi=0, l='A 2016 review', hiAt=0.8)),
+ B('9+6', 'METAPHOR', 'Scale', 'Eight small studies', dict(kicker='Just eight small studies', t='Eight small studies', hl=['Eight'], ll='8 studies', rr='routine use', tilt=1)),
+ B(10, 'METAPHOR', 'Scale', 'Too thin to support routine use', dict(kicker='The conclusion', t='Too thin to support routine use', hl=['thin'], ll='the evidence', rr='routine use', tilt=-1)),
+ B(11, 'EVIDENCE', 'Source', 'SmPC card: history of asthma', dict(SMPC_NO, hi=0, l='A history of asthma')),
+ B(12, 'STATEMENT', 'Statement', 'Must not be used at all', dict(l1='it must not be used at all', hl=['must', 'not'], hlc='#ee3b52', rule=True), 'cut', 'hit'),
+ B(13, 'STATEMENT', 'Statement', 'Loop bridge into the hook', dict(l1='Which makes it even stranger that…', hl=['stranger'])),
+]

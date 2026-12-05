@@ -1,5 +1,5 @@
 # QC — lumina-50-propranolol  ·  FAIL
-Stage: pre · video: — · run 2026-12-05 10:11
+Stage: pre · video: — · run 2026-12-05 10:50
 
 | Gate | Status |
 |---|---|
@@ -7,7 +7,7 @@ Stage: pre · video: — · run 2026-12-05 10:11
 | G1 Facts | PASS |
 | G2 Script | PASS |
 | G3 Style frames | FAIL |
-| G4 Beat sheet | FAIL |
+| G4 Beat sheet | PASS |
 | G5 Stills review | FAIL |
 
 ## G0 Channel & brief — PASS
@@ -39,8 +39,20 @@ Stage: pre · video: — · run 2026-12-05 10:11
 ## G3 Style frames — FAIL
 - **FAIL** style frames Gemini score ≥ 8.0 (got None)
 
-## G4 Beat sheet — FAIL
-- **FAIL** beats.md exists with rows
+## G4 Beat sheet — PASS
+- **PASS** beats.md exists with rows
+- **PASS** every row has a valid time
+- **PASS** rows are in time order
+- **PASS** a new beat at least every 5.0 s
+- **PASS** every row has visual + type + component
+- **PASS** every type is a known type
+- **PASS** designed-graphic layer on ≥ 60% of runtime (got 100%)
+- **PASS** ≥ 1 HERO beat per chapter
+- **PASS** ≥ 1 EVIDENCE beat per chapter
+- **PASS** ≤ 3 transition kinds besides cuts (got ['fade', 'wipe'])
+- **PASS** LITERAL footage ≤ 50% of beats (got 0%)
+- **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
+- **INFO** 161 beats, 7 chapters, mix: DATA 24, EVIDENCE 21, HERO 13, METAPHOR 39, STATEMENT 64
 
 ## G5 Stills review — FAIL
 - **FAIL** stills review score ≥ 8.0 (got None, by ?)
