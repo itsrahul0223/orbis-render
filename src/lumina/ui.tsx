@@ -17,7 +17,7 @@ export const useCfg = () => {
 export const Bg: React.FC<{hue?: string; vignette?: boolean}> = ({hue = GOLD}) => {
   const t = useS(); const {W, H} = useCfg();
   return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${30 + 8 * Math.sin(t * 0.4)}% ${35 + 6 * Math.cos(t * 0.3)}%, #1b1810 0%, ${BG} 64%)`}}>
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at ${30 + 8 * Math.sin(t * 0.4)}% ${35 + 6 * Math.cos(t * 0.3)}%, #14203a 0%, #080b14 64%)`}}>
       <div style={{position: 'absolute', left: W * 0.55, top: H * 0.08, width: 760, height: 760, borderRadius: 760, transform: `translate(${90 * Math.sin(t * 0.35)}px, ${50 * Math.cos(t * 0.5)}px)`, background: `radial-gradient(circle, ${hue}20, transparent 65%)`}} />
       <Grain />
     </AbsoluteFill>
@@ -44,7 +44,7 @@ const Center: React.FC<{children: React.ReactNode; top?: number; pad?: number; g
   <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: top, paddingLeft: pad, paddingRight: pad, gap}}>{children}</AbsoluteFill>
 );
 
-const Label: React.FC<{t: string; c?: string; size?: number; d?: number}> = ({t, c = GOLD, size = T.label, d = 0}) => {
+const Label: React.FC<{t: string; c?: string; size?: number; d?: number}> = ({t, c = GOLD, size = 32, d = 0}) => {
   const s = useS(); const {vert} = useCfg(); size = size * (vert ? 1.3 : 1);
   return <div style={{fontFamily: SW, fontWeight: 600, fontSize: size, letterSpacing: 5, color: c, opacity: ease(d, d + 0.5, s), textTransform: 'uppercase'}}>{t}</div>;
 };
@@ -174,7 +174,7 @@ export const Timeline: React.FC<{p: P}> = ({p}) => {
 // ---------- 5. METAPHOR split: two documents with different jobs ----------
 export const Split: React.FC<{p: P}> = ({p}) => {
   const {W, H, vert, u} = useCfg(); const s = useS();
-  const cw = vert ? W - 140 : W * 0.38; const ch = vert ? H * 0.28 : H * 0.5;
+  const cw = vert ? W - 140 : W * 0.38; const ch = vert ? H * 0.28 : H * 0.36;
   const card = (x: number, y: number, title: string, body: string, c: string, d: number, on: boolean, mark?: string) => {
     const q = ease(d, d + 0.7, s);
     return (
@@ -189,8 +189,8 @@ export const Split: React.FC<{p: P}> = ({p}) => {
     <AbsoluteFill>
       <Bg />
       {p.kicker && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.08}}><Label t={p.kicker} /></div>}
-      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.22, p.lt, p.lb, GOLD, 0.1, p.hl !== 'r', p.lm)}
-      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.22, p.rt, p.rb, TEAL, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
+      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.3, p.lt, p.lb, GOLD, 0.1, p.hl !== 'r', p.lm)}
+      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, TEAL, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
       {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 64, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
     </AbsoluteFill>
   );
@@ -206,9 +206,9 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
     <AbsoluteFill>
       <Bg hue={mode === 'block' ? TEAL : GOLD} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-        <defs><linearGradient id="mem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2a22" /><stop offset="1" stopColor="#1a1411" /></linearGradient></defs>
+        <defs><linearGradient id="mem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1f2e48" /><stop offset="1" stopColor="#0d1424" /></linearGradient></defs>
         <rect x={0} y={baseY} width={W} height={H - baseY} fill="url(#mem)" />
-        <path d={`M0 ${baseY} ${Array.from({length: 30}).map((_, i) => `Q${(i + 0.5) * (W / 30)} ${baseY + (i % 2 ? 14 : -14)} ${(i + 1) * (W / 30)} ${baseY}`).join(' ')}`} fill="none" stroke="#a5703f" strokeWidth={6} />
+        <path d={`M0 ${baseY} ${Array.from({length: 30}).map((_, i) => `Q${(i + 0.5) * (W / 30)} ${baseY + (i % 2 ? 14 : -14)} ${(i + 1) * (W / 30)} ${baseY}`).join(' ')}`} fill="none" stroke="#c9a24a" strokeWidth={6} />
         {Array.from({length: n}).map((_, i) => {
           const x = rx(i);
           const arrive = 0.8 + i * 0.35;
@@ -237,11 +237,11 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
         <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.head} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={mode === 'block' ? TEAL : GOLD} align="left" /></div>
       </div>
       {mode === 'dock' && p.msgs && (
-        <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.32 : H * 0.34, textAlign: 'center'}}>
+        <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.32 : H * 0.27, textAlign: 'center'}}>
           {p.msgs.map((m: string, i: number) => <div key={i} style={{fontFamily: CD, fontWeight: 700, fontSize: vert ? 64 : 76, color: GOLD2, letterSpacing: 4, opacity: ease(p.msgd + i * 0.6, p.msgd + i * 0.6 + 0.4, t), transform: `translateY(${(1 - ease(p.msgd + i * 0.6, p.msgd + i * 0.6 + 0.4, t)) * 20}px)`, textTransform: 'uppercase'}}>{m}</div>)}
         </div>
       )}
-      <div style={{position: 'absolute', left: 0, width: W, bottom: vert ? H * 0.2 : H * 0.07, textAlign: 'center', fontFamily: SW, fontWeight: 600, fontSize: 28, letterSpacing: 4, color: DIM}}>{p.cap ?? ''}</div>
+      <div style={{position: 'absolute', left: 0, width: W, bottom: vert ? H * 0.2 : H * 0.07, textAlign: 'center', fontFamily: SW, fontWeight: 600, fontSize: 38, letterSpacing: 4, color: DIM}}>{p.cap ?? ''}</div>
     </AbsoluteFill>
   );
 };
@@ -254,31 +254,32 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
   const rattle = stage === 'rattle' ? 1 : stage === 'cloth' ? Math.max(0, 1 - t / 1.4) : 0;
   const jx = Math.sin(t * 60) * 7 * rattle, jy = Math.cos(t * 47) * 5 * rattle;
   const flip = stage === 'flip' ? ease(0.2, 1.1, t, Easing.inOut(Easing.cubic)) : 0;
-  const pw = 230 * u * (vert ? 1.25 : 1), ph = 430 * u * (vert ? 1.25 : 1);
-  const cx = W / 2, top = deskY - ph * 0.12;
+  const pw = 230 * u * (vert ? 1.25 : 1.35), ph = 430 * u * (vert ? 1.25 : 1.35);
+  const cx = vert ? W / 2 : W * 0.7, top = deskY - ph * 0.12;
   const cloth = stage === 'cloth' ? ease(0, 1.2, t, Easing.out(Easing.cubic)) : stage === 'calm' || stage === 'flip' ? 1 : 0;
   const msgs = ['09:41  “Are you ready?”', '09:42  “One hour left”', '09:43  “Did you revise?”', '09:44  “Hall opens now”'];
   return (
     <AbsoluteFill>
       <Bg hue={stage === 'calm' || stage === 'flip' ? TEAL : GOLD} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-        <rect x={0} y={deskY} width={W} height={H - deskY} fill="#241a12" />
-        <rect x={0} y={deskY} width={W} height={10} fill="#8a6234" />
+        <rect x={0} y={deskY} width={W} height={H - deskY} fill="#15213a" />
+        <rect x={0} y={deskY} width={W} height={10} fill="#c9a24a" />
         {rattle > 0 && [-1, 1].map((sg) => [0, 1, 2].map((k) => <path key={`${sg}${k}`} d={`M${cx + sg * (pw / 2 + 40 + k * 34)} ${deskY - 80 - k * 12} q ${sg * 22} 40 0 80`} stroke={GOLD} strokeWidth={5} fill="none" opacity={(0.8 - k * 0.22) * rattle * (0.5 + 0.5 * Math.sin(t * 40 + k))} />))}
         {/* cloth */}
         <rect x={cx - pw * 0.8 - (1 - cloth) * 520} y={deskY - 26} width={pw * 1.6} height={26} rx={9} fill={TEAL} opacity={cloth > 0 ? 0.9 : 0} />
         {/* phone */}
         <g transform={`translate(${cx + jx} ${top - 26 * cloth + jy}) scale(${Math.cos(flip * Math.PI)} 1)`}>
           <rect x={-pw / 2} y={-ph} width={pw} height={ph} rx={36 * u} fill={flip > 0.5 ? '#14161b' : '#0e0e11'} stroke={stage === 'rattle' ? GOLD : TEAL} strokeWidth={5} />
+          <rect x={-pw * 0.14} y={-ph + 18} width={pw * 0.28} height={14} rx={7} fill="#05060a" />
           {flip < 0.5 && <rect x={-pw / 2 + 14} y={-ph + 14} width={pw - 28} height={ph - 28} rx={26 * u} fill={`${stage === 'rattle' ? GOLD : TEAL}18`} />}
-          {flip > 0.5 && msgs.map((m, i) => <g key={i} transform="scale(-1 1)"><rect x={-pw / 2 + 18} y={-ph + 40 + i * 92 * u} width={pw - 36} height={70 * u} rx={14} fill={`${GOLD}33`} stroke={GOLD} strokeWidth={2} /><text x={-pw / 2 + 28} y={-ph + 40 + i * 92 * u + 42 * u} fill={INK} fontFamily={SW} fontSize={17 * u} fontWeight={600}>{m.slice(7)}</text></g>)}
+          {flip > 0.5 && msgs.map((m, i) => <g key={i} transform="scale(-1 1)"><rect x={-pw / 2 + 18} y={-ph + 40 + i * 92 * u} width={pw - 36} height={70 * u} rx={14} fill={`${GOLD}33`} stroke={GOLD} strokeWidth={2} /><text x={-pw / 2 + 28} y={-ph + 40 + i * 92 * u + 42 * u} fill={INK} fontFamily={SW} fontSize={25 * u} fontWeight={600}>{m.slice(7)}</text></g>)}
         </g>
       </svg>
-      <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.34}}>
+      <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.42}}>
         {p.kicker && <Label t={p.kicker} c={stage === 'calm' || stage === 'flip' ? TEAL : GOLD} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 72 : T.head + 4} align="left" hl={p.hl ?? []} hlc={stage === 'rattle' ? GOLD : TEAL} max={vert ? W - 160 : W * 0.34} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 72 : T.head + 4} align="left" hl={p.hl ?? []} hlc={stage === 'rattle' ? GOLD : TEAL} max={vert ? W - 160 : W * 0.42} /></div>
       </div>
-      {p.cap && <div style={{position: 'absolute', right: vert ? 80 : W * 0.07, top: vert ? H * 0.72 : H * 0.3, width: vert ? W - 160 : W * 0.26, textAlign: vert ? 'center' : 'left', fontFamily: SW, fontWeight: 600, fontSize: 34, color: stage === 'flip' ? GOLD2 : DIM, lineHeight: 1.3, opacity: ease(0.6, 1.2, t)}}>{p.cap}</div>}
+      {p.cap && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.72 : H * 0.62, width: vert ? W - 160 : W * 0.34, textAlign: vert ? 'center' : 'left', fontFamily: SW, fontWeight: 600, fontSize: 44, color: stage === 'flip' ? GOLD2 : DIM, lineHeight: 1.3, opacity: ease(0.6, 1.2, t)}}>{p.cap}</div>}
     </AbsoluteFill>
   );
 };
