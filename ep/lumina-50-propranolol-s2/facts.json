@@ -1,0 +1,114 @@
+{
+ "facts": [
+  {
+   "id": "bmj",
+   "claim": "BMJ 6 Nov 2026 article title reports doctors taking propranolol for stressful exams and shifts amid rising concern over risks (only title/citation seen)",
+   "value": 2026,
+   "unit": "year",
+   "forms": [
+    "2026",
+    "6 Nov 2026",
+    "BMJ 2026;395:e101372"
+   ],
+   "source": "https://pubmed.ncbi.nlm.nih.gov/43006923/",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "mhra",
+   "claim": "RCPharm/RCP working group wrote to MHRA 15 Jul 2026; MHRA reviewing overdose harm data (6 Aug), benefit-risk in anxiety and warnings (17 Sep)",
+   "value": 15,
+   "unit": "date",
+   "forms": [
+    "15 July 2026",
+    "6",
+    "17"
+   ],
+   "source": "https://pharmaceutical-journal.com/article/news/mhra-reviewing-risks-and-safeguards-for-propranolol-use-in-anxiety",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "nice",
+   "claim": "Four organisations wrote to NICE 25 Sep 2026; NICE CG113 does not mention propranolol",
+   "value": 113,
+   "unit": "guideline",
+   "forms": [
+    "CG113",
+    "113",
+    "25 September 2026",
+    "25"
+   ],
+   "source": "https://www.thepharmacist.co.uk/clinical/mental-health-and-addiction/nice-urged-to-review-propranolol-guideline-in-response-to-safety-concerns/",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "licence",
+   "claim": "UK licence includes situational and generalised anxiety, particularly somatic; 2022 review suggests beta blockers may reduce performance anxiety symptoms",
+   "value": 2022,
+   "unit": "year",
+   "forms": [
+    "2022"
+   ],
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12569547/",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "steenen",
+   "claim": "Steenen 2016: 8 studies; panic 4 n=130, specific phobia 2 n=37, social phobia 1 n=16, PTSD 1 n=19 (sum 202); insufficient for routine use",
+   "value": 8,
+   "unit": "studies",
+   "forms": [
+    "2016",
+    "8",
+    "4",
+    "130",
+    "2",
+    "37",
+    "1",
+    "16",
+    "19",
+    "202"
+   ],
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4724794",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "atenolol",
+   "claim": "1982, 22 string players, atenolol vs placebo: HR lower; audience impaired performance on placebo, not significantly changed on atenolol; stage fright unchanged before, lower right after",
+   "value": 22,
+   "unit": "players",
+   "forms": [
+    "1982",
+    "22"
+   ],
+   "source": "https://pubmed.ncbi.nlm.nih.gov/6129674/",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "smpc",
+   "claim": "UK SmPC: propranolol must not be used with history of asthma/bronchospasm; also bradycardia, hypotension, some heart block",
+   "value": 0,
+   "unit": "",
+   "forms": [],
+   "source": "https://www.medicines.org.uk/emc/product/100944/smpc",
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "nhs",
+   "claim": "NHS: tell doctor about lung disease or asthma, diabetes, depression or thoughts of self-harm etc",
+   "value": 0,
+   "unit": "",
+   "forms": [],
+   "source": "https://www.nhs.uk/medicines/propranolol/who-can-and-cannot-take-propranolol/",
+   "checked": "2026-12-04"
+  }
+ ],
+ "allow_numbers": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "lumina-50-propranolol-s2",
+ "channel": "lumina",
+ "format": "short",
+ "title_working": "Short 2",
+ "composition": "PropranololS2",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "voice": "ep/lumina-50-propranolol-s2/voice.mp3",
+ "planned_silences": [],
+ "notes": "Voice generated in ElevenLabs flow lAkMhIkpcR9wwhBKbfYP (Eleven v3, ZZ9wgfi5sIx2m7YCjkKU). MP3 not yet in repo."
+}

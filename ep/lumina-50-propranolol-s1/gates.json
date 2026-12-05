@@ -1,0 +1,43 @@
+{
+ "script": {
+  "gemini_retention_score": 8.3,
+  "chat": "https://gemini.google.com/app/171633517c8211b0",
+  "hook_seconds": null
+ },
+ "style_frames": {
+  "gemini_score": null,
+  "chat": "",
+  "date": ""
+ },
+ "stills_review": {
+  "score": null,
+  "by": "",
+  "must_fix_open": null,
+  "chat": ""
+ },
+ "packaging": {
+  "title_score": null,
+  "thumbnail_score": null,
+  "description_score": null,
+  "chat": "",
+  "thumbnail": "",
+  "description_file": ""
+ },
+ "upload": {
+  "channel_id_verified": "",
+  "expected_channel_id": "",
+  "checklist": {
+   "ai_label": null,
+   "not_for_kids": null,
+   "category": "",
+   "language": "",
+   "location": ""
+  }
+ },
+ "audio_checked_by_ear": false,
+ "waivers": [],
+ "voice_check": {
+  "status": "NOT_DONE",
+  "note": "G2b: Gemini per-chunk accent scores and Rahul 60 s ear check still needed"
+ }
+}

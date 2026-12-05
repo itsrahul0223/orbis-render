@@ -1,0 +1,13 @@
+{
+ "id": "lumina-50-propranolol",
+ "channel": "lumina",
+ "format": "long",
+ "title_working": "Why doctors take propranolol before exams",
+ "composition": "PropranololLong",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "voice": "ep/lumina-50-propranolol/voice.mp3",
+ "planned_silences": [],
+ "notes": "Voice generated in ElevenLabs flow lAkMhIkpcR9wwhBKbfYP (Eleven v3, ZZ9wgfi5sIx2m7YCjkKU). MP3 not yet in repo."
+}
