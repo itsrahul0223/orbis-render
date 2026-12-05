@@ -107,12 +107,12 @@ export const Source: React.FC<{p: P}> = ({p}) => {
   return (
     <AbsoluteFill>
       <Bg hue={p.hue ?? GOLD} />
-      <div style={{position: 'absolute', left: vert ? 70 : W * 0.08, top: vert ? H * 0.14 : H * 0.14, width: vert ? W - 140 : W * 0.3}}>
+      <div style={{position: 'absolute', left: vert ? 70 : W * 0.08, top: vert ? H * 0.14 : H * 0.14, width: vert ? W - 140 : W * 0.27}}>
         <Label t="Evidence" />
-        {p.l && <div style={{marginTop: 16}}><Words text={p.l} size={(vert ? 64 : 78)} d={0.1} max={vert ? W - 140 : W * 0.32} hl={p.hl ?? []} /></div>}
+        {p.l && <div style={{marginTop: 16}}><Words text={p.l} size={(vert ? 64 : 68)} d={0.1} max={vert ? W - 140 : W * 0.27} hl={p.hl ?? []} /></div>}
         {p.note && <div style={{marginTop: 20, fontFamily: SW, fontWeight: 500, fontSize: 36, color: DIM, lineHeight: 1.35, opacity: ease(0.9, 1.6, s)}}>{p.note}</div>}
       </div>
-      <div style={{position: 'absolute', left: vert ? 70 : 0, top: vert ? H * 0.36 : H * 0.02, width: vert ? 800 : W, transform: vert ? 'scale(1.17)' : 'scale(1.3)', transformOrigin: vert ? 'top left' : '70% 30%'}}>
+      <div style={{position: 'absolute', left: vert ? 70 : 0, top: vert ? H * 0.36 : H * 0.02, width: vert ? 800 : W, transform: vert ? 'scale(1.17)' : 'scale(1.05)', transformOrigin: vert ? 'top left' : '93% 30%'}}>
       <StudyCard x={vert ? 0 : W - w - W * 0.07} y={vert ? 0 : H * 0.2} w={vert ? 800 : w} d={0.15} journal={p.journal} title={p.title} lines={p.lines} hi={p.hi ?? 0} hiAt={p.hiAt ?? 1.4} tilt={p.tilt ?? -1.5} />
       </div>
       {p.stamp && <div style={{position: 'absolute', right: vert ? 90 : W * 0.1, bottom: vert ? H * 0.27 : H * 0.14, fontFamily: CD, fontWeight: 700, fontSize: vert ? 70 : 54, letterSpacing: 5, color: p.stampc ?? GOLD, border: `5px solid ${p.stampc ?? GOLD}`, borderRadius: 12, padding: '4px 22px', transform: 'rotate(-6deg)', opacity: ease(2.1, 2.4, s), background: 'rgba(11,12,15,.6)'}}>{p.stamp}</div>}
