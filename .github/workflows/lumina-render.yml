@@ -65,6 +65,7 @@ jobs:
         with:
           pattern: chunk-${{ matrix.comp }}-*
           path: dl
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
       - run: |
           set -e
           ls dl | sort -t- -k3 -n > order.txt
@@ -74,11 +75,11 @@ jobs:
           ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy silent.mp4
           # voice (+ optional Shorts bed at about -19 dB), loudness to -14 LUFS, peak <= -1 dBTP
           if [ -f public/audio/bed.mp3 ] && [[ "${{ matrix.ep }}" == *-s[123] ]]; then
-            ffmpeg -v error -y -i silent.mp4 -i ep/${{ matrix.ep }}/voice.mp3 -stream_loop -1 -i public/audio/bed.mp3 \
+            ffmpeg -v error -y -i silent.mp4 -i ${{ matrix.ep }}/voice.mp3 -stream_loop -1 -i public/audio/bed.mp3 \
               -filter_complex "[2:a]volume=-19dB[b];[1:a][b]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
               -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest ${{ matrix.comp }}.mp4
           else
-            ffmpeg -v error -y -i silent.mp4 -i ep/${{ matrix.ep }}/voice.mp3 \
+            ffmpeg -v error -y -i silent.mp4 -i ${{ matrix.ep }}/voice.mp3 \
               -filter_complex "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest ${{ matrix.comp }}.mp4
           fi
           ffprobe -v error -show_entries format=duration -of csv=p=0 ${{ matrix.comp }}.mp4
