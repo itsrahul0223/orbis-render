@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
       - run: |
           set -e
           mkdir -p raw
@@ -48,6 +49,7 @@ jobs:
         with: {name: voice, path: ep}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
       - run: pip install faster-whisper
       - run: |
           ls -R ep | head -20
