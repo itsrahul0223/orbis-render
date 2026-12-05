@@ -1,15 +1,42 @@
 name: lumina-align
-# Free word timings: faster-whisper (CPU, no credits) + alignment to the known script.
-# Trigger: the 9 raw ElevenLabs MP3s uploaded into ep/lumina-50-propranolol/
+# Fetch the 9 ElevenLabs MP3s (the Actions runner can reach the file host), build the voice tracks, and get FREE word
+# timings with faster-whisper aligned to the known script. Trigger: push of ep/lumina-50-propranolol/voice-urls.txt
+# (lines: "<tag> <url>", tags L1..L6 S1..S3) or of the raw MP3s themselves.
 on:
   push:
     branches: ['lumina-*']
-    paths: ['ep/lumina-50-propranolol/*.mp3']
-  workflow_dispatch:
+    paths: ['ep/lumina-50-propranolol/voice-urls.txt', 'ep/lumina-50-propranolol/*.mp3']
 permissions:
   contents: write
 jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: |
+          set -e
+          mkdir -p raw
+          if [ -f ep/lumina-50-propranolol/voice-urls.txt ]; then
+            while read -r tag url; do
+              [ -z "$tag" ] && continue
+              curl -fsSL --retry 3 -o "raw/$tag.mp3" "$url"
+              echo "$tag $(stat -c %s raw/$tag.mp3) bytes"
+            done < ep/lumina-50-propranolol/voice-urls.txt
+          else
+            cp ep/lumina-50-propranolol/*.mp3 raw/
+          fi
+          cp raw/*.mp3 ep/lumina-50-propranolol/ 2>/dev/null || true
+          python3 tools/lumina/prep_voice.py raw
+          ls -la ep/*/voice.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: |
+            ep/*/voice.mp3
+          retention-days: 5
   align:
+    needs: fetch
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -18,11 +45,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: ep}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install faster-whisper
-      - run: python3 tools/lumina/prep_voice.py ep/lumina-50-propranolol
-      - run: python3 tools/lumina/align_words.py ep/${{ matrix.ep }}/voice.mp3 ep/${{ matrix.ep }}/script.md ep/${{ matrix.ep }}/words.json
+      - run: |
+          ls -R ep | head -20
+          python3 tools/lumina/align_words.py ep/${{ matrix.ep }}/voice.mp3 ep/${{ matrix.ep }}/script.md ep/${{ matrix.ep }}/words.json
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ep/${{ matrix.ep }}/voice.mp3
       - uses: actions/upload-artifact@v4
         with:
           name: align-${{ matrix.ep }}
@@ -37,10 +68,11 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
       - uses: actions/download-artifact@v4
-        with: {path: dl}
+        with: {path: dl, pattern: 'align-*'}
       - run: |
           set -e
           for d in dl/align-*; do ep=${d#dl/align-}; mkdir -p ep/$ep; cp $d/words.json $d/voice.mp3 ep/$ep/; done
+          git rm -q --ignore-unmatch ep/lumina-50-propranolol/voice-urls.txt
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add ep/*/words.json ep/*/voice.mp3
           git commit -qm "voice tracks + free word timings [skip ci]" || echo nothing

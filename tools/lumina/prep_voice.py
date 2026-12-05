@@ -8,6 +8,8 @@ KEYS = [('doctors know ex', 'L1'), ('later that mont', 'L2'), ('that is the use'
         ('official uk pre', 'L5'), ('none of this sw', 'L6'), ('doctors are tak', 'S1'), ('a slower heart', 'S2'), ('dawai se haath', 'S3')]
 found = {}
 for f in glob.glob(os.path.join(raw, '*.mp3')):
+    stem = os.path.splitext(os.path.basename(f))[0].upper()
+    if stem in ('L1','L2','L3','L4','L5','L6','S1','S2','S3'): found[stem] = f; continue
     n = re.sub(r'(%20|_|-)+', ' ', os.path.basename(f)).lower()
     for k, tag in KEYS:
         if k in n: found[tag] = f
