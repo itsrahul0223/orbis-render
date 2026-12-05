@@ -78,8 +78,8 @@ SPEC = [
  B(69, 'STATEMENT', 'Statement', 'The useful way to think', dict(l1='That is the useful way to think about it', hl=['useful']), 'cut'),
  B(70, 'METAPHOR', 'Split', 'It can soften the heart and tremor', dict(kicker='What a beta blocker can do', lt='IT CAN SOFTEN', lb='The racing heart and the tremor', rt='IT IS NOT DESIGNED TO ANSWER', rb='The worried thought that set them off', hl='l', rd=0.8), 'cut'),
  B(71, 'METAPHOR', 'Split', 'Not designed to answer the worried thought', dict(kicker='What a beta blocker can do', lt='IT CAN SOFTEN', lb='The racing heart and the tremor', rt='IT IS NOT DESIGNED TO ANSWER', rb='The worried thought that set them off', hl='r', rd=0.1), 'cut'),
- B(72, 'STATEMENT', 'Statement', 'The open question', dict(l1='The open question', hl=['question']), 'cut'),
- B('72+8', 'STATEMENT', 'Statement', 'Does quieting the rattle change anything that matters?', dict(l1='Does quieting the rattle change anything that matters?', hl=['matters']), 'cut', 'riser'),
+ B(72, 'STATEMENT', 'Statement', 'The open question', dict(dash=1, l1='The open question', hl=['question']), 'cut'),
+ B('72+8', 'STATEMENT', 'Statement', 'Does quieting the rattle change anything that matters?', dict(dash=1, l1='Does quieting the rattle change anything that matters?', hl=['matters']), 'cut', 'riser'),
  B(73, 'STATEMENT', 'Statement', 'Count the people in the trials', dict(l1='Count the people in the anxiety disorder trials', hl=['people']), 'cut'),
  B(74, 'METAPHOR', 'Hall', 'They would fit inside one lecture hall', dict(stage='silent', t='They would fit inside one lecture hall', hl=['lecture'], kicker='How many people?'), 'cut'),
  # ---- chapter 4

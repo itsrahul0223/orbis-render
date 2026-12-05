@@ -29,20 +29,21 @@ export const Words: React.FC<{text: string; size?: number; c?: string; d?: numbe
   const s = useS(); const {vert} = useCfg();
   size = size * (vert ? 1.32 : 1);
   const words = text.split(' ');
+  let bal = max;
+  if (max && words.length >= 3) {
+    const cw = size * 0.6; const gap = size * 0.28;
+    const wl = words.map((w) => w.length * cw);
+    const total = wl.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+    const lines = Math.max(1, Math.ceil(total / max));
+    if (lines > 1) bal = Math.min(max, Math.max(Math.max(...wl) * 1.05, (total / lines) * 1.12));
+  }
   return (
-    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', columnGap: size * 0.28, rowGap: size * 0.08, maxWidth: max, fontFamily: font, fontWeight: weight, fontSize: size, lineHeight: lh, textShadow: '0 4px 28px rgba(0,0,0,.6)'}}>
-      {(() => {
-        const one = (w: string, i: number) => {
-          const p = ease(d + i * step, d + i * step + 0.5, s);
-          const k = w.replace(/[.,:;?!]/g, '').toLowerCase();
-          return <span key={i} style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 26}px)`, color: hl.map((x) => x.toLowerCase()).includes(k) ? hlc : c}}>{w}</span>;
-        };
-        const n = words.length;
-        if (n < 3) return words.map(one);
-        const head = words.slice(0, n - 2).map(one);
-        const tail = <span key="tail" style={{display: 'inline-flex', whiteSpace: 'nowrap', columnGap: size * 0.28}}>{one(words[n - 2], n - 2)}{one(words[n - 1], n - 1)}</span>;
-        return [...head, tail];
-      })()}
+    <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', columnGap: size * 0.28, rowGap: size * 0.08, maxWidth: bal, fontFamily: font, fontWeight: weight, fontSize: size, lineHeight: lh, textShadow: '0 4px 28px rgba(0,0,0,.6)'}}>
+      {words.map((w, i) => {
+        const p = ease(d + i * step, d + i * step + 0.5, s);
+        const k = w.replace(/[.,:;?!]/g, '').toLowerCase();
+        return <span key={i} style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 26}px)`, color: hl.map((x) => x.toLowerCase()).includes(k) ? hlc : c}}>{w}</span>;
+      })}
     </div>
   );
 };
@@ -96,7 +97,7 @@ export const Statement: React.FC<{p: P}> = ({p}) => {
   return (
     <AbsoluteFill>
       <Bg hue={p.hue ?? GOLD} />
-      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: 1}}>{[0.22, 0.34, 0.46, 0.58].map((k, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.min(W, H) * k * (0.9 + 0.1 * ease(0, 1.5, s))} fill="none" stroke={p.hlc ?? GOLD} strokeOpacity={0.34 - i * 0.06} strokeWidth={3} />)}<line x1={0} y1={H * 0.5} x2={W} y2={H * 0.5} stroke={p.hlc ?? GOLD} strokeOpacity={0.06} /></svg>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: 1}}>{[0.22, 0.34, 0.46, 0.58].map((k, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.min(W, H) * k * (0.9 + 0.1 * ease(0, 1.5, s))} fill="none" stroke={p.hlc ?? GOLD} strokeOpacity={0.34 - i * 0.06} strokeWidth={3} strokeDasharray={p.dash ? `${60 + i * 20} ${40 + i * 10}` : undefined} />)}<line x1={0} y1={H * 0.5} x2={W} y2={H * 0.5} stroke={p.hlc ?? GOLD} strokeOpacity={0.06} /></svg>
       <Center pad={vert ? 80 : 200} gap={30 * u}>
         {p.kicker && <Label t={p.kicker} c={p.kc ?? GOLD} />}
         <Words text={p.l1} size={sz} hl={p.hl ?? []} hlc={p.hlc ?? GOLD} max={vert ? W - 160 : W - 400} />
@@ -229,12 +230,14 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
           let px = x;
           if (bounced) { const bq = Math.min(1, Math.max(0, (t - (1.6 + i * 0.3)) / 1.0)); py = baseY - 300 * u - 260 * u * Math.sin(bq * Math.PI) * 0 - 340 * u * bq; px = x + (i % 2 ? 1 : -1) * 120 * u * bq; if (t < 1.6 + i * 0.3) { const dq = Math.min(1, Math.max(0, (t - (0.4 + i * 0.3)) / 1.2)); py = baseY - 560 * u + 300 * u * dq; px = x; } }
           const a = mode === 'cells' ? 0 : 1;
+          const pulse = mode === 'dock' && p.msgs ? ease(0.6 + i * 0.08, 1.2 + i * 0.08, t) : 0;
           return (
             <g key={i}>
               <g transform={`translate(${x} ${baseY})`}>
                 <path d={`M-18 0 L-18 -${70 * u} L-${46 * u} -${130 * u} L-${28 * u} -${142 * u} L0 -${96 * u} L${28 * u} -${142 * u} L${46 * u} -${130 * u} L18 -${70 * u} L18 0 Z`} fill={dockedGlow > 0.5 ? '#b8892a' : '#7a5a2a'} stroke={dockedGlow > 0.5 ? GOLD : '#c79a52'} strokeWidth={3} style={{filter: dockedGlow > 0.5 ? `drop-shadow(0 0 ${26 * dockedGlow}px ${GOLD})` : 'none'}} />
                 {mode === 'block' && <path d={`M-${60 * u} -${150 * u} Q0 -${215 * u} ${60 * u} -${150 * u} L${44 * u} -${112 * u} L-${44 * u} -${112 * u} Z`} fill={`${TEAL}cc`} stroke={TEAL} strokeWidth={3} opacity={blk} transform={`translate(0 ${(1 - blk) * -90})`} style={{filter: `drop-shadow(0 0 22px ${TEAL})`}} />}
               </g>
+              {pulse > 0 && [0, 1].map((k) => <path key={k} d={`M${x - 16} ${baseY - 190 * u - k * 34 * u} l 16 -14 l 16 14`} stroke={GOLD} strokeWidth={5} strokeLinecap="round" fill="none" opacity={pulse * (0.8 - k * 0.35)} />)}
               {a > 0 && <circle cx={px} cy={py - 150 * u} r={17 * u} fill={GOLD} opacity={bounced && t > 1.6 + i * 0.3 ? 1 - Math.min(1, (t - 1.6 - i * 0.3) / 1.4) : 1} style={{filter: `drop-shadow(0 0 16px ${GOLD})`}} />}
             </g>
           );
@@ -276,9 +279,9 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
         {stage === 'calm' && p.rings !== false && <circle cx={cx} cy={deskY - ph * 0.5} r={ph * 0.9} fill={`${TEAL}14`} />}
         {rattle > 0 && [-1, 1].map((sg) => [0, 1, 2].map((k) => <path key={`${sg}${k}`} d={`M${cx + sg * (pw / 2 + 40 + k * 34)} ${deskY - 80 - k * 12} q ${sg * 22} 40 0 80`} stroke={GOLD} strokeWidth={5} fill="none" opacity={(0.8 - k * 0.22) * rattle * (0.5 + 0.5 * Math.sin(t * 40 + k))} />))}
         {/* cloth */}
-        <g opacity={cloth > 0 ? 1 : 0} transform={`translate(${-(1 - cloth) * 520} 0)`}><rect x={cx - pw * 0.8} y={deskY - 40} width={pw * 1.6} height={40} rx={10} fill="#1d6f78" /><rect x={cx - pw * 0.8} y={deskY - 40} width={pw * 1.6} height={12} rx={6} fill={TEAL} /><rect x={cx - pw * 0.8 + 12} y={deskY - 22} width={pw * 1.6 - 24} height={4} rx={2} fill="#ffffff" opacity={0.25} /></g>
+        <g opacity={cloth > 0 ? 1 : 0} transform={`translate(${-(1 - cloth) * 520} 0)`}><rect x={cx - pw * 1.0} y={deskY - 22} width={pw * 2.0} height={22} rx={11} fill="#14565e" /><rect x={cx - pw * 0.9} y={deskY - 44} width={pw * 1.8} height={26} rx={13} fill="#1d6f78" /><rect x={cx - pw * 0.78} y={deskY - 64} width={pw * 1.56} height={26} rx={13} fill={TEAL} /><path d={`M${cx - pw * 0.7} ${deskY - 52} q ${pw * 0.35} 8 ${pw * 1.4} 0`} stroke="#ffffff" strokeOpacity={0.3} strokeWidth={3} fill="none" /></g>
         {/* phone */}
-        <g transform={`translate(${cx + jx} ${top - 40 * cloth + jy}) scale(${Math.cos(flip * Math.PI)} 1)`}>
+        <g transform={`translate(${cx + jx} ${top - 62 * cloth + jy}) scale(${Math.cos(flip * Math.PI)} 1)`}>
           <rect x={-pw / 2} y={-ph} width={pw} height={ph} rx={36 * u} fill={flip > 0.5 ? '#14161b' : '#0e0e11'} stroke={stage === 'rattle' ? GOLD : TEAL} strokeWidth={5} />
           <rect x={pw / 2 - 1} y={-ph * 0.7} width={8} height={ph * 0.14} rx={4} fill={stage === 'rattle' ? GOLD : TEAL} opacity={0.8} />
           <rect x={-pw / 2 - 7} y={-ph * 0.76} width={8} height={ph * 0.08} rx={4} fill={stage === 'rattle' ? GOLD : TEAL} opacity={0.8} />
@@ -286,7 +289,7 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
           {flip < 0.5 && <g><rect x={-pw / 2 + 26} y={-ph + 30} width={pw * 0.34} height={pw * 0.34} rx={18} fill="#0a0c12" stroke={stage === 'rattle' ? GOLD : TEAL} strokeWidth={3} /><circle cx={-pw / 2 + 26 + pw * 0.09} cy={-ph + 30 + pw * 0.09} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /><circle cx={-pw / 2 + 26 + pw * 0.25} cy={-ph + 30 + pw * 0.09} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /><circle cx={-pw / 2 + 26 + pw * 0.17} cy={-ph + 30 + pw * 0.25} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /></g>}
           <rect x={-pw * 0.14} y={-ph + 18} width={pw * 0.28} height={14} rx={7} fill="#05060a" />
           {flip < 0.5 && <rect x={-pw / 2 + 14} y={-ph + 14} width={pw - 28} height={ph - 28} rx={26 * u} fill={`${stage === 'rattle' ? GOLD : TEAL}18`} />}
-          {flip > 0.5 && msgs.slice(0, 3).map((m, i) => <g key={i} transform="scale(-1 1)"><rect x={-pw / 2 + 18} y={-ph + 60 + i * 120 * u} width={pw - 36} height={96 * u} rx={14} fill={`${GOLD}33`} stroke={GOLD} strokeWidth={2} /><text x={-pw / 2 + 28} y={-ph + 60 + i * 120 * u + 58 * u} fill={INK} fontFamily={SW} fontSize={31 * u} fontWeight={600}>{m.slice(7)}</text></g>)}
+          {flip > 0.5 && msgs.slice(0, 3).map((m, i) => <g key={i} transform="scale(-1 1)"><rect x={-pw / 2 + 18} y={-ph + 60 + i * 120 * u} width={pw - 36} height={96 * u} rx={14} fill={`${GOLD}33`} stroke={GOLD} strokeWidth={2} /><text x={-pw / 2 + 28} y={-ph + 60 + i * 120 * u + 58 * u} fill={INK} fontFamily={SW} fontSize={36 * u} fontWeight={700}>{m.slice(7)}</text></g>)}
         </g>
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.42}}>
