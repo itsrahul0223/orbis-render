@@ -1,0 +1,47 @@
+name: lumina-align
+# Free word timings: faster-whisper (CPU, no credits) + alignment to the known script.
+# Trigger: the 9 raw ElevenLabs MP3s uploaded into ep/lumina-50-propranolol/
+on:
+  push:
+    branches: ['lumina-*']
+    paths: ['ep/lumina-50-propranolol/*.mp3']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: [lumina-50-propranolol, lumina-50-propranolol-s1, lumina-50-propranolol-s2, lumina-50-propranolol-s3]
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - run: python3 tools/lumina/prep_voice.py ep/lumina-50-propranolol
+      - run: python3 tools/lumina/align_words.py ep/${{ matrix.ep }}/voice.mp3 ep/${{ matrix.ep }}/script.md ep/${{ matrix.ep }}/words.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: align-${{ matrix.ep }}
+          path: |
+            ep/${{ matrix.ep }}/words.json
+            ep/${{ matrix.ep }}/voice.mp3
+          retention-days: 5
+  collect:
+    needs: align
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          set -e
+          for d in dl/align-*; do ep=${d#dl/align-}; mkdir -p ep/$ep; cp $d/words.json $d/voice.mp3 ep/$ep/; done
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/*/words.json ep/*/voice.mp3
+          git commit -qm "voice tracks + free word timings [skip ci]" || echo nothing
+          git push origin HEAD:${GITHUB_REF_NAME}
