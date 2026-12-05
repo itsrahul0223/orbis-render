@@ -85,7 +85,7 @@ export const HeartHero: React.FC<{p: P}> = ({p}) => {
 // ---------- 2. Statement ----------
 export const Statement: React.FC<{p: P}> = ({p}) => {
   const {W, H, vert, u} = useCfg(); const s = useS();
-  const sz = (p.size ?? T.head) * (vert ? 0.9 : 1);
+  const sz = (p.size ?? T.head) * (vert ? 0.9 : 1.4);
   return (
     <AbsoluteFill>
       <Bg hue={p.hue ?? GOLD} />
@@ -109,10 +109,10 @@ export const Source: React.FC<{p: P}> = ({p}) => {
       <Bg hue={p.hue ?? GOLD} />
       <div style={{position: 'absolute', left: vert ? 70 : W * 0.08, top: vert ? H * 0.14 : H * 0.14, width: vert ? W - 140 : W * 0.3}}>
         <Label t="Evidence" />
-        {p.l && <div style={{marginTop: 16}}><Words text={p.l} size={(vert ? 64 : 58)} d={0.1} max={vert ? W - 140 : W * 0.3} hl={p.hl ?? []} /></div>}
-        {p.note && <div style={{marginTop: 20, fontFamily: SW, fontWeight: 500, fontSize: 30, color: DIM, lineHeight: 1.35, opacity: ease(0.9, 1.6, s)}}>{p.note}</div>}
+        {p.l && <div style={{marginTop: 16}}><Words text={p.l} size={(vert ? 64 : 78)} d={0.1} max={vert ? W - 140 : W * 0.32} hl={p.hl ?? []} /></div>}
+        {p.note && <div style={{marginTop: 20, fontFamily: SW, fontWeight: 500, fontSize: 36, color: DIM, lineHeight: 1.35, opacity: ease(0.9, 1.6, s)}}>{p.note}</div>}
       </div>
-      <div style={{position: 'absolute', left: vert ? 70 : 0, top: vert ? H * 0.36 : 0, width: vert ? 800 : W, transform: vert ? 'scale(1.17)' : undefined, transformOrigin: 'top left'}}>
+      <div style={{position: 'absolute', left: vert ? 70 : 0, top: vert ? H * 0.36 : H * 0.02, width: vert ? 800 : W, transform: vert ? 'scale(1.17)' : 'scale(1.3)', transformOrigin: vert ? 'top left' : '70% 30%'}}>
       <StudyCard x={vert ? 0 : W - w - W * 0.07} y={vert ? 0 : H * 0.2} w={vert ? 800 : w} d={0.15} journal={p.journal} title={p.title} lines={p.lines} hi={p.hi ?? 0} hiAt={p.hiAt ?? 1.4} tilt={p.tilt ?? -1.5} />
       </div>
       {p.stamp && <div style={{position: 'absolute', right: vert ? 90 : W * 0.1, bottom: vert ? H * 0.27 : H * 0.14, fontFamily: CD, fontWeight: 700, fontSize: vert ? 70 : 54, letterSpacing: 5, color: p.stampc ?? GOLD, border: `5px solid ${p.stampc ?? GOLD}`, borderRadius: 12, padding: '4px 22px', transform: 'rotate(-6deg)', opacity: ease(2.1, 2.4, s), background: 'rgba(11,12,15,.6)'}}>{p.stamp}</div>}
@@ -179,8 +179,8 @@ export const Split: React.FC<{p: P}> = ({p}) => {
     const q = ease(d, d + 0.7, s);
     return (
       <div style={{position: 'absolute', left: x, top: y + (1 - q) * 40, width: cw, height: ch, opacity: q, borderRadius: 22, padding: 44 * u, boxSizing: 'border-box', background: 'linear-gradient(145deg, rgba(28,25,18,.95), rgba(13,13,16,.95))', border: `2px solid ${on ? c : c + '55'}`, boxShadow: on ? `0 0 60px ${c}44, 0 24px 60px rgba(0,0,0,.6)` : '0 24px 60px rgba(0,0,0,.6)'}}>
-        <div style={{fontFamily: SW, fontWeight: 600, fontSize: vert ? 30 : 24, letterSpacing: 5, color: c}}>{title}</div>
-        <div style={{marginTop: 24, fontFamily: CD, fontWeight: 600, fontSize: vert ? 62 : 52, color: INK, lineHeight: 1.18}}>{body}</div>
+        <div style={{fontFamily: SW, fontWeight: 600, fontSize: vert ? 30 : 32, letterSpacing: 5, color: c}}>{title}</div>
+        <div style={{marginTop: 24, fontFamily: CD, fontWeight: 600, fontSize: vert ? 62 : 70, color: INK, lineHeight: 1.18}}>{body}</div>
         {mark && <div style={{position: 'absolute', right: 34, bottom: 24, fontFamily: CD, fontWeight: 700, fontSize: 40, color: c, opacity: ease(d + 0.9, d + 1.3, s)}}>{mark}</div>}
       </div>
     );
@@ -191,7 +191,7 @@ export const Split: React.FC<{p: P}> = ({p}) => {
       {p.kicker && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.08}}><Label t={p.kicker} /></div>}
       {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.22, p.lt, p.lb, GOLD, 0.1, p.hl !== 'r', p.lm)}
       {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.22, p.rt, p.rb, TEAL, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
-      {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 50, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
+      {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 64, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
     </AbsoluteFill>
   );
 };
@@ -234,7 +234,7 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.1, width: vert ? W - 160 : W * 0.8}}>
         {p.kicker && <Label t={p.kicker} c={mode === 'block' ? TEAL : GOLD} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.subhead + 10} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={mode === 'block' ? TEAL : GOLD} align="left" /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.head} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={mode === 'block' ? TEAL : GOLD} align="left" /></div>
       </div>
       {mode === 'dock' && p.msgs && (
         <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.32 : H * 0.34, textAlign: 'center'}}>
@@ -276,7 +276,7 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.34}}>
         {p.kicker && <Label t={p.kicker} c={stage === 'calm' || stage === 'flip' ? TEAL : GOLD} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 72 : T.subhead + 12} align="left" hl={p.hl ?? []} hlc={stage === 'rattle' ? GOLD : TEAL} max={vert ? W - 160 : W * 0.34} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 72 : T.head + 4} align="left" hl={p.hl ?? []} hlc={stage === 'rattle' ? GOLD : TEAL} max={vert ? W - 160 : W * 0.34} /></div>
       </div>
       {p.cap && <div style={{position: 'absolute', right: vert ? 80 : W * 0.07, top: vert ? H * 0.72 : H * 0.3, width: vert ? W - 160 : W * 0.26, textAlign: vert ? 'center' : 'left', fontFamily: SW, fontWeight: 600, fontSize: 34, color: stage === 'flip' ? GOLD2 : DIM, lineHeight: 1.3, opacity: ease(0.6, 1.2, t)}}>{p.cap}</div>}
     </AbsoluteFill>
@@ -379,7 +379,7 @@ export const Bars: React.FC<{p: P}> = ({p}) => {
       <Bg hue={p.hue ?? TEAL} />
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.8}}>
         {p.kicker && <Label t={p.kicker} c={TEAL} />}
-        <div style={{marginTop: 14}}><Words text={p.t ?? ''} size={vert ? 66 : T.subhead + 8} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
+        <div style={{marginTop: 14}}><Words text={p.t ?? ''} size={vert ? 66 : T.head - 4} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
       </div>
       <div style={{position: 'absolute', left: vert ? 100 : W * 0.08, top: vert ? H * 0.34 : H * 0.4, width: W - (vert ? 200 : W * 0.16)}}>
         {rows.map((r, i) => {
@@ -420,7 +420,7 @@ export const BeforeAfter: React.FC<{p: P}> = ({p}) => {
       <Bg hue={step === 1 ? RED : TEAL} />
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.1, top: vert ? H * 0.14 : H * 0.12}}>
         <Label t={step === 1 ? 'Before the performance' : 'Right after the concert'} c={step === 1 ? RED : TEAL} />
-        <div style={{marginTop: 14}}><Words text={p.t ?? ''} size={vert ? 70 : T.subhead + 12} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
+        <div style={{marginTop: 14}}><Words text={p.t ?? ''} size={vert ? 70 : T.head + 4} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
       </div>
       {mk(vert ? 100 : W * 0.1, vert ? H * 0.36 : H * 0.45, 'Heart rate', TEAL, 0.38, 0.38, 'lower on the beta blocker')}
       {mk(vert ? 100 : W * 0.56, vert ? H * 0.58 : H * 0.45, 'Stage fright', RED, 0.82, step === 1 ? 0.82 : 0.42, step === 1 ? 'unchanged before' : 'lower after')}
@@ -450,7 +450,7 @@ export const BodyMap: React.FC<{p: P}> = ({p}) => {
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.07, top: vert ? H * 0.14 : H * 0.2, width: vert ? W - 160 : W * 0.36}}>
         {p.kicker && <Label t={p.kicker} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 68 : T.subhead + 14} align="left" max={vert ? W - 160 : W * 0.36} hl={p.hl ?? []} hlc={p.hlc ?? GOLD} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 68 : T.head + 6} align="left" max={vert ? W - 160 : W * 0.36} hl={p.hl ?? []} hlc={p.hlc ?? GOLD} /></div>
         {p.sub && <div style={{marginTop: 22, fontFamily: SW, fontWeight: 500, fontSize: 32, color: DIM, lineHeight: 1.35, opacity: ease(1.2, 1.9, t)}}>{p.sub}</div>}
       </div>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.07, bottom: vert ? H * 0.17 : H * 0.12, display: 'flex', alignItems: 'center', gap: 14, fontFamily: SW, fontWeight: 600, fontSize: 28, color: TEAL, opacity: ease(0.8, 1.4, t)}}><div style={{width: 18, height: 18, borderRadius: 18, background: TEAL}} />beta receptors</div>
@@ -467,15 +467,15 @@ export const Checklist: React.FC<{p: P}> = ({p}) => {
       <Bg hue={p.green ? GREEN : p.danger ? RED : GOLD} />
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.1, top: vert ? H * 0.14 : H * 0.14, width: vert ? W - 160 : W * 0.8}}>
         {p.kicker && <Label t={p.kicker} c={p.green ? GREEN : p.danger ? RED : GOLD} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 68 : T.subhead + 10} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={p.green ? GREEN : p.danger ? RED : GOLD} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 68 : T.head + 6} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={p.green ? GREEN : p.danger ? RED : GOLD} /></div>
       </div>
       <div style={{position: 'absolute', left: vert ? 100 : W * 0.1, top: vert ? H * 0.34 : H * 0.42}}>
         {items.map((it, i) => {
           const d = it.d ?? 0.7 + i * 0.7; const q = ease(d, d + 0.5, t);
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, marginBottom: (vert ? 34 : 24) * u, opacity: q, transform: `translateX(${(1 - q) * -50}px)`}}>
-              <Mark ok={it.ok ?? true} size={(vert ? 76 : 64)} />
-              <div style={{fontFamily: CD, fontWeight: 600, fontSize: vert ? 46 : T.body + 8, color: INK, maxWidth: vert ? W - 260 : W * 0.7, lineHeight: 1.15}}>{it.t}</div>
+              <Mark ok={it.ok ?? true} size={(vert ? 76 : 84)} />
+              <div style={{fontFamily: CD, fontWeight: 600, fontSize: vert ? 46 : 66, color: INK, maxWidth: vert ? W - 260 : W * 0.7, lineHeight: 1.15}}>{it.t}</div>
             </div>
           );
         })}
@@ -537,7 +537,7 @@ export const Scale: React.FC<{p: P}> = ({p}) => {
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.06, top: vert ? H * 0.14 : H * 0.12, width: vert ? W - 160 : W * 0.88, textAlign: 'center'}}>
         <Label t={p.kicker ?? 'The conclusion'} />
-        <div style={{marginTop: 16, display: 'flex', justifyContent: 'center'}}><Words text={p.t} size={vert ? 64 : T.subhead + 10} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
+        <div style={{marginTop: 16, display: 'flex', justifyContent: 'center'}}><Words text={p.t} size={vert ? 64 : T.head} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} /></div>
       </div>
       <div style={{position: 'absolute', left: vert ? 70 : W * 0.1, width: vert ? 300 : 420, top: vert ? H * 0.64 : H * 0.74, textAlign: 'center', fontFamily: CD, fontWeight: 700, fontSize: vert ? 52 : 46, color: TEAL, opacity: ease(0.8, 1.4, t)}}>{p.ll ?? 'too few, too small'}</div>
       <div style={{position: 'absolute', right: vert ? 70 : W * 0.1, width: vert ? 300 : 420, top: vert ? H * 0.64 : H * 0.74, textAlign: 'center', fontFamily: CD, fontWeight: 700, fontSize: vert ? 52 : 46, color: GOLD, opacity: ease(1.1, 1.7, t)}}>{p.rr ?? 'routine use'}</div>
