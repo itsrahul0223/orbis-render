@@ -1,43 +1,50 @@
 {
- "script": {
-  "gemini_retention_score": 8.1,
-  "chat": "https://gemini.google.com/app/171633517c8211b0",
-  "hook_seconds": 22
- },
- "style_frames": {
-  "gemini_score": null,
-  "chat": "",
-  "date": ""
- },
- "stills_review": {
-  "score": null,
-  "by": "",
-  "must_fix_open": null,
-  "chat": ""
- },
- "packaging": {
-  "title_score": null,
-  "thumbnail_score": null,
-  "description_score": null,
-  "chat": "",
-  "thumbnail": "",
-  "description_file": ""
- },
- "upload": {
-  "channel_id_verified": "",
-  "expected_channel_id": "",
-  "checklist": {
-   "ai_label": null,
-   "not_for_kids": null,
-   "category": "",
-   "language": "",
-   "location": ""
+  "script": {
+    "gemini_retention_score": 8.1,
+    "chat": "https://gemini.google.com/app/171633517c8211b0",
+    "hook_seconds": 22
+  },
+  "style_frames": {
+    "gemini_score": null,
+    "chat": "",
+    "date": ""
+  },
+  "stills_review": {
+    "score": null,
+    "by": "",
+    "must_fix_open": null,
+    "chat": ""
+  },
+  "packaging": {
+    "title_score": null,
+    "thumbnail_score": null,
+    "description_score": null,
+    "chat": "",
+    "thumbnail": "",
+    "description_file": ""
+  },
+  "upload": {
+    "channel_id_verified": "",
+    "expected_channel_id": "",
+    "checklist": {
+      "ai_label": null,
+      "not_for_kids": null,
+      "category": "",
+      "language": "",
+      "location": ""
+    }
+  },
+  "audio_checked_by_ear": false,
+  "waivers": [
+    {
+      "gate": "G5",
+      "by": "Rahul (decision card, thread)",
+      "date": "2026-12-05",
+      "reason": "Gemini stills score 7.1/10 on beats 48-63 (rounds 4.0,4.2,5.5,6.4,6.9,7.1), below 8. Rahul chose to start the render. Other sheets not scored."
+    }
+  ],
+  "voice_check": {
+    "status": "NOT_DONE",
+    "note": "G2b: Gemini per-chunk accent scores and Rahul 60 s ear check still needed"
   }
- },
- "audio_checked_by_ear": false,
- "waivers": [],
- "voice_check": {
-  "status": "NOT_DONE",
-  "note": "G2b: Gemini per-chunk accent scores and Rahul 60 s ear check still needed"
- }
 }

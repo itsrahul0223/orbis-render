@@ -97,7 +97,7 @@ export const Statement: React.FC<{p: P}> = ({p}) => {
   return (
     <AbsoluteFill>
       <Bg hue={p.hue ?? GOLD} />
-      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: 1}}>{[0.22, 0.34, 0.46, 0.58].map((k, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.min(W, H) * k * (0.9 + 0.1 * ease(0, 1.5, s))} fill="none" stroke={p.hlc ?? GOLD} strokeOpacity={0.34 - i * 0.06} strokeWidth={3} strokeDasharray={p.dash ? `${60 + i * 20} ${40 + i * 10}` : undefined} />)}<line x1={0} y1={H * 0.5} x2={W} y2={H * 0.5} stroke={p.hlc ?? GOLD} strokeOpacity={0.06} /></svg>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: 1}}>{[0.22, 0.34, 0.46, 0.58].map((k, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.min(W, H) * k * (0.9 + 0.1 * ease(0, 1.5, s))} fill="none" stroke={p.hlc ?? GOLD} strokeOpacity={0.46 - i * 0.07} strokeWidth={4} strokeDasharray={p.dash ? `${60 + i * 20} ${40 + i * 10}` : undefined} />)}<line x1={0} y1={H * 0.5} x2={W} y2={H * 0.5} stroke={p.hlc ?? GOLD} strokeOpacity={0.06} /></svg>
       <Center pad={vert ? 80 : 200} gap={30 * u}>
         {p.kicker && <Label t={p.kicker} c={p.kc ?? GOLD} />}
         <Words text={p.l1} size={sz} hl={p.hl ?? []} hlc={p.hlc ?? GOLD} max={vert ? W - 160 : W - 400} />
@@ -198,8 +198,8 @@ export const Split: React.FC<{p: P}> = ({p}) => {
     <AbsoluteFill>
       <Bg />
       {p.kicker && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.16}}><Label t={p.kicker} /></div>}
-      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.3, p.lt, p.lb, GOLD, 0.1, p.hl !== 'r', p.lm)}
-      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, '#9db2d6', p.rd ?? 0.9, p.hl !== 'l', p.rm)}
+      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.3, p.lt, p.lb, TEAL, 0.1, p.hl !== 'r', p.lm)}
+      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, GOLD, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
       {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 64, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
     </AbsoluteFill>
   );
@@ -237,7 +237,7 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
                 <path d={`M-18 0 L-18 -${70 * u} L-${46 * u} -${130 * u} L-${28 * u} -${142 * u} L0 -${96 * u} L${28 * u} -${142 * u} L${46 * u} -${130 * u} L18 -${70 * u} L18 0 Z`} fill={dockedGlow > 0.5 ? '#b8892a' : '#7a5a2a'} stroke={dockedGlow > 0.5 ? GOLD : '#c79a52'} strokeWidth={3} style={{filter: dockedGlow > 0.5 ? `drop-shadow(0 0 ${26 * dockedGlow}px ${GOLD})` : 'none'}} />
                 {mode === 'block' && <path d={`M-${60 * u} -${150 * u} Q0 -${215 * u} ${60 * u} -${150 * u} L${44 * u} -${112 * u} L-${44 * u} -${112 * u} Z`} fill={`${TEAL}cc`} stroke={TEAL} strokeWidth={3} opacity={blk} transform={`translate(0 ${(1 - blk) * -90})`} style={{filter: `drop-shadow(0 0 22px ${TEAL})`}} />}
               </g>
-              {pulse > 0 && [0, 1].map((k) => <path key={k} d={`M${x - 16} ${baseY - 190 * u - k * 34 * u} l 16 -14 l 16 14`} stroke={GOLD} strokeWidth={5} strokeLinecap="round" fill="none" opacity={pulse * (0.8 - k * 0.35)} />)}
+              {pulse > 0 && [0, 1].map((k) => <path key={k} d={`M${x - 26} ${baseY - 190 * u - k * 34 * u} l 26 -22 l 26 22`} stroke={GOLD} strokeWidth={8} strokeLinecap="round" fill="none" opacity={pulse * (0.8 - k * 0.35)} />)}
               {a > 0 && <circle cx={px} cy={py - 150 * u} r={17 * u} fill={GOLD} opacity={bounced && t > 1.6 + i * 0.3 ? 1 - Math.min(1, (t - 1.6 - i * 0.3) / 1.4) : 1} style={{filter: `drop-shadow(0 0 16px ${GOLD})`}} />}
             </g>
           );
@@ -265,7 +265,8 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
   const rattle = stage === 'rattle' ? 1 : stage === 'cloth' ? Math.max(0, 1 - t / 1.4) : 0;
   const jx = Math.sin(t * 60) * 7 * rattle, jy = Math.cos(t * 47) * 5 * rattle;
   const flip = stage === 'flip' ? ease(0.2, 1.1, t, Easing.inOut(Easing.cubic)) : 0;
-  const pw = 230 * u * (vert ? 1.25 : 1.35), ph = 430 * u * (vert ? 1.25 : 1.35);
+  const big = stage === 'flip' ? 1.25 : 1;
+  const pw = 230 * u * (vert ? 1.25 : 1.35) * big, ph = 430 * u * (vert ? 1.25 : 1.35) * big;
   const cx = vert ? W / 2 : W * 0.7, top = deskY;
   const cloth = stage === 'cloth' ? ease(0, 1.2, t, Easing.out(Easing.cubic)) : stage === 'calm' || stage === 'flip' ? 1 : 0;
   const msgs = ['09:41  “Are you ready?”', '09:42  “One hour left”', '09:43  “Did you revise?”', '09:44  “Hall opens now”'];
