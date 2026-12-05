@@ -89,6 +89,7 @@ export const Statement: React.FC<{p: P}> = ({p}) => {
   return (
     <AbsoluteFill>
       <Bg hue={p.hue ?? GOLD} />
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: 0.5}}>{[0.22, 0.34, 0.46, 0.58].map((k, i) => <circle key={i} cx={W / 2} cy={H / 2} r={Math.min(W, H) * k * (0.9 + 0.1 * ease(0, 1.5, s))} fill="none" stroke={p.hlc ?? GOLD} strokeOpacity={0.12 - i * 0.022} strokeWidth={2} />)}<line x1={0} y1={H * 0.5} x2={W} y2={H * 0.5} stroke={p.hlc ?? GOLD} strokeOpacity={0.06} /></svg>
       <Center pad={vert ? 80 : 200} gap={30 * u}>
         {p.kicker && <Label t={p.kicker} c={p.kc ?? GOLD} />}
         <Words text={p.l1} size={sz} hl={p.hl ?? []} hlc={p.hlc ?? GOLD} max={vert ? W - 160 : W - 400} />
@@ -190,7 +191,7 @@ export const Split: React.FC<{p: P}> = ({p}) => {
       <Bg />
       {p.kicker && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.08}}><Label t={p.kicker} /></div>}
       {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.3, p.lt, p.lb, GOLD, 0.1, p.hl !== 'r', p.lm)}
-      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, TEAL, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
+      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, '#9db2d6', p.rd ?? 0.9, p.hl !== 'l', p.rm)}
       {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 64, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
     </AbsoluteFill>
   );
@@ -266,10 +267,14 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
         <rect x={0} y={deskY} width={W} height={10} fill="#c9a24a" />
         {rattle > 0 && [-1, 1].map((sg) => [0, 1, 2].map((k) => <path key={`${sg}${k}`} d={`M${cx + sg * (pw / 2 + 40 + k * 34)} ${deskY - 80 - k * 12} q ${sg * 22} 40 0 80`} stroke={GOLD} strokeWidth={5} fill="none" opacity={(0.8 - k * 0.22) * rattle * (0.5 + 0.5 * Math.sin(t * 40 + k))} />))}
         {/* cloth */}
-        <rect x={cx - pw * 0.8 - (1 - cloth) * 520} y={deskY - 26} width={pw * 1.6} height={26} rx={9} fill={TEAL} opacity={cloth > 0 ? 0.9 : 0} />
+        <g opacity={cloth > 0 ? 1 : 0} transform={`translate(${-(1 - cloth) * 520} 0)`}><rect x={cx - pw * 0.8} y={deskY - 40} width={pw * 1.6} height={40} rx={10} fill="#1d6f78" /><rect x={cx - pw * 0.8} y={deskY - 40} width={pw * 1.6} height={12} rx={6} fill={TEAL} /><rect x={cx - pw * 0.8 + 12} y={deskY - 22} width={pw * 1.6 - 24} height={4} rx={2} fill="#ffffff" opacity={0.25} /></g>
         {/* phone */}
-        <g transform={`translate(${cx + jx} ${top - 26 * cloth + jy}) scale(${Math.cos(flip * Math.PI)} 1)`}>
+        <g transform={`translate(${cx + jx} ${top - 40 * cloth + jy}) scale(${Math.cos(flip * Math.PI)} 1)`}>
           <rect x={-pw / 2} y={-ph} width={pw} height={ph} rx={36 * u} fill={flip > 0.5 ? '#14161b' : '#0e0e11'} stroke={stage === 'rattle' ? GOLD : TEAL} strokeWidth={5} />
+          <rect x={pw / 2 - 1} y={-ph * 0.7} width={8} height={ph * 0.14} rx={4} fill={stage === 'rattle' ? GOLD : TEAL} opacity={0.8} />
+          <rect x={-pw / 2 - 7} y={-ph * 0.76} width={8} height={ph * 0.08} rx={4} fill={stage === 'rattle' ? GOLD : TEAL} opacity={0.8} />
+          <rect x={-pw / 2 + 4} y={-ph + 4} width={pw * 0.42} height={ph - 8} rx={30 * u} fill="#ffffff" opacity={0.035} />
+          {flip < 0.5 && <g><rect x={-pw / 2 + 26} y={-ph + 30} width={pw * 0.34} height={pw * 0.34} rx={18} fill="#0a0c12" stroke={stage === 'rattle' ? GOLD : TEAL} strokeWidth={3} /><circle cx={-pw / 2 + 26 + pw * 0.09} cy={-ph + 30 + pw * 0.09} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /><circle cx={-pw / 2 + 26 + pw * 0.25} cy={-ph + 30 + pw * 0.09} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /><circle cx={-pw / 2 + 26 + pw * 0.17} cy={-ph + 30 + pw * 0.25} r={pw * 0.055} fill="#1a2540" stroke={INK} strokeWidth={2} /></g>}
           <rect x={-pw * 0.14} y={-ph + 18} width={pw * 0.28} height={14} rx={7} fill="#05060a" />
           {flip < 0.5 && <rect x={-pw / 2 + 14} y={-ph + 14} width={pw - 28} height={ph - 28} rx={26 * u} fill={`${stage === 'rattle' ? GOLD : TEAL}18`} />}
           {flip > 0.5 && msgs.map((m, i) => <g key={i} transform="scale(-1 1)"><rect x={-pw / 2 + 18} y={-ph + 40 + i * 92 * u} width={pw - 36} height={70 * u} rx={14} fill={`${GOLD}33`} stroke={GOLD} strokeWidth={2} /><text x={-pw / 2 + 28} y={-ph + 40 + i * 92 * u + 42 * u} fill={INK} fontFamily={SW} fontSize={25 * u} fontWeight={600}>{m.slice(7)}</text></g>)}
