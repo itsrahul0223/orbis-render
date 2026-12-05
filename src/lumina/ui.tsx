@@ -245,7 +245,7 @@ export const Receptor: React.FC<{p: P}> = ({p}) => {
         <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.head} max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={mode === 'block' ? TEAL : GOLD} align="left" /></div>
       </div>
       {mode === 'dock' && p.msgs && (
-        <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.32 : H * 0.27, textAlign: 'center'}}>
+        <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.32 : H * 0.22, textAlign: 'center'}}>
           {p.msgs.map((m: string, i: number) => <div key={i} style={{fontFamily: CD, fontWeight: 700, fontSize: vert ? 64 : 76, color: GOLD2, letterSpacing: 4, opacity: ease(p.msgd + i * 0.6, p.msgd + i * 0.6 + 0.4, t), transform: `translateY(${(1 - ease(p.msgd + i * 0.6, p.msgd + i * 0.6 + 0.4, t)) * 20}px)`, textTransform: 'uppercase'}}>{m}</div>)}
         </div>
       )}
@@ -293,7 +293,7 @@ export const PhoneDesk: React.FC<{p: P}> = ({p}) => {
         {p.kicker && <Label t={p.kicker} c={stage === 'calm' || stage === 'flip' ? TEAL : GOLD} />}
         <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 72 : T.head + 4} align="left" hl={p.hl ?? []} hlc={stage === 'rattle' ? GOLD : TEAL} max={vert ? W - 160 : W * 0.42} /></div>
       </div>
-      {p.cap && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.72 : H * 0.62, width: vert ? W - 160 : W * 0.34, textAlign: vert ? 'center' : 'left', fontFamily: SW, fontWeight: 600, fontSize: 52, color: stage === 'flip' ? GOLD2 : DIM, lineHeight: 1.3, opacity: ease(0.6, 1.2, t)}}>{p.cap}</div>}
+      {p.cap && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.72 : H * 0.56, width: vert ? W - 160 : W * 0.42, textAlign: vert ? 'center' : 'left', fontFamily: SW, fontWeight: 600, fontSize: 52, color: stage === 'flip' ? GOLD2 : DIM, lineHeight: 1.3, opacity: ease(0.6, 1.2, t)}}>{p.cap}</div>}
     </AbsoluteFill>
   );
 };
