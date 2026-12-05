@@ -1,0 +1,1084 @@
+{
+"duration": 36.24,
+"coverage": 0.548,
+"words": [
+{
+"w": "Dawai",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.0,
+"end": 0.4,
+"matched": true
+},
+{
+"w": "se",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.4,
+"end": 0.56,
+"matched": true
+},
+{
+"w": "haath",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.72,
+"end": 0.94,
+"matched": true
+},
+{
+"w": "steady,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 0.94,
+"end": 1.4,
+"matched": true
+},
+{
+"w": "par",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.449,
+"end": 1.893,
+"matched": false
+},
+{
+"w": "darr?",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 1.943,
+"end": 2.387,
+"matched": false
+},
+{
+"w": "Propranolol",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 2.88,
+"end": 3.4,
+"matched": true
+},
+{
+"w": "ek",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.414,
+"end": 3.54,
+"matched": false
+},
+{
+"w": "beta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.68,
+"end": 3.86,
+"matched": true
+},
+{
+"w": "blocker",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.86,
+"end": 4.18,
+"matched": true
+},
+{
+"w": "hai,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 4.206,
+"end": 4.44,
+"matched": false
+},
+{
+"w": "prescription",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 4.7,
+"end": 5.16,
+"matched": true
+},
+{
+"w": "wali",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.34,
+"end": 5.5,
+"matched": true
+},
+{
+"w": "dawai.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 5.523,
+"end": 5.73,
+"matched": false
+},
+{
+"w": "Adrenaline",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.96,
+"end": 6.54,
+"matched": true
+},
+{
+"w": "dil",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.545,
+"end": 6.592,
+"matched": false
+},
+{
+"w": "ko",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.597,
+"end": 6.644,
+"matched": false
+},
+{
+"w": "tez",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.649,
+"end": 6.696,
+"matched": false
+},
+{
+"w": "chalne",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.701,
+"end": 6.748,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.8,
+"end": 7.06,
+"matched": true
+},
+{
+"w": "signal",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.4,
+"end": 8.04,
+"matched": true
+},
+{
+"w": "deta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 8.061,
+"end": 8.25,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 8.271,
+"end": 8.46,
+"matched": false
+},
+{
+"w": "aur",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 8.481,
+"end": 8.67,
+"matched": false
+},
+{
+"w": "beta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 8.88,
+"end": 9.22,
+"matched": true
+},
+{
+"w": "blocker",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.22,
+"end": 9.58,
+"matched": true
+},
+{
+"w": "us",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.58,
+"end": 9.78,
+"matched": true
+},
+{
+"w": "signal",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.06,
+"end": 10.06,
+"matched": true
+},
+{
+"w": "ka",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.077,
+"end": 10.233,
+"matched": false
+},
+{
+"w": "kaafi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.251,
+"end": 10.407,
+"matched": false
+},
+{
+"w": "hissa",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.58,
+"end": 11.0,
+"matched": true
+},
+{
+"w": "rok",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.011,
+"end": 11.11,
+"matched": false
+},
+{
+"w": "deta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.121,
+"end": 11.22,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 11.231,
+"end": 11.33,
+"matched": false
+},
+{
+"w": "Socho",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.44,
+"end": 12.12,
+"matched": true
+},
+{
+"w": "desk",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 12.12,
+"end": 12.5,
+"matched": true
+},
+{
+"w": "par",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 12.588,
+"end": 13.38,
+"matched": false
+},
+{
+"w": "phone",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.26,
+"end": 14.6,
+"matched": true
+},
+{
+"w": "vibrate",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.6,
+"end": 14.96,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.971,
+"end": 15.072,
+"matched": false
+},
+{
+"w": "raha",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.083,
+"end": 15.184,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 15.195,
+"end": 15.296,
+"matched": false
+},
+{
+"w": "Neeche",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.307,
+"end": 15.408,
+"matched": false
+},
+{
+"w": "kapda",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.419,
+"end": 15.52,
+"matched": false
+},
+{
+"w": "rakh",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.531,
+"end": 15.632,
+"matched": false
+},
+{
+"w": "do,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 15.643,
+"end": 15.744,
+"matched": false
+},
+{
+"w": "shor",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.755,
+"end": 15.856,
+"matched": false
+},
+{
+"w": "band.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 15.867,
+"end": 15.968,
+"matched": false
+},
+{
+"w": "Phone",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 16.08,
+"end": 16.4,
+"matched": true
+},
+{
+"w": "palto,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 16.4,
+"end": 16.94,
+"matched": true
+},
+{
+"w": "messages",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 17.22,
+"end": 17.44,
+"matched": true
+},
+{
+"w": "wahi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 18.8,
+"end": 19.02,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.02,
+"end": 19.02,
+"matched": false
+},
+{
+"w": "wahi.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 19.02,
+"end": 19.02,
+"matched": false
+},
+{
+"w": "2016",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.02,
+"end": 19.02,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.02,
+"end": 19.02,
+"matched": false
+},
+{
+"w": "review",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.02,
+"end": 19.76,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.76,
+"end": 19.76,
+"matched": false
+},
+{
+"w": "anxiety",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.76,
+"end": 20.5,
+"matched": true
+},
+{
+"w": "disorders",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.5,
+"end": 21.18,
+"matched": true
+},
+{
+"w": "mein",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.193,
+"end": 21.313,
+"matched": false
+},
+{
+"w": "sirf",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.327,
+"end": 21.447,
+"matched": false
+},
+{
+"w": "aath",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.58,
+"end": 22.02,
+"matched": true
+},
+{
+"w": "chhote",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 22.02,
+"end": 22.46,
+"matched": true
+},
+{
+"w": "studies",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 22.46,
+"end": 22.82,
+"matched": true
+},
+{
+"w": "mile,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 22.846,
+"end": 23.08,
+"matched": false
+},
+{
+"w": "routine",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.34,
+"end": 23.62,
+"matched": true
+},
+{
+"w": "use",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.62,
+"end": 23.98,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.994,
+"end": 24.115,
+"matched": false
+},
+{
+"w": "liye",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.129,
+"end": 24.25,
+"matched": false
+},
+{
+"w": "kaafi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.264,
+"end": 24.385,
+"matched": false
+},
+{
+"w": "nahi.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 24.52,
+"end": 24.86,
+"matched": true
+},
+{
+"w": "Asthma",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.881,
+"end": 25.067,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.087,
+"end": 25.273,
+"matched": false
+},
+{
+"w": "history",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.48,
+"end": 26.1,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.115,
+"end": 26.25,
+"matched": false
+},
+{
+"w": "to",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.265,
+"end": 26.4,
+"matched": false
+},
+{
+"w": "yeh",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.415,
+"end": 26.55,
+"matched": false
+},
+{
+"w": "bilkul",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.7,
+"end": 27.02,
+"matched": true
+},
+{
+"w": "nahi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 27.02,
+"end": 27.32,
+"matched": true
+},
+{
+"w": "leni.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 27.32,
+"end": 27.32,
+"matched": false
+},
+{
+"w": "Asli",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 27.32,
+"end": 28.14,
+"matched": true
+},
+{
+"w": "tayyari",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.14,
+"end": 28.54,
+"matched": true
+},
+{
+"w": "hai",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.54,
+"end": 28.78,
+"matched": true
+},
+{
+"w": "mock",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.78,
+"end": 28.92,
+"matched": true
+},
+{
+"w": "test,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 28.92,
+"end": 29.28,
+"matched": true
+},
+{
+"w": "dheemi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 29.74,
+"end": 29.98,
+"matched": true
+},
+{
+"w": "saans,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 29.98,
+"end": 30.58,
+"matched": true
+},
+{
+"w": "neend,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 30.7,
+"end": 31.04,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.063,
+"end": 31.27,
+"matched": false
+},
+{
+"w": "zaroorat",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.5,
+"end": 31.94,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.94,
+"end": 31.94,
+"matched": false
+},
+{
+"w": "to",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.94,
+"end": 32.28,
+"matched": true
+},
+{
+"w": "therapy.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 32.28,
+"end": 32.62,
+"matched": true
+},
+{
+"w": "Kyunki",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.04,
+"end": 33.3,
+"matched": true
+},
+{
+"w": "sirf",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.3,
+"end": 33.48,
+"matched": true
+},
+{
+"w": "dil",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.48,
+"end": 33.48,
+"matched": false
+},
+{
+"w": "dheema",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.48,
+"end": 34.04,
+"matched": true
+},
+{
+"w": "karne",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 34.04,
+"end": 34.42,
+"matched": true
+},
+{
+"w": "se,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 34.42,
+"end": 34.62,
+"matched": true
+},
+{
+"w": "sawal",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 35.0,
+"end": 35.16,
+"matched": true
+},
+{
+"w": "wahi",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 35.16,
+"end": 35.46,
+"matched": true
+},
+{
+"w": "rehta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 35.46,
+"end": 35.74,
+"matched": true
+},
+{
+"w": "hai:",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 35.74,
+"end": 36.08,
+"matched": true
+}
+],
+"clauses": [
+{
+"ch": 0,
+"text": "Dawai se haath steady,",
+"start": 0.0,
+"end": 1.4,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "par darr?",
+"start": 1.449,
+"end": 2.387,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Propranolol ek beta blocker hai,",
+"start": 2.88,
+"end": 4.44,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "prescription wali dawai.",
+"start": 4.7,
+"end": 5.73,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Adrenaline dil ko tez chalne ka signal deta hai,",
+"start": 5.96,
+"end": 8.46,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "aur beta blocker us signal ka kaafi hissa rok deta hai.",
+"start": 8.481,
+"end": 11.33,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Socho desk par phone vibrate ho raha hai.",
+"start": 11.44,
+"end": 15.296,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Neeche kapda rakh do,",
+"start": 15.307,
+"end": 15.744,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "shor band.",
+"start": 15.755,
+"end": 15.968,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Phone palto,",
+"start": 16.08,
+"end": 16.94,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "messages wahi ke wahi.",
+"start": 17.22,
+"end": 19.02,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "2016 ke review ko anxiety disorders mein sirf aath chhote studies mile,",
+"start": 19.02,
+"end": 23.08,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "routine use ke liye kaafi nahi.",
+"start": 23.34,
+"end": 24.86,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Asthma ki history ho to yeh bilkul nahi leni.",
+"start": 24.881,
+"end": 27.32,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Asli tayyari hai mock test,",
+"start": 27.32,
+"end": 29.28,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "dheemi saans,",
+"start": 29.74,
+"end": 30.58,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "neend,",
+"start": 30.7,
+"end": 31.04,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "aur zaroorat ho to therapy.",
+"start": 31.063,
+"end": 32.62,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Kyunki sirf dil dheema karne se,",
+"start": 33.04,
+"end": 34.62,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "sawal wahi rehta hai:",
+"start": 35.0,
+"end": 36.08,
+"sent_end": true
+}
+]
+}

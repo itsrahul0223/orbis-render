@@ -1,0 +1,1075 @@
+{
+"duration": 44.08,
+"coverage": 1.0,
+"words": [
+{
+"w": "A",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.0,
+"end": 0.22,
+"matched": true
+},
+{
+"w": "slower",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.22,
+"end": 0.4,
+"matched": true
+},
+{
+"w": "heart.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 0.4,
+"end": 0.88,
+"matched": true
+},
+{
+"w": "The",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.42,
+"end": 1.44,
+"matched": true
+},
+{
+"w": "same",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.44,
+"end": 1.74,
+"matched": true
+},
+{
+"w": "stage",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.74,
+"end": 2.08,
+"matched": true
+},
+{
+"w": "fright.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 2.08,
+"end": 2.4,
+"matched": true
+},
+{
+"w": "In",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.52,
+"end": 3.72,
+"matched": true
+},
+{
+"w": "1982,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 3.72,
+"end": 4.46,
+"matched": true
+},
+{
+"w": "researchers",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.1,
+"end": 5.16,
+"matched": true
+},
+{
+"w": "studied",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.16,
+"end": 5.7,
+"matched": true
+},
+{
+"w": "22",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.7,
+"end": 6.24,
+"matched": true
+},
+{
+"w": "string",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.24,
+"end": 6.6,
+"matched": true
+},
+{
+"w": "players",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.6,
+"end": 6.9,
+"matched": true
+},
+{
+"w": "who",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.9,
+"end": 7.24,
+"matched": true
+},
+{
+"w": "got",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.24,
+"end": 7.42,
+"matched": true
+},
+{
+"w": "either",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.42,
+"end": 7.68,
+"matched": true
+},
+{
+"w": "a",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.68,
+"end": 7.92,
+"matched": true
+},
+{
+"w": "placebo",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.92,
+"end": 8.18,
+"matched": true
+},
+{
+"w": "or",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 8.18,
+"end": 8.9,
+"matched": true
+},
+{
+"w": "atenolol,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 9.12,
+"end": 9.48,
+"matched": true
+},
+{
+"w": "a",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.76,
+"end": 9.88,
+"matched": true
+},
+{
+"w": "related",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.88,
+"end": 10.28,
+"matched": true
+},
+{
+"w": "beta",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.28,
+"end": 10.6,
+"matched": true
+},
+{
+"w": "blocker.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 10.6,
+"end": 10.92,
+"matched": true
+},
+{
+"w": "Heart",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.94,
+"end": 12.3,
+"matched": true
+},
+{
+"w": "rate",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 12.3,
+"end": 12.48,
+"matched": true
+},
+{
+"w": "fell.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 12.48,
+"end": 12.78,
+"matched": true
+},
+{
+"w": "On",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 13.52,
+"end": 13.76,
+"matched": true
+},
+{
+"w": "placebo,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 13.76,
+"end": 14.16,
+"matched": true
+},
+{
+"w": "an",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.52,
+"end": 14.62,
+"matched": true
+},
+{
+"w": "audience",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.62,
+"end": 14.9,
+"matched": true
+},
+{
+"w": "made",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.9,
+"end": 15.28,
+"matched": true
+},
+{
+"w": "fast",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.28,
+"end": 15.58,
+"matched": true
+},
+{
+"w": "passages",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.58,
+"end": 16.1,
+"matched": true
+},
+{
+"w": "less",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 16.1,
+"end": 16.52,
+"matched": true
+},
+{
+"w": "steady.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 16.52,
+"end": 16.94,
+"matched": true
+},
+{
+"w": "On",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 17.56,
+"end": 17.82,
+"matched": true
+},
+{
+"w": "atenolol,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 17.96,
+"end": 18.46,
+"matched": true
+},
+{
+"w": "that",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 18.66,
+"end": 18.9,
+"matched": true
+},
+{
+"w": "drop",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 18.9,
+"end": 19.14,
+"matched": true
+},
+{
+"w": "did",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.14,
+"end": 19.34,
+"matched": true
+},
+{
+"w": "not",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.34,
+"end": 19.56,
+"matched": true
+},
+{
+"w": "appear,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 19.56,
+"end": 19.9,
+"matched": true
+},
+{
+"w": "though",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.32,
+"end": 20.6,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.6,
+"end": 20.76,
+"matched": true
+},
+{
+"w": "change",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.76,
+"end": 20.98,
+"matched": true
+},
+{
+"w": "was",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.98,
+"end": 21.2,
+"matched": true
+},
+{
+"w": "not",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.2,
+"end": 21.46,
+"matched": true
+},
+{
+"w": "statistically",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.46,
+"end": 22.04,
+"matched": true
+},
+{
+"w": "significant.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 22.04,
+"end": 22.72,
+"matched": true
+},
+{
+"w": "So",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.8,
+"end": 24.08,
+"matched": true
+},
+{
+"w": "did",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.08,
+"end": 24.22,
+"matched": true
+},
+{
+"w": "it",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.22,
+"end": 24.38,
+"matched": true
+},
+{
+"w": "actually",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.38,
+"end": 24.78,
+"matched": true
+},
+{
+"w": "calm",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.78,
+"end": 25.06,
+"matched": true
+},
+{
+"w": "their",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.06,
+"end": 25.28,
+"matched": true
+},
+{
+"w": "nerves?",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 25.28,
+"end": 25.56,
+"matched": true
+},
+{
+"w": "Stage",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.56,
+"end": 26.9,
+"matched": true
+},
+{
+"w": "fright",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.9,
+"end": 27.26,
+"matched": true
+},
+{
+"w": "measured",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 27.26,
+"end": 27.66,
+"matched": true
+},
+{
+"w": "before",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 27.66,
+"end": 28.04,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.04,
+"end": 28.18,
+"matched": true
+},
+{
+"w": "performance",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.18,
+"end": 28.6,
+"matched": true
+},
+{
+"w": "had",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.6,
+"end": 28.9,
+"matched": true
+},
+{
+"w": "not",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.9,
+"end": 29.1,
+"matched": true
+},
+{
+"w": "changed.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 29.1,
+"end": 29.56,
+"matched": true
+},
+{
+"w": "It",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 29.56,
+"end": 30.38,
+"matched": true
+},
+{
+"w": "was",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.38,
+"end": 30.52,
+"matched": true
+},
+{
+"w": "lower",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.52,
+"end": 30.84,
+"matched": true
+},
+{
+"w": "only",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.84,
+"end": 31.28,
+"matched": true
+},
+{
+"w": "when",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.28,
+"end": 31.48,
+"matched": true
+},
+{
+"w": "measured",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.48,
+"end": 31.84,
+"matched": true
+},
+{
+"w": "after",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.84,
+"end": 32.26,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 32.26,
+"end": 32.46,
+"matched": true
+},
+{
+"w": "concert.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 32.46,
+"end": 32.9,
+"matched": true
+},
+{
+"w": "This",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 32.9,
+"end": 34.22,
+"matched": true
+},
+{
+"w": "was",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 34.22,
+"end": 34.38,
+"matched": true
+},
+{
+"w": "one",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 34.38,
+"end": 34.66,
+"matched": true
+},
+{
+"w": "small,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 34.66,
+"end": 35.06,
+"matched": true
+},
+{
+"w": "old",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 35.06,
+"end": 35.46,
+"matched": true
+},
+{
+"w": "trial,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 35.46,
+"end": 35.86,
+"matched": true
+},
+{
+"w": "in",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 35.86,
+"end": 36.34,
+"matched": true
+},
+{
+"w": "musicians,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 36.34,
+"end": 36.7,
+"matched": true
+},
+{
+"w": "with",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 36.7,
+"end": 37.3,
+"matched": true
+},
+{
+"w": "a",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 37.3,
+"end": 37.42,
+"matched": true
+},
+{
+"w": "different",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 37.42,
+"end": 37.74,
+"matched": true
+},
+{
+"w": "drug.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 37.74,
+"end": 38.1,
+"matched": true
+},
+{
+"w": "It",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 38.1,
+"end": 39.14,
+"matched": true
+},
+{
+"w": "cannot",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 39.14,
+"end": 39.4,
+"matched": true
+},
+{
+"w": "predict",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 39.4,
+"end": 39.76,
+"matched": true
+},
+{
+"w": "your",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 39.76,
+"end": 40.02,
+"matched": true
+},
+{
+"w": "exam.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 40.02,
+"end": 40.4,
+"matched": true
+},
+{
+"w": "It",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 40.4,
+"end": 41.28,
+"matched": true
+},
+{
+"w": "does",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 41.28,
+"end": 41.48,
+"matched": true
+},
+{
+"w": "show",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 41.48,
+"end": 41.74,
+"matched": true
+},
+{
+"w": "that",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 41.74,
+"end": 41.96,
+"matched": true
+},
+{
+"w": "you",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 41.96,
+"end": 42.1,
+"matched": true
+},
+{
+"w": "can",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 42.1,
+"end": 42.24,
+"matched": true
+},
+{
+"w": "still",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 42.24,
+"end": 42.5,
+"matched": true
+},
+{
+"w": "feel",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 42.5,
+"end": 42.74,
+"matched": true
+},
+{
+"w": "terrified",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 42.74,
+"end": 43.28,
+"matched": true
+},
+{
+"w": "with",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 43.28,
+"end": 43.86,
+"matched": true
+}
+],
+"clauses": [
+{
+"ch": 0,
+"text": "A slower heart.",
+"start": 0.0,
+"end": 0.88,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "The same stage fright.",
+"start": 1.42,
+"end": 2.4,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "In 1982,",
+"start": 3.52,
+"end": 4.46,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "researchers studied 22 string players who got either a placebo or atenolol,",
+"start": 5.1,
+"end": 9.48,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "a related beta blocker.",
+"start": 9.76,
+"end": 10.92,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Heart rate fell.",
+"start": 11.94,
+"end": 12.78,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "On placebo,",
+"start": 13.52,
+"end": 14.16,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "an audience made fast passages less steady.",
+"start": 14.52,
+"end": 16.94,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "On atenolol,",
+"start": 17.56,
+"end": 18.46,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "that drop did not appear,",
+"start": 18.66,
+"end": 19.9,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "though the change was not statistically significant.",
+"start": 20.32,
+"end": 22.72,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "So did it actually calm their nerves?",
+"start": 23.8,
+"end": 25.56,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Stage fright measured before the performance had not changed.",
+"start": 25.56,
+"end": 29.56,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "It was lower only when measured after the concert.",
+"start": 29.56,
+"end": 32.9,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "This was one small,",
+"start": 32.9,
+"end": 35.06,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "old trial,",
+"start": 35.06,
+"end": 35.86,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "in musicians,",
+"start": 35.86,
+"end": 36.7,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "with a different drug.",
+"start": 36.7,
+"end": 38.1,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "It cannot predict your exam.",
+"start": 38.1,
+"end": 40.4,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "It does show that you can still feel terrified with",
+"start": 40.4,
+"end": 43.86,
+"sent_end": true
+}
+]
+}

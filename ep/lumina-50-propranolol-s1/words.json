@@ -1,0 +1,1015 @@
+{
+"duration": 34.8,
+"coverage": 0.99,
+"words": [
+{
+"w": "Doctors",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.0,
+"end": 0.36,
+"matched": true
+},
+{
+"w": "are",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.36,
+"end": 0.64,
+"matched": true
+},
+{
+"w": "taking",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.64,
+"end": 0.88,
+"matched": true
+},
+{
+"w": "a",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 0.88,
+"end": 1.1,
+"matched": true
+},
+{
+"w": "heart",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.1,
+"end": 1.3,
+"matched": true
+},
+{
+"w": "medicine",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.3,
+"end": 1.66,
+"matched": true
+},
+{
+"w": "before",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 1.66,
+"end": 2.06,
+"matched": true
+},
+{
+"w": "exams.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 2.06,
+"end": 2.62,
+"matched": true
+},
+{
+"w": "In",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.08,
+"end": 3.18,
+"matched": true
+},
+{
+"w": "November",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 3.18,
+"end": 3.44,
+"matched": true
+},
+{
+"w": "2026,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 3.44,
+"end": 4.48,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 4.78,
+"end": 4.84,
+"matched": true
+},
+{
+"w": "BMJ",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 4.84,
+"end": 5.26,
+"matched": true
+},
+{
+"w": "reported",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.26,
+"end": 5.6,
+"matched": true
+},
+{
+"w": "on",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.6,
+"end": 5.92,
+"matched": true
+},
+{
+"w": "propranolol",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 5.92,
+"end": 6.68,
+"matched": true
+},
+{
+"w": "for",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.68,
+"end": 6.98,
+"matched": true
+},
+{
+"w": "stressful",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 6.98,
+"end": 7.38,
+"matched": true
+},
+{
+"w": "exams",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.38,
+"end": 7.94,
+"matched": true
+},
+{
+"w": "and",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 7.94,
+"end": 8.16,
+"matched": true
+},
+{
+"w": "shifts,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 8.16,
+"end": 8.52,
+"matched": true
+},
+{
+"w": "amid",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 8.84,
+"end": 9.02,
+"matched": true
+},
+{
+"w": "rising",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.02,
+"end": 9.46,
+"matched": true
+},
+{
+"w": "concern",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.46,
+"end": 9.88,
+"matched": true
+},
+{
+"w": "over",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 9.88,
+"end": 10.24,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 10.24,
+"end": 10.38,
+"matched": true
+},
+{
+"w": "risks.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 10.38,
+"end": 10.62,
+"matched": true
+},
+{
+"w": "It",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.0,
+"end": 11.1,
+"matched": true
+},
+{
+"w": "is",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.1,
+"end": 11.28,
+"matched": true
+},
+{
+"w": "licensed",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.28,
+"end": 11.56,
+"matched": true
+},
+{
+"w": "for",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.56,
+"end": 11.88,
+"matched": true
+},
+{
+"w": "anxiety",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 11.88,
+"end": 12.28,
+"matched": true
+},
+{
+"w": "in",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 12.28,
+"end": 12.54,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 12.54,
+"end": 12.66,
+"matched": true
+},
+{
+"w": "UK,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 12.66,
+"end": 13.02,
+"matched": true
+},
+{
+"w": "yet",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 13.38,
+"end": 13.5,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 13.5,
+"end": 13.68,
+"matched": true
+},
+{
+"w": "regulator",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 13.68,
+"end": 13.84,
+"matched": true
+},
+{
+"w": "is",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 13.84,
+"end": 14.28,
+"matched": true
+},
+{
+"w": "looking",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.28,
+"end": 14.5,
+"matched": true
+},
+{
+"w": "at",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.5,
+"end": 14.74,
+"matched": true
+},
+{
+"w": "it",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 14.74,
+"end": 14.92,
+"matched": true
+},
+{
+"w": "again.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 14.92,
+"end": 15.2,
+"matched": true
+},
+{
+"w": "In",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.5,
+"end": 15.6,
+"matched": true
+},
+{
+"w": "2026",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 15.6,
+"end": 16.5,
+"matched": true
+},
+{
+"w": "it",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 16.72,
+"end": 16.84,
+"matched": true
+},
+{
+"w": "was",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 16.84,
+"end": 16.98,
+"matched": true
+},
+{
+"w": "reviewing",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 16.98,
+"end": 17.38,
+"matched": true
+},
+{
+"w": "harm",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 17.38,
+"end": 17.72,
+"matched": true
+},
+{
+"w": "from",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 17.72,
+"end": 18.0,
+"matched": true
+},
+{
+"w": "overdose,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 18.0,
+"end": 18.5,
+"matched": true
+},
+{
+"w": "the",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 18.92,
+"end": 19.0,
+"matched": true
+},
+{
+"w": "balance",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.0,
+"end": 19.28,
+"matched": true
+},
+{
+"w": "of",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.28,
+"end": 19.56,
+"matched": true
+},
+{
+"w": "benefit",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.56,
+"end": 19.78,
+"matched": true
+},
+{
+"w": "and",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 19.78,
+"end": 20.16,
+"matched": true
+},
+{
+"w": "risk",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.16,
+"end": 20.36,
+"matched": true
+},
+{
+"w": "in",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 20.36,
+"end": 20.6,
+"matched": true
+},
+{
+"w": "anxiety,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 20.6,
+"end": 21.0,
+"matched": true
+},
+{
+"w": "and",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.44,
+"end": 21.56,
+"matched": true
+},
+{
+"w": "whether",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.56,
+"end": 21.8,
+"matched": true
+},
+{
+"w": "warnings",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 21.8,
+"end": 22.1,
+"matched": true
+},
+{
+"w": "should",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 22.1,
+"end": 22.4,
+"matched": true
+},
+{
+"w": "be",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 22.4,
+"end": 22.58,
+"matched": true
+},
+{
+"w": "stronger.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 22.58,
+"end": 23.02,
+"matched": true
+},
+{
+"w": "A",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.38,
+"end": 23.5,
+"matched": true
+},
+{
+"w": "2016",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 23.5,
+"end": 24.06,
+"matched": true
+},
+{
+"w": "review",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.06,
+"end": 24.52,
+"matched": true
+},
+{
+"w": "of",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.52,
+"end": 24.82,
+"matched": true
+},
+{
+"w": "anxiety",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 24.82,
+"end": 25.34,
+"matched": true
+},
+{
+"w": "disorders",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.34,
+"end": 25.86,
+"matched": true
+},
+{
+"w": "found",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 25.86,
+"end": 26.3,
+"matched": true
+},
+{
+"w": "just",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.3,
+"end": 26.58,
+"matched": true
+},
+{
+"w": "eight",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.592,
+"end": 26.7,
+"matched": false
+},
+{
+"w": "small",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 26.82,
+"end": 27.18,
+"matched": true
+},
+{
+"w": "studies,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 27.18,
+"end": 27.7,
+"matched": true
+},
+{
+"w": "too",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 27.98,
+"end": 28.12,
+"matched": true
+},
+{
+"w": "thin",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.12,
+"end": 28.32,
+"matched": true
+},
+{
+"w": "to",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.32,
+"end": 28.52,
+"matched": true
+},
+{
+"w": "support",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.52,
+"end": 28.86,
+"matched": true
+},
+{
+"w": "routine",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 28.86,
+"end": 29.22,
+"matched": true
+},
+{
+"w": "use.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 29.22,
+"end": 29.64,
+"matched": true
+},
+{
+"w": "And",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.0,
+"end": 30.08,
+"matched": true
+},
+{
+"w": "with",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.08,
+"end": 30.22,
+"matched": true
+},
+{
+"w": "a",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.22,
+"end": 30.36,
+"matched": true
+},
+{
+"w": "history",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.36,
+"end": 30.62,
+"matched": true
+},
+{
+"w": "of",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 30.62,
+"end": 30.86,
+"matched": true
+},
+{
+"w": "asthma,",
+"ch": 0,
+"clause_end": true,
+"sent_end": false,
+"start": 30.86,
+"end": 31.28,
+"matched": true
+},
+{
+"w": "it",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.6,
+"end": 31.66,
+"matched": true
+},
+{
+"w": "must",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.66,
+"end": 31.8,
+"matched": true
+},
+{
+"w": "not",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 31.8,
+"end": 32.04,
+"matched": true
+},
+{
+"w": "be",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 32.04,
+"end": 32.22,
+"matched": true
+},
+{
+"w": "used",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 32.22,
+"end": 32.46,
+"matched": true
+},
+{
+"w": "at",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 32.46,
+"end": 32.62,
+"matched": true
+},
+{
+"w": "all.",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 32.62,
+"end": 32.86,
+"matched": true
+},
+{
+"w": "Which",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.08,
+"end": 33.22,
+"matched": true
+},
+{
+"w": "makes",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.22,
+"end": 33.42,
+"matched": true
+},
+{
+"w": "it",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.42,
+"end": 33.62,
+"matched": true
+},
+{
+"w": "even",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.62,
+"end": 33.9,
+"matched": true
+},
+{
+"w": "stranger",
+"ch": 0,
+"clause_end": false,
+"sent_end": false,
+"start": 33.9,
+"end": 34.26,
+"matched": true
+},
+{
+"w": "that",
+"ch": 0,
+"clause_end": true,
+"sent_end": true,
+"start": 34.26,
+"end": 34.64,
+"matched": true
+}
+],
+"clauses": [
+{
+"ch": 0,
+"text": "Doctors are taking a heart medicine before exams.",
+"start": 0.0,
+"end": 2.62,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "In November 2026,",
+"start": 3.08,
+"end": 4.48,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "the BMJ reported on propranolol for stressful exams and shifts,",
+"start": 4.78,
+"end": 8.52,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "amid rising concern over the risks.",
+"start": 8.84,
+"end": 10.62,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "It is licensed for anxiety in the UK,",
+"start": 11.0,
+"end": 13.02,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "yet the regulator is looking at it again.",
+"start": 13.38,
+"end": 15.2,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "In 2026 it was reviewing harm from overdose,",
+"start": 15.5,
+"end": 18.5,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "the balance of benefit and risk in anxiety,",
+"start": 18.92,
+"end": 21.0,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "and whether warnings should be stronger.",
+"start": 21.44,
+"end": 23.02,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "A 2016 review of anxiety disorders found just eight small studies,",
+"start": 23.38,
+"end": 27.7,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "too thin to support routine use.",
+"start": 27.98,
+"end": 29.64,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "And with a history of asthma,",
+"start": 30.0,
+"end": 31.28,
+"sent_end": false
+},
+{
+"ch": 0,
+"text": "it must not be used at all.",
+"start": 31.6,
+"end": 32.86,
+"sent_end": true
+},
+{
+"ch": 0,
+"text": "Which makes it even stranger that",
+"start": 33.08,
+"end": 34.64,
+"sent_end": true
+}
+]
+}
