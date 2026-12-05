@@ -72,7 +72,7 @@ SPEC = [
  B(61, 'METAPHOR', 'PhoneDesk', 'Phone on a wooden desk', dict(stage='rattle', t='Your phone on a wooden desk, in a tense meeting', hl=['phone'], kicker='Picture this'), 'cut'),
  B(62, 'METAPHOR', 'PhoneDesk', 'Buzzing rattles the table', dict(stage='rattle', t='Every buzz rattles the whole table', hl=['rattles'], cap='Messages keep arriving'), 'cut', 'buzz'),
  B(64, 'METAPHOR', 'PhoneDesk', 'Folded cloth slides underneath', dict(stage='cloth', t='Slide a folded cloth underneath', hl=['cloth']), 'cut', 'cloth slide'),
- B(65, 'METAPHOR', 'PhoneDesk', 'Rattling stops', dict(stage='calm', t='The rattling stops', hl=['stops']), 'cut'),
+ B(65, 'METAPHOR', 'PhoneDesk', 'Rattling stops', dict(stage='calm', rings=False, t='The rattling stops', hl=['stops']), 'cut'),
  B(66, 'METAPHOR', 'PhoneDesk', 'Room feels calmer', dict(stage='calm', t='The room feels calmer', hl=['calmer']), 'cut'),
  B(67, 'HERO', 'PhoneDesk', 'Phone flips: every message still there', dict(stage='flip', t='Turn the phone over…', hl=['over'], cap='…every message is still there'), 'wipe', 'flip'),
  B(69, 'STATEMENT', 'Statement', 'The useful way to think', dict(l1='That is the useful way to think about it', hl=['useful']), 'cut'),
