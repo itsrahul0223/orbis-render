@@ -46,5 +46,16 @@
   "voice_check": {
     "status": "NOT_DONE",
     "note": "G2b: Gemini per-chunk accent scores and Rahul 60 s ear check still needed"
+  },
+  "packaging_gemini": {
+    "chat": "https://gemini.google.com/app/5e216cc8a83159c5",
+    "thumbnail_scores": [
+      "6.5 (old 'Calm heart' design, dropped)",
+      "7.0",
+      "8.2 (round 2; Gemini's remaining fixes: ECG tail touches the E in REDUCE, bottom-right sparkle watermark)"
+    ],
+    "title": "Does Propranolol Really Calm Exam Anxiety?",
+    "title_score": 8.0,
+    "note": "Rahul asked for a question-style title; Gemini advised against 'cure'. Thumbnail image file still lives in the Gemini chat; sandbox cannot download it."
   }
 }
