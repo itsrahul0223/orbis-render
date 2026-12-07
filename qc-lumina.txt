@@ -1,0 +1,4 @@
+PropranololLong ep/lumina-50-propranolol 15122 47553209452
+PropranololS1 ep/lumina-50-propranolol-s1 1059 47553209452
+PropranololS2 ep/lumina-50-propranolol-s2 1337 47553209452
+PropranololS3 ep/lumina-50-propranolol-s3 1102 47553209452

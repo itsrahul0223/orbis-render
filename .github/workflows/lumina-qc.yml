@@ -1,0 +1,62 @@
+name: lumina-qc
+# G6/G7 post-render QC on the Lumina renders. Trigger: edit qc-lumina.txt on a lumina-* branch, one line per video:
+#   <CompId> <ep dir> <totalFrames> <render run id>
+on:
+  push:
+    branches: ['lumina-*']
+    paths: ['qc-lumina.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - id: p
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          inc = []
+          for line in open('qc-lumina.txt'):
+              t = line.split()
+              if len(t) == 4 and not line.startswith('#'):
+                  inc.append({'comp': t[0], 'ep': t[1], 'frames': t[2], 'run': t[3]})
+          print('m=' + json.dumps({'include': inc}))
+          PY
+  qc:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ matrix.comp }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dl
+      - run: |
+          set +e
+          mkdir -p out
+          cp dl/${{ matrix.comp }}.mp4 out/${{ matrix.comp }}.mp4
+          python3 tools/gates/gates.py ${{ matrix.ep }} --stage post --video out/${{ matrix.comp }}.mp4 --frames ${{ matrix.frames }}
+          cat ${{ matrix.ep }}/qc.md >> $GITHUB_STEP_SUMMARY
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,duration -of default=nw=1 out/${{ matrix.comp }}.mp4 > ${{ matrix.ep }}/probe.txt
+          # 60 s excerpt (long only) crossing the first chunk boundaries, for Rahul's ear check
+          if [ "${{ matrix.comp }}" = "PropranololLong" ]; then
+            ffmpeg -v error -y -ss 75 -t 60 -i out/${{ matrix.comp }}.mp4 -vn -c:a libmp3lame -b:a 128k ${{ matrix.ep }}/ear_check_60s.mp3
+          fi
+          # short previews: 480p sample clip for quick looks (not the master)
+          ffmpeg -v error -y -i out/${{ matrix.comp }}.mp4 -vf "scale=-2:360,fps=12" -t 20 -an ${{ matrix.ep }}/preview_20s.gif || true
+          git config user.name qc-bot && git config user.email qc-bot@users.noreply.github.com
+          git add ${{ matrix.ep }}/qc.md ${{ matrix.ep }}/qc.json ${{ matrix.ep }}/qc_contact.jpg ${{ matrix.ep }}/probe.txt ${{ matrix.ep }}/ear_check_60s.mp3 ${{ matrix.ep }}/preview_20s.gif 2>/dev/null
+          git commit -qm "QC ${{ matrix.ep }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep $((RANDOM % 8 + 2)); done
