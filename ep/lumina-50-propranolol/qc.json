@@ -1,12 +1,12 @@
 {
  "overall": "FAIL",
  "stage": "post",
- "run": "2026-12-07 08:32",
+ "run": "2026-12-07 09:44",
  "gates": [
   {
    "id": "G6",
    "name": "Render technical",
-   "status": "FAIL",
+   "status": "WARN",
    "items": [
     [
      "PASS",
@@ -14,7 +14,7 @@
     ],
     [
      "INFO",
-     "1920x1080 @ 30.00 fps, 503.60 s"
+     "1920x1080 @ 30.00 fps, 502.91 s"
     ],
     [
      "PASS",
@@ -30,7 +30,7 @@
     ],
     [
      "PASS",
-     "duration = composition (15122 f) ±0.5 s"
+     "duration = composition (15099 f) ±0.5 s"
     ],
     [
      "PASS",
@@ -42,15 +42,15 @@
     ],
     [
      "PASS",
-     "true peak ≤ −1 dBTP (got -1.5)"
+     "true peak ≤ −1 dBTP (got -1.7)"
     ],
     [
      "PASS",
      "LRA ≤ 11 LU (got 2.8)"
     ],
     [
-     "FAIL",
-     "no unplanned silence > 1 s — at 186.6–187.7s, 197.8–198.8s"
+     "PASS",
+     "no unplanned silence > 1 s"
     ],
     [
      "PASS",
@@ -81,7 +81,7 @@
     ],
     [
      "INFO",
-     "sampled 1007 frames @ 2 fps; median detail 11.21, median motion 3.42"
+     "sampled 1006 frames @ 2 fps; median detail 11.39, median motion 3.42"
     ],
     [
      "PASS",
