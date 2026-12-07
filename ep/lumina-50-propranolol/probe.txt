@@ -1,0 +1,8 @@
+codec_type=video
+width=1920
+height=1080
+r_frame_rate=30/1
+duration=503.600000
+codec_type=audio
+r_frame_rate=0/0
+duration=503.600000

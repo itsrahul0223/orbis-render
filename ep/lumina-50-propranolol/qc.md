@@ -1,61 +1,38 @@
 # QC — lumina-50-propranolol  ·  FAIL
-Stage: pre · video: — · run 2026-12-05 10:50
+Stage: post · video: out/PropranololLong.mp4 · run 2026-12-07 08:29
 
 | Gate | Status |
 |---|---|
-| G0 Channel & brief | PASS |
-| G1 Facts | PASS |
-| G2 Script | PASS |
-| G3 Style frames | FAIL |
-| G4 Beat sheet | PASS |
-| G5 Stills review | FAIL |
+| G6 Render technical | FAIL |
+| G7 Visual QC | PASS |
+| G8 Packaging | FAIL |
 
-## G0 Channel & brief — PASS
-- **PASS** episode.json present
-- **PASS** channel 'lumina' is registered in tools/gates/channels.json
-- **PASS** format 'long' is long|short
-- **PASS** design tokens file src/brand/lumina.ts exists
-- **PASS** style guide docs/style/lumina.md exists
+## G6 Render technical — FAIL
+- **PASS** video file exists (out/PropranololLong.mp4)
+- **INFO** 1920x1080 @ 30.00 fps, 503.60 s
+- **PASS** resolution allowed for profile [(1920, 1080), (2560, 1440)]
+- **PASS** frame rate matches episode.json
+- **PASS** duration within (480, 900) s
+- **PASS** duration = composition (15122 f) ±0.5 s
+- **PASS** has an audio track
+- **PASS** integrated loudness −14 ±1 LUFS (got -14.6)
+- **FAIL** true peak ≤ −1 dBTP (got -0.5)
+- **PASS** LRA ≤ 11 LU (got 2.9)
+- **FAIL** no unplanned silence > 1 s — at 186.6–187.7s, 197.8–198.8s
+- **PASS** no black / near-black run ≥ 0.5 s
+- **WARN** mix NOT yet checked by ear (phone speaker) — meters only
 
-## G1 Facts — PASS
-- **PASS** facts.json has facts
-- **PASS** fact 'bmj' has a source URL
-- **PASS** fact 'mhra' has a source URL
-- **PASS** fact 'nice' has a source URL
-- **PASS** fact 'licence' has a source URL
-- **PASS** fact 'steenen' has a source URL
-- **PASS** fact 'atenolol' has a source URL
-- **PASS** fact 'smpc' has a source URL
-- **PASS** fact 'nhs' has a source URL
-- **PASS** every number in script.md is in facts.json
-- **PASS** every on-screen number in beats.md is in facts.json
+## G7 Visual QC — PASS
+- **PASS** no near-empty frame run > 1.5 s
+- **PASS** no frozen (no-motion) run > 8 s — camera always alive
+- **PASS** no near-static run > 4 s (ambient motion layer present)
+- **INFO** sampled 1007 frames @ 2 fps; median detail 11.21, median motion 3.42
+- **PASS** contact sheet written (qc_contact.jpg)
 
-## G2 Script — PASS
-- **PASS** word count 1386 within (1200, 1900)
-- **PASS** Gemini retention score ≥ 8.0 recorded (got 8.1)
-- **PASS** Gemini chat link recorded
-- **PASS** hook ≤ 30 s (got 22)
-
-## G3 Style frames — FAIL
-- **FAIL** style frames Gemini score ≥ 8.0 (got None)
-
-## G4 Beat sheet — PASS
-- **PASS** beats.md exists with rows
-- **PASS** every row has a valid time
-- **PASS** rows are in time order
-- **PASS** a new beat at least every 5.0 s
-- **PASS** every row has visual + type + component
-- **PASS** every type is a known type
-- **PASS** designed-graphic layer on ≥ 60% of runtime (got 100%)
-- **PASS** ≥ 1 HERO beat per chapter
-- **PASS** ≥ 1 EVIDENCE beat per chapter
-- **PASS** ≤ 3 transition kinds besides cuts (got ['fade', 'wipe'])
-- **PASS** LITERAL footage ≤ 50% of beats (got 0%)
-- **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
-- **INFO** 161 beats, 7 chapters, mix: DATA 24, EVIDENCE 21, HERO 13, METAPHOR 39, STATEMENT 64
-
-## G5 Stills review — FAIL
-- **FAIL** stills review score ≥ 8.0 (got None, by ?)
-- **FAIL** no open must-fix items (got None)
+## G8 Packaging — FAIL
+- **FAIL** thumbnail file present ()
+- **FAIL** Gemini title_score ≥ 8.0 (got None)
+- **FAIL** Gemini thumbnail_score ≥ 8.0 (got None)
+- **FAIL** description file present ()
 
 _Written by tools/gates/gates.py — do not edit by hand. Rules: GATES.md_
