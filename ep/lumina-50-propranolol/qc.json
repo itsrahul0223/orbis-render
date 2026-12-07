@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "post",
- "run": "2026-12-07 08:29",
+ "run": "2026-12-07 08:32",
  "gates": [
   {
    "id": "G6",
@@ -38,15 +38,15 @@
     ],
     [
      "PASS",
-     "integrated loudness −14 ±1 LUFS (got -14.6)"
-    ],
-    [
-     "FAIL",
-     "true peak ≤ −1 dBTP (got -0.5)"
+     "integrated loudness −14 ±1 LUFS (got -14.8)"
     ],
     [
      "PASS",
-     "LRA ≤ 11 LU (got 2.9)"
+     "true peak ≤ −1 dBTP (got -1.5)"
+    ],
+    [
+     "PASS",
+     "LRA ≤ 11 LU (got 2.8)"
     ],
     [
      "FAIL",

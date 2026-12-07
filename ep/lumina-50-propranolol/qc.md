@@ -1,5 +1,5 @@
 # QC — lumina-50-propranolol  ·  FAIL
-Stage: post · video: out/PropranololLong.mp4 · run 2026-12-07 08:29
+Stage: post · video: out/PropranololLong.mp4 · run 2026-12-07 08:32
 
 | Gate | Status |
 |---|---|
@@ -15,9 +15,9 @@ Stage: post · video: out/PropranololLong.mp4 · run 2026-12-07 08:29
 - **PASS** duration within (480, 900) s
 - **PASS** duration = composition (15122 f) ±0.5 s
 - **PASS** has an audio track
-- **PASS** integrated loudness −14 ±1 LUFS (got -14.6)
-- **FAIL** true peak ≤ −1 dBTP (got -0.5)
-- **PASS** LRA ≤ 11 LU (got 2.9)
+- **PASS** integrated loudness −14 ±1 LUFS (got -14.8)
+- **PASS** true peak ≤ −1 dBTP (got -1.5)
+- **PASS** LRA ≤ 11 LU (got 2.8)
 - **FAIL** no unplanned silence > 1 s — at 186.6–187.7s, 197.8–198.8s
 - **PASS** no black / near-black run ≥ 0.5 s
 - **WARN** mix NOT yet checked by ear (phone speaker) — meters only
