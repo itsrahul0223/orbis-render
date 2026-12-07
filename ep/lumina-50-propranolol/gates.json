@@ -57,5 +57,22 @@
     "title": "Does Propranolol Really Calm Exam Anxiety?",
     "title_score": 8.0,
     "note": "Rahul asked for a question-style title; Gemini advised against 'cure'. Thumbnail image file still lives in the Gemini chat; sandbox cannot download it."
+  },
+  "publish": {
+    "date": "2026-12-07",
+    "channel_id_verified": "UCEAkUCARQO9fsoxI9fQibwQ",
+    "long": "https://youtu.be/RWQjVuuKwtk",
+    "short1": "https://www.youtube.com/shorts/arZVsAThNus",
+    "short2_short3": "public on channel Shorts tab",
+    "visibility": "Public (Rahul's instruction)",
+    "ai_label": "Yes",
+    "made_for_kids": "No",
+    "chapters": "added to long description",
+    "known_gaps": [
+      "G6 60 s ear check by Rahul not done",
+      "Short thumbnails auto-generated",
+      "Short 2 language not verified as English (US); Short 3 left on Hindi",
+      "Gemini thumbnail 8.2 scored before watermark and ECG-tail cleanup, not re-scored"
+    ]
   }
 }
