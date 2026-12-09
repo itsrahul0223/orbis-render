@@ -45,7 +45,7 @@ export const LowerThird: React.FC<{k: string; t: string; d?: number; y?: number}
 };
 
 // small pill tag
-export const Tag: React.FC<{t: string; x: number; y: number; p: number; c?: string; anchor?: 'left' | 'right' | 'center'; size?: number}> = ({t, x, y, p, c = C.ink.primary, anchor = 'left', size = 28}) => (
+export const Tag: React.FC<{t: string; x: number; y: number; p: number; c?: string; anchor?: 'left' | 'right' | 'center'; size?: number}> = ({t, x, y, p, c = C.ink.primary, anchor = 'left', size = 38}) => (
   <div style={{position: 'absolute', left: x, top: y, transform: `translate(${anchor === 'right' ? '-100%' : anchor === 'center' ? '-50%' : '0'}, ${(1 - p) * 12}px)`, opacity: p,
     padding: '10px 18px', borderRadius: radius.pill, background: 'rgba(5,24,30,0.72)', border: `1.5px solid ${C.stroke}`, fontFamily: BODY, fontWeight: 600, fontSize: size, color: c, whiteSpace: 'nowrap', ...TNUM}}>{t}</div>
 );

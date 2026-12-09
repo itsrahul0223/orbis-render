@@ -315,12 +315,12 @@ export const Grace: React.FC<SceneProps> = ({cues, dur}) => {
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d="M-200,1250 Q960,640 2120,1250" fill="rgba(40,90,205,0.22)" stroke={BLUE} strokeWidth={4} />
           <circle cx={1000} cy={930} r={(70 + 40 * (1 - weak)) * (weak > 0 ? 0.5 : mass)} fill={weak > 0 ? C.down : C.accent} opacity={Math.max(mass, weak) * 0.85} />
-          {[sx, sx - gap].map((x, i) => <g key={i} opacity={pr} transform={`translate(${x},${pt(x)})`}><rect x={-34} y={-16} width={68} height={32} rx={6} fill={C.ink.primary} /><rect x={-86} y={-8} width={44} height={16} fill={C.signal} /><rect x={42} y={-8} width={44} height={16} fill={C.signal} /></g>)}
-          <line x1={sx - gap + 40} y1={pt(sx) + 40} x2={sx - 40} y2={pt(sx) + 40} stroke={C.accent} strokeWidth={4} opacity={gp} /><text x={sx - gap / 2} y={pt(sx) + 90} fill={C.accent} textAnchor="middle" fontFamily={HEAD} fontWeight={700} fontSize={34} opacity={gp}>≈ 220 km</text>
+          {[sx, sx - gap].map((x, i) => <g key={i} opacity={pr} transform={`translate(${x},${pt(x)}) scale(1.8)`}><rect x={-34} y={-16} width={68} height={32} rx={6} fill={C.ink.primary} /><rect x={-86} y={-8} width={44} height={16} fill={C.signal} /><rect x={42} y={-8} width={44} height={16} fill={C.signal} /></g>)}
+          <line x1={sx - gap + 40} y1={pt(sx) + 40} x2={sx - 40} y2={pt(sx) + 40} stroke={C.accent} strokeWidth={4} opacity={gp} /><text x={sx - gap / 2} y={pt(sx) + 90} fill={C.accent} textAnchor="middle" fontFamily={HEAD} fontWeight={700} fontSize={46} opacity={gp}>≈ 220 km</text>
         </svg>
         <Tag t="Two satellites, one following the other" x={space.margin} y={150} p={pr} c={C.ink.primary} />
-        {mass > 0 && weak === 0 ? <Tag t="Extra mass below: the leader is pulled ahead, the gap stretches" x={space.margin} y={220} p={mass} c={C.accent} /> : null}
-        {weak > 0 ? <Tag t="Weaker pull: the gap behaves differently" x={space.margin} y={220} p={weak} c="#fff" /> : null}
+        {mass > 0 && weak === 0 ? <Tag t="Extra mass below: the leader is pulled ahead, the gap stretches" x={space.margin} y={230} p={mass} c={C.accent} /> : null}
+        {weak > 0 ? <Tag t="Weaker pull: the gap behaves differently" x={space.margin} y={230} p={weak} c="#fff" /> : null}
       </Camera>
       <Kicker t="GRACE · NASA and Germany" y={80} />
       <SourceTag t="Schematic, not to scale · simplified" d={10} />
@@ -361,7 +361,7 @@ export const Rewind: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
       <Camera len={dur}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <rect x={900} y={120} width={900} height={330} rx={16} fill="rgba(255,255,255,0.10)" stroke={C.stroke} opacity={st} /><text x={1350} y={300} textAnchor="middle" fill={C.ink.secondary} fontFamily={HEAD} fontWeight={700} fontSize={64} opacity={st}>Eurasian plate</text>
-          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={1700} y={548} textAnchor="end" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={54} opacity={st * (1 - sub * 0.7)}>Tethys Ocean</text>
+          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={915} y={548} textAnchor="start" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={44} opacity={st * (1 - sub * 0.7)}>Tethys Ocean</text>
           <path d={`M1180,${iy} Q1300,${iy - 90} 1420,${iy - 150} Q1380,${iy + 30} 1300,${iy + 190} Q1220,${iy + 120} 1180,${iy}Z`} fill={C.accent} opacity={0.9 * st} />
           <text x={1300} y={iy + 70} textAnchor="middle" stroke={C.bg.base} strokeWidth={0} fill={C.bg.base} fontFamily={HEAD} fontWeight={700} fontSize={50} opacity={st}>India</text>
           {sub > 0 ? <path d="M1350,620 Q1420,760 1460,900" stroke={C.down} strokeWidth={10} fill="none" opacity={sub} strokeDasharray="14 10" /> : null}
@@ -450,9 +450,9 @@ export const Caution: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =>
       <Camera len={dur}>
         <Kicker t={id === 'ch6_open' ? 'Open questions' : 'What this does and does not prove'} y={120} />
         {items.map(([t, k], i) => { const p = cue(cues, k, f, 30); return (
-          <div key={k} style={{position: 'absolute', left: space.margin, top: 260 + i * 210, opacity: p, transform: `translateX(${(1 - p) * -40}px)`, display: 'flex', alignItems: 'center', gap: 28}}>
+          <div key={k} style={{position: 'absolute', left: space.margin, top: 250 + i * 190, opacity: p, transform: `translateX(${(1 - p) * -40}px)`, display: 'flex', alignItems: 'center', gap: 28}}>
             <div style={{width: 18, height: 100, background: id === 'ch6_open' ? C.accent : BLUE, borderRadius: 4}} />
-            <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 76, color: C.ink.primary, letterSpacing: '-0.02em'}}>{t}</div>
+            <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 62, color: C.ink.primary, letterSpacing: '-0.02em'}}>{t}</div>
           </div>); })}
         {id === 'ch6_open' && cues.lasts !== undefined ? <Tag t="Researchers expect it to last many millions of years, then fade" x={space.margin} y={900} p={cue(cues, 'lasts', f)} c={C.accent} /> : null}
       </Camera>
