@@ -24,7 +24,9 @@ jobs:
             npx remotion still build $COMP out/stills/$NAME.jpg --frame=$FR --gl=angle --image-format=jpeg --jpeg-quality=90 2>&1 | tail -3 || echo "STILLFAIL $COMP $FR"
           done < stills.txt
           ls out/stills | head -200
-          cd out/stills && ls *.jpg >/dev/null 2>&1 && ffmpeg -nostdin -loglevel error -y -pattern_type glob -i '*.jpg' -vf "scale=480:-1,tile=4x10:padding=6:color=0x05181E" -frames:v 1 ../contact.jpg || true
+          cd out/stills; i=0; for f in $(ls b*.jpg 2>/dev/null); do d=/tmp/g/$(printf %02d $((i/24))); mkdir -p $d; cp $f $d/$(printf %03d $((i%24))).jpg; i=$((i+1)); done
+          for d in /tmp/g/*; do ffmpeg -nostdin -loglevel error -y -i $d/%03d.jpg -vf "scale=640:-1,tile=4x6:padding=6:color=0x05181E" -frames:v 1 ../sheet_$(basename $d).jpg || true; done
+          ffmpeg -nostdin -loglevel error -y -pattern_type glob -i 's*.jpg' -vf "scale=640:-1,tile=3x2:padding=6:color=0x05181E" -frames:v 1 ../style_sheet.jpg || true
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -f out; git commit -qm "stills [skip ci]" || exit 0; git push origin HEAD

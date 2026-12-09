@@ -66,7 +66,7 @@ export const HeroGlobe: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
         </GeoidGlobe>
       </Camera>
       <Kicker t={id === 'hook_globe' ? 'Indian Ocean · geoid height' : 'The dent, from space'} y={150} />
-      {id === 'hook_globe' ? <Headline t="106 metres lower than it should be" y={210} w={760} size={84} d={6} hi={[0, 1]} /> : null}
+      {id === 'hook_globe' ? <Headline t="106 metres lower than it should be" y={210} w={700} size={80} d={6} hi={[0, 1]} /> : null}
       <Tag t="≈ 1,200 km from Kanyakumari" x={space.margin} y={600} p={kk} c={C.accent} />
       <Tag t="Lowest point in the data: −106.9 m" x={space.margin} y={670} p={min} c="#fff" />
       <Tag t="≈ 3 million km² · about the size of India" x={space.margin} y={740} p={area} c={BLUE} />
@@ -203,7 +203,7 @@ const STATS: Record<string, {n: string; u: string; l: string; c?: string}[]> = {
   stat_140: [{n: '140', u: 'million years', l: 'rewound in the models'}, {n: '20', u: 'million years', l: 'when the low took its present shape'}],
 };
 export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
-  const f = useCurrentFrame(); const it = STATS[id]; const k = ['a', 'b'];
+  const f = useCurrentFrame(); const it = STATS[id === 'ch2_stat' ? 'stat_mgal' : id]; const k = ['a', 'b'];
   return (
     <AbsoluteFill>
       <Camera len={dur}>
@@ -345,9 +345,9 @@ export const Rewind: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
       <Camera len={dur}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <rect x={900} y={120} width={900} height={330} rx={16} fill="rgba(255,255,255,0.10)" stroke={C.stroke} opacity={st} /><text x={1350} y={300} textAnchor="middle" fill={C.ink.secondary} fontFamily={HEAD} fontWeight={700} fontSize={64} opacity={st}>Eurasian plate</text>
-          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={1350} y={548} textAnchor="middle" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={54} opacity={st * (1 - sub * 0.7)}>Tethys Ocean</text>
+          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={1700} y={548} textAnchor="end" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={54} opacity={st * (1 - sub * 0.7)}>Tethys Ocean</text>
           <path d={`M1180,${iy} Q1300,${iy - 90} 1420,${iy - 150} Q1380,${iy + 30} 1300,${iy + 190} Q1220,${iy + 120} 1180,${iy}Z`} fill={C.accent} opacity={0.9 * st} />
-          <text x={1300} y={iy + 70} textAnchor="middle" fill={C.bg.base} fontFamily={HEAD} fontWeight={700} fontSize={50} opacity={st}>India</text>
+          <text x={1300} y={iy + 70} textAnchor="middle" stroke={C.bg.base} strokeWidth={0} fill={C.bg.base} fontFamily={HEAD} fontWeight={700} fontSize={50} opacity={st}>India</text>
           {sub > 0 ? <path d="M1350,620 Q1420,760 1460,900" stroke={C.down} strokeWidth={10} fill="none" opacity={sub} strokeDasharray="14 10" /> : null}
         </svg>
         <div style={{position: 'absolute', left: space.margin, top: 240, fontFamily: HEAD, fontWeight: 700, fontSize: 220, letterSpacing: '-0.04em', color: '#fff', opacity: st, ...TNUM}}>{ma}<span style={{fontSize: 56, color: C.ink.secondary, marginLeft: 14, letterSpacing: 0}}>million years ago</span></div>
