@@ -88,8 +88,8 @@ export const GeoidMap: React.FC<{x: number; y: number; w: number; h: number; ext
       <div style={{position: 'absolute', inset: 0, background: C.bg.raised}} />
       {field > 0 ? <div style={{position: 'absolute', inset: 0, opacity: field}}><GeoidRaster proj={proj} w={w} h={h} bands={bands} flat /></div> : null}
       <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
-        <path d={path(geoGraticule10()) || ''} fill="none" stroke={C.stroke} strokeWidth={1} />
-        <path d={path(LAND_GEO) || ''} fill="rgba(5,24,30,0.55)" stroke="rgba(244,251,248,0.7)" strokeWidth={1.4} />
+        <path d={path(geoGraticule10()) || ''} fill="none" stroke="rgba(143,176,255,0.35)" strokeWidth={1.2} />
+        <path d={path(LAND_GEO) || ''} fill="rgba(70,110,125,0.40)" stroke="rgba(244,251,248,0.95)" strokeWidth={2.4} />
         {children ? children(proj) : null}
       </svg>
     </div>

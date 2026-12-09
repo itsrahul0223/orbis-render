@@ -83,9 +83,9 @@ export const HeroGlobe: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
       </Camera>
       <Kicker t={id === 'hook_globe' ? 'Indian Ocean · geoid height' : 'The dent, from space'} y={150} />
       {id === 'hook_globe' ? <Headline t="106 metres lower than it should be" y={210} w={700} size={80} d={6} hi={[0, 1]} /> : null}
-      <Tag t="≈ 1,200 km from Kanyakumari" x={space.margin} y={600} p={kk} c={C.accent} />
-      <Tag t="Lowest point in the data: −106.9 m" x={space.margin} y={670} p={min} c="#fff" />
-      <Tag t="≈ 3 million km² · about the size of India" x={space.margin} y={740} p={area} c={BLUE} />
+      <Tag t="≈ 1,200 km from Kanyakumari" x={space.margin} y={500} p={kk} c={C.accent} />
+      <Tag t="Lowest point in the data: −106.9 m" x={space.margin} y={570} p={min} c="#fff" />
+      <Tag t="≈ 3 million km² · about the size of India" x={space.margin} y={640} p={area} c={BLUE} />
       <GeoidLegend x={space.margin} y={780} d={20} h={200} />
       <SourceTag t="EGM2008 geoid (NGA) · colour bands every 10 m · vertical range exaggerated by colour, not by shape" d={10} />
     </AbsoluteFill>
@@ -147,7 +147,7 @@ export const Profile: React.FC<SceneProps> = ({cues, dur}) => {
   const mi = pts.length ? pts.reduce((a, p, i) => (p[1] < pts[a][1] ? i : a), 0) : 0;
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <line x1={x0} y1={Y(0)} x2={x1} y2={Y(0)} stroke={C.ink.tertiary} strokeWidth={2} strokeDasharray="10 10" />
           <text x={x1} y={Y(0) - 14} textAnchor="end" fill={C.ink.tertiary} fontFamily={BODY} fontWeight={600} fontSize={26}>reference ellipsoid</text>
@@ -171,7 +171,7 @@ export const EllipsoidDiagram: React.FC<SceneProps & {id: string}> = ({id, cues,
   const pathAt = (amp: number) => { const pts: string[] = []; for (let a = 0; a <= 360; a += 2) { const t = (a * Math.PI) / 180; const bump = lumpy * (Math.sin(t * 5) * 18 + Math.sin(t * 3 + 1) * 14) + (bulge * Math.exp(-((a - 300) ** 2) / 500) * 46) - sink * Math.exp(-((a - 70) ** 2) / 700) * 54; pts.push(`${cx + (rx + bump) * Math.cos(t) * amp},${cy + (ry + bump) * Math.sin(t) * amp}`); } return 'M' + pts.join(' L') + 'Z'; };
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={C.ink.tertiary} strokeWidth={3} strokeDasharray="14 12" opacity={ell} />
           <path d={pathAt(1)} fill="none" stroke={BLUE} strokeWidth={6} strokeDasharray={5200} strokeDashoffset={5200 * (1 - geo)} />
@@ -179,7 +179,7 @@ export const EllipsoidDiagram: React.FC<SceneProps & {id: string}> = ({id, cues,
         </svg>
         <Tag t="Reference ellipsoid: a smooth mathematical oval" x={space.margin} y={190} p={ell} c={C.ink.secondary} />
         <Tag t="Geoid: sea level under gravity alone" x={space.margin} y={260} p={geo} c={BLUE} />
-        {bulge > 0 ? <Tag t="Dense rock pulls extra water → bulge" x={1230} y={175} p={bulge} c={C.accent} /> : null}
+        {bulge > 0 ? <Tag t="Dense rock pulls extra water → bulge" x={1840} y={175} p={bulge} c={C.accent} anchor="right" /> : null}
         {sink > 0 ? <Tag t="Lighter, hotter rock → sag" x={1280} y={930} p={sink} c="#fff" /> : null}
       </Camera>
       <Kicker t="Geoid vs ellipsoid" y={100} />
@@ -193,7 +193,7 @@ export const StripAway: React.FC<SceneProps> = ({cues, dur}) => {
   const f = useCurrentFrame(); const items = [['winds', 'Winds'], ['tides', 'Tides'], ['cur', 'Currents']] as const; const g = cue(cues, 'geoid', f, 50); const w = cue(cues, 'water', f, 40);
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <circle cx={1300} cy={540} r={330} fill={`rgba(40,90,205,${0.18 + 0.3 * w})`} stroke={BLUE} strokeWidth={4} opacity={w} />
           <circle cx={1300} cy={540} r={330} fill="none" stroke="#fff" strokeWidth={3} strokeDasharray="8 10" opacity={g} />
@@ -222,8 +222,9 @@ export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
   const f = useCurrentFrame(); const it = STATS[id === 'ch2_stat' ? 'stat_mgal' : id]; const k = ['a', 'b'];
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: 'radial-gradient(ellipse at 30% 50%, rgba(40,70,205,0.22), transparent 60%)'}} />
+        <Kicker t={id === 'stat_220' ? 'Two satellites, 220 km apart' : id === 'stat_140' ? 'Rewinding the mantle' : 'How weak is the pull?'} y={150} />
         {it.map((s, i) => { const p = cue(cues, k[i], f, 30, i === 0 && cues.a === undefined ? 0 : 0) || (i === 0 && cues.a === undefined ? ein(4, 30, f) : 0); return (
           <div key={i} style={{position: 'absolute', left: space.margin + i * 860, top: 330, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>
             <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: s.n.length > 4 ? 190 : 250, letterSpacing: '-0.04em', color: i === 0 ? '#fff' : BLUE, lineHeight: 0.95, ...TNUM}}>{s.n}<span style={{fontSize: 72, marginLeft: 16, color: C.ink.secondary, letterSpacing: 0}}>{s.u}</span></div>
@@ -249,7 +250,7 @@ export const MassPull: React.FC<SceneProps> = ({cues, dur}) => {
   );
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>{col(500, true, dn)}{col(1420, false, lt)}</svg>
         <Tag t="Dense rock pulls more water: geoid bulges" x={500} y={250} p={dn} c={C.accent} anchor="center" />
         <Tag t="Lighter, hotter rock pulls less: geoid sinks" x={1420} y={250} p={lt} c="#fff" anchor="center" />
@@ -266,7 +267,7 @@ export const ShipYear: React.FC<SceneProps> = ({cues, dur}) => {
   const wob = Math.sin(f / 14) * 6;
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <div style={{position: 'absolute', left: space.margin, top: 190, fontFamily: HEAD, fontWeight: 700, fontSize: 280, letterSpacing: '-0.04em', color: '#fff', opacity: y, transform: `translateY(${(1 - y) * 40}px)`, ...TNUM}}>1948</div>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d={`M0,${760 + wob} Q480,${740 - wob} 960,${760 + wob} T1920,${760 + wob} V1080 H0Z`} fill="rgba(40,90,205,0.30)" />
@@ -288,12 +289,12 @@ export const Altimeter: React.FC<SceneProps> = ({cues, dur}) => {
   const t = (f % 40) / 40;
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d={`M0,820 Q480,${790 + 40 * Math.sin(f / 30)} 960,820 T1920,820 V1080 H0Z`} fill="rgba(40,90,205,0.32)" stroke={BLUE} strokeWidth={4} />
-          <g opacity={sat} transform="translate(960,230)"><rect x={-60} y={-24} width={120} height={48} rx={8} fill={C.ink.primary} /><rect x={-200} y={-12} width={110} height={24} fill={C.signal} /><rect x={90} y={-12} width={110} height={24} fill={C.signal} /></g>
-          {pulse > 0 ? [0, 0.5].map((o, i) => { const q = (t + o) % 1; return <g key={i} opacity={pulse * (1 - q * 0.4)}><circle cx={960} cy={260 + q * 540} r={22 + q * 160} fill="none" stroke={C.accent} strokeWidth={4} opacity={1 - q} /></g>; }) : null}
-          {mp > 0 ? <g opacity={mp}><rect x={1360} y={130} width={420} height={230} rx={12} fill="rgba(5,24,30,0.7)" stroke={C.stroke} /><path d="M1380,260 Q1470,330 1560,330 T1760,250" fill="none" stroke={BLUE} strokeWidth={6} /></g> : null}
+          <g opacity={sat} transform="translate(1500,230)"><rect x={-60} y={-24} width={120} height={48} rx={8} fill={C.ink.primary} /><rect x={-200} y={-12} width={110} height={24} fill={C.signal} /><rect x={90} y={-12} width={110} height={24} fill={C.signal} /></g>
+          {pulse > 0 ? [0, 0.5].map((o, i) => { const q = (t + o) % 1; return <g key={i} opacity={pulse * (1 - q * 0.4)}><circle cx={1500} cy={260 + q * 540} r={22 + q * 160} fill="none" stroke={C.accent} strokeWidth={4} opacity={1 - q} /></g>; }) : null}
+          {mp > 0 ? <g opacity={mp}><rect x={140} y={520} width={420} height={230} rx={12} fill="rgba(5,24,30,0.7)" stroke={C.stroke} /><path d="M160,650 Q250,720 340,720 T540,640" fill="none" stroke={BLUE} strokeWidth={6} /></g> : null}
         </svg>
         <Tag t="Radar altimeter: height of the sea surface from orbit" x={space.margin} y={150} p={sat} c={C.ink.primary} />
         {rm > 0 ? <Tag t="Remove tides and currents → what remains traces the geoid" x={space.margin} y={220} p={rm} c={C.accent} /> : null}
@@ -311,7 +312,7 @@ export const Grace: React.FC<SceneProps> = ({cues, dur}) => {
   const gap = gapBase + 70 * mass * near * (1 - weak) - 70 * weak * near; const pt = (x: number) => 270 + 20 * Math.sin(x / 300);
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d="M-200,1250 Q960,640 2120,1250" fill="rgba(40,90,205,0.22)" stroke={BLUE} strokeWidth={4} />
           <circle cx={1000} cy={930} r={(70 + 40 * (1 - weak)) * (weak > 0 ? 0.5 : mass)} fill={weak > 0 ? C.down : C.accent} opacity={Math.max(mass, weak) * 0.85} />
@@ -334,7 +335,7 @@ export const Tomography: React.FC<SceneProps> = ({cues, dur}) => {
   const cx = 1180, cy = 560, R = 420;
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <circle cx={cx} cy={cy} r={R} fill={C.bg.raised} stroke={C.signal} strokeWidth={3} />
           <circle cx={cx} cy={cy} r={R * 0.55} fill="rgba(255,150,70,0.20)" stroke="rgba(255,150,70,0.5)" strokeWidth={2} />
@@ -359,7 +360,7 @@ export const Rewind: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
   const ma = Math.round(140 * (1 - mv)); const iy = lerp(820, 470, mv);
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <rect x={900} y={120} width={900} height={330} rx={16} fill="rgba(255,255,255,0.10)" stroke={C.stroke} opacity={st} /><text x={1350} y={300} textAnchor="middle" fill={C.ink.secondary} fontFamily={HEAD} fontWeight={700} fontSize={64} opacity={st}>Eurasian plate</text>
           <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={915} y={548} textAnchor="start" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={44} opacity={st * (1 - mv)}>Tethys Ocean</text>
@@ -382,7 +383,7 @@ export const Models: React.FC<SceneProps> = ({cues, dur}) => {
   const f = useCurrentFrame(); const gr = cue(cues, 'grid', f, 40); const mt = cue(cues, 'match', f, 50); const MATCH = new Set([4, 9]);
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <Tag t="More than a dozen supercomputer models" x={space.margin} y={170} p={gr} c={C.ink.primary} />
         {Array.from({length: 15}, (_, i) => { const col = i % 5, row = Math.floor(i / 5); const p = ein(8 + i * 3, 24 + i * 3, f) * gr; const ok = MATCH.has(i); return (
           <div key={i} style={{position: 'absolute', left: 140 + col * 330, top: 290 + row * 240, width: 290, height: 200, borderRadius: 14, background: C.bg.raised, border: `2px solid ${ok && mt > 0 ? C.signal : C.stroke}`, opacity: p, boxShadow: ok && mt > 0 ? '0 0 40px rgba(24,188,163,0.4)' : undefined, transform: `scale(${0.94 + 0.06 * p})`}}>
@@ -417,7 +418,7 @@ export const Cutaway: React.FC<SceneProps> = ({cues, dur}) => {
         <Tag t="Tethys slab sinks" x={320} y={560} p={sl} c={BLUE} />
         <Tag t="African LLVP" x={1500} y={930} p={bl} c="#ffc2b8" anchor="center" />
         {ds > 0 ? <Tag t="Slab disturbs the edge of the blob" x={620} y={840} p={ds} c="#fff" /> : null}
-        {pl > 0 ? <Tag t="Hot, low-density plumes spread under the Indian Ocean" x={760} y={345} p={pl} c="#ffc2b8" /> : null}
+        {pl > 0 ? <Tag t="Hot plumes spread under the Indian Ocean" x={1150} y={330} p={pl} c="#ffc2b8" /> : null}
         {lo > 0 ? <Tag t="Less mass → weaker gravity → geoid sags" x={1060} y={210} p={lo} c="#fff" anchor="center" /> : null}
         {ag > 0 ? <Tag t="Present shape ≈ 20 million years ago" x={1500} y={125} p={ag} c={C.accent} anchor="center" /> : null}
       </Camera>
@@ -433,7 +434,7 @@ export const Doc: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
     : {journal: 'Earth-Science Reviews', meta: 'February 2023 · doi:10.1016/j.earscirev.2022.104309', title: 'A review of geophysical research: Perspective into the Indian Ocean Geoid Low', lines: ['Authors: Rao, Silpa', 'A review of the research on the Indian Ocean Geoid Low', 'Source for the size, depth and gravity numbers used in this video'], hi: [2]};
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <Headline t={id === 'ch5_doc' ? 'The 2023 IISc study' : 'The review paper'} y={200} w={820} size={80} d={2} hi={[1]} />
         <Body t={id === 'ch5_doc' ? 'Bengaluru researchers rewound the mantle.' : 'Where the headline numbers come from.'} y={420} w={760} d={10} />
         <DocCard x={980} y={170} w={760} d={4} journal={d.journal} meta={d.meta} title={d.title} lines={d.lines} hi={d.hi} hiAt={at(cues, 'hl', 40)} />
@@ -448,7 +449,7 @@ export const Caution: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =>
   const items: [string, string][] = id === 'ch6_open' ? [['How hot and how dense are the plumes?', 'q1'], ['How rigid do sinking slabs stay on the way down?', 'q2'], ['How long will the gravity hole last?', 'q3']] : [['Other mantle structures contribute too', 'm1'], ['Outside scientists call the work careful', 'm2'], ['But not the final word', 'm3']];
   return (
     <AbsoluteFill>
-      <Camera len={dur}>
+      <Camera len={dur} from={1} to={1.08}>
         <Kicker t={id === 'ch6_open' ? 'Open questions' : 'What this does and does not prove'} y={120} />
         {items.map(([t, k], i) => { const p = cue(cues, k, f, 30); return (
           <div key={k} style={{position: 'absolute', left: space.margin, top: 250 + i * 190, opacity: p, transform: `translateX(${(1 - p) * -40}px)`, display: 'flex', alignItems: 'center', gap: 28}}>
