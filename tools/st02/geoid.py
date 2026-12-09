@@ -15,6 +15,11 @@ print('MIN', a.min(), 'at lat', lats[i[0]], 'lon', lons[i[1]], ' MAX', a.max())
 # global, lon wrapped to -180..180
 if lons[0] >= 0 and lons[-1] > 180:
     k = np.searchsorted(lons, 180); a = np.concatenate([a[:, k:], a[:, :k]], axis=1); lons = np.concatenate([lons[k:] - 360, lons[:k]])
-json.dump({'lat0': float(lats[0]), 'lon0': float(lons[0]), 'dlat': float(dy), 'dlon': float(dx), 'nlat': nlat, 'nlon': nlon,
-           'min': float(a.min()), 'max': float(a.max()), 'z': np.round(a, 1).flatten().tolist()}, open(out, 'w'), separators=(',', ':'))
-print('wrote', out)
+def sub(a, lats, lons, step, la0, la1, lo0, lo1):
+    k = int(round(step / dy)); ys = [j for j in range(0, nlat, k) if la0 <= lats[j] <= la1]; xs = [j for j in range(0, nlon, k) if lo0 <= lons[j] <= lo1]
+    z = a[np.ix_(ys, xs)]
+    return {'lat0': float(lats[ys[0]]), 'lon0': float(lons[xs[0]]), 'step': float(k * dy), 'nlat': len(ys), 'nlon': len(xs), 'min': float(z.min()), 'max': float(z.max()),
+            'z': np.round(z, 1).flatten().tolist()}
+reg = sub(a, lats, lons, 0.25, -50, 40, 20, 140); glob = sub(a, lats, lons, 1.0, -90, 90, -180, 180)
+json.dump({'min': float(a.min()), 'min_lat': float(lats[i[0]]), 'min_lon': float(lons[i[1]]), 'max': float(a.max()), 'region': reg, 'global': glob}, open(out, 'w'), separators=(',', ':'))
+import os; print('wrote', out, os.path.getsize(out) // 1024, 'KB')
