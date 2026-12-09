@@ -16,7 +16,23 @@ const CH: Record<string, [number, string]> = {
   ch1_card: [1, 'A dent you cannot see'], ch2_card: [2, 'What the geoid really is'], ch3_card: [3, 'From ship tracks to satellites'],
   ch4_card: [4, 'What is missing underneath?'], ch5_card: [5, 'Rewinding 140 million years'], ch6_card: [6, 'What we still do not know'],
 };
-export const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => <AbsoluteFill><ChapterCard n={CH[id][0]} title={CH[id][1]} total={6} /></AbsoluteFill>;
+export const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
+  const f = useCurrentFrame(); const [n, title] = CH[id]; const p = ein(0, M.l, f); const sweep = ein(4, 54, f);
+  const cx = 1380, cy = 540, R = 270;
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} style={{position: 'absolute'}}>
+        {[0, 1].map((k) => { const rr = R + 70 + k * 70; const c = 2 * Math.PI * rr; return <ellipse key={k} cx={cx} cy={cy} rx={rr} ry={rr * 0.38} fill="none" stroke={k === 0 ? C.signal : 'rgba(143,176,255,0.35)'} strokeWidth={k === 0 ? 2.5 : 1.5} strokeDasharray={c} strokeDashoffset={c * (1 - sweep)} transform={`rotate(${-18 + k * 8} ${cx} ${cy})`} />; })}
+      </svg>
+      <div style={{position: 'absolute', inset: 0, opacity: p}}><GeoidGlobe cx={cx} cy={cy} r={R} rot={[-(KK[0] - 8 * n) + f * -0.2, -8 - n]} /></div>
+      <div style={{position: 'absolute', left: space.margin, top: 330, fontFamily: HEAD, fontWeight: 700, fontSize: 150, color: C.accent, ...TNUM, opacity: p, transform: `translateY(${(1 - p) * 30}px)`, letterSpacing: '-0.04em'}}>{String(n).padStart(2, '0')}</div>
+      <Headline t={title} x={space.margin} y={520} w={960} size={84} d={6} />
+      <div style={{position: 'absolute', left: space.margin, top: 760, display: 'flex', gap: 14, opacity: ein(14, 14 + M.m, f)}}>
+        {Array.from({length: 6}).map((_, i) => <div key={i} style={{width: i + 1 === n ? 56 : 18, height: 6, borderRadius: 3, background: i + 1 === n ? C.accent : i + 1 < n ? C.signal : C.stroke}} />)}
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 // ---------- statements / questions ----------
 const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> = {
@@ -113,7 +129,7 @@ export const FlatMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =>
       <Kicker t={id === 'ship_tracks' ? 'Ship gravity surveys · schematic tracks' : 'Indian Ocean · geoid height'} y={70} />
       {min > 0 ? <Tag t="−106.9 m · lowest point in the EGM2008 grid" x={1180} y={880} p={min} c="#fff" /> : null}
       {area > 0 ? <Tag t="Inside the −90 m line: ≈ 3.1 million km²" x={1180} y={820} p={area} c={BLUE} /> : null}
-      <GeoidLegend x={1560} y={560} d={14} h={230} />
+      <GeoidLegend x={space.margin} y={600} d={60} h={230} />
       <SourceTag t="EGM2008 (NGA) · −90 m contour and area computed by us from the 0.25° grid" d={10} />
     </AbsoluteFill>
   );
