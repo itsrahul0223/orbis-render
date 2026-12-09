@@ -231,7 +231,7 @@ export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
             <div style={{marginTop: 22, width: 220 * p, height: 4, background: C.accent}} />
           </div>); })}
       </Camera>
-      <SourceTag t={id === 'stat_220' ? 'NASA / DLR GRACE mission' : id === 'stat_140' ? 'Pal & Ghosh, GRL, 2023 (model-based)' : 'Rao & Silpa 2023 · Wikipedia summary · EGM2008'} d={10} />
+      <SourceTag t={id === 'stat_220' ? 'NASA / DLR GRACE mission' : id === 'stat_140' ? 'Pal & Ghosh, GRL, 2023 (model-based)' : 'Rao & Silpa 2023 · EGM2008 (NGA)'} d={10} />
     </AbsoluteFill>
   );
 };
@@ -414,9 +414,9 @@ export const Cutaway: React.FC<SceneProps> = ({cues, dur}) => {
           {pl > 0 ? [0, 1, 2].map((i) => <path key={i} d={`M${1250 + i * 70},780 Q${1130 + i * 20},${600 - 80 * pl} ${1030 + i * 90},${470 - 60 * pl}`} stroke={C.down} strokeWidth={14} fill="none" opacity={0.7 * pl} strokeLinecap="round" strokeDasharray={600} strokeDashoffset={600 * (1 - pl)} />) : null}
         </svg>
         <Tag t="Tethys slab sinks" x={320} y={560} p={sl} c={BLUE} />
-        <Tag t="African LLVP" x={1500} y={930} p={bl} c={C.down} anchor="center" />
+        <Tag t="African LLVP" x={1500} y={930} p={bl} c="#ffc2b8" anchor="center" />
         {ds > 0 ? <Tag t="Slab disturbs the edge of the blob" x={620} y={840} p={ds} c="#fff" /> : null}
-        {pl > 0 ? <Tag t="Hot, low-density plumes spread under the Indian Ocean" x={880} y={410} p={pl} c={C.down} /> : null}
+        {pl > 0 ? <Tag t="Hot, low-density plumes spread under the Indian Ocean" x={880} y={345} p={pl} c="#ffc2b8" /> : null}
         {lo > 0 ? <Tag t="Less mass → weaker gravity → geoid sags" x={1060} y={210} p={lo} c="#fff" anchor="center" /> : null}
         {ag > 0 ? <Tag t="Present shape ≈ 20 million years ago" x={1500} y={170} p={ag} c={C.accent} anchor="center" /> : null}
       </Camera>
@@ -428,13 +428,13 @@ export const Cutaway: React.FC<SceneProps> = ({cues, dur}) => {
 
 // ---------- evidence cards ----------
 export const Doc: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
-  const f = useCurrentFrame(); const d = id === 'doc_pal' ? {journal: 'Geophysical Research Letters', meta: '16 May 2023 · doi:10.1029/2022GL102694', title: 'How the Indian Ocean Geoid Low Was Formed', lines: ['Authors: Debanjan Pal, Attreyee Ghosh', 'Indian Institute of Science, Bengaluru', 'Method: mantle convection and plate-motion models, back 140 million years', 'Result: the low is linked to sunken Tethys slabs and plumes from the African LLVP'], hi: [2, 3]}
+  const f = useCurrentFrame(); const d = id === 'ch5_doc' ? {journal: 'Geophysical Research Letters', meta: '16 May 2023 · doi:10.1029/2022GL102694', title: 'How the Indian Ocean Geoid Low Was Formed', lines: ['Authors: Debanjan Pal, Attreyee Ghosh', 'Indian Institute of Science, Bengaluru', 'Method: mantle convection and plate-motion models, back 140 million years', 'Result: the low is linked to sunken Tethys slabs and plumes from the African LLVP'], hi: [2, 3]}
     : {journal: 'Earth-Science Reviews', meta: 'February 2023 · doi:10.1016/j.earscirev.2022.104309', title: 'A review of geophysical research: Perspective into the Indian Ocean Geoid Low', lines: ['Authors: Rao, Silpa', 'A review of the research on the Indian Ocean Geoid Low', 'Source for the size, depth and gravity numbers used in this video'], hi: [2]};
   return (
     <AbsoluteFill>
       <Camera len={dur}>
-        <Headline t={id === 'doc_pal' ? 'The 2023 IISc study' : 'The review paper'} y={200} w={820} size={80} d={2} hi={[1]} />
-        <Body t={id === 'doc_pal' ? 'Bengaluru researchers rewound the mantle.' : 'Where the headline numbers come from.'} y={420} w={760} d={10} />
+        <Headline t={id === 'ch5_doc' ? 'The 2023 IISc study' : 'The review paper'} y={200} w={820} size={80} d={2} hi={[1]} />
+        <Body t={id === 'ch5_doc' ? 'Bengaluru researchers rewound the mantle.' : 'Where the headline numbers come from.'} y={420} w={760} d={10} />
         <DocCard x={980} y={170} w={760} d={4} journal={d.journal} meta={d.meta} title={d.title} lines={d.lines} hi={d.hi} hiAt={at(cues, 'hl', 40)} />
       </Camera>
     </AbsoluteFill>
@@ -444,19 +444,19 @@ export const Doc: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
 // ---------- cautions and open questions ----------
 export const Caution: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame();
-  const items: [string, string][] = id === 'open_q' ? [['How hot and how dense are the plumes?', 'q1'], ['How rigid do sinking slabs stay on the way down?', 'q2'], ['How long will the gravity hole last?', 'q3']] : [['Other mantle structures contribute too', 'm1'], ['Outside scientists call the work careful', 'm2'], ['But not the final word', 'm3']];
+  const items: [string, string][] = id === 'ch6_open' ? [['How hot and how dense are the plumes?', 'q1'], ['How rigid do sinking slabs stay on the way down?', 'q2'], ['How long will the gravity hole last?', 'q3']] : [['Other mantle structures contribute too', 'm1'], ['Outside scientists call the work careful', 'm2'], ['But not the final word', 'm3']];
   return (
     <AbsoluteFill>
       <Camera len={dur}>
-        <Kicker t={id === 'open_q' ? 'Open questions' : 'What this does and does not prove'} y={120} />
+        <Kicker t={id === 'ch6_open' ? 'Open questions' : 'What this does and does not prove'} y={120} />
         {items.map(([t, k], i) => { const p = cue(cues, k, f, 30); return (
           <div key={k} style={{position: 'absolute', left: space.margin, top: 260 + i * 210, opacity: p, transform: `translateX(${(1 - p) * -40}px)`, display: 'flex', alignItems: 'center', gap: 28}}>
-            <div style={{width: 18, height: 100, background: id === 'open_q' ? C.accent : BLUE, borderRadius: 4}} />
+            <div style={{width: 18, height: 100, background: id === 'ch6_open' ? C.accent : BLUE, borderRadius: 4}} />
             <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 76, color: C.ink.primary, letterSpacing: '-0.02em'}}>{t}</div>
           </div>); })}
-        {id === 'open_q' && cues.lasts !== undefined ? <Tag t="Researchers expect it to last many millions of years, then fade" x={space.margin} y={900} p={cue(cues, 'lasts', f)} c={C.accent} /> : null}
+        {id === 'ch6_open' && cues.lasts !== undefined ? <Tag t="Researchers expect it to last many millions of years, then fade" x={space.margin} y={900} p={cue(cues, 'lasts', f)} c={C.accent} /> : null}
       </Camera>
-      <SourceTag t={id === 'open_q' ? 'Open questions named by the researchers and by us' : 'Pal & Ghosh 2023; Scientific American coverage, 2023'} d={10} />
+      <SourceTag t={id === 'ch6_open' ? 'Open questions named by the researchers and by us' : 'Pal & Ghosh 2023; Scientific American coverage, 2023'} d={10} />
     </AbsoluteFill>
   );
 };
