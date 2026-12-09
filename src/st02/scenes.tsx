@@ -46,13 +46,15 @@ const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> 
   ch4_snap: {t: 'Snapshots show what is there now. They cannot show how it got there.', hi: [4, 5, 6, 12, 13], key: 'x'},
   fin_q: {t: 'What else is the deep Earth quietly writing onto the surface that we have not learned to read yet?', hi: [13, 14, 15, 16], key: 'x'},
 };
+const GLOBE_IDS = ['ch2_ref', 'ch6_careful', 'ch4_snap'];
 export const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const s = ST[id]; const sub = s.key ? cue(cues, s.key, f) : 0;
   return (
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.03}>
         <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: 'radial-gradient(ellipse at 70% 40%, rgba(40,70,205,0.20), transparent 60%)'}} />
-        <Words t={s.t} y={id === 'fin_q' ? 300 : 340} w={1500} size={id === 'fin_q' ? 88 : 96} hi={s.hi} d={3} />
+        {GLOBE_IDS.includes(id) ? <GeoidGlobe cx={1560} cy={540} r={250} rot={[-70 + f * 0.35, -12]} /> : null}
+        <Words t={s.t} y={id === 'fin_q' ? 300 : 340} w={GLOBE_IDS.includes(id) ? 1000 : 1500} size={GLOBE_IDS.includes(id) ? 76 : id === 'fin_q' ? 88 : 96} hi={s.hi} d={3} />
         {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 700, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
       </Camera>
     </AbsoluteFill>
@@ -195,7 +197,8 @@ export const StripAway: React.FC<SceneProps> = ({cues, dur}) => {
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.08}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
-          <circle cx={1300} cy={540} r={330} fill={`rgba(40,90,205,${0.18 + 0.3 * w})`} stroke={BLUE} strokeWidth={4} opacity={w} />
+          <defs><radialGradient id="pl" cx="35%" cy="30%" r="75%"><stop offset="0%" stopColor="#6f95ff" /><stop offset="55%" stopColor="#2a4fc0" /><stop offset="100%" stopColor="#0b1a4a" /></radialGradient></defs>
+          <circle cx={1300} cy={540} r={330} fill="url(#pl)" stroke={BLUE} strokeWidth={4} opacity={w} />
           <circle cx={1300} cy={540} r={330} fill="none" stroke="#fff" strokeWidth={3} strokeDasharray="8 10" opacity={g} />
         </svg>
         {items.map(([k, l], i) => { const p = cue(cues, k, f, 24); const s = ein(at(cues, k) + 14, at(cues, k) + 30, f); return (
@@ -271,7 +274,7 @@ export const ShipYear: React.FC<SceneProps> = ({cues, dur}) => {
         <div style={{position: 'absolute', left: space.margin, top: 190, fontFamily: HEAD, fontWeight: 700, fontSize: 280, letterSpacing: '-0.04em', color: '#fff', opacity: y, transform: `translateY(${(1 - y) * 40}px)`, ...TNUM}}>1948</div>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d={`M0,${760 + wob} Q480,${740 - wob} 960,${760 + wob} T1920,${760 + wob} V1080 H0Z`} fill="rgba(40,90,205,0.30)" />
-          <g transform={`translate(${900 + sv * 360},${700 + wob}) rotate(${wob * 0.3})`} opacity={sv}>
+          <g transform={`translate(${900 + sv * 360 + f * 0.9},${700 + wob}) rotate(${wob * 0.3})`} opacity={sv}>
             <path d="M-170,0 L170,0 L130,56 L-130,56 Z" fill={C.ink.primary} /><rect x={-50} y={-50} width={90} height={50} fill={C.ink.primary} /><rect x={-12} y={-90} width={18} height={40} fill={C.ink.primary} />
           </g>
         </svg>
@@ -344,9 +347,9 @@ export const Tomography: React.FC<SceneProps> = ({cues, dur}) => {
           {sc > 0 ? [0, 1, 2].map((k) => { const q = ((f / 70) + k / 3) % 1; return <circle key={k} cx={cx + 300} cy={cy - 330} r={q * R * 1.1} fill="none" stroke={C.accent} strokeWidth={3} opacity={(1 - q) * 0.6 * sc} />; }) : null}
           <path d={`M${cx - 250},${cy + R * 0.56} Q${cx - 170},${cy + R * 0.56 - 190 * bl} ${cx},${cy + R * 0.56 - 120 * bl} T${cx + 250},${cy + R * 0.56} Z`} fill="rgba(255,107,90,0.55)" stroke={C.down} strokeWidth={3} opacity={bl} />
         </svg>
-        <Tag t="Earthquake waves act like a CT scan of the Earth" x={space.margin} y={190} p={sc} c={C.ink.primary} />
-        {lb > 0 ? <Tag t="African LLVP: hot, dense rock where waves slow down" x={space.margin} y={260} p={lb} c={C.down} /> : null}
-        {alt > 0 ? <Tag t="Also called the African blob" x={space.margin} y={330} p={alt} c={C.ink.secondary} /> : null}
+        <Tag t="Earthquake waves work like a CT scan" x={space.margin} y={190} p={sc} c={C.ink.primary} />
+        {lb > 0 ? <><Tag t="African LLVP: hot, dense rock" x={space.margin} y={260} p={lb} c={C.down} /><Tag t="where waves slow down" x={space.margin} y={330} p={lb} c={C.down} /></> : null}
+        {alt > 0 ? <Tag t="Also called the African blob" x={space.margin} y={420} p={alt} c={C.ink.secondary} /> : null}
       </Camera>
       <Kicker t="Seismic tomography" y={100} />
       <SourceTag t="Schematic cross-section, not to scale · LLVP = Large Low Shear Velocity Province" d={10} />
@@ -418,7 +421,7 @@ export const Cutaway: React.FC<SceneProps> = ({cues, dur}) => {
         <Tag t="Tethys slab sinks" x={320} y={560} p={sl} c={BLUE} />
         <Tag t="African LLVP" x={1500} y={930} p={bl} c="#ffc2b8" anchor="center" />
         {ds > 0 ? <Tag t="Slab disturbs the edge of the blob" x={620} y={840} p={ds} c="#fff" /> : null}
-        {pl > 0 ? <Tag t="Hot plumes spread under the Indian Ocean" x={1150} y={330} p={pl} c="#ffc2b8" /> : null}
+        {pl > 0 ? <Tag t="Hot plumes spread under the Indian Ocean" x={820} y={330} p={pl} c="#ffc2b8" /> : null}
         {lo > 0 ? <Tag t="Less mass → weaker gravity → geoid sags" x={1060} y={210} p={lo} c="#fff" anchor="center" /> : null}
         {ag > 0 ? <Tag t="Present shape ≈ 20 million years ago" x={1500} y={125} p={ag} c={C.accent} anchor="center" /> : null}
       </Camera>
