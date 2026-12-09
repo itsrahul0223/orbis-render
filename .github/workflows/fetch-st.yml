@@ -1,0 +1,29 @@
+name: fetch-st
+on:
+  push:
+    branches: ['fetch-st*']
+permissions:
+  contents: write
+jobs:
+  f:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: EGM2008 geoid grid
+        run: |
+          mkdir -p public/st02
+          if [ ! -f public/st02/geoid.json ]; then
+            pip install -q numpy tifffile imagecodecs
+            curl -fsSL https://cdn.proj.org/us_nga_egm08_25.tif -o egm08.tif
+            python tools/st02/geoid.py egm08.tif public/st02/geoid.json
+          fi
+      - name: commit
+        if: always()
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f public/st02 && git commit -qm "fetch outputs [skip ci]" && git push origin HEAD || echo "nothing to commit"
