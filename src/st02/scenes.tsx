@@ -53,9 +53,9 @@ export const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.03}>
         <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: 'radial-gradient(ellipse at 70% 40%, rgba(40,70,205,0.20), transparent 60%)'}} />
-        {GLOBE_IDS.includes(id) ? <GeoidGlobe cx={1560} cy={540} r={250} rot={[-70 + f * 0.35, -12]} /> : null}
+        {GLOBE_IDS.includes(id) ? <GeoidGlobe cx={1640} cy={540} r={230} rot={[-70 + f * 0.35, -12]} /> : null}
         <Words t={s.t} y={id === 'fin_q' ? 300 : 340} w={GLOBE_IDS.includes(id) ? 1000 : 1500} size={GLOBE_IDS.includes(id) ? 76 : id === 'fin_q' ? 88 : 96} hi={s.hi} d={3} />
-        {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 700, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
+        {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 700, maxWidth: GLOBE_IDS.includes(id) ? 1080 : 1700, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
       </Camera>
     </AbsoluteFill>
   );
