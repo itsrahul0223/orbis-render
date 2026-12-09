@@ -1,0 +1,53 @@
+About twelve hundred kilometres south-west of Kanyakumari, in the middle of the Indian Ocean, the sea surface sits up to a hundred and six metres lower than it should.
+
+Sail a ship across that patch of water and your eyes would see a flat blue horizon in every direction. Nothing on the surface looks broken. Yet across roughly three million square kilometres, an area about the size of India itself, Earth's gravity is slightly weaker than almost anywhere else on the planet.
+
+For seventy-five years, geophysicists struggled to explain it. How can a planet made of rock and iron carry a permanent, continent-sized dent in its ocean? And what is hiding deep below it?
+
+Before we go looking, we need to clear up a common misunderstanding. The ocean here does not look like a giant bowl. You could not see this dip from an aeroplane window. Waves still roll across it. Tides still rise and fall.
+
+So what exactly is dipping? Scientists call it the geoid. Imagine the shape the global ocean would take if water covered the entire Earth, and moved only under gravity and the planet's rotation, with no winds, no tides and no currents. That smooth, imaginary surface is the geoid.
+
+If Earth were a perfectly uniform ball of rock, the geoid would match a smooth mathematical oval called the reference ellipsoid. But the real Earth is lumpy. Dense rock deep inside pulls a little extra water towards it, and the geoid bulges. Lighter, hotter rock pulls a little less, and the geoid sinks.
+
+In the Indian Ocean Geoid Low, gravity is weaker by about fifty milligals. That is roughly zero point zero zero five percent. You would never feel it on a ship's deck. But spread across thousands of kilometres, that tiny difference lets the ideal sea surface sag up to a hundred and six metres below the reference ellipsoid.
+
+So the dent is real, but it is a dent in gravity, not a visible pit in the water. Spread over more than a thousand kilometres, a drop of a hundred and six metres is a slope far too gentle to see or feel. But satellites can measure it, because satellites are patient, and they never stop counting.
+
+And this matters beyond curiosity. The geoid is the true reference for height on Earth. Every time a map says a place is so many metres above sea level, that number quietly depends on a model of gravity. Understanding why the geoid dips, and where, helps us understand how the planet is built inside.
+
+The story begins in nineteen forty-eight. A Dutch geophysicist named Felix Andries Vening Meinesz reported results from his gravity surveys at sea. As his measurements crossed this part of the Indian Ocean, they showed something odd. Gravity here was weaker than the rest of his data suggested.
+
+For decades, that was all anyone had: a handful of ship tracks, and a puzzle. Then satellites changed everything.
+
+Radar altimeter satellites measure the height of the sea surface from orbit. After scientists remove the effect of tides and currents, what remains traces the shape of the geoid. Suddenly there was a continuous global map, and the dent south of India stood out clearly.
+
+A second kind of mission measured gravity directly. NASA and Germany's GRACE satellites flew as a pair, one following the other, about two hundred and twenty kilometres apart. When the leading satellite passed over extra mass, it was pulled slightly ahead, and the gap between them stretched. Over a region of weaker gravity, the pull was weaker, and the gap behaved differently. By tracking those tiny changes in distance, again and again, scientists mapped how mass is spread out beneath the surface.
+
+The conclusion was clear. Something deep inside Earth, below the Indian Ocean, was lighter than its surroundings.
+
+Gravity depends on mass. So a broad zone of unusually hot, low-density rock in the mantle could explain a weaker pull at the surface. But that raised a harder question. Why there? Why so wide, and why so deep a dip, parked right next to India?
+
+To answer, scientists use seismic waves from earthquakes. Just as a doctor uses a CT scan to look inside a body, seismologists use those waves to look inside the Earth. They show that deep below Africa, near the boundary with the core, sits a continent-sized region of hot, dense rock where earthquake waves slow down. Geophysicists call it the African Large Low Shear Velocity Province, or African L-L-V-P. You may also see it called the African blob.
+
+For years, researchers tried to explain the Indian Ocean low using snapshots of today's mantle. Snapshots can show what is there now. They cannot show how it got there.
+
+In twenty twenty-three, Debanjan Pal and Attreyee Ghosh at the Indian Institute of Science in Bengaluru tried something different. They would not just look at the Earth today. They would rewind it.
+
+Their team ran more than a dozen supercomputer models of mantle convection and plate tectonics, going back one hundred and forty million years. Then they asked a simple question: which models end up with a gravity hole in the right place, with the right depth?
+
+A hundred and forty million years ago, India sat far in the south, separated from Asia by an ancient sea called the Tethys Ocean. As India drifted north, the floor of the Tethys slid down into the mantle, in a process called subduction. Over millions of years, those cold, heavy slabs sank deeper and deeper.
+
+In the models that matched reality, the sinking Tethys slabs disturbed the edge of that African blob. The disturbance pushed hot, low-density rock upwards, in plumes that spread out beneath the Indian Ocean. Lighter rock down there means less mass, and less mass means weaker gravity.
+
+According to the simulations, the geoid low took roughly its present shape about twenty million years ago, and it has been there ever since.
+
+Now, let us be careful about what this proves. The Indian Institute of Science result is the best current explanation we have, but it is a model-based reconstruction. Nobody has watched the Tethys slabs sink. The conclusion comes from comparing computer models against the gravity we measure today.
+
+The authors themselves point out that other structures in the surrounding mantle also contribute, not just the plumes. And scientists who were not part of the study have called the work careful, but they do not treat it as the final word.
+
+Many questions remain open. How hot and how dense are those plumes, exactly? How rigid do sinking slabs stay as they fall thousands of kilometres towards the core? And how long will this gravity hole last? The researchers expect it to persist for many millions of years, and then slowly fade as the deep heat patterns move away.
+
+Which brings us back to the surface. The sea that sailors call level is not flat at all. It is a map of what lies far below. A dead ocean, sunk long ago, is still tugging on the water above it today.
+
+So if the hidden past of the Tethys Ocean can bend the shape of the sea, what else is the deep Earth quietly writing onto the surface that we have not learned to read yet?

@@ -15,51 +15,23 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: IGRF-14 field maps
+      - name: word timings (faster-whisper, free)
         run: |
-          mkdir -p public/st01
-          if [ ! -f public/st01/cmb.json ]; then
-            pip install -q numpy scipy matplotlib
-            curl -fsSL https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt -o igrf14coeffs.txt || curl -fsSL https://www.ncei.noaa.gov/sites/default/files/2024-11/igrf14coeffs.txt -o igrf14coeffs.txt
-            head -5 igrf14coeffs.txt
-            [ -f public/st01/field.json ] || python tools/st01/igrf_field.py igrf14coeffs.txt public/st01/field.json
-            python tools/st01/cmb_field.py igrf14coeffs.txt public/st01/cmb.json
-          fi
-      - name: word timings (faster-whisper)
-        run: |
-          E=ep/st-01-south-atlantic-anomaly
+          E=ep/st-02-indian-ocean-geoid-low
           if [ ! -f $E/words.json ]; then
             pip install -q faster-whisper
             python - <<'PY'
           import json
           from faster_whisper import WhisperModel
-          E="ep/st-01-south-atlantic-anomaly"
+          E="ep/st-02-indian-ocean-geoid-low"
           m=WhisperModel("small.en",device="cpu",compute_type="int8")
           segs,info=m.transcribe(f"{E}/voice_en.mp3",word_timestamps=True,language="en")
           w=[{"w":x.word.strip(),"s":round(x.start,3),"e":round(x.end,3)} for s in segs for x in s.words]
           json.dump(w,open(f"{E}/words.json","w")); print("words",len(w),"dur",info.duration)
           PY
           fi
-      - name: clips (Pexels, graded, 1080p30)
-        run: |
-          [ -f ep/st-01-south-atlantic-anomaly/clips.txt ] || exit 0
-          mkdir -p public/st01/clips raw sheet
-          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-          GRADE="eq=contrast=1.05:brightness=-0.02:saturation=0.9,colorbalance=bs=0.05:bm=0.04:gm=0.02"
-          while read -r id tag; do
-            [ -z "$id" ] && continue
-            [ -f public/st01/clips/c$id.mp4 ] && continue
-            if curl -fsSL --retry 2 -A "$UA" -L "https://www.pexels.com/download/video/$id/" -o raw/$id.mp4; then
-              wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 raw/$id.mp4); w=${wh%,*}; h=${wh#*,}
-              if [ "$h" -gt "$w" ]; then echo "VERT $id $tag $wh"; rm raw/$id.mp4; continue; fi
-              ffmpeg -nostdin -loglevel error -y -i raw/$id.mp4 -t 14 -an -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,$GRADE,format=yuv420p" -c:v libx264 -preset veryfast -crf 21 public/st01/clips/c$id.mp4 \
-                && ffmpeg -nostdin -loglevel error -y -ss 2 -i public/st01/clips/c$id.mp4 -frames:v 1 -vf "scale=384:216,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$id $tag':x=6:y=6:fontsize=14:fontcolor=white:box=1:boxcolor=black@0.6" sheet/$id.jpg \
-                && echo "OK $id $tag $wh" || echo "ENCFAIL $id"
-              rm -f raw/$id.mp4
-            else echo "DLFAIL $id $tag"; fi
-          done < ep/st-01-south-atlantic-anomaly/clips.txt
-          ffmpeg -nostdin -loglevel error -y -pattern_type glob -i 'sheet/*.jpg' -vf "tile=6x8:padding=4" -frames:v 1 ep/st-01-south-atlantic-anomaly/clips_contact.jpg || true
       - name: commit
+        if: always()
         run: |
-          git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -f public/st01 ep; git commit -qm "st01 data [skip ci]" || exit 0; git push origin HEAD
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f ep/st-02-indian-ocean-geoid-low public/st02 && git commit -qm "fetch outputs [skip ci]" && git push origin HEAD || echo "nothing to commit"
