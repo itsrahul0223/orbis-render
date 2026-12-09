@@ -127,8 +127,8 @@ export const FlatMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =>
         </GeoidMap>
       </Camera>
       <Kicker t={id === 'ship_tracks' ? 'Ship gravity surveys · schematic tracks' : 'Indian Ocean · geoid height'} y={70} />
-      {min > 0 ? <Tag t="−106.9 m · lowest point in the EGM2008 grid" x={1180} y={880} p={min} c="#fff" /> : null}
-      {area > 0 ? <Tag t="Inside the −90 m line: ≈ 3.1 million km²" x={1180} y={820} p={area} c={BLUE} /> : null}
+      {min > 0 ? <Tag t="−106.9 m · lowest point in the EGM2008 grid" x={1850} y={900} p={min} c="#fff" anchor="right" /> : null}
+      {area > 0 ? <Tag t="Inside the −90 m line: ≈ 3.1 million km²" x={1850} y={830} p={area} c={BLUE} anchor="right" /> : null}
       <GeoidLegend x={space.margin} y={600} d={60} h={230} />
       <SourceTag t="EGM2008 (NGA) · −90 m contour and area computed by us from the 0.25° grid" d={10} />
     </AbsoluteFill>
