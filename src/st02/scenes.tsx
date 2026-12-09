@@ -318,9 +318,9 @@ export const Grace: React.FC<SceneProps> = ({cues, dur}) => {
           {[sx, sx - gap].map((x, i) => <g key={i} opacity={pr} transform={`translate(${x},${pt(x)}) scale(1.8)`}><rect x={-34} y={-16} width={68} height={32} rx={6} fill={C.ink.primary} /><rect x={-86} y={-8} width={44} height={16} fill={C.signal} /><rect x={42} y={-8} width={44} height={16} fill={C.signal} /></g>)}
           <line x1={sx - gap + 40} y1={pt(sx) + 40} x2={sx - 40} y2={pt(sx) + 40} stroke={C.accent} strokeWidth={4} opacity={gp} /><text x={sx - gap / 2} y={pt(sx) + 90} fill={C.accent} textAnchor="middle" fontFamily={HEAD} fontWeight={700} fontSize={46} opacity={gp}>≈ 220 km</text>
         </svg>
-        <Tag t="Two satellites, one following the other" x={space.margin} y={150} p={pr} c={C.ink.primary} />
-        {mass > 0 && weak === 0 ? <Tag t="Extra mass below: the leader is pulled ahead, the gap stretches" x={space.margin} y={230} p={mass} c={C.accent} /> : null}
-        {weak > 0 ? <Tag t="Weaker pull: the gap behaves differently" x={space.margin} y={230} p={weak} c="#fff" /> : null}
+        <Tag t="Two satellites, one following the other" x={space.margin} y={470} p={pr} c={C.ink.primary} />
+        {mass > 0 && weak === 0 ? <Tag t="Extra mass below: the leader is pulled ahead, the gap stretches" x={space.margin} y={550} p={mass} c={C.accent} /> : null}
+        {weak > 0 ? <Tag t="Weaker pull: the gap behaves differently" x={space.margin} y={550} p={weak} c="#fff" /> : null}
       </Camera>
       <Kicker t="GRACE · NASA and Germany" y={80} />
       <SourceTag t="Schematic, not to scale · simplified" d={10} />
@@ -340,6 +340,7 @@ export const Tomography: React.FC<SceneProps> = ({cues, dur}) => {
           <circle cx={cx} cy={cy} r={R * 0.55} fill="rgba(255,150,70,0.20)" stroke="rgba(255,150,70,0.5)" strokeWidth={2} />
           <circle cx={cx} cy={cy} r={R * 0.28} fill="rgba(255,210,120,0.3)" />
           {sc > 0 ? Array.from({length: 10}, (_, i) => { const a = (i / 10) * Math.PI * 2 + f / 120; return <line key={i} x1={cx + R * 1.12 * Math.cos(a)} y1={cy + R * 1.12 * Math.sin(a)} x2={cx + R * 0.1 * Math.cos(a + 0.3)} y2={cy + R * 0.1 * Math.sin(a + 0.3)} stroke={C.accent} strokeWidth={2} strokeDasharray="6 12" opacity={0.5 * sc} />; }) : null}
+          {sc > 0 ? [0, 1, 2].map((k) => { const q = ((f / 70) + k / 3) % 1; return <circle key={k} cx={cx + 300} cy={cy - 330} r={q * R * 1.1} fill="none" stroke={C.accent} strokeWidth={3} opacity={(1 - q) * 0.6 * sc} />; }) : null}
           <path d={`M${cx - 250},${cy + R * 0.56} Q${cx - 170},${cy + R * 0.56 - 190 * bl} ${cx},${cy + R * 0.56 - 120 * bl} T${cx + 250},${cy + R * 0.56} Z`} fill="rgba(255,107,90,0.55)" stroke={C.down} strokeWidth={3} opacity={bl} />
         </svg>
         <Tag t="Earthquake waves act like a CT scan of the Earth" x={space.margin} y={190} p={sc} c={C.ink.primary} />
@@ -492,7 +493,7 @@ export const ChipLayer: React.FC<{chips: [number, string][]}> = ({chips}) => {
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {chips.map(([f0, txt], i) => { const p = ein(f0, f0 + 14, f) * (1 - ein(f0 + 78, f0 + 92, f)); if (p <= 0.01) return null; return (
-        <div key={i} style={{position: 'absolute', right: 170, top: 58, opacity: p, transform: `translateY(${(1 - p) * -14}px)`, display: 'flex', alignItems: 'center', gap: 12, padding: '10px 22px', borderRadius: radius.pill, background: 'rgba(5,24,30,0.78)', border: `1.5px solid ${C.stroke}`, fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink.primary}}>
+        <div key={i} style={{position: 'absolute', right: 170, top: 58, opacity: p, transform: `translateY(${(1 - p) * -14}px)`, display: 'flex', alignItems: 'center', gap: 12, padding: '12px 26px', borderRadius: radius.pill, background: 'rgba(5,24,30,0.78)', border: `1.5px solid ${C.stroke}`, fontFamily: BODY, fontWeight: 600, fontSize: 34, color: C.ink.primary}}>
           <span style={{width: 12, height: 12, borderRadius: 6, background: C.accent}} />{txt}
         </div>); })}
     </AbsoluteFill>

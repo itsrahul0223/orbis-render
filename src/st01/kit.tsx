@@ -187,7 +187,7 @@ export const Body: React.FC<{t: string; x?: number; y?: number; w?: number; d?: 
 };
 export const SourceTag: React.FC<{t: string; d?: number; x?: number; y?: number}> = ({t, d = 0, x = space.margin, y = H - 92}) => {
   const f = useCurrentFrame(); const p = ein(d, d + M.s, f);
-  return <div style={{position: 'absolute', left: x, top: y, fontFamily: BODY, fontWeight: 500, fontSize: 24, color: C.ink.tertiary, opacity: p, letterSpacing: '0.01em'}}>Source: {t}</div>;
+  return <div style={{position: 'absolute', left: x, top: y, fontFamily: BODY, fontWeight: 500, fontSize: 30, color: C.ink.tertiary, opacity: p, letterSpacing: '0.01em'}}>Source: {t}</div>;
 };
 
 // number rolls per digit (odometer), unit slides in 3 f later
