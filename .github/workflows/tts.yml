@@ -1,0 +1,28 @@
+name: tts
+on:
+  push:
+    branches: ['tts*']
+permissions:
+  contents: write
+jobs:
+  t:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -y -q && sudo apt-get install -y -q ffmpeg
+      - name: voice (Gemini Charon, en + hi)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        timeout-minutes: 120
+        run: python tts/voice_st.py
+      - name: trim + join
+        run: pip install -q faster-whisper && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
+      - name: commit outputs (also after a quota stop, so finished parts are kept)
+        if: always()
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD || echo "nothing to commit"
