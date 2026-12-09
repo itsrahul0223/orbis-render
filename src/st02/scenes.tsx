@@ -362,7 +362,7 @@ export const Rewind: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
       <Camera len={dur}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <rect x={900} y={120} width={900} height={330} rx={16} fill="rgba(255,255,255,0.10)" stroke={C.stroke} opacity={st} /><text x={1350} y={300} textAnchor="middle" fill={C.ink.secondary} fontFamily={HEAD} fontWeight={700} fontSize={64} opacity={st}>Eurasian plate</text>
-          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={915} y={548} textAnchor="start" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={44} opacity={st * (1 - sub * 0.7)}>Tethys Ocean</text>
+          <rect x={900} y={450} width={900} height={170} fill="rgba(40,90,205,0.28)" opacity={st} /><text x={915} y={548} textAnchor="start" fill={BLUE} fontFamily={HEAD} fontWeight={700} fontSize={44} opacity={st * (1 - mv)}>Tethys Ocean</text>
           <path d={`M1180,${iy} Q1300,${iy - 90} 1420,${iy - 150} Q1380,${iy + 30} 1300,${iy + 190} Q1220,${iy + 120} 1180,${iy}Z`} fill={C.accent} opacity={0.9 * st} />
           <text x={1300} y={iy + 70} textAnchor="middle" stroke={C.bg.base} strokeWidth={0} fill={C.bg.base} fontFamily={HEAD} fontWeight={700} fontSize={50} opacity={st}>India</text>
           {sub > 0 ? <path d="M1350,620 Q1420,760 1460,900" stroke={C.down} strokeWidth={10} fill="none" opacity={sub} strokeDasharray="14 10" /> : null}
@@ -417,9 +417,9 @@ export const Cutaway: React.FC<SceneProps> = ({cues, dur}) => {
         <Tag t="Tethys slab sinks" x={320} y={560} p={sl} c={BLUE} />
         <Tag t="African LLVP" x={1500} y={930} p={bl} c="#ffc2b8" anchor="center" />
         {ds > 0 ? <Tag t="Slab disturbs the edge of the blob" x={620} y={840} p={ds} c="#fff" /> : null}
-        {pl > 0 ? <Tag t="Hot, low-density plumes spread under the Indian Ocean" x={880} y={345} p={pl} c="#ffc2b8" /> : null}
+        {pl > 0 ? <Tag t="Hot, low-density plumes spread under the Indian Ocean" x={760} y={345} p={pl} c="#ffc2b8" /> : null}
         {lo > 0 ? <Tag t="Less mass → weaker gravity → geoid sags" x={1060} y={210} p={lo} c="#fff" anchor="center" /> : null}
-        {ag > 0 ? <Tag t="Present shape ≈ 20 million years ago" x={1500} y={170} p={ag} c={C.accent} anchor="center" /> : null}
+        {ag > 0 ? <Tag t="Present shape ≈ 20 million years ago" x={1500} y={125} p={ag} c={C.accent} anchor="center" /> : null}
       </Camera>
       <Kicker t="The best current explanation" y={100} />
       <SourceTag t="Schematic cross-section · model-based (Pal & Ghosh, GRL, 2023) · not to scale" d={10} />
