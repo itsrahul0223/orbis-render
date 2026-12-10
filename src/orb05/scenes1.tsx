@@ -154,7 +154,7 @@ export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
         {items.map(([v, u, lab, dec], i) => { const k = ['a', 'b', 'c'][i]; const p = cue(cues, k, f, 24) || ein(8 + i * 22, 32 + i * 22, f); const x = (W - (items.length * w + (items.length - 1) * 40)) / 2 + i * (w + 40); return (
           <Panel key={i} x={x} y={260} w={w} h={520} p={p}>
             <div style={{position: 'absolute', left: 44, top: 60, fontFamily: BODY, fontWeight: 700, fontSize: items.length === 3 ? 170 : 200, color: C.ink.primary, ...TNUM, letterSpacing: '-0.04em', lineHeight: 1}}>
-              {i === 1 && id === 'hook_stat' ? '+' : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={C.ink.primary} dur={30} />
+              {i === 1 && id === 'hook_stat' ? <span style={{color: C.accent}}>+</span> : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={C.ink.primary} dur={30} />
               <span style={{fontSize: 80, color: C.accent, marginLeft: 8}}>{u}</span>
             </div>
             <div style={{position: 'absolute', left: 44, bottom: 56, right: 44}}><div style={{width: 120, height: 4, background: C.accent, marginBottom: 18}} /><div style={{fontFamily: BODY, fontWeight: 600, fontSize: 36, lineHeight: 1.25, color: C.ink.secondary}}>{lab}</div></div>
@@ -193,7 +193,7 @@ export const PacificMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur})
         </svg>
         <Tag t="Niño three point four · +2.73 (Sep–Nov)" x={b34.x + b34.w / 2} y={b34.y - 120} p={k34} anchor="center" c={C.accent} />
         <Tag t="Niño 3 · +3.6" x={b3.x + 260} y={b3.y + b3.h + 60} p={k3} anchor="center" c={C.signal} />
-        <Tag t="Peru coast · +4.4" x={b12.x - 40} y={b12.y + b12.h + 150} p={k12} anchor="center" c={C.accent} />
+        <svg width={W} height={H} style={{position: 'absolute'}}><line x1={b12.x + b12.w / 2} y1={b12.y + b12.h + 4} x2={b12.x + b12.w / 2} y2={b12.y + b12.h + 100} stroke={C.accent} strokeWidth={3} opacity={k12} /></svg><Tag t="Peru coast · +4.4" x={b12.x - 40} y={b12.y + b12.h + 150} p={k12} anchor="center" c={C.accent} />
         <Tag t="SCHEMATIC warm pool · not satellite data" x={1780} y={1010} anchor="right" p={ein(30, 46, f)} size={24} c={C.ink.tertiary} />
         <SourceTag t="NOAA CPC · ENSO discussion 12 Nov 2026 · region definitions: NOAA" d={30} />
       </Camera>
@@ -243,7 +243,7 @@ export const Walker: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
           <text x={X1 - 10} y={SY + 150} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={26} fill={C.ink.tertiary}>SOUTH AMERICA</text>
           <text x={X1 - 10} y={SY + 425} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={32} fill={C.ink.secondary}>THERMOCLINE · warm / cold boundary</text>
           {/* feedback loop */}
-          {loop > 0 ? <g opacity={loop} transform="translate(900,760)"><g transform={`rotate(${f * 0.8})`}><path d="M0,-120 A120,120 0 0 1 104,60" fill="none" stroke={C.accent} strokeWidth={7} strokeLinecap="round" /><path d="M104,60 l-4,-26 m4,26 l-26,-6" stroke={C.accent} strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M0,120 A120,120 0 0 1 -104,-60" fill="none" stroke={C.signal} strokeWidth={7} strokeLinecap="round" /><path d="M-104,-60 l4,26 m-4,-26 l26,6" stroke={C.signal} strokeWidth={7} strokeLinecap="round" fill="none" /></g><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
+          {loop > 0 ? <g opacity={loop} transform="translate(900,690)"><g transform={`rotate(${f * 0.8})`}><path d="M0,-120 A120,120 0 0 1 104,60" fill="none" stroke={C.accent} strokeWidth={7} strokeLinecap="round" /><path d="M104,60 l-4,-26 m4,26 l-26,-6" stroke={C.accent} strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M0,120 A120,120 0 0 1 -104,-60" fill="none" stroke={C.signal} strokeWidth={7} strokeLinecap="round" /><path d="M-104,-60 l4,26 m-4,-26 l26,6" stroke={C.signal} strokeWidth={7} strokeLinecap="round" fill="none" /></g><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
         </svg>
         <div style={{position: 'absolute', left: 150, top: 160, display: 'flex', gap: 14}}>
           <Tag t="NORMAL" x={0} y={0} p={1 - nino} c={C.signal} size={30} />
@@ -269,7 +269,7 @@ export const RankBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         <Headline t="Five strongest El Niños since 1950" x={space.margin} y={150} w={1500} size={72} d={2} hi={[1, 2]} />
         {rows.map((r, i) => { const d = at(cues, 'r' + i, 20 + i * 22); const p = ein(d, d + 40, f); return (
           <div key={i} style={{position: 'absolute', left: space.margin, top: 330 + i * 114, width: 1700, height: 84}}>
-            <div style={{position: 'absolute', left: 0, top: 18, width: 400, fontFamily: BODY, fontWeight: 600, fontSize: 40, color: i === 0 ? C.accent : C.ink.secondary}}>{r.l}</div>
+            <div style={{position: 'absolute', left: 0, top: 18, width: 400, fontFamily: BODY, fontWeight: 600, fontSize: 40, color: i === 0 ? '#ff7a6b' : C.ink.secondary}}>{r.l}</div>
             <div style={{position: 'absolute', left: X0 - space.margin, top: 6, width: BW * (r.v / 3) * p, height: 72, borderRadius: 10, background: i === 0 ? `linear-gradient(90deg, #b3261a, ${C.accent})` : 'linear-gradient(90deg, rgba(143,188,255,0.4), rgba(143,188,255,0.8))'}} />
             <div style={{position: 'absolute', left: X0 - space.margin + BW * (r.v / 3) * p + 20, top: 12, fontFamily: BODY, fontWeight: 700, fontSize: 52, color: i === 0 ? C.accent : C.ink.primary, ...TNUM, opacity: p}}>+{(r.v * p).toFixed(2)}</div>
           </div>); })}
