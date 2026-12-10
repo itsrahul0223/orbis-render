@@ -1,0 +1,53 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Seamless continuation from chunk 1. The Indian English accent, pacing, vocal timbre, microphone acoustics, and pronunciation of technical terms and numbers are fully consistent.",
+  "part": 1
+ },
+ {
+  "part": 2,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is seamlessly consistent with Audio A across vocal timbre, pacing, accent, and pronunciation.",
+  "part": 3
+ },
+ {
+  "part": 4,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 9,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B matches Audio A seamlessly in vocal timbre, accent, and pronunciation. Pacing is steady and consistent with the reference delivery.",
+  "part": 5
+ },
+ {
+  "part": 6,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ },
+ {
+  "part": 7,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ }
+]

@@ -9,28 +9,18 @@
  },
  {
   "part": 1,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
-  "accent": 10,
-  "pronunciation": 10,
-  "pace": 10,
-  "voice": 10,
-  "flagged": [],
-  "note": "Excellent continuity across both chunks. Voice timbre, pacing, pronunciation of numbers, and overall tone are seamlessly matched.",
-  "part": 2
+  "part": 2,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
   "part": 3,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
-  "accent": 10,
-  "pronunciation": 10,
-  "pace": 10,
-  "voice": 10,
-  "flagged": [],
-  "note": "Audio B perfectly matches Audio A in voice identity, timbre, pacing, pronunciation of numbers/names/English loanwords, and natural delivery style.",
-  "part": 4
+  "part": 4,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  }
 ]
