@@ -47,13 +47,14 @@ SPEC = [
  B(69, 'HERO', 'Pathway', 'ANSD: the ear catches sound, signal arrives scrambled', dict(mode='ansd', kicker='ANSD', t='Kaan awaaz pakadta hai, signal bikhra hua pahunchta hai', hl=['bikhra'], cap='sound heard, signal out of sync', capc='#f5b942'), 'wipe', 'rise'),
  B(72, 'STATEMENT', 'Statement', 'The result', dict(l1='Natija?', hl=['Natija?'], rule=True), 'cut', 'riser'),
  B(73, 'METAPHOR', 'Split', 'Hears sound but struggles with words', dict(kicker='ANSD', lt='AWAAZ SUNAI DETI HAI', lb='Kaan sound pakadta hai', rt='SHABD SAMAJH NAHI AATE', rb='Khaas kar shor mein', hl='both', rd=0.9), 'cut'),
- B(76, 'STATEMENT', 'Statement', 'Sunai deta hai, par samajh nahi aata', dict(l1='Sunai deta hai', l2='par samajh nahi aata', hl=['samajh'], hlc='#f5b942', c2='#f5b942'), 'cut', 'hit'),
- B(79, 'STATEMENT', 'Statement', 'How will a child who cannot make out words learn to speak?', dict(l1='Jo shabd samajh hi nahi paata', l2='woh bolna kaise seekhega?', hl=['bolna'], rule=True), 'cut', 'riser'),
+ B(76, 'STATEMENT', 'Statement', 'Sunai deta hai', dict(l1='Sunai deta hai', hl=['Sunai'], hlc='#f5b942'), 'cut', 'hit'),
+ B(79, 'STATEMENT', 'Statement', 'A child who cannot make out words', dict(l1='Jo bachcha shabd samajh hi nahi paata', hl=['shabd'], hlc='#f5b942'), 'cut', 'riser'),
  B(81, 'METAPHOR', 'Split', 'Children learn to speak by listening', dict(kicker='How speech develops', lt='PEHLE SUNNA', lb='Bachche sunkar seekhte hain', rt='PHIR BOLNA', rb='Awaaz saaf nahi, toh bolna bhi bigadta hai', hl='both', rd=0.8), 'cut'),
  B(85, 'EVIDENCE', 'Source', 'Article: long-term speech and language therapy', dict(IE, hi=3, hiAt=0.2, l='Long-term therapy', note='Source: The Indian Express'), 'cut', 'paper slide'),
  B(86, 'STATEMENT', 'Statement', 'Can this be prevented?', dict(l1='Toh kya yeh roka ja sakta hai?', hl=['roka'], rule=True), 'fade', 'riser'),
  B(87, 'STATEMENT', 'Statement', 'Yes', dict(l1='Haan.', hl=['Haan.'], hue='#4fd37f', hlc='#4fd37f'), 'cut', 'hit'),
- B(88, 'STATEMENT', 'Statement', 'Catch severe jaundice before damage', dict(l1='Bahut zyaada jaundice ko', l2='nuksaan hone se pehle pakadna', hl=['pehle'], hue='#4fd37f', hlc='#4fd37f', c2='#4fd37f'), 'cut'),
+ B(88, 'STATEMENT', 'Statement', 'The key', dict(l1='Asli kunji hai', hl=['kunji'], hue='#4fd37f', hlc='#4fd37f'), 'cut'),
+ B(89, 'STATEMENT', 'Statement', 'Catch severe jaundice before damage', dict(l1='Bahut zyaada jaundice ko', l2='nuksaan hone se pehle pakadna', hl=['pehle'], hue='#4fd37f', hlc='#4fd37f', c2='#4fd37f'), 'cut'),
  B(91, 'DATA', 'Checklist', 'Doctors measure bilirubin', dict(kicker='Doctor ki nigrani mein', t='Bilirubin ka level naapna', items=[dict(t='Bilirubin level naapna', d=0.4)], green=True, hl=['naapna']), 'cut', 'tick'),
  B(92, 'DATA', 'Checklist', 'Phototherapy when needed', dict(kicker='Doctor ki nigrani mein', t='Zaroorat padne par ilaaj', items=[dict(t='Bilirubin level naapna', d=0.0), dict(t='Phototherapy: neeli roshni', d=0.4)], green=True), 'cut', 'tick'),
  B(95, 'DATA', 'Checklist', 'Severe: exchange transfusion', dict(kicker='Doctor ki nigrani mein', t='Bahut gambhir halat mein', items=[dict(t='Bilirubin level naapna', d=0.0), dict(t='Phototherapy: neeli roshni', d=0.0), dict(t='Exchange blood transfusion (gambhir)', d=0.4)], green=True), 'cut', 'tick'),
@@ -68,5 +69,40 @@ SPEC = [
  B(108, 'METAPHOR', 'Decode', 'ABR', dict(parts=[dict(p='ABR', m='Auditory Brainstem Response')]), 'cut', 'tick', on='ABR'),
  B(110, 'METAPHOR', 'Pathway', 'ABR checks the nerve and brainstem signal', dict(mode='normal', kicker='ABR test', t='Seedha nerve aur brainstem ke signal ko jaanchta hai', hl=['nerve', 'brainstem'], cap='Doctor se poochiye', capc='#4fd37f'), 'wipe', 'rise'),
  B(112, 'STATEMENT', 'Statement', 'The yellow fades in days', dict(l1='Peela rang kuch dinon mein', l2='utar jaata hai', hl=['utar']), 'fade'),
- B(113, 'STATEMENT', 'Statement', 'But untreated, the damage can last a lifetime', dict(l1='Lekin agar jaanch samay par nahi hui', l2='nuksaan umar bhar reh sakta hai', hl=['umar', 'bhar'], hlc='#ee3b52', rule=True), 'cut', 'hit'),
+ B(113, 'STATEMENT', 'Statement', 'But if the check is not done in time', dict(l1='Lekin agar jaanch samay par nahi hui', hl=['jaanch'], hlc='#f5b942'), 'cut'),
+ B(115, 'STATEMENT', 'Statement', 'The damage can last a lifetime', dict(l1='Nuksaan umar bhar reh sakta hai', hl=['umar', 'bhar'], hlc='#ee3b52', rule=True), 'cut', 'hit'),
+ B(1, 'STATEMENT', 'Statement', 'Two days later, back home', dict(l1='Do din baad ghar aata hai', hl=['ghar']), 'cut'),
+ B(24, 'STATEMENT', 'Statement', 'Permanent damage, how?', dict(l1='Permanent nuksaan kaise?', hl=['Permanent'], hlc='#ee3b52'), 'cut', 'tick'),
+ B(59, 'METAPHOR', 'Pathway', 'Sound becomes words and language', dict(mode='normal', kicker='Step 4', t='Awaaz, shabd aur bhasha', hl=['shabd', 'bhasha']), 'cut'),
+ B(63, 'METAPHOR', 'Pathway', 'Nerve and brainstem hearing centres', dict(mode='hit', kicker='Research', t='Sunne wale hisse khaas sensitive hain', hl=['sensitive'], hlc='#ee3b52'), 'cut'),
+ B(64, 'STATEMENT', 'Statement', 'Especially sensitive', dict(l1='Khaas taur par sensitive', hl=['sensitive'], hlc='#ee3b52'), 'cut'),
+ B(70, 'STATEMENT', 'Statement', 'But the signal arrives scattered', dict(l1='Lekin signal dimaag tak bikhra hua', hl=['bikhra'], hlc='#f5b942'), 'cut'),
+ B(71, 'STATEMENT', 'Statement', 'Out of sync', dict(l1='Bina taal ke pahunchta hai', hl=['taal'], hlc='#f5b942'), 'cut', 'tick'),
+ B(74, 'STATEMENT', 'Statement', 'But understanding words is hard', dict(l1='Lekin shabd samajhne mein dikkat', hl=['dikkat'], hlc='#f5b942'), 'cut'),
+ B(78, 'STATEMENT', 'Statement', 'Hears but cannot understand', dict(l1='Par samajh nahi aata', hl=['samajh'], hlc='#f5b942'), 'cut', 'hit'),
+ B(80, 'STATEMENT', 'Statement', 'How will they learn to speak?', dict(l1='Woh bolna kaise seekhega?', hl=['bolna'], rule=True), 'cut', 'riser'),
+ B('85+6', 'STATEMENT', 'Statement', 'Long-term speech and language therapy', dict(l1='Lambe samay tak speech aur language therapy', hl=['therapy']), 'cut'),
+ B(93, 'METAPHOR', 'Statement', 'Phototherapy: blue light', dict(kicker='Phototherapy', l1='Ek khaas neeli roshni', hl=['neeli'], hue='#5ad1c7', hlc='#5ad1c7'), 'cut', 'tick'),
+ B(94, 'STATEMENT', 'Statement', 'Helps the body clear bilirubin', dict(l1='Bilirubin ko sharir se nikalne mein madad', hl=['nikalne'], hue='#5ad1c7', hlc='#5ad1c7'), 'cut'),
+ B(96, 'STATEMENT', 'Statement', 'Exchange transfusion in severe cases', dict(l1='Exchange blood transfusion', l2='sirf gambhir halat mein', hl=['exchange']), 'cut'),
+ B(104, 'STATEMENT', 'Statement', 'Not the signal to the brain', dict(l1='Brain tak jaate signal ki nahi', hl=['signal'], hlc='#ee3b52'), 'cut'),
+ B(111, 'STATEMENT', 'Statement', 'ABR checks nerve and brainstem', dict(l1='Seedha nerve aur brainstem ke signal ko', hl=['signal'], hue='#4fd37f', hlc='#4fd37f'), 'cut'),
+ B('111+5', 'DATA', 'Checklist', 'Ask your doctor about ABR', dict(kicker='Zyaada jaundice hua tha?', t='Doctor se poochiye', items=[dict(t='Bilirubin level kitna gaya tha', d=0.4), dict(t='ABR test ki zaroorat hai kya', d=1.4)], green=True, hl=['poochiye']), 'cut', 'tick'),
 ]
+
+# ---- timing: clause -> seconds, built from the Hindi ASR segments (asr_hi_segments.json) + word counts in the gaps ----
+ANCH = [(0,0.0),(2,2.3),(4,6.1),(7,10.6),(9,14.3),(11,16.24),(12,19.2),(13,20.2),(14,22.54),(15,29.2),(16,30.2),(17,32.0),(18,33.8),(19,35.52),(20,39.9),(21,42.98),(22,45.88),(23,48.0),(24,50.14),(25,52.96),(26,54.14),(27,56.92),(28,59.52),(30,63.8),(31,66.88),(32,70.28),(34,73.26),(35,76.62),(37,80.2),(38,82.34),(40,87.26),(41,89.48),(43,93.2),(45,97.48),(47,101.32),(49,105.4),(50,106.62),(52,110.14),(54,112.52),(55,114.76),(56,116.8),(57,119.68),(58,123.28),(59,126.0),(61,129.1),(62,132.92),(65,141.8),(67,144.1),(69,146.04),(72,153.36),(73,155.12),(75,159.3),(76,161.4),(77,162.5),(78,164.0),(79,166.5),(80,170.0),(81,172.54),(83,174.8),(85,176.84),(86,182.7),(87,184.3),(88,185.78),(89,187.04),(91,190.9),(92,194.04),(93,197.1),(94,199.64),(95,203.4),(96,205.0),(97,208.7),(98,211.7),(99,214.52),(101,217.62),(102,220.44),(103,224.44),(104,227.6),(105,230.3),(106,231.9),(107,233.9),(108,235.5),(109,238.4),(110,239.4),(111,241.5),(112,246.84),(113,249.12),(114,251.46),(115,252.6)]
+def _t(a):
+    a = str(a)
+    ci, wo = (a.split('+') + ['0'])[:2]; ci, wo = int(ci), int(wo)
+    xs = [c for c, _ in ANCH]
+    import bisect
+    i = bisect.bisect_right(xs, ci) - 1
+    c0, t0 = ANCH[i]
+    if i + 1 < len(ANCH):
+        c1, t1 = ANCH[i + 1]; t = t0 + (t1 - t0) * (ci - c0) / (c1 - c0)
+        nxt = t0 + (t1 - t0) * (ci + 1 - c0) / (c1 - c0) if ci + 1 <= c1 else t1
+    else:
+        t = t0; nxt = t0 + 1.5
+    return round(t + min(wo * 0.32, max(0.0, (nxt - t) - 0.2)), 2)
+for _b in SPEC: _b['a'] = '@%.2f' % _t(_b['a'])

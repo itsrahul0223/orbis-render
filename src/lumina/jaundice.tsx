@@ -16,7 +16,7 @@ export const Pathway: React.FC<{p: P}> = ({p}) => {
   const mode: string = p.mode ?? 'normal';
   const nodes = vert
     ? [[W / 2, H * 0.30, 'EAR'], [W / 2, H * 0.43, 'NERVE'], [W / 2, H * 0.56, 'BRAINSTEM'], [W / 2, H * 0.69, 'BRAIN']]
-    : [[W * 0.14, H * 0.58, 'EAR'], [W * 0.38, H * 0.46, 'AUDITORY NERVE'], [W * 0.62, H * 0.58, 'BRAINSTEM'], [W * 0.86, H * 0.46, 'HEARING CENTRES']];
+    : [[W * 0.14, H * 0.72, 'EAR'], [W * 0.38, H * 0.60, 'AUDITORY NERVE'], [W * 0.62, H * 0.72, 'BRAINSTEM'], [W * 0.86, H * 0.60, 'HEARING CENTRES']];
   const hitIdx = mode === 'hit' || mode === 'barrier' ? 2 : mode === 'nerve' ? 1 : -1;
   const col = (i: number) => (i === hitIdx ? RED : TEAL);
   const segs = nodes.slice(0, -1).map((n, i) => ({a: n, b: nodes[i + 1]}));
@@ -59,7 +59,7 @@ export const Pathway: React.FC<{p: P}> = ({p}) => {
       </svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.07, top: vert ? H * 0.08 : H * 0.1, width: vert ? W - 160 : W * 0.86}}>
         {p.kicker && <Lab t={p.kicker} c={hitIdx >= 0 ? RED : TEAL} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.head + 4} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={hitIdx >= 0 ? RED : GOLD} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 64 : T.head * 0.86} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={hitIdx >= 0 ? RED : GOLD} /></div>
       </div>
       {p.cap && <div style={{position: 'absolute', left: 0, width: '100%', textAlign: 'center', bottom: vert ? H * 0.2 : H * 0.12, fontFamily: SW, fontWeight: 600, fontSize: 34 * u, color: p.capc ?? GOLD2, opacity: ease(1.0, 1.7, t)}}>{p.cap}</div>}
     </AbsoluteFill>
@@ -102,7 +102,7 @@ export const Bili: React.FC<{p: P}> = ({p}) => {
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>{els}</svg>
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.07, top: vert ? H * 0.08 : H * 0.1, width: vert ? W - 160 : W * 0.86}}>
         {p.kicker && <Lab t={p.kicker} c={YEL} />}
-        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 70 : T.head + 4} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={YEL} /></div>
+        <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 64 : T.head * 0.9} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={YEL} /></div>
       </div>
       {p.cap && <div style={{position: 'absolute', left: 0, width: '100%', textAlign: 'center', bottom: vert ? H * 0.2 : H * 0.12, fontFamily: SW, fontWeight: 600, fontSize: 34 * u, color: GOLD2, opacity: ease(1.0, 1.7, t)}}>{p.cap}</div>}
     </AbsoluteFill>
