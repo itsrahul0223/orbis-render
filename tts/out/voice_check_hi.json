@@ -8,13 +8,8 @@
   "note": "reference"
  },
  {
-  "accent": 10,
-  "pronunciation": 10,
-  "pace": 10,
-  "voice": 10,
-  "flagged": [],
-  "note": "Both chunks match seamlessly. The speaker identity, vocal timbre, Hindi diction, pronunciation of English/scientific terms, and pacing are completely consistent.",
-  "part": 1
+  "part": 1,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
  },
  {
   "accent": 10,
@@ -22,7 +17,7 @@
   "pace": 10,
   "voice": 10,
   "flagged": [],
-  "note": "Audio B shows exceptional consistency with Audio A across all metrics. The narrator's voice texture, tone, Hindi accent, pronunciation of numbers/names/English terms, and delivery pace are perfectly matched throughout.",
+  "note": "Excellent continuity across both chunks. Voice timbre, pacing, pronunciation of numbers, and overall tone are seamlessly matched.",
   "part": 2
  },
  {
@@ -35,7 +30,7 @@
   "pace": 10,
   "voice": 10,
   "flagged": [],
-  "note": "Audio B maintains perfect continuity with Audio A. The narrator's timbre, pacing, pronunciation of English loanwords/numbers, and documentary tone are fully consistent.",
+  "note": "Audio B perfectly matches Audio A in voice identity, timbre, pacing, pronunciation of numbers/names/English loanwords, and natural delivery style.",
   "part": 4
  }
 ]

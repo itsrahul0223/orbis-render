@@ -19,7 +19,7 @@ def chunks(lang):
     paras = [p.strip() for p in open(f"tts/script_{lang}.txt", encoding="utf-8").read().split("\n\n") if p.strip()]
     out, cur = [], ""
     for p in paras:
-        if cur and len(cur) + len(p) + 2 > CH: out.append(cur); cur = p
+        if cur and len(cur) + len(p) + 2 > (1100 if lang == "en" else CH): out.append(cur); cur = p
         else: cur = (cur + "\n\n" + p).strip()
     if cur: out.append(cur)
     return out
