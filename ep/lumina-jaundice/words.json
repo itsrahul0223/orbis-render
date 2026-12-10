@@ -1,0 +1,7174 @@
+{
+"duration": 254.48,
+"coverage": 0.326,
+"words": [
+{
+"w": "Ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 0.063,
+"end": 0.63,
+"matched": false
+},
+{
+"w": "bachcha",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 0.693,
+"end": 1.26,
+"matched": false
+},
+{
+"w": "paida",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 1.323,
+"end": 1.89,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 2.52,
+"end": 2.84,
+"matched": true
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 2.859,
+"end": 3.028,
+"matched": false
+},
+{
+"w": "Do",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 3.047,
+"end": 3.216,
+"matched": false
+},
+{
+"w": "din",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 3.235,
+"end": 3.404,
+"matched": false
+},
+{
+"w": "baad",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 3.423,
+"end": 3.592,
+"matched": false
+},
+{
+"w": "ghar",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 3.78,
+"end": 3.88,
+"matched": true
+},
+{
+"w": "aata",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 3.891,
+"end": 3.986,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 3.997,
+"end": 4.092,
+"matched": false
+},
+{
+"w": "Aankhein",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.103,
+"end": 4.198,
+"matched": false
+},
+{
+"w": "halki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.209,
+"end": 4.304,
+"matched": false
+},
+{
+"w": "peeli,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 4.315,
+"end": 4.41,
+"matched": false
+},
+{
+"w": "chehra",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.421,
+"end": 4.516,
+"matched": false
+},
+{
+"w": "peela.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 4.527,
+"end": 4.622,
+"matched": false
+},
+{
+"w": "Ghar",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.633,
+"end": 4.728,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.739,
+"end": 4.834,
+"matched": false
+},
+{
+"w": "bade",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 4.94,
+"end": 5.06,
+"matched": true
+},
+{
+"w": "kehte",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 5.06,
+"end": 5.06,
+"matched": false
+},
+{
+"w": "hain,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 5.06,
+"end": 5.06,
+"matched": false
+},
+{
+"w": "\"Subah",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 5.06,
+"end": 5.06,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 5.06,
+"end": 5.24,
+"matched": true
+},
+{
+"w": "dhoop",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 5.282,
+"end": 5.66,
+"matched": false
+},
+{
+"w": "dikha",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 5.702,
+"end": 6.08,
+"matched": false
+},
+{
+"w": "do,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": true
+},
+{
+"w": "peelia",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "utar",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "jayega.\"",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "Lekin",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "dhoop",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": false
+},
+{
+"w": "bharose",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.5,
+"end": 6.5,
+"matched": true
+},
+{
+"w": "baithna,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 6.516,
+"end": 6.656,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.672,
+"end": 6.812,
+"matched": false
+},
+{
+"w": "khatarnaak",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.828,
+"end": 6.968,
+"matched": false
+},
+{
+"w": "galti",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 6.984,
+"end": 7.124,
+"matched": false
+},
+{
+"w": "ho",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 7.28,
+"end": 7.54,
+"matched": true
+},
+{
+"w": "sakti",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 7.564,
+"end": 7.783,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 7.808,
+"end": 8.027,
+"matched": false
+},
+{
+"w": "Kyunki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 8.051,
+"end": 8.27,
+"matched": false
+},
+{
+"w": "kabhi",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 8.294,
+"end": 8.513,
+"matched": false
+},
+{
+"w": "kabhi,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 8.538,
+"end": 8.757,
+"matched": false
+},
+{
+"w": "wahi",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 9.0,
+"end": 9.04,
+"matched": true
+},
+{
+"w": "peela",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 9.162,
+"end": 10.26,
+"matched": false
+},
+{
+"w": "rang,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 11.48,
+"end": 11.98,
+"matched": true
+},
+{
+"w": "dimaag",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 11.98,
+"end": 11.98,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 11.98,
+"end": 11.98,
+"matched": true
+},
+{
+"w": "ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 11.994,
+"end": 12.124,
+"matched": false
+},
+{
+"w": "bahut",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 12.138,
+"end": 12.268,
+"matched": false
+},
+{
+"w": "chhote",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 12.282,
+"end": 12.412,
+"matched": false
+},
+{
+"w": "hisse",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 12.426,
+"end": 12.556,
+"matched": false
+},
+{
+"w": "tak",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 12.7,
+"end": 13.04,
+"matched": true
+},
+{
+"w": "pahunch",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 13.04,
+"end": 13.04,
+"matched": false
+},
+{
+"w": "jaata",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 13.04,
+"end": 13.04,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 13.04,
+"end": 13.04,
+"matched": false
+},
+{
+"w": "Us",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 13.04,
+"end": 13.04,
+"matched": true
+},
+{
+"w": "hisse",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 14.84,
+"end": 15.46,
+"matched": true
+},
+{
+"w": "tak,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 16.52,
+"end": 17.14,
+"matched": true
+},
+{
+"w": "jo",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": true
+},
+{
+"w": "awaaz",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "ko",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "samajhta",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "Haal",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "hi",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 18.28,
+"end": 18.28,
+"matched": true
+},
+{
+"w": "actor",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 23.04,
+"end": 23.32,
+"matched": true
+},
+{
+"w": "Ibrahim",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 23.32,
+"end": 23.66,
+"matched": true
+},
+{
+"w": "Ali",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 23.66,
+"end": 23.94,
+"matched": true
+},
+{
+"w": "Khan",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 23.94,
+"end": 24.22,
+"matched": true
+},
+{
+"w": "ne",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 24.228,
+"end": 24.3,
+"matched": false
+},
+{
+"w": "Koffee",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 24.38,
+"end": 24.74,
+"matched": true
+},
+{
+"w": "with",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 24.74,
+"end": 24.92,
+"matched": true
+},
+{
+"w": "Karan",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 24.92,
+"end": 25.2,
+"matched": true
+},
+{
+"w": "par",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 27.24,
+"end": 27.3,
+"matched": true
+},
+{
+"w": "bataya",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 27.308,
+"end": 27.38,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 27.388,
+"end": 27.46,
+"matched": false
+},
+{
+"w": "paida",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 27.54,
+"end": 27.82,
+"matched": true
+},
+{
+"w": "hote",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 28.56,
+"end": 28.56,
+"matched": true
+},
+{
+"w": "hi",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 29.3,
+"end": 29.3,
+"matched": true
+},
+{
+"w": "unhe",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 29.96,
+"end": 30.04,
+"matched": true
+},
+{
+"w": "bahut",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.045,
+"end": 30.095,
+"matched": false
+},
+{
+"w": "bura",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.1,
+"end": 30.149,
+"matched": false
+},
+{
+"w": "jaundice",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.155,
+"end": 30.204,
+"matched": false
+},
+{
+"w": "hua",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.209,
+"end": 30.258,
+"matched": false
+},
+{
+"w": "tha.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 30.264,
+"end": 30.313,
+"matched": false
+},
+{
+"w": "Unke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.318,
+"end": 30.367,
+"matched": false
+},
+{
+"w": "mutabik,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 30.373,
+"end": 30.422,
+"matched": false
+},
+{
+"w": "woh",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.427,
+"end": 30.476,
+"matched": false
+},
+{
+"w": "seedha",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.482,
+"end": 30.531,
+"matched": false
+},
+{
+"w": "unke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.536,
+"end": 30.585,
+"matched": false
+},
+{
+"w": "brainstem",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 30.64,
+"end": 31.32,
+"matched": true
+},
+{
+"w": "tak",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 31.342,
+"end": 31.535,
+"matched": false
+},
+{
+"w": "gaya,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 31.556,
+"end": 31.75,
+"matched": false
+},
+{
+"w": "unki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 31.772,
+"end": 31.965,
+"matched": false
+},
+{
+"w": "hearing",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 32.18,
+"end": 32.54,
+"matched": true
+},
+{
+"w": "kaafi",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 32.582,
+"end": 32.96,
+"matched": false
+},
+{
+"w": "kam",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 33.002,
+"end": 33.38,
+"matched": false
+},
+{
+"w": "hui,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 33.8,
+"end": 34.0,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 34.012,
+"end": 34.12,
+"matched": false
+},
+{
+"w": "uska",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 34.132,
+"end": 34.24,
+"matched": false
+},
+{
+"w": "asar",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 34.36,
+"end": 34.46,
+"matched": true
+},
+{
+"w": "unki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 34.468,
+"end": 34.54,
+"matched": false
+},
+{
+"w": "speech",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 34.62,
+"end": 35.1,
+"matched": true
+},
+{
+"w": "par",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 35.148,
+"end": 35.58,
+"matched": false
+},
+{
+"w": "pada.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 35.628,
+"end": 36.06,
+"matched": false
+},
+{
+"w": "Isse",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 36.54,
+"end": 36.78,
+"matched": true
+},
+{
+"w": "sudharne",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.34,
+"end": 37.34,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.352,
+"end": 37.46,
+"matched": false
+},
+{
+"w": "liye",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.472,
+"end": 37.58,
+"matched": false
+},
+{
+"w": "unhone",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.592,
+"end": 37.7,
+"matched": false
+},
+{
+"w": "saalon",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.712,
+"end": 37.82,
+"matched": false
+},
+{
+"w": "coaches",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 37.94,
+"end": 38.24,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 38.252,
+"end": 38.36,
+"matched": false
+},
+{
+"w": "therapists",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 38.48,
+"end": 39.02,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 39.045,
+"end": 39.27,
+"matched": false
+},
+{
+"w": "saath",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 39.295,
+"end": 39.52,
+"matched": false
+},
+{
+"w": "mehnat",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 39.545,
+"end": 39.77,
+"matched": false
+},
+{
+"w": "ki.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 39.795,
+"end": 40.02,
+"matched": false
+},
+{
+"w": "Unke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 40.045,
+"end": 40.27,
+"matched": false
+},
+{
+"w": "case",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 40.52,
+"end": 40.88,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 40.88,
+"end": 40.88,
+"matched": false
+},
+{
+"w": "details",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 40.88,
+"end": 41.34,
+"matched": true
+},
+{
+"w": "sirf",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 41.361,
+"end": 41.553,
+"matched": false
+},
+{
+"w": "unke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 41.575,
+"end": 41.767,
+"matched": false
+},
+{
+"w": "doctors",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 41.98,
+"end": 42.44,
+"matched": true
+},
+{
+"w": "jaante",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 42.5,
+"end": 43.04,
+"matched": false
+},
+{
+"w": "hain.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 43.64,
+"end": 43.84,
+"matched": true
+},
+{
+"w": "Lekin",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 43.861,
+"end": 44.047,
+"matched": false
+},
+{
+"w": "unki",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 44.067,
+"end": 44.253,
+"matched": false
+},
+{
+"w": "kahani",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 44.46,
+"end": 44.56,
+"matched": true
+},
+{
+"w": "ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 44.585,
+"end": 44.805,
+"matched": false
+},
+{
+"w": "zaroori",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 44.83,
+"end": 45.05,
+"matched": false
+},
+{
+"w": "sawaal",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 45.075,
+"end": 45.295,
+"matched": false
+},
+{
+"w": "uthati",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 45.32,
+"end": 45.54,
+"matched": false
+},
+{
+"w": "hai:",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 45.565,
+"end": 45.785,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 45.81,
+"end": 46.03,
+"matched": false
+},
+{
+"w": "aam",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 46.055,
+"end": 46.275,
+"matched": false
+},
+{
+"w": "sa",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 46.52,
+"end": 46.52,
+"matched": true
+},
+{
+"w": "dikhne",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 46.543,
+"end": 46.753,
+"matched": false
+},
+{
+"w": "wala",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 46.777,
+"end": 46.987,
+"matched": false
+},
+{
+"w": "jaundice,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 47.22,
+"end": 48.06,
+"matched": true
+},
+{
+"w": "bachche",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 48.1,
+"end": 48.46,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 48.5,
+"end": 48.86,
+"matched": false
+},
+{
+"w": "kaan",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 49.26,
+"end": 49.48,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 49.96,
+"end": 49.96,
+"matched": true
+},
+{
+"w": "dimaag",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 50.028,
+"end": 50.64,
+"matched": false
+},
+{
+"w": "ko,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 50.708,
+"end": 51.32,
+"matched": false
+},
+{
+"w": "permanent",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 51.388,
+"end": 52.0,
+"matched": false
+},
+{
+"w": "nuksaan",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 52.068,
+"end": 52.68,
+"matched": false
+},
+{
+"w": "kaise",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 53.36,
+"end": 53.46,
+"matched": true
+},
+{
+"w": "pahunchata",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 53.488,
+"end": 53.74,
+"matched": false
+},
+{
+"w": "hai?",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 54.02,
+"end": 54.64,
+"matched": true
+},
+{
+"w": "Jawaab,",
+"ch": 1,
+"clause_end": true,
+"sent_end": false,
+"start": 54.646,
+"end": 54.697,
+"matched": false
+},
+{
+"w": "khoon",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 54.703,
+"end": 54.754,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 54.76,
+"end": 54.811,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 54.817,
+"end": 54.869,
+"matched": false
+},
+{
+"w": "chhote",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 54.874,
+"end": 54.926,
+"matched": false
+},
+{
+"w": "se",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 54.931,
+"end": 54.983,
+"matched": false
+},
+{
+"w": "waste",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 55.04,
+"end": 55.66,
+"matched": true
+},
+{
+"w": "product",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 55.66,
+"end": 56.52,
+"matched": true
+},
+{
+"w": "se",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 56.52,
+"end": 56.52,
+"matched": false
+},
+{
+"w": "shuru",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 56.52,
+"end": 56.52,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 1,
+"clause_end": false,
+"sent_end": false,
+"start": 56.52,
+"end": 56.52,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 1,
+"clause_end": true,
+"sent_end": true,
+"start": 56.52,
+"end": 57.44,
+"matched": true
+},
+{
+"w": "Us",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 57.44,
+"end": 57.44,
+"matched": false
+},
+{
+"w": "waste",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 57.44,
+"end": 57.76,
+"matched": true
+},
+{
+"w": "product",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 57.76,
+"end": 58.14,
+"matched": true
+},
+{
+"w": "ka",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 58.159,
+"end": 58.33,
+"matched": false
+},
+{
+"w": "naam",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 58.349,
+"end": 58.52,
+"matched": false
+},
+{
+"w": "hai",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 58.539,
+"end": 58.71,
+"matched": false
+},
+{
+"w": "bilirubin.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 58.9,
+"end": 59.48,
+"matched": true
+},
+{
+"w": "Jab",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 59.511,
+"end": 59.793,
+"matched": false
+},
+{
+"w": "hamare",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 59.825,
+"end": 60.107,
+"matched": false
+},
+{
+"w": "red",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 60.42,
+"end": 60.68,
+"matched": true
+},
+{
+"w": "blood",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 60.68,
+"end": 60.86,
+"matched": true
+},
+{
+"w": "cells",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 60.86,
+"end": 61.16,
+"matched": true
+},
+{
+"w": "purane",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 61.16,
+"end": 61.16,
+"matched": false
+},
+{
+"w": "hokar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 61.16,
+"end": 61.28,
+"matched": true
+},
+{
+"w": "tootte",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 61.292,
+"end": 61.4,
+"matched": false
+},
+{
+"w": "hain,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 61.52,
+"end": 61.9,
+"matched": true
+},
+{
+"w": "toh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 61.947,
+"end": 62.37,
+"matched": false
+},
+{
+"w": "bilirubin",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 62.84,
+"end": 63.32,
+"matched": true
+},
+{
+"w": "banta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 63.332,
+"end": 63.44,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 63.452,
+"end": 63.56,
+"matched": false
+},
+{
+"w": "Bade",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 63.572,
+"end": 63.68,
+"matched": false
+},
+{
+"w": "logon",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 63.692,
+"end": 63.8,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 63.92,
+"end": 64.3,
+"matched": true
+},
+{
+"w": "liver",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 64.9,
+"end": 65.1,
+"matched": true
+},
+{
+"w": "ise",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 65.121,
+"end": 65.311,
+"matched": false
+},
+{
+"w": "chhaan",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 65.332,
+"end": 65.522,
+"matched": false
+},
+{
+"w": "kar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 65.543,
+"end": 65.733,
+"matched": false
+},
+{
+"w": "bahar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 65.754,
+"end": 65.944,
+"matched": false
+},
+{
+"w": "nikaal",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 65.965,
+"end": 66.155,
+"matched": false
+},
+{
+"w": "deta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 66.176,
+"end": 66.365,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 66.387,
+"end": 66.576,
+"matched": false
+},
+{
+"w": "Lekin",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 66.597,
+"end": 66.787,
+"matched": false
+},
+{
+"w": "naye",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 66.808,
+"end": 66.998,
+"matched": false
+},
+{
+"w": "paida",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.019,
+"end": 67.209,
+"matched": false
+},
+{
+"w": "hue",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.42,
+"end": 67.58,
+"matched": true
+},
+{
+"w": "bachche",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.58,
+"end": 67.58,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.58,
+"end": 67.58,
+"matched": false
+},
+{
+"w": "liver",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.58,
+"end": 67.58,
+"matched": true
+},
+{
+"w": "abhi",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.589,
+"end": 67.668,
+"matched": false
+},
+{
+"w": "seekh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.677,
+"end": 67.756,
+"matched": false
+},
+{
+"w": "raha",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.765,
+"end": 67.844,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 67.853,
+"end": 67.932,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 68.02,
+"end": 68.52,
+"matched": true
+},
+{
+"w": "Bilirubin",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 70.5,
+"end": 71.18,
+"matched": true
+},
+{
+"w": "banta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 71.76,
+"end": 72.12,
+"matched": true
+},
+{
+"w": "zyaada",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 72.159,
+"end": 72.512,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 72.551,
+"end": 72.904,
+"matched": false
+},
+{
+"w": "nikalta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 72.943,
+"end": 73.296,
+"matched": false
+},
+{
+"w": "kam",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 73.335,
+"end": 73.688,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 74.08,
+"end": 74.08,
+"matched": true
+},
+{
+"w": "Isliye",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": true
+},
+{
+"w": "bahut",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": false
+},
+{
+"w": "saare",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": false
+},
+{
+"w": "chhote",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": false
+},
+{
+"w": "bachchon",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.08,
+"end": 74.08,
+"matched": true
+},
+{
+"w": "thoda",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 74.202,
+"end": 75.3,
+"matched": false
+},
+{
+"w": "peelapan",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 75.422,
+"end": 76.52,
+"matched": false
+},
+{
+"w": "dikhta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 77.74,
+"end": 78.02,
+"matched": true
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 78.037,
+"end": 78.192,
+"matched": false
+},
+{
+"w": "Zyaadatar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 78.21,
+"end": 78.365,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 78.382,
+"end": 78.538,
+"matched": false
+},
+{
+"w": "yeh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 78.555,
+"end": 78.71,
+"matched": false
+},
+{
+"w": "halka",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 78.727,
+"end": 78.883,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 78.9,
+"end": 79.055,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 79.072,
+"end": 79.228,
+"matched": false
+},
+{
+"w": "aur",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 79.4,
+"end": 79.68,
+"matched": true
+},
+{
+"w": "aaram",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 79.711,
+"end": 79.987,
+"matched": false
+},
+{
+"w": "se",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 80.017,
+"end": 80.293,
+"matched": false
+},
+{
+"w": "theek",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 80.6,
+"end": 80.8,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 80.8,
+"end": 80.8,
+"matched": false
+},
+{
+"w": "jaata",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 80.8,
+"end": 80.8,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 80.8,
+"end": 80.8,
+"matched": false
+},
+{
+"w": "Asli",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 80.8,
+"end": 81.0,
+"matched": true
+},
+{
+"w": "khatra",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.01,
+"end": 81.102,
+"matched": false
+},
+{
+"w": "tab",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.113,
+"end": 81.205,
+"matched": false
+},
+{
+"w": "shuru",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.215,
+"end": 81.308,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.318,
+"end": 81.41,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 81.42,
+"end": 81.512,
+"matched": false
+},
+{
+"w": "jab",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.523,
+"end": 81.615,
+"matched": false
+},
+{
+"w": "khoon",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.625,
+"end": 81.718,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 81.82,
+"end": 82.72,
+"matched": true
+},
+{
+"w": "bilirubin",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 82.86,
+"end": 83.8,
+"matched": true
+},
+{
+"w": "itna",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 84.44,
+"end": 84.68,
+"matched": true
+},
+{
+"w": "badh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 84.721,
+"end": 85.087,
+"matched": false
+},
+{
+"w": "jaaye,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 85.127,
+"end": 85.493,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 85.534,
+"end": 85.9,
+"matched": false
+},
+{
+"w": "woh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 85.941,
+"end": 86.307,
+"matched": false
+},
+{
+"w": "dimaag",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 86.347,
+"end": 86.713,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.12,
+"end": 87.48,
+"matched": true
+},
+{
+"w": "suraksha",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.48,
+"end": 87.483,
+"matched": false
+},
+{
+"w": "deewar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.484,
+"end": 87.487,
+"matched": false
+},
+{
+"w": "paar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.487,
+"end": 87.49,
+"matched": false
+},
+{
+"w": "kar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.49,
+"end": 87.493,
+"matched": false
+},
+{
+"w": "jaaye.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 87.494,
+"end": 87.497,
+"matched": false
+},
+{
+"w": "Isse",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 87.5,
+"end": 87.82,
+"matched": true
+},
+{
+"w": "blood-brain",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 88.28,
+"end": 88.64,
+"matched": true
+},
+{
+"w": "barrier",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 88.64,
+"end": 88.96,
+"matched": true
+},
+{
+"w": "kehte",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 89.004,
+"end": 89.4,
+"matched": false
+},
+{
+"w": "hain.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 89.84,
+"end": 90.0,
+"matched": true
+},
+{
+"w": "Yeh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 90.008,
+"end": 90.08,
+"matched": false
+},
+{
+"w": "deewar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 90.088,
+"end": 90.16,
+"matched": false
+},
+{
+"w": "normally,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 90.24,
+"end": 90.82,
+"matched": true
+},
+{
+"w": "har",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 90.831,
+"end": 90.93,
+"matched": false
+},
+{
+"w": "zeher",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 91.04,
+"end": 91.32,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 91.35,
+"end": 91.62,
+"matched": false
+},
+{
+"w": "andar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 91.65,
+"end": 91.92,
+"matched": false
+},
+{
+"w": "jaane",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 91.95,
+"end": 92.22,
+"matched": false
+},
+{
+"w": "se",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 92.25,
+"end": 92.52,
+"matched": false
+},
+{
+"w": "rokti",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 92.55,
+"end": 92.82,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 92.85,
+"end": 93.12,
+"matched": false
+},
+{
+"w": "Bilirubin",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 93.42,
+"end": 94.02,
+"matched": true
+},
+{
+"w": "us",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 94.045,
+"end": 94.267,
+"matched": false
+},
+{
+"w": "deewar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 94.291,
+"end": 94.513,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 94.538,
+"end": 94.76,
+"matched": false
+},
+{
+"w": "paar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 94.785,
+"end": 95.007,
+"matched": false
+},
+{
+"w": "jaakar,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 95.031,
+"end": 95.253,
+"matched": false
+},
+{
+"w": "dimaag",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 95.5,
+"end": 95.5,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 95.5,
+"end": 95.5,
+"matched": false
+},
+{
+"w": "cells",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 95.5,
+"end": 96.26,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 96.26,
+"end": 96.5,
+"matched": true
+},
+{
+"w": "nuksaan",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 96.5,
+"end": 96.5,
+"matched": false
+},
+{
+"w": "pahunchata",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 96.5,
+"end": 96.5,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 96.5,
+"end": 96.5,
+"matched": true
+},
+{
+"w": "Agar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 96.554,
+"end": 97.044,
+"matched": false
+},
+{
+"w": "waqt",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 97.098,
+"end": 97.588,
+"matched": false
+},
+{
+"w": "par",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 97.642,
+"end": 98.132,
+"matched": false
+},
+{
+"w": "ilaaj",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 98.186,
+"end": 98.676,
+"matched": false
+},
+{
+"w": "na",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 99.22,
+"end": 99.22,
+"matched": true
+},
+{
+"w": "mile,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 99.22,
+"end": 99.22,
+"matched": true
+},
+{
+"w": "toh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 99.64,
+"end": 99.76,
+"matched": true
+},
+{
+"w": "yeh",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 99.776,
+"end": 99.92,
+"matched": false
+},
+{
+"w": "nuksaan",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 99.936,
+"end": 100.08,
+"matched": false
+},
+{
+"w": "permanent",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 100.24,
+"end": 100.68,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 100.708,
+"end": 100.955,
+"matched": false
+},
+{
+"w": "sakta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 100.983,
+"end": 101.23,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 101.258,
+"end": 101.505,
+"matched": false
+},
+{
+"w": "Medical",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 101.78,
+"end": 102.04,
+"matched": true
+},
+{
+"w": "bhasha",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 102.061,
+"end": 102.247,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 102.267,
+"end": 102.453,
+"matched": false
+},
+{
+"w": "ise",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 102.66,
+"end": 103.12,
+"matched": true
+},
+{
+"w": "kehte",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 103.12,
+"end": 103.12,
+"matched": false
+},
+{
+"w": "hain,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 103.12,
+"end": 103.12,
+"matched": false
+},
+{
+"w": "ker-nik-ter-us.",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 103.12,
+"end": 104.54,
+"matched": true
+},
+{
+"w": "Ab",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 104.562,
+"end": 104.755,
+"matched": false
+},
+{
+"w": "sawaal",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 104.777,
+"end": 104.97,
+"matched": false
+},
+{
+"w": "yeh:",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 104.992,
+"end": 105.185,
+"matched": false
+},
+{
+"w": "dimaag",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 105.206,
+"end": 105.4,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 105.422,
+"end": 105.615,
+"matched": false
+},
+{
+"w": "kaun",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 105.637,
+"end": 105.83,
+"matched": false
+},
+{
+"w": "sa",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 105.852,
+"end": 106.045,
+"matched": false
+},
+{
+"w": "hissa,",
+"ch": 2,
+"clause_end": true,
+"sent_end": false,
+"start": 106.26,
+"end": 106.52,
+"matched": true
+},
+{
+"w": "sabse",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 106.524,
+"end": 106.564,
+"matched": false
+},
+{
+"w": "pehle",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 106.568,
+"end": 106.608,
+"matched": false
+},
+{
+"w": "shikaar",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 106.612,
+"end": 106.652,
+"matched": false
+},
+{
+"w": "banta",
+"ch": 2,
+"clause_end": false,
+"sent_end": false,
+"start": 106.656,
+"end": 106.696,
+"matched": false
+},
+{
+"w": "hai?",
+"ch": 2,
+"clause_end": true,
+"sent_end": true,
+"start": 106.74,
+"end": 107.5,
+"matched": true
+},
+{
+"w": "Jawaab",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 107.555,
+"end": 108.05,
+"matched": false
+},
+{
+"w": "hai:",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 108.6,
+"end": 108.6,
+"matched": true
+},
+{
+"w": "sunne",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 108.605,
+"end": 108.653,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 108.659,
+"end": 108.707,
+"matched": false
+},
+{
+"w": "raasta.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 108.76,
+"end": 109.26,
+"matched": true
+},
+{
+"w": "Sunna",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.274,
+"end": 109.404,
+"matched": false
+},
+{
+"w": "sirf",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.418,
+"end": 109.547,
+"matched": false
+},
+{
+"w": "kaan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.562,
+"end": 109.691,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.705,
+"end": 109.835,
+"matched": false
+},
+{
+"w": "kaam",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.849,
+"end": 109.978,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 109.993,
+"end": 110.122,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 110.136,
+"end": 110.265,
+"matched": false
+},
+{
+"w": "Awaaz",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 110.28,
+"end": 110.409,
+"matched": false
+},
+{
+"w": "kaan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 110.423,
+"end": 110.553,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 110.567,
+"end": 110.696,
+"matched": false
+},
+{
+"w": "andar",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 110.84,
+"end": 110.98,
+"matched": true
+},
+{
+"w": "jaati",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 111.023,
+"end": 111.413,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 111.457,
+"end": 111.847,
+"matched": false
+},
+{
+"w": "Andar",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 111.89,
+"end": 112.28,
+"matched": false
+},
+{
+"w": "ka",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 112.323,
+"end": 112.713,
+"matched": false
+},
+{
+"w": "kaan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 112.757,
+"end": 113.147,
+"matched": false
+},
+{
+"w": "use",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 113.58,
+"end": 113.58,
+"matched": true
+},
+{
+"w": "bijli",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 113.738,
+"end": 115.16,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 115.318,
+"end": 116.74,
+"matched": false
+},
+{
+"w": "signal",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 118.32,
+"end": 118.9,
+"matched": true
+},
+{
+"w": "mein",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 118.921,
+"end": 119.107,
+"matched": false
+},
+{
+"w": "badalta",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 119.127,
+"end": 119.313,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 119.52,
+"end": 120.12,
+"matched": true
+},
+{
+"w": "Woh",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 120.12,
+"end": 120.12,
+"matched": false
+},
+{
+"w": "signal",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 120.12,
+"end": 120.48,
+"matched": true
+},
+{
+"w": "auditory",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 120.58,
+"end": 121.08,
+"matched": true
+},
+{
+"w": "nerve",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 121.08,
+"end": 121.32,
+"matched": true
+},
+{
+"w": "se",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 121.342,
+"end": 121.535,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 121.556,
+"end": 121.75,
+"matched": false
+},
+{
+"w": "hua",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 121.772,
+"end": 121.965,
+"matched": false
+},
+{
+"w": "brainstem",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 122.18,
+"end": 122.62,
+"matched": true
+},
+{
+"w": "tak",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 122.669,
+"end": 123.11,
+"matched": false
+},
+{
+"w": "jaata",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 123.159,
+"end": 123.6,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 123.649,
+"end": 124.09,
+"matched": false
+},
+{
+"w": "Aur",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 124.58,
+"end": 125.22,
+"matched": true
+},
+{
+"w": "wahan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.22,
+"end": 125.22,
+"matched": false
+},
+{
+"w": "se",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.22,
+"end": 125.22,
+"matched": false
+},
+{
+"w": "dimaag",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.22,
+"end": 125.22,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.22,
+"end": 125.22,
+"matched": false
+},
+{
+"w": "upar",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.22,
+"end": 125.66,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 125.718,
+"end": 126.24,
+"matched": false
+},
+{
+"w": "hisson",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 126.298,
+"end": 126.82,
+"matched": false
+},
+{
+"w": "tak,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 127.4,
+"end": 127.4,
+"matched": true
+},
+{
+"w": "jahan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.4,
+"end": 127.4,
+"matched": false
+},
+{
+"w": "woh",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.4,
+"end": 127.7,
+"matched": true
+},
+{
+"w": "awaaz,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 127.7,
+"end": 127.7,
+"matched": false
+},
+{
+"w": "shabd",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.7,
+"end": 127.7,
+"matched": false
+},
+{
+"w": "aur",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.7,
+"end": 127.7,
+"matched": false
+},
+{
+"w": "bhasha",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.7,
+"end": 127.7,
+"matched": false
+},
+{
+"w": "ban",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 127.7,
+"end": 128.08,
+"matched": true
+},
+{
+"w": "jaata",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 128.08,
+"end": 128.08,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 128.08,
+"end": 128.2,
+"matched": true
+},
+{
+"w": "Bilirubin",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 129.7,
+"end": 130.16,
+"matched": true
+},
+{
+"w": "ka",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 130.186,
+"end": 130.42,
+"matched": false
+},
+{
+"w": "zeher",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 130.68,
+"end": 130.68,
+"matched": true
+},
+{
+"w": "poore",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 130.706,
+"end": 130.942,
+"matched": false
+},
+{
+"w": "dimaag",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 130.968,
+"end": 131.204,
+"matched": false
+},
+{
+"w": "par",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 131.231,
+"end": 131.467,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 131.493,
+"end": 131.729,
+"matched": false
+},
+{
+"w": "jaisa",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 131.755,
+"end": 131.991,
+"matched": false
+},
+{
+"w": "asar",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 132.017,
+"end": 132.253,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 132.28,
+"end": 132.516,
+"matched": false
+},
+{
+"w": "karta.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 132.542,
+"end": 132.778,
+"matched": false
+},
+{
+"w": "Research",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 133.04,
+"end": 133.68,
+"matched": true
+},
+{
+"w": "dikhati",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 133.691,
+"end": 133.79,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 133.9,
+"end": 134.66,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 134.66,
+"end": 134.66,
+"matched": false
+},
+{
+"w": "auditory",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 134.66,
+"end": 135.2,
+"matched": true
+},
+{
+"w": "nerve",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 135.2,
+"end": 135.52,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 135.76,
+"end": 135.76,
+"matched": true
+},
+{
+"w": "brainstem",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 135.86,
+"end": 136.28,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.287,
+"end": 136.349,
+"matched": false
+},
+{
+"w": "sunne",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.356,
+"end": 136.418,
+"matched": false
+},
+{
+"w": "wale",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.425,
+"end": 136.487,
+"matched": false
+},
+{
+"w": "hisse,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 136.494,
+"end": 136.556,
+"matched": false
+},
+{
+"w": "iske",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.562,
+"end": 136.624,
+"matched": false
+},
+{
+"w": "liye",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.631,
+"end": 136.693,
+"matched": false
+},
+{
+"w": "khaas",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.7,
+"end": 136.762,
+"matched": false
+},
+{
+"w": "taur",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.769,
+"end": 136.831,
+"matched": false
+},
+{
+"w": "par",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 136.9,
+"end": 137.38,
+"matched": true
+},
+{
+"w": "sensitive",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 138.38,
+"end": 139.4,
+"matched": true
+},
+{
+"w": "hote",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 139.443,
+"end": 139.83,
+"matched": false
+},
+{
+"w": "hain.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 140.26,
+"end": 140.44,
+"matched": true
+},
+{
+"w": "Isse",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 140.44,
+"end": 140.44,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 140.44,
+"end": 140.44,
+"matched": true
+},
+{
+"w": "condition",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 140.56,
+"end": 140.96,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 140.982,
+"end": 141.175,
+"matched": false
+},
+{
+"w": "sakti",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 141.196,
+"end": 141.39,
+"matched": false
+},
+{
+"w": "hai:",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 141.412,
+"end": 141.605,
+"matched": false
+},
+{
+"w": "Auditory",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 141.82,
+"end": 142.5,
+"matched": true
+},
+{
+"w": "Neuropathy",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 142.5,
+"end": 143.06,
+"matched": true
+},
+{
+"w": "Spectrum",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 143.06,
+"end": 143.6,
+"matched": true
+},
+{
+"w": "Disorder.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 143.6,
+"end": 144.06,
+"matched": true
+},
+{
+"w": "Chhota",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 144.069,
+"end": 144.147,
+"matched": false
+},
+{
+"w": "naam,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 144.155,
+"end": 144.233,
+"matched": false
+},
+{
+"w": "A",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 144.32,
+"end": 145.36,
+"matched": true
+},
+{
+"w": "N",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 145.36,
+"end": 145.58,
+"matched": true
+},
+{
+"w": "S",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 145.58,
+"end": 145.8,
+"matched": true
+},
+{
+"w": "D.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 145.8,
+"end": 146.0,
+"matched": true
+},
+{
+"w": "A",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 146.46,
+"end": 146.64,
+"matched": true
+},
+{
+"w": "N",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 146.64,
+"end": 146.78,
+"matched": true
+},
+{
+"w": "S",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 146.78,
+"end": 146.92,
+"matched": true
+},
+{
+"w": "D",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 146.92,
+"end": 147.08,
+"matched": true
+},
+{
+"w": "mein",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.081,
+"end": 147.093,
+"matched": false
+},
+{
+"w": "kaan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.095,
+"end": 147.107,
+"matched": false
+},
+{
+"w": "awaaz",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.108,
+"end": 147.12,
+"matched": false
+},
+{
+"w": "pakad",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.121,
+"end": 147.133,
+"matched": false
+},
+{
+"w": "leta",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.135,
+"end": 147.147,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 147.16,
+"end": 147.24,
+"matched": true
+},
+{
+"w": "Lekin",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 147.355,
+"end": 148.39,
+"matched": false
+},
+{
+"w": "signal",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 149.54,
+"end": 149.88,
+"matched": true
+},
+{
+"w": "dimaag",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 149.887,
+"end": 149.952,
+"matched": false
+},
+{
+"w": "tak",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 149.959,
+"end": 150.024,
+"matched": false
+},
+{
+"w": "bikhra",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 150.031,
+"end": 150.096,
+"matched": false
+},
+{
+"w": "hua,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 150.103,
+"end": 150.168,
+"matched": false
+},
+{
+"w": "bina",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 150.24,
+"end": 150.54,
+"matched": true
+},
+{
+"w": "taal",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 150.644,
+"end": 151.585,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 151.689,
+"end": 152.63,
+"matched": false
+},
+{
+"w": "pahunchta",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 152.734,
+"end": 153.675,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 154.72,
+"end": 155.02,
+"matched": true
+},
+{
+"w": "Natija?",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 155.02,
+"end": 155.02,
+"matched": false
+},
+{
+"w": "Insaan",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.02,
+"end": 155.02,
+"matched": false
+},
+{
+"w": "awaaz",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.02,
+"end": 155.02,
+"matched": false
+},
+{
+"w": "sun",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.02,
+"end": 155.3,
+"matched": true
+},
+{
+"w": "leta",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.3,
+"end": 155.3,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 155.3,
+"end": 155.46,
+"matched": true
+},
+{
+"w": "lekin",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "shabd",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "samajhne",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "dikkat",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "hoti",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 155.46,
+"end": 155.46,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 155.46,
+"end": 155.6,
+"matched": true
+},
+{
+"w": "Khaas",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 157.16,
+"end": 157.36,
+"matched": true
+},
+{
+"w": "kar",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 157.36,
+"end": 157.36,
+"matched": true
+},
+{
+"w": "shor",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 157.42,
+"end": 157.64,
+"matched": true
+},
+{
+"w": "mein.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 159.92,
+"end": 160.1,
+"matched": true
+},
+{
+"w": "Yaani,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 160.12,
+"end": 160.305,
+"matched": false
+},
+{
+"w": "sunai",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 160.326,
+"end": 160.51,
+"matched": false
+},
+{
+"w": "deta",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 160.53,
+"end": 160.715,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 160.92,
+"end": 161.22,
+"matched": true
+},
+{
+"w": "par",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 161.88,
+"end": 161.98,
+"matched": true
+},
+{
+"w": "samajh",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 162.025,
+"end": 162.434,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 162.48,
+"end": 162.889,
+"matched": false
+},
+{
+"w": "aata.",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 162.934,
+"end": 163.343,
+"matched": false
+},
+{
+"w": "Aur",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 163.388,
+"end": 163.797,
+"matched": false
+},
+{
+"w": "jo",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 163.843,
+"end": 164.251,
+"matched": false
+},
+{
+"w": "bachcha",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 164.297,
+"end": 164.706,
+"matched": false
+},
+{
+"w": "shabd",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 165.16,
+"end": 165.96,
+"matched": true
+},
+{
+"w": "samajh",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 165.971,
+"end": 166.07,
+"matched": false
+},
+{
+"w": "hi",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 166.18,
+"end": 166.44,
+"matched": true
+},
+{
+"w": "nahi",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 166.44,
+"end": 166.44,
+"matched": false
+},
+{
+"w": "paata,",
+"ch": 3,
+"clause_end": true,
+"sent_end": false,
+"start": 166.44,
+"end": 166.44,
+"matched": false
+},
+{
+"w": "woh",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 166.44,
+"end": 166.54,
+"matched": true
+},
+{
+"w": "bolna",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 166.582,
+"end": 166.963,
+"matched": false
+},
+{
+"w": "kaise",
+"ch": 3,
+"clause_end": false,
+"sent_end": false,
+"start": 167.005,
+"end": 167.386,
+"matched": false
+},
+{
+"w": "seekhega?",
+"ch": 3,
+"clause_end": true,
+"sent_end": true,
+"start": 167.428,
+"end": 167.809,
+"matched": false
+},
+{
+"w": "Bachche",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 167.851,
+"end": 168.231,
+"matched": false
+},
+{
+"w": "bolna,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 168.274,
+"end": 168.654,
+"matched": false
+},
+{
+"w": "sunkar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 168.697,
+"end": 169.077,
+"matched": false
+},
+{
+"w": "seekhte",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 169.5,
+"end": 169.5,
+"matched": true
+},
+{
+"w": "hain.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 170.2,
+"end": 170.68,
+"matched": true
+},
+{
+"w": "Jo",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.24,
+"end": 172.24,
+"matched": true
+},
+{
+"w": "awaaz",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.251,
+"end": 172.353,
+"matched": false
+},
+{
+"w": "saaf",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.364,
+"end": 172.465,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.477,
+"end": 172.578,
+"matched": false
+},
+{
+"w": "pahunchti,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 172.589,
+"end": 172.691,
+"matched": false
+},
+{
+"w": "woh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.702,
+"end": 172.804,
+"matched": false
+},
+{
+"w": "bolne",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.815,
+"end": 172.916,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 172.928,
+"end": 173.029,
+"matched": false
+},
+{
+"w": "bhi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 173.04,
+"end": 173.142,
+"matched": false
+},
+{
+"w": "bigad",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 173.153,
+"end": 173.255,
+"matched": false
+},
+{
+"w": "jaati",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 173.266,
+"end": 173.367,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 173.48,
+"end": 173.48,
+"matched": true
+},
+{
+"w": "Isliye",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 174.06,
+"end": 175.26,
+"matched": true
+},
+{
+"w": "aise",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 177.54,
+"end": 177.68,
+"matched": true
+},
+{
+"w": "bachchon",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 177.701,
+"end": 177.89,
+"matched": false
+},
+{
+"w": "ko",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 177.911,
+"end": 178.1,
+"matched": false
+},
+{
+"w": "lambe",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 178.121,
+"end": 178.31,
+"matched": false
+},
+{
+"w": "samay",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 178.331,
+"end": 178.52,
+"matched": false
+},
+{
+"w": "tak",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 178.541,
+"end": 178.73,
+"matched": false
+},
+{
+"w": "speech",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 178.94,
+"end": 180.34,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 180.362,
+"end": 180.56,
+"matched": false
+},
+{
+"w": "language",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 180.78,
+"end": 181.12,
+"matched": true
+},
+{
+"w": "therapy",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 181.12,
+"end": 181.64,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 181.649,
+"end": 181.73,
+"matched": false
+},
+{
+"w": "zaroorat",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 181.739,
+"end": 181.82,
+"matched": false
+},
+{
+"w": "padti",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 181.829,
+"end": 181.91,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 182.0,
+"end": 182.0,
+"matched": true
+},
+{
+"w": "Toh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 183.48,
+"end": 183.8,
+"matched": true
+},
+{
+"w": "kya",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 183.873,
+"end": 184.53,
+"matched": false
+},
+{
+"w": "yeh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 185.26,
+"end": 185.52,
+"matched": true
+},
+{
+"w": "roka",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 185.532,
+"end": 185.64,
+"matched": false
+},
+{
+"w": "ja",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 185.652,
+"end": 185.76,
+"matched": false
+},
+{
+"w": "sakta",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 185.772,
+"end": 185.88,
+"matched": false
+},
+{
+"w": "hai?",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 185.892,
+"end": 186.0,
+"matched": false
+},
+{
+"w": "Haan.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 186.012,
+"end": 186.12,
+"matched": false
+},
+{
+"w": "Asli",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 186.24,
+"end": 186.44,
+"matched": true
+},
+{
+"w": "kunji",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 186.44,
+"end": 186.84,
+"matched": true
+},
+{
+"w": "hai:",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 187.36,
+"end": 187.62,
+"matched": true
+},
+{
+"w": "bahut",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 187.641,
+"end": 187.833,
+"matched": false
+},
+{
+"w": "zyaada",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 187.855,
+"end": 188.047,
+"matched": false
+},
+{
+"w": "jaundice",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 188.26,
+"end": 188.74,
+"matched": true
+},
+{
+"w": "ko,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 190.78,
+"end": 190.78,
+"matched": true
+},
+{
+"w": "nuksaan",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 190.78,
+"end": 190.78,
+"matched": false
+},
+{
+"w": "hone",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 190.78,
+"end": 190.78,
+"matched": true
+},
+{
+"w": "se",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 190.797,
+"end": 190.95,
+"matched": false
+},
+{
+"w": "pehle",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 190.967,
+"end": 191.12,
+"matched": false
+},
+{
+"w": "pakadna.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 191.137,
+"end": 191.29,
+"matched": false
+},
+{
+"w": "Doctor",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 191.46,
+"end": 191.84,
+"matched": true
+},
+{
+"w": "bachche",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 191.864,
+"end": 192.08,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 192.104,
+"end": 192.32,
+"matched": false
+},
+{
+"w": "bilirubin",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 192.56,
+"end": 193.08,
+"matched": true
+},
+{
+"w": "ka",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 193.114,
+"end": 193.415,
+"matched": false
+},
+{
+"w": "level",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 193.449,
+"end": 193.75,
+"matched": false
+},
+{
+"w": "naapte",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 193.784,
+"end": 194.085,
+"matched": false
+},
+{
+"w": "hain.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 194.42,
+"end": 194.58,
+"matched": true
+},
+{
+"w": "Zaroorat",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 194.621,
+"end": 194.987,
+"matched": false
+},
+{
+"w": "padne",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 195.027,
+"end": 195.393,
+"matched": false
+},
+{
+"w": "par",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 195.8,
+"end": 195.82,
+"matched": true
+},
+{
+"w": "phototherapy",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 195.82,
+"end": 196.42,
+"matched": true
+},
+{
+"w": "di",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 197.62,
+"end": 197.74,
+"matched": true
+},
+{
+"w": "jaati",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 197.82,
+"end": 198.54,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 199.34,
+"end": 200.06,
+"matched": true
+},
+{
+"w": "Yaani",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.061,
+"end": 200.069,
+"matched": false
+},
+{
+"w": "ek",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.069,
+"end": 200.077,
+"matched": false
+},
+{
+"w": "khaas",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.078,
+"end": 200.086,
+"matched": false
+},
+{
+"w": "neeli",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.087,
+"end": 200.094,
+"matched": false
+},
+{
+"w": "roshni,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 200.095,
+"end": 200.103,
+"matched": false
+},
+{
+"w": "jo",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.104,
+"end": 200.111,
+"matched": false
+},
+{
+"w": "bilirubin",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.12,
+"end": 200.7,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.88,
+"end": 200.88,
+"matched": true
+},
+{
+"w": "sharir",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 200.931,
+"end": 201.39,
+"matched": false
+},
+{
+"w": "se",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 201.441,
+"end": 201.9,
+"matched": false
+},
+{
+"w": "nikalne",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 201.951,
+"end": 202.41,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 202.92,
+"end": 203.54,
+"matched": true
+},
+{
+"w": "madad",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 203.54,
+"end": 203.54,
+"matched": false
+},
+{
+"w": "karti",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 203.54,
+"end": 203.54,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 203.54,
+"end": 203.54,
+"matched": true
+},
+{
+"w": "Bahut",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 203.572,
+"end": 203.864,
+"matched": false
+},
+{
+"w": "gambhir",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 203.896,
+"end": 204.188,
+"matched": false
+},
+{
+"w": "halat",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 204.22,
+"end": 204.512,
+"matched": false
+},
+{
+"w": "mein,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 204.544,
+"end": 204.836,
+"matched": false
+},
+{
+"w": "exchange",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 205.16,
+"end": 205.48,
+"matched": true
+},
+{
+"w": "blood",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 205.48,
+"end": 205.86,
+"matched": true
+},
+{
+"w": "transfusion",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 205.86,
+"end": 206.6,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 206.663,
+"end": 207.233,
+"matched": false
+},
+{
+"w": "zaroorat",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 207.297,
+"end": 207.867,
+"matched": false
+},
+{
+"w": "bhi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 208.5,
+"end": 208.72,
+"matched": true
+},
+{
+"w": "ho",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.0,
+"end": 210.3,
+"matched": true
+},
+{
+"w": "sakti",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.3,
+"end": 210.3,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 210.3,
+"end": 210.3,
+"matched": false
+},
+{
+"w": "Yeh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.3,
+"end": 210.3,
+"matched": false
+},
+{
+"w": "ilaaj",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.3,
+"end": 210.3,
+"matched": false
+},
+{
+"w": "doctor",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.3,
+"end": 210.3,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.353,
+"end": 210.83,
+"matched": false
+},
+{
+"w": "nigrani",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 210.883,
+"end": 211.36,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 211.413,
+"end": 211.89,
+"matched": false
+},
+{
+"w": "hota",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 212.42,
+"end": 212.96,
+"matched": true
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 215.48,
+"end": 215.74,
+"matched": true
+},
+{
+"w": "Ghar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 215.74,
+"end": 216.1,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 217.24,
+"end": 218.28,
+"matched": true
+},
+{
+"w": "dhoop",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.28,
+"end": 218.28,
+"matched": false
+},
+{
+"w": "ya",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.28,
+"end": 218.28,
+"matched": false
+},
+{
+"w": "totke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.28,
+"end": 218.74,
+"matched": true
+},
+{
+"w": "iska",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.74,
+"end": 218.74,
+"matched": false
+},
+{
+"w": "badal",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.74,
+"end": 218.74,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.74,
+"end": 218.74,
+"matched": false
+},
+{
+"w": "hain.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 218.74,
+"end": 218.9,
+"matched": true
+},
+{
+"w": "Ab",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 218.9,
+"end": 219.06,
+"matched": true
+},
+{
+"w": "ek",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.06,
+"end": 219.06,
+"matched": false
+},
+{
+"w": "baat,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 219.06,
+"end": 219.06,
+"matched": false
+},
+{
+"w": "jo",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.06,
+"end": 219.06,
+"matched": false
+},
+{
+"w": "bahut",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.06,
+"end": 219.06,
+"matched": false
+},
+{
+"w": "kam",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.06,
+"end": 219.06,
+"matched": false
+},
+{
+"w": "logon",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.06,
+"end": 219.32,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.32,
+"end": 219.32,
+"matched": false
+},
+{
+"w": "pata",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.32,
+"end": 219.32,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 219.32,
+"end": 219.32,
+"matched": false
+},
+{
+"w": "Agar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.32,
+"end": 219.32,
+"matched": false
+},
+{
+"w": "bachche",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.32,
+"end": 219.32,
+"matched": false
+},
+{
+"w": "ko",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.32,
+"end": 219.74,
+"matched": true
+},
+{
+"w": "kaafi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.74,
+"end": 219.74,
+"matched": false
+},
+{
+"w": "zyaada",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.74,
+"end": 219.74,
+"matched": false
+},
+{
+"w": "jaundice",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 219.74,
+"end": 220.18,
+"matched": true
+},
+{
+"w": "hua",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 220.212,
+"end": 220.5,
+"matched": false
+},
+{
+"w": "tha,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 220.82,
+"end": 221.1,
+"matched": true
+},
+{
+"w": "toh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 221.46,
+"end": 221.52,
+"matched": true
+},
+{
+"w": "sirf",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 221.52,
+"end": 221.52,
+"matched": false
+},
+{
+"w": "aam",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 221.52,
+"end": 221.74,
+"matched": true
+},
+{
+"w": "newborn",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 221.74,
+"end": 222.2,
+"matched": true
+},
+{
+"w": "hearing",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 222.2,
+"end": 222.52,
+"matched": true
+},
+{
+"w": "screening",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 222.52,
+"end": 223.12,
+"matched": true
+},
+{
+"w": "par",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 223.155,
+"end": 223.47,
+"matched": false
+},
+{
+"w": "bharosa",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 223.505,
+"end": 223.82,
+"matched": false
+},
+{
+"w": "mat",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 223.855,
+"end": 224.17,
+"matched": false
+},
+{
+"w": "kijiye.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 224.205,
+"end": 224.52,
+"matched": false
+},
+{
+"w": "Kyunki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 224.555,
+"end": 224.87,
+"matched": false
+},
+{
+"w": "aam",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 225.22,
+"end": 225.42,
+"matched": true
+},
+{
+"w": "screening",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 225.42,
+"end": 225.84,
+"matched": true
+},
+{
+"w": "aksar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 227.72,
+"end": 227.72,
+"matched": true
+},
+{
+"w": "kaan",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 227.731,
+"end": 227.828,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 227.839,
+"end": 227.936,
+"matched": false
+},
+{
+"w": "andar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 227.947,
+"end": 228.044,
+"matched": false
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.055,
+"end": 228.152,
+"matched": false
+},
+{
+"w": "jaanch",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.163,
+"end": 228.26,
+"matched": false
+},
+{
+"w": "karti",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.271,
+"end": 228.368,
+"matched": false
+},
+{
+"w": "hai,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 228.379,
+"end": 228.476,
+"matched": false
+},
+{
+"w": "brain",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.487,
+"end": 228.584,
+"matched": false
+},
+{
+"w": "tak",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.595,
+"end": 228.692,
+"matched": false
+},
+{
+"w": "jaate",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.8,
+"end": 228.8,
+"matched": true
+},
+{
+"w": "signal",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 228.8,
+"end": 229.9,
+"matched": true
+},
+{
+"w": "ki",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 229.922,
+"end": 230.125,
+"matched": false
+},
+{
+"w": "nahi.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 230.148,
+"end": 230.35,
+"matched": false
+},
+{
+"w": "Aur",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 230.373,
+"end": 230.575,
+"matched": false
+},
+{
+"w": "A",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 230.8,
+"end": 231.06,
+"matched": true
+},
+{
+"w": "N",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.04,
+"end": 232.44,
+"matched": true
+},
+{
+"w": "S",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "D,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "us",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "jaanch",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": true
+},
+{
+"w": "chhoot",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "sakta",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 232.44,
+"end": 232.44,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 232.44,
+"end": 232.56,
+"matched": true
+},
+{
+"w": "Aise",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 235.96,
+"end": 235.96,
+"matched": true
+},
+{
+"w": "bachchon",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 235.96,
+"end": 235.96,
+"matched": false
+},
+{
+"w": "ke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 235.96,
+"end": 235.96,
+"matched": false
+},
+{
+"w": "liye,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 235.96,
+"end": 235.96,
+"matched": false
+},
+{
+"w": "doctor",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 235.96,
+"end": 236.3,
+"matched": true
+},
+{
+"w": "se",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 236.312,
+"end": 236.42,
+"matched": false
+},
+{
+"w": "A",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 236.432,
+"end": 236.54,
+"matched": false
+},
+{
+"w": "B",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 236.552,
+"end": 236.66,
+"matched": false
+},
+{
+"w": "R",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 236.78,
+"end": 237.16,
+"matched": true
+},
+{
+"w": "test",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 237.16,
+"end": 237.66,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.16,
+"end": 240.3,
+"matched": true
+},
+{
+"w": "baare",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.3,
+"end": 240.305,
+"matched": false
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.306,
+"end": 240.31,
+"matched": false
+},
+{
+"w": "poochiye.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 240.31,
+"end": 240.315,
+"matched": false
+},
+{
+"w": "A",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.316,
+"end": 240.32,
+"matched": false
+},
+{
+"w": "B",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.32,
+"end": 240.325,
+"matched": false
+},
+{
+"w": "R,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 240.326,
+"end": 240.33,
+"matched": false
+},
+{
+"w": "yaani",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.33,
+"end": 240.335,
+"matched": false
+},
+{
+"w": "auditory",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 240.34,
+"end": 241.0,
+"matched": true
+},
+{
+"w": "brainstem",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 241.0,
+"end": 241.46,
+"matched": true
+},
+{
+"w": "response,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 241.46,
+"end": 242.08,
+"matched": true
+},
+{
+"w": "seedha",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 242.109,
+"end": 242.37,
+"matched": false
+},
+{
+"w": "nerve",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 242.66,
+"end": 243.26,
+"matched": true
+},
+{
+"w": "aur",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 243.281,
+"end": 243.47,
+"matched": false
+},
+{
+"w": "brainstem",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 243.68,
+"end": 244.16,
+"matched": true
+},
+{
+"w": "ke",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 244.338,
+"end": 245.94,
+"matched": false
+},
+{
+"w": "signal",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 247.72,
+"end": 247.76,
+"matched": true
+},
+{
+"w": "ko",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 247.76,
+"end": 247.76,
+"matched": false
+},
+{
+"w": "jaanchta",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 247.76,
+"end": 247.76,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 247.76,
+"end": 247.84,
+"matched": true
+},
+{
+"w": "Peela",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 247.904,
+"end": 248.485,
+"matched": false
+},
+{
+"w": "rang",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 248.55,
+"end": 249.13,
+"matched": false
+},
+{
+"w": "kuch",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 249.194,
+"end": 249.775,
+"matched": false
+},
+{
+"w": "dinon",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 250.42,
+"end": 250.42,
+"matched": true
+},
+{
+"w": "mein",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 250.42,
+"end": 251.1,
+"matched": true
+},
+{
+"w": "utar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.107,
+"end": 251.169,
+"matched": false
+},
+{
+"w": "jaata",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.176,
+"end": 251.238,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 251.245,
+"end": 251.307,
+"matched": false
+},
+{
+"w": "Lekin",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.314,
+"end": 251.376,
+"matched": false
+},
+{
+"w": "agar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.383,
+"end": 251.445,
+"matched": false
+},
+{
+"w": "jaanch",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.452,
+"end": 251.515,
+"matched": false
+},
+{
+"w": "samay",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.521,
+"end": 251.584,
+"matched": false
+},
+{
+"w": "par",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.591,
+"end": 251.653,
+"matched": false
+},
+{
+"w": "nahi",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.66,
+"end": 251.722,
+"matched": false
+},
+{
+"w": "hui,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 251.729,
+"end": 251.791,
+"matched": false
+},
+{
+"w": "toh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.86,
+"end": 251.9,
+"matched": true
+},
+{
+"w": "uska",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 251.932,
+"end": 252.222,
+"matched": false
+},
+{
+"w": "nuksaan,",
+"ch": 4,
+"clause_end": true,
+"sent_end": false,
+"start": 252.255,
+"end": 252.545,
+"matched": false
+},
+{
+"w": "umar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 252.577,
+"end": 252.868,
+"matched": false
+},
+{
+"w": "bhar",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 252.9,
+"end": 253.19,
+"matched": false
+},
+{
+"w": "reh",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 253.222,
+"end": 253.512,
+"matched": false
+},
+{
+"w": "sakta",
+"ch": 4,
+"clause_end": false,
+"sent_end": false,
+"start": 253.545,
+"end": 253.835,
+"matched": false
+},
+{
+"w": "hai.",
+"ch": 4,
+"clause_end": true,
+"sent_end": true,
+"start": 253.867,
+"end": 254.158,
+"matched": false
+}
+],
+"clauses": [
+{
+"ch": 1,
+"text": "Ek bachcha paida hota hai.",
+"start": 0.063,
+"end": 3.028,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Do din baad ghar aata hai.",
+"start": 3.047,
+"end": 4.092,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Aankhein halki peeli,",
+"start": 4.103,
+"end": 4.41,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "chehra peela.",
+"start": 4.421,
+"end": 4.622,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Ghar ke bade kehte hain,",
+"start": 4.633,
+"end": 5.06,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "\"Subah ki dhoop dikha do,",
+"start": 5.06,
+"end": 6.5,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "peelia utar jayega.\"",
+"start": 6.5,
+"end": 6.5,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Lekin dhoop ke bharose baithna,",
+"start": 6.5,
+"end": 6.656,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "ek khatarnaak galti ho sakti hai.",
+"start": 6.672,
+"end": 8.027,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Kyunki kabhi kabhi,",
+"start": 8.051,
+"end": 8.757,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "wahi peela rang,",
+"start": 9.0,
+"end": 11.98,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "dimaag ke ek bahut chhote hisse tak pahunch jaata hai.",
+"start": 11.98,
+"end": 13.04,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Us hisse tak,",
+"start": 13.04,
+"end": 17.14,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "jo awaaz ko samajhta hai.",
+"start": 18.28,
+"end": 18.28,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Haal hi mein actor Ibrahim Ali Khan ne Koffee with Karan par bataya ki paida hote hi unhe bahut bura jaundice hua tha.",
+"start": 18.28,
+"end": 30.313,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Unke mutabik,",
+"start": 30.318,
+"end": 30.422,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "woh seedha unke brainstem tak gaya,",
+"start": 30.427,
+"end": 31.75,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "unki hearing kaafi kam hui,",
+"start": 31.772,
+"end": 34.0,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "aur uska asar unki speech par pada.",
+"start": 34.012,
+"end": 36.06,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Isse sudharne ke liye unhone saalon coaches aur therapists ke saath mehnat ki.",
+"start": 36.54,
+"end": 40.02,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Unke case ki details sirf unke doctors jaante hain.",
+"start": 40.045,
+"end": 43.84,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Lekin unki kahani ek zaroori sawaal uthati hai:",
+"start": 43.861,
+"end": 45.785,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "ek aam sa dikhne wala jaundice,",
+"start": 45.81,
+"end": 48.06,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "bachche ke kaan aur dimaag ko,",
+"start": 48.1,
+"end": 51.32,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "permanent nuksaan kaise pahunchata hai?",
+"start": 51.388,
+"end": 54.64,
+"sent_end": true
+},
+{
+"ch": 1,
+"text": "Jawaab,",
+"start": 54.646,
+"end": 54.697,
+"sent_end": false
+},
+{
+"ch": 1,
+"text": "khoon ke ek chhote se waste product se shuru hota hai.",
+"start": 54.703,
+"end": 57.44,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Us waste product ka naam hai bilirubin.",
+"start": 57.44,
+"end": 59.48,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Jab hamare red blood cells purane hokar tootte hain,",
+"start": 59.511,
+"end": 61.9,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "toh bilirubin banta hai.",
+"start": 61.947,
+"end": 63.56,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Bade logon ka liver ise chhaan kar bahar nikaal deta hai.",
+"start": 63.572,
+"end": 66.576,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Lekin naye paida hue bachche ka liver abhi seekh raha hota hai.",
+"start": 66.597,
+"end": 68.52,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Bilirubin banta zyaada hai,",
+"start": 70.5,
+"end": 72.904,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "nikalta kam hai.",
+"start": 72.943,
+"end": 74.08,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Isliye bahut saare chhote bachchon mein thoda peelapan dikhta hai.",
+"start": 74.08,
+"end": 78.192,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Zyaadatar mein yeh halka hota hai,",
+"start": 78.21,
+"end": 79.228,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "aur aaram se theek ho jaata hai.",
+"start": 79.4,
+"end": 80.8,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Asli khatra tab shuru hota hai,",
+"start": 80.8,
+"end": 81.512,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "jab khoon mein bilirubin itna badh jaaye,",
+"start": 81.523,
+"end": 85.493,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "ki woh dimaag ki suraksha deewar paar kar jaaye.",
+"start": 85.534,
+"end": 87.497,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Isse blood-brain barrier kehte hain.",
+"start": 87.5,
+"end": 90.0,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Yeh deewar normally,",
+"start": 90.008,
+"end": 90.82,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "har zeher ko andar jaane se rokti hai.",
+"start": 90.831,
+"end": 93.12,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Bilirubin us deewar ke paar jaakar,",
+"start": 93.42,
+"end": 95.253,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "dimaag ke cells ko nuksaan pahunchata hai.",
+"start": 95.5,
+"end": 96.5,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Agar waqt par ilaaj na mile,",
+"start": 96.554,
+"end": 99.22,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "toh yeh nuksaan permanent ho sakta hai.",
+"start": 99.64,
+"end": 101.505,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Medical bhasha mein ise kehte hain,",
+"start": 101.78,
+"end": 103.12,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "ker-nik-ter-us.",
+"start": 103.12,
+"end": 104.54,
+"sent_end": true
+},
+{
+"ch": 2,
+"text": "Ab sawaal yeh:",
+"start": 104.562,
+"end": 105.185,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "dimaag ka kaun sa hissa,",
+"start": 105.206,
+"end": 106.52,
+"sent_end": false
+},
+{
+"ch": 2,
+"text": "sabse pehle shikaar banta hai?",
+"start": 106.524,
+"end": 107.5,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Jawaab hai:",
+"start": 107.555,
+"end": 108.6,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "sunne ka raasta.",
+"start": 108.605,
+"end": 109.26,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Sunna sirf kaan ka kaam nahi hai.",
+"start": 109.274,
+"end": 110.265,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Awaaz kaan ke andar jaati hai.",
+"start": 110.28,
+"end": 111.847,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Andar ka kaan use bijli ke signal mein badalta hai.",
+"start": 111.89,
+"end": 120.12,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Woh signal auditory nerve se hota hua brainstem tak jaata hai.",
+"start": 120.12,
+"end": 124.09,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Aur wahan se dimaag ke upar ke hisson tak,",
+"start": 124.58,
+"end": 127.4,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "jahan woh awaaz,",
+"start": 127.4,
+"end": 127.7,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "shabd aur bhasha ban jaata hai.",
+"start": 127.7,
+"end": 128.2,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Bilirubin ka zeher poore dimaag par ek jaisa asar nahi karta.",
+"start": 129.7,
+"end": 132.778,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Research dikhati hai,",
+"start": 133.04,
+"end": 134.66,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "ki auditory nerve aur brainstem ke sunne wale hisse,",
+"start": 134.66,
+"end": 136.556,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "iske liye khaas taur par sensitive hote hain.",
+"start": 136.562,
+"end": 140.44,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Isse ek condition ho sakti hai:",
+"start": 140.44,
+"end": 141.605,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "Auditory Neuropathy Spectrum Disorder.",
+"start": 141.82,
+"end": 144.06,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Chhota naam,",
+"start": 144.069,
+"end": 144.233,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "A N S D.",
+"start": 144.32,
+"end": 146.0,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "A N S D mein kaan awaaz pakad leta hai.",
+"start": 146.46,
+"end": 147.24,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Lekin signal dimaag tak bikhra hua,",
+"start": 147.355,
+"end": 150.168,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "bina taal ke pahunchta hai.",
+"start": 150.24,
+"end": 155.02,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Natija?",
+"start": 155.02,
+"end": 155.02,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Insaan awaaz sun leta hai,",
+"start": 155.02,
+"end": 155.46,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "lekin shabd samajhne mein dikkat hoti hai.",
+"start": 155.46,
+"end": 155.6,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Khaas kar shor mein.",
+"start": 157.16,
+"end": 160.1,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Yaani,",
+"start": 160.12,
+"end": 160.305,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "sunai deta hai,",
+"start": 160.326,
+"end": 161.22,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "par samajh nahi aata.",
+"start": 161.88,
+"end": 163.343,
+"sent_end": true
+},
+{
+"ch": 3,
+"text": "Aur jo bachcha shabd samajh hi nahi paata,",
+"start": 163.388,
+"end": 166.44,
+"sent_end": false
+},
+{
+"ch": 3,
+"text": "woh bolna kaise seekhega?",
+"start": 166.44,
+"end": 167.809,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Bachche bolna,",
+"start": 167.851,
+"end": 168.654,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "sunkar seekhte hain.",
+"start": 168.697,
+"end": 170.68,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Jo awaaz saaf nahi pahunchti,",
+"start": 172.24,
+"end": 172.691,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "woh bolne mein bhi bigad jaati hai.",
+"start": 172.702,
+"end": 173.48,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Isliye aise bachchon ko lambe samay tak speech aur language therapy ki zaroorat padti hai.",
+"start": 174.06,
+"end": 182.0,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Toh kya yeh roka ja sakta hai?",
+"start": 183.48,
+"end": 186.0,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Haan.",
+"start": 186.012,
+"end": 186.12,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Asli kunji hai:",
+"start": 186.24,
+"end": 187.62,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "bahut zyaada jaundice ko,",
+"start": 187.641,
+"end": 190.78,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "nuksaan hone se pehle pakadna.",
+"start": 190.78,
+"end": 191.29,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Doctor bachche ke bilirubin ka level naapte hain.",
+"start": 191.46,
+"end": 194.58,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Zaroorat padne par phototherapy di jaati hai.",
+"start": 194.621,
+"end": 200.06,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Yaani ek khaas neeli roshni,",
+"start": 200.061,
+"end": 200.103,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "jo bilirubin ko sharir se nikalne mein madad karti hai.",
+"start": 200.104,
+"end": 203.54,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Bahut gambhir halat mein,",
+"start": 203.572,
+"end": 204.836,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "exchange blood transfusion ki zaroorat bhi ho sakti hai.",
+"start": 205.16,
+"end": 210.3,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Yeh ilaaj doctor ki nigrani mein hota hai.",
+"start": 210.3,
+"end": 215.74,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Ghar ki dhoop ya totke iska badal nahi hain.",
+"start": 215.74,
+"end": 218.9,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Ab ek baat,",
+"start": 218.9,
+"end": 219.06,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "jo bahut kam logon ko pata hai.",
+"start": 219.06,
+"end": 219.32,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Agar bachche ko kaafi zyaada jaundice hua tha,",
+"start": 219.32,
+"end": 221.1,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "toh sirf aam newborn hearing screening par bharosa mat kijiye.",
+"start": 221.46,
+"end": 224.52,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Kyunki aam screening aksar kaan ke andar ki jaanch karti hai,",
+"start": 224.555,
+"end": 228.476,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "brain tak jaate signal ki nahi.",
+"start": 228.487,
+"end": 230.35,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Aur A N S D,",
+"start": 230.373,
+"end": 232.44,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "us jaanch mein chhoot sakta hai.",
+"start": 232.44,
+"end": 232.56,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Aise bachchon ke liye,",
+"start": 235.96,
+"end": 235.96,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "doctor se A B R test ke baare mein poochiye.",
+"start": 235.96,
+"end": 240.315,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "A B R,",
+"start": 240.316,
+"end": 240.33,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "yaani auditory brainstem response,",
+"start": 240.33,
+"end": 242.08,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "seedha nerve aur brainstem ke signal ko jaanchta hai.",
+"start": 242.109,
+"end": 247.84,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Peela rang kuch dinon mein utar jaata hai.",
+"start": 247.904,
+"end": 251.307,
+"sent_end": true
+},
+{
+"ch": 4,
+"text": "Lekin agar jaanch samay par nahi hui,",
+"start": 251.314,
+"end": 251.791,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "toh uska nuksaan,",
+"start": 251.86,
+"end": 252.545,
+"sent_end": false
+},
+{
+"ch": 4,
+"text": "umar bhar reh sakta hai.",
+"start": 252.577,
+"end": 254.158,
+"sent_end": true
+}
+]
+}
