@@ -1,0 +1,50 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 8,
+  "pronunciation": 9,
+  "pace": 8,
+  "voice": 6,
+  "flagged": [
+   "01:38 Voice changes abruptly to a completely different, deeper male speaker"
+  ],
+  "note": "Audio B matches Audio A very well in tone, pacing, and accent until 01:38, where a different voice/narrator takes over for the remainder of the clip.",
+  "part": 1
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Both chunks match perfectly in speaker identity, Indian English accent, timbre, acoustic environment, and narration cadence.",
+  "part": 2
+ },
+ {
+  "accent": 6,
+  "pronunciation": 7,
+  "pace": 8,
+  "voice": 5,
+  "flagged": [
+   "01:33 voice and accent switch abruptly from Indian English to American English"
+  ],
+  "note": "Audio B matches Audio A well until 01:33, where the narrator abruptly switches to a completely different speaker with a General American accent for the remainder of the clip.",
+  "part": 3
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B matches Audio A seamlessly in voice identity, Indian English accent, pacing, and recording quality.",
+  "part": 4
+ }
+]
