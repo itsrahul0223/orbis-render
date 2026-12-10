@@ -28,23 +28,43 @@
   "part": 2
  },
  {
-  "part": 3,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B perfectly maintains the same narrator identity, Indian English accent, pacing, and recording acoustic profile as Audio A.",
+  "part": 3
  },
  {
-  "part": 4,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Exceptional consistency across both audio chunks. The voice identity, Indian English accent, deliberate pacing, and overall audio mastering are perfectly matched.",
+  "part": 4
  },
  {
-  "part": 5,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is completely consistent with Audio A in vocal timbre, cadence, pacing, and Indian English accent. Pronunciation of complex names and numbers is smooth and natural.",
+  "part": 5
  },
  {
-  "part": 6,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is an excellent match to Audio A across vocal timbre, pacing, accent, and pronunciation of figures, dates, and acronyms.",
+  "part": 6
  },
  {
   "part": 7,
-  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  }
 ]

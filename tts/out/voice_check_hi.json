@@ -9,18 +9,18 @@
  },
  {
   "part": 1,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
   "part": 2,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
   "part": 3,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  },
  {
   "part": 4,
-  "error": "<HTTPError 503: 'Service Unavailable'>"
+  "error": "<HTTPError 429: 'Too Many Requests'>"
  }
 ]
