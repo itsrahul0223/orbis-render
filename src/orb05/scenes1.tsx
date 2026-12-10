@@ -161,7 +161,7 @@ export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
         {items.map(([v, u, lab, dec], i) => { const k = ['a', 'b', 'c'][i]; const p = cue(cues, k, f, 24) || ein(8 + i * 22, 32 + i * 22, f); const x = (W - (items.length * w + (items.length - 1) * 40)) / 2 + i * (w + 40); return (
           <Panel key={i} x={x} y={260} w={w} h={520} p={p}>
             <div style={{position: 'absolute', left: 44, top: 60, fontFamily: BODY, fontWeight: 700, fontSize: items.length === 3 ? 170 : 200, color: C.ink.primary, ...TNUM, letterSpacing: '-0.04em', lineHeight: 1}}>
-              {i === 1 && id === 'hook_stat' ? <span style={{color: C.accent}}>+</span> : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={C.ink.primary} dur={30} />
+              {i === 1 && (id === 'hook_stat' || id === 'ch2_cmp') ? <span style={{color: C.accent}}>+</span> : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={C.ink.primary} dur={30} />
               <span style={{fontSize: 80, color: C.accent, marginLeft: 8}}>{u}</span>
             </div>
             <div style={{position: 'absolute', left: 44, bottom: 56, right: 44}}><div style={{width: 120, height: 4, background: C.accent, marginBottom: 18}} /><div style={{fontFamily: BODY, fontWeight: 600, fontSize: 36, lineHeight: 1.25, color: C.ink.secondary}}>{lab}</div></div>

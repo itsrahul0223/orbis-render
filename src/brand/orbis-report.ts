@@ -9,7 +9,7 @@ export const color = {
   accentDim: 'rgba(255,74,58,0.32)',
   signal: '#8FBCFF',                       // ice blue: data series, fields, map lines
   signalDim: 'rgba(143,188,255,0.28)',
-  warm: '#FFB347', cool: '#6FE0D8',        // anomaly ramp ends (warm = above normal, cool = below)
+  warm: '#FF8F7E', cool: '#6FE0D8',        // anomaly ramp ends (warm = above normal, cool = below)
   up: '#FF4A3A', down: '#6FE0D8',
   paper: '#EEF3FA',                        // DocumentCard (WMO / NOAA page)
   highlighter: 'rgba(255,74,58,0.36)',

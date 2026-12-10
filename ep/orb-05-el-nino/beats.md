@@ -49,7 +49,7 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 | 1:56.5 | 1 | Below it, parts of the equatorial Pacific… | Subsurface plume glows | HERO | Walker | schematic | cut |  | yes | 8 |
 | 1:59.1 | 1 | than degrees Celsius above… | Key-term chip: than degrees Celsius above | DATA | Walker | designed | cut |  | yes | than degrees Celsius above |
 | 2:01.6 | 1 | That is a battery of heat… | Key-term chip: That is a battery of heat | DATA | Walker | designed | cut |  | yes | That is a battery of heat |
-| 2:03.8 | 1 | It is why forecasters are not… | Key-term chip: It is why forecasters are not | DATA | Walker | designed | cut |  | yes | It is why forecasters are not |
+| 2:03.8 | 1 | It is why forecasters… | Key-term chip: It is why forecasters | DATA | Walker | designed | cut |  | yes | It is why forecasters |
 | 2:06.1 | 1 | They are talking about months… | Key-term chip: They are talking about months | DATA | Walker | designed | cut |  | yes | They are talking about months |
 | 2:08.9 | 2 | El Nino returns irregularly, every two to… | Chapter card 02: why this one breaks the scale | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
 | 2:13.0 | 2 | This one began in June 2026. By… | Began June 2026. Very strong by August to October. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
@@ -57,7 +57,7 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 | 2:18.4 | 2 | very strong intensity. WMO's… | Key-term chip: very strong intensity. WMO's | DATA | Statement | designed | cut |  | yes | very strong intensity. WMO's |
 | 2:20.7 | 2 | WMO's official categories stop at very strong.… | Category ladder: nothing above very strong, Saulo quote | DATA | Ladder | WMO | cut |  | yes |  |
 | 2:22.3 | 2 | stop at very strong. WMO's Secretary General… | Nothing above very strong | DATA | Ladder | WMO | cut |  | yes |  |
-| 2:24.3 | 2 | WMO's Secretary-General, Celeste Saulo, put it… | Key-term chip: WMO's Secretary-General, Celeste Saulo, put it | DATA | Ladder | designed | cut |  | yes | WMO's Secretary-General, Celeste Saulo, put it |
+| 2:24.3 | 2 | WMO's Secretary-General Celeste Saulo put… | Key-term chip: WMO's Secretary-General Celeste Saulo put | DATA | Ladder | designed | cut |  | yes | WMO's Secretary-General Celeste Saulo put |
 | 2:27.7 | 2 | we are running out of superlatives for… | Saulo: running out of superlatives | EVIDENCE | Ladder | WMO | cut |  | yes |  |
 | 2:30.8 | 2 | NOAA gives better than even odds that… | HERO: five strongest El Niños since 1950, 2026 tops them all | HERO | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
 | 2:34.1 | 2 | historic El Nino. One stronger than every… | 2026 bar +2.73 | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | 2.73 |
@@ -82,7 +82,7 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 | 3:07.6 | 2 | average across the whole… | Key-term chip: average across the whole | DATA | StatCards | designed | cut |  | yes | average across the whole |
 | 3:11.1 | 2 | NOAA's plus 2 .73 is a measured… | +2.73 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 2.73 |
 | 3:15.1 | 2 | the smaller Nino box… | Key-term chip: the smaller Nino box | DATA | StatCards | designed | cut |  | yes | the smaller Nino box |
-| 3:19.1 | 2 | They answer different questions, and any… | Key-term chip: They answer different questions, and any | DATA | StatCards | designed | cut |  | yes | They answer different questions, and any |
+| 3:19.1 | 2 | They answer different questions and any… | Key-term chip: They answer different questions and any | DATA | StatCards | designed | cut |  | yes | They answer different questions and any |
 | 3:22.8 | 2 | makes this event sounds… | Key-term chip: makes this event sounds | DATA | StatCards | designed | cut |  | yes | makes this event sounds |
 | 3:26.6 | 3 | Those ocean numbers look distant on a… | Chapter card 03: a planet with a fever | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
 | 3:29.8 | 3 | see what they are… | Key-term chip: see what they are | DATA | Chapter | designed | cut |  | yes | see what they are |
@@ -113,7 +113,7 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 | 4:34.5 | 4 | 34 deaths were reported. Powerful storms and… | 34 card | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes | 34 |
 | 4:36.6 | 4 | Powerful storms and king tides have hit… | HERO globe: California, then across the ocean to Indonesia, the Bay of Bengal and India | HERO | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
 | 4:36.7 | 4 | Powerful storms and king tides have hit… | Pin: California | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:39.7 | 4 | On the other side of the… | Key-term chip: On the other side of the | DATA | ImpactGlobe | designed | cut |  | yes | On the other side of the |
+| 4:39.7 | 4 | On the other side… | Key-term chip: On the other side | DATA | ImpactGlobe | designed | cut |  | yes | On the other side |
 | 4:42.6 | 4 | Unprecedented wildfires in Indonesia created a public… | Pin: Indonesia wildfires | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
 | 4:45.4 | 4 | health crisis across several… | Key-term chip: health crisis across several | DATA | ImpactGlobe | designed | cut |  | yes | health crisis across several |
 | 4:48.0 | 4 | Cyclone activity has increased in the southern… | Pin: Bay of Bengal | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |

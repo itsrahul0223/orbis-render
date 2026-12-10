@@ -109,6 +109,11 @@ S('end', '8', ('sec:%.1f' % (VIDEO_END - 4.5)), 'STATEMENT', 'Finale', 'End card
 
 # key-term chips (bottom-left pills), each a real beat; text carries the spoken key term. (phrase, text)
 CHIPS = []
+STOP = set('a an the of and or if that to in on at is are was were be it its this these those for from by with as but so than then there their his her not no what which who how why when where while about into over after before also just only'.split())
+def chip_text(toks):
+    t = [x.strip(',.;:\u201c\u201d"') for x in toks[:6]]
+    while len(t) > 2 and norm(t[-1]) in STOP: t.pop()
+    return ' '.join(t)
 def build():
     # resolve times in script order
     _last[0] = 0
@@ -125,7 +130,7 @@ def build():
     for line in SCRIPT:
         for sent in re.split(r'(?<=[.!?:])\s+', line):
             toks = sent.split()
-            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(i), ' '.join(toks[:6]).rstrip(',.;:'), len(toks)))
+            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(i), chip_text(toks), len(toks)))
             i += len(toks)
     extra = {}
     changed = True

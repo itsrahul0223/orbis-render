@@ -221,7 +221,7 @@ export const LagBar: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
 
 // ---------- cost bars: Dartmouth (HERO) ----------
 export const CostBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
-  const f = useCurrentFrame(); const a = cue(cues, 'a', f, 44), b = cue(cues, 'b', f, 44), tail = cue(cues, 'tail', f, 50);
+  const f = useCurrentFrame(); const a = cue(cues, 'a', f, 44) || ein(10, 54, f), b = cue(cues, 'b', f, 44), tail = cue(cues, 'tail', f, 50);
   const bar = (x: number, v: number, p: number, lab: string, c: string) => <g key={lab}><rect x={x} y={780 - 480 * (v / 6) * p} width={300} height={480 * (v / 6) * p} rx={12} fill={c} /><text x={x + 150} y={760 - 480 * (v / 6) * p} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={84} fill={C.ink.primary} style={TNUM}>${(v * p).toFixed(1)}T</text><text x={x + 150} y={840} textAnchor="middle" fontFamily={BODY} fontWeight={600} fontSize={36} fill={C.ink.secondary}>{lab}</text></g>;
   return (
     <AbsoluteFill>
@@ -230,7 +230,7 @@ export const CostBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         <Kicker t="Global economic cost over the following five years" y={96} />
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <line x1={300} x2={1060} y1={780} y2={780} stroke={C.ink.secondary} strokeWidth={2} />
-          {bar(380, 4.1, a, '1982–83', 'rgba(255,179,71,0.8)')}
+          {bar(380, 4.1, a, '1982–83', 'rgba(143,188,255,0.85)')}
           {bar(740, 5.7, b, '1997–98', C.accent)}
         </svg>
         <div style={{position: 'absolute', left: 1180, top: 300, width: 640, opacity: tail, transform: `translateY(${(1 - tail) * 20}px)`}}>
