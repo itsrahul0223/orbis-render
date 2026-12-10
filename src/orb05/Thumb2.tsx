@@ -22,6 +22,20 @@ const Defs = () => (
 const stroke = '0 4px 0 rgba(0,0,0,.55), 0 0 40px rgba(255,74,58,.55)';
 export const OrbThumb2: React.FC<{k: number}> = ({k}) => {
   const W = 1280, H = 720;
+  if (k === 3) { // plain-language hook: says what it is
+    const pj = geoEquirectangular().rotate([160, 0]).scale(330).translate([640, 480]); const pa = geoPath(pj); const ht = pj([-130, 0])!;
+    return (
+      <AbsoluteFill style={{background: `radial-gradient(900px 500px at 60% 55%, #10264d, ${C.bg.base} 75%)`}}><Fonts />
+        <svg width={W} height={H} style={{position: 'absolute'}}><Defs />
+          <path d={pa(geoGraticule10()) || ''} fill="none" stroke="rgba(143,188,255,.14)" strokeWidth={1} />
+          <path d={pa(LAND) || ''} fill="rgba(143,188,255,.22)" stroke="rgba(190,215,255,.85)" strokeWidth={1.6} />
+          <Glow cx={ht[0]} cy={ht[1]} rx={330} ry={70} />
+        </svg>
+        <div style={{position: 'absolute', left: 48, top: 34, fontFamily: BODY, fontWeight: 800, fontSize: 112, lineHeight: 0.98, color: '#fff', letterSpacing: '-0.03em', textShadow: stroke}}>STRONGEST<br /><span style={{color: C.accent}}>EL NIÑO</span><br />ON RECORD</div>
+        <div style={{position: 'absolute', left: 48, bottom: 44, padding: '10px 26px', borderRadius: 16, background: C.accent, fontFamily: BODY, fontWeight: 800, fontSize: 64, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.35)', ...TNUM}}>Pacific +2.73°C above normal</div>
+        <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', right: 30, top: 28, width: 70, height: 70, borderRadius: 35}} />
+      </AbsoluteFill>);
+  }
   if (k === 2) { // two-world split: normal vs 2026
     return (
       <AbsoluteFill style={{background: C.bg.base}}><Fonts />
