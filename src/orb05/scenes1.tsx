@@ -211,7 +211,7 @@ export const PacificMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur})
 // ---------- cross-section: normal vs El Niño (METAPHOR/HERO) ----------
 export const Walker: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const sub = id === 'ch1_sub';
-  const nino = ein(at(cues, 'weak', 70), at(cues, 'weak', 70) + 90, f); const loop = cue(cues, 'loop', f, 20); const plume = sub ? ein(at(cues, 'plume', 20), at(cues, 'plume', 20) + 60, f) : 0;
+  const nino = sub ? 1 : ein(at(cues, 'weak', 70), at(cues, 'weak', 70) + 90, f); const loop = cue(cues, 'loop', f, 20); const plume = sub ? ein(at(cues, 'plume', 20), at(cues, 'plume', 20) + 60, f) : 0;
   const X0 = 150, X1 = 1770, SY = 430;
   const tilt = lerp(-70, 10, nino);        // surface height shift (west high in normal)
   const warmX = lerp(0.3, 0.72, nino);     // centre of the warm layer, 0=Asia .. 1=S. America

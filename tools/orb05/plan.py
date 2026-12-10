@@ -58,7 +58,7 @@ S('ch1_map', '1', 'NOAA\'s standard yardstick', 'MAP', 'PacificMap', 'Pacific ma
     C('tracks a box', 'b34', 'Niño three point four box', 'MAP', '+2.73'), C('Closer to South America', 'warm', 'Warm pool slides east', 'MAP'), C('in the Niño three box', 'b3', 'Niño 3 box +3.6', 'MAP', '3.6'), C('hugging the coast', 'b12', 'Peru coast box +4.4', 'MAP', '4.4')], asset='NOAA region definitions')
 S('ch1_doc', '1', 'with sea surface anomalies', 'EVIDENCE', 'Doc', 'Document card: NOAA ENSO Diagnostic Discussion, 12 Nov 2026', [C(('with sea surface anomalies', 1.0), 'h0', 'Highlighter on strong-to-very strong', 'EVIDENCE'), C(('with sea surface anomalies', 2.6), 'h1', 'Highlighter on 4.0°C', 'EVIDENCE', '4.0')], asset='NOAA CPC 12 Nov 2026')
 S('ch1_loop', '1', 'The mechanism feeds itself', 'STATEMENT', 'Statement', 'Weaker winds, warmer water, weaker winds: the feedback loop', [C('Meteorologists call that loop', 'sub', 'Sub-line', 'STATEMENT')])
-S('ch1_sub', '1', 'And that is only the surface', 'HERO', 'Walker', 'HERO: below the surface a heat plume more than 8°C above average lights up', [C('Below it', 'plume', 'Subsurface plume glows', 'HERO', '8'), C('weak', 'weak', '', 'METAPHOR')], asset='schematic')
+S('ch1_sub', '1', 'And that is only the surface', 'HERO', 'Walker', 'HERO: below the surface a heat plume more than 8°C above average lights up', [C('Below it', 'plume', 'Subsurface plume glows', 'HERO', '8')], asset='schematic')
 # ---------------- 2 · WHY THIS ONE BREAKS THE SCALE ----------------
 S('ch2_card', '2', 'El Niño returns irregularly', 'STATEMENT', 'Chapter', 'Chapter card 02: why this one breaks the scale', tr='wipe', sfx='sub hit')
 S('ch2_start', '2', 'This one began', 'STATEMENT', 'Statement', 'Began June 2026. Very strong by August to October.', [C('By August to October', 'sub', 'Sub-line', 'STATEMENT')])
@@ -67,7 +67,7 @@ S('ch2_rank', '2', 'NOAA gives better than even', 'HERO', 'RankBars', 'HERO: fiv
 S('ch2_doc', '2', 'Here is the part that stands out', 'EVIDENCE', 'Doc', 'Document card: WMO news release, 3 Dec 2026', [C(('Here is the part that stands out', 1.5), 'h0', 'Highlighter on near 100%', 'EVIDENCE'), C('Its numbers', 'h1', 'Highlighter on 90% / 80%', 'EVIDENCE'), C(('Its numbers', 4.0), 'h2', 'Highlighter on record 3.6', 'EVIDENCE', '3.6')], asset='WMO 3 Dec 2026')
 S('ch2_prob', '2', 'about 100 percent through March', 'DATA', 'ProbTimeline', 'Probability bars Dec to May: ~100%, 90%, 80%', [C('about 100 percent through March', 'p1', '~100% bar', 'DATA', '100'), C('90 percent for February', 'p2', '90% bar', 'DATA', '90'), C('80 percent for March', 'p3', '80% bar', 'DATA', '80'), C('If those odds hold', 'never', 'Tag: never issued before', 'STATEMENT')], asset='WMO')
 S('ch2_linger', '2', 'does not fade after Christmas', 'STATEMENT', 'Statement', 'This event does not fade after Christmas. It lingers.', [C('It lingers', 'sub', 'Sub-line with probabilities', 'STATEMENT')])
-S('ch2_two', '2', 'If you have seen two different', 'STATEMENT', 'Statement', 'Two numbers in the headlines. Both are real.', [C('Both are real', 'sub', 'Sub-line', 'STATEMENT')])
+S('ch2_two', '2', 'If you have seen two different', 'STATEMENT', 'Statement', 'Two numbers in the headlines. Both are real.', [C('here is why', 'sub', 'Sub-line', 'STATEMENT')])
 S('ch2_cmp', '2', 'The 3.6 is WMO\'s forecast', 'DATA', 'StatCards', 'Two cards: WMO 3.6°C winter forecast (whole region) vs NOAA +2.73 measured (Niño three point four)', [C('The 3.6 is', 'a', '3.6 card', 'DATA', '3.6'), C('NOAA\'s plus 2.73', 'b', '+2.73 card', 'DATA', '2.73')], asset='WMO, NOAA')
 # ---------------- 3 · A PLANET WITH A FEVER ----------------
 S('ch3_card', '3', 'Those ocean numbers look distant', 'STATEMENT', 'Chapter', 'Chapter card 03: a planet with a fever', tr='wipe', sfx='sub hit')
@@ -83,7 +83,7 @@ S('ch4_globe2', '4', 'Powerful storms and king tides', 'HERO', 'ImpactGlobe', 'H
 S('ch4_next', '4', 'Different places, one cause', 'STATEMENT', 'Statement', 'Different places. One cause. Next on the list: your grocery bill.', [C('And the next place', 'sub', 'Sub-line', 'STATEMENT')])
 # ---------------- 5 · WHEN A MONSOON BECOMES A GLOBAL PROBLEM ----------------
 S('ch5_card', '5', 'That shortfall in India', 'STATEMENT', 'Chapter', 'Chapter card 05: when a monsoon becomes a global problem', tr='wipe', sfx='sub hit')
-S('ch5_india', '5', ('That shortfall in India', 3.4), 'HERO', 'IndiaMonsoon', 'HERO India map dries out; rainfall gauge falls to 85-90% of normal', [C('The southwest monsoon delivers', 'dry', 'Map dries out', 'HERO'), C('Indian rainfall at 10 to 15', 'gauge', 'Gauge: 10-15% lower', 'DATA', '10')], asset='Newsweek / Maycock')
+S('ch5_india', '5', ('That shortfall in India', 3.4), 'HERO', 'IndiaMonsoon', 'HERO India map dries out; rainfall gauge falls to 85-90% of normal', [C('The southwest monsoon delivers', 'dry', 'Map dries out', 'HERO')], asset='Newsweek / Maycock')
 S('ch5_quote', '5', 'and one climate scientist', 'EVIDENCE', 'Quote', 'Quote card: Amanda Maycock, University of Leeds', [C(('and one climate scientist', 3.0), 'who', 'Name card', 'EVIDENCE', 'Amanda Maycock')], asset='Newsweek, 26 Sep 2026')
 S('ch5_rice', '5', 'Rice is the pressure point', 'MAP', 'RiceMap', 'Asia map: India, Thailand and Vietnam light up; reservoirs and foodgrain buffers', [C('India, Thailand and Vietnam', 'in', 'India highlights', 'MAP'), C('Thailand and Vietnam', 'th', 'Thailand highlights', 'MAP'), C('and Vietnam are', 'vn', 'Vietnam highlights', 'MAP'), C('When a monsoon weakens', 'buf', 'Buffer cards: reservoirs, stored foodgrain', 'STATEMENT')], asset='Newsweek')
 # ---------------- 6 · THE GROCERY BILL ----------------
@@ -94,7 +94,7 @@ S('ch6_doc', '6', 'The most severe effects', 'EVIDENCE', 'Doc', 'Document card: 
 S('ch6_first', '6', 'But higher grocery receipts', 'STATEMENT', 'Statement', 'Higher grocery receipts are only the opening shock.', [C('only the opening', 'sub', 'Accent', 'STATEMENT')])
 # ---------------- 7 · THE BILL THAT ARRIVES LATER ----------------
 S('ch7_card', '7', 'Even after the Pacific cools', 'STATEMENT', 'Chapter', 'Chapter card 07: the bill that arrives later', tr='wipe', sfx='sub hit')
-S('ch7_doc', '7', ('Even after the Pacific cools', 3.2), 'EVIDENCE', 'Doc', 'Document card: Dartmouth, Science 2023', [C('over the following five years', 'h0', 'Highlighter on $4.1T', 'EVIDENCE', '4.1'), C('cost 5.7 trillion', 'h1', 'Highlighter on $5.7T', 'EVIDENCE', '5.7')], asset='Science 2023, NSF')
+S('ch7_doc', '7', ('Even after the Pacific cools', 3.2), 'EVIDENCE', 'Doc', 'Document card: Dartmouth, Science 2023', [C('cost the global economy', 'h0', 'Highlighter on $4.1T', 'EVIDENCE', '4.1'), C('over the following five years', 'h1', 'Highlighter on $5.7T', 'EVIDENCE', '5.7')], asset='Science 2023, NSF')
 S('ch7_cost', '7', 'The 1997 to 1998 El Niño', 'HERO', 'CostBars', 'HERO bars: $4.1T (1982-83) vs $5.7T (1997-98); 14-year slowdown', [C('The 1997 to 1998', 'b', '$5.7T bar', 'DATA', '5.7'), C('The growth slowdown', 'tail', '14 years', 'DATA', '14')], asset='Science 2023, NSF', sfx='riser')
 S('ch7_dots', '7', 'On health', 'DATA', 'DotGrid', 'Dot grid: 450,000 heat deaths could be exceeded; model estimate stamp', [C('could exceed 450,000', 'fill', 'Dots fill to 450,000', 'DATA', '450,000'), C('That is a model estimate', 'est', 'Stamp: model estimate, not a count', 'STATEMENT')], asset='Newsweek / Greenstone')
 S('ch7_change', '7', 'So how much of this can still', 'STATEMENT', 'Statement', 'So how much of this can still be changed?', [C('can still be changed', 'sub', 'Accent', 'STATEMENT')])
@@ -125,7 +125,7 @@ def build():
     for line in SCRIPT:
         for sent in re.split(r'(?<=[.!?:])\s+', line):
             toks = sent.split()
-            if len(toks) >= 4: sent_starts.append((s2w(i), ' '.join(toks[:6]).rstrip(',.;:'), len(toks)))
+            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(i), ' '.join(toks[:6]).rstrip(',.;:'), len(toks)))
             i += len(toks)
     extra = {}
     changed = True
@@ -140,7 +140,9 @@ def build():
                 if cand:
                     _, w, txt = min(cand); extra[WS[w]['s']] = (WS[w]['s'], txt)
                 else:
-                    wmid = min(range(len(WS)), key=lambda k: abs(WS[k]['s'] - mid)); extra[WS[wmid]['s']] = (WS[wmid]['s'], ' '.join(x['w'] for x in WS[wmid:wmid + 4]).strip(',.;:'))
+                    wmid = min(range(len(WS)), key=lambda k: abs(WS[k]['s'] - mid))
+                    tk = [x['w'] for x in WS[wmid:wmid + 6] if not re.search(r'[\d%]', x['w'])][:4]
+                    extra[WS[wmid]['s']] = (WS[wmid]['s'], (' '.join(tk).strip(',.;:-') if len(tk) >= 2 else 'The numbers so far'))
                 changed = True; break
     for s, a, b in zip(SC, starts, ends):
         f0, f1 = round(a * FPS), round(b * FPS)

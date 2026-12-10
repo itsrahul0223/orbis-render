@@ -1,13 +1,13 @@
 # QC — orb-05-el-nino  ·  FAIL
-Stage: pre · video: — · run 2026-12-10 06:40
+Stage: pre · video: — · run 2026-12-10 07:31
 
 | Gate | Status |
 |---|---|
 | G0 Channel & brief | PASS |
 | G1 Facts | PASS |
 | G2 Script | PASS |
-| G3 Style frames | FAIL |
-| G4 Beat sheet | FAIL |
+| G3 Style frames | PASS |
+| G4 Beat sheet | PASS |
 | G5 Stills review | FAIL |
 
 ## G0 Channel & brief — PASS
@@ -63,11 +63,24 @@ Stage: pre · video: — · run 2026-12-10 06:40
 - **PASS** Gemini chat link recorded
 - **PASS** hook ≤ 30 s (got 28)
 
-## G3 Style frames — FAIL
-- **FAIL** style frames Gemini score ≥ 8.0 (got None)
+## G3 Style frames — PASS
+- **PASS** style frames Gemini score ≥ 8.0 (got 8.0)
+- **PASS** style frames reviewed within 35 days (age 0 d)
 
-## G4 Beat sheet — FAIL
-- **FAIL** beats.md exists with rows
+## G4 Beat sheet — PASS
+- **PASS** beats.md exists with rows
+- **PASS** every row has a valid time
+- **PASS** rows are in time order
+- **PASS** a new beat at least every 5.0 s
+- **PASS** every row has visual + type + component
+- **PASS** every type is a known type
+- **PASS** designed-graphic layer on ≥ 60% of runtime (got 100%)
+- **PASS** ≥ 1 HERO beat per chapter
+- **PASS** ≥ 1 EVIDENCE beat per chapter
+- **PASS** ≤ 3 transition kinds besides cuts (got ['wipe', 'zoom'])
+- **PASS** LITERAL footage ≤ 50% of beats (got 0%)
+- **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
+- **INFO** 195 beats, 8 chapters, mix: DATA 93, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34
 
 ## G5 Stills review — FAIL
 - **FAIL** stills review score ≥ 8.0 (got None, by ?)
