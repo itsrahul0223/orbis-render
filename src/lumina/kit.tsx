@@ -264,7 +264,7 @@ export const TermDecode: React.FC<{x: number; y: number; d: number; parts: {p: s
       {parts.map((pt, i) => { const q = ease(d + i * step, d + i * step + 0.5, s); const lit = ease(d + parts.length * step + 0.2, d + parts.length * step + 0.8, s); return (
         <div key={i} style={{opacity: q, transform: `translateY(${(1 - q) * 24}px)`, textAlign: vertical ? 'left' : 'center'}}>
           <div style={{fontFamily: CD, fontWeight: 700, fontSize: size, color: i % 2 ? TEAL : GOLD2, borderBottom: `4px solid ${i % 2 ? TEAL : GOLD}`, paddingBottom: 6}}>{pt.p}</div>
-          <div style={{fontFamily: SW, fontWeight: 600, fontSize: size * 0.34, color: INK, marginTop: 10, opacity: 0.55 + 0.45 * lit}}>{pt.m}</div>
+          <div style={{fontFamily: SW, fontWeight: 600, fontSize: size * 0.42, color: INK, marginTop: 10, opacity: 0.55 + 0.45 * lit}}>{pt.m}</div>
         </div>); })}
     </div>
   );

@@ -50,7 +50,8 @@ export const Pathway: React.FC<{p: P}> = ({p}) => {
           return (
             <g key={i} transform={`translate(${n[0]} ${n[1]}) scale(${pr})`}>
               <circle r={(vert ? 54 : 66) * u} fill={`${c}22`} stroke={c} strokeWidth={6 * u} style={{filter: `drop-shadow(0 0 ${hit ? 34 : 18}px ${c})`}} />
-              {i === 0 && <path d={`M${-18 * u} ${20 * u} C${-34 * u} ${-30 * u} ${10 * u} ${-44 * u} ${24 * u} ${-8 * u} C${34 * u} ${16 * u} ${6 * u} ${22 * u} ${10 * u} ${44 * u}`} fill="none" stroke={INK} strokeWidth={6 * u} strokeLinecap="round" />}
+              {i === 0 && <g transform={`scale(${0.2 * u})`}><path d="M-60 170 C-140 100 -170 -40 -90 -140 C-20 -220 110 -190 130 -80 C145 0 60 40 40 100 C25 150 -10 190 -60 170 Z" fill="none" stroke={INK} strokeWidth={26} strokeLinecap="round" /><path d="M-60 -70 C-20 -120 60 -100 60 -40 C60 10 0 20 -10 70" fill="none" stroke={INK} strokeWidth={22} strokeLinecap="round" /></g>}
+              {i === 3 && <g transform={`scale(${0.2 * u})`}><path d="M-30 -150 C-140 -170 -230 -90 -200 0 C-250 50 -200 150 -110 150 C-80 190 -20 190 0 150 C20 190 90 190 110 150 C200 150 250 50 200 0 C230 -90 140 -170 30 -150 C20 -190 -20 -190 -30 -150 Z" fill="none" stroke={INK} strokeWidth={26} strokeLinejoin="round" /></g>}
               {i === 2 && <circle r={18 * u} fill={hit ? RED : INK} opacity={0.9} />}
               <text y={(vert ? 98 : 118) * u} textAnchor="middle" fill={hit ? RED : INK} fontFamily={SW} fontWeight={700} fontSize={(vert ? 26 : 30) * u} letterSpacing={3}>{n[2]}</text>
             </g>
@@ -105,6 +106,66 @@ export const Bili: React.FC<{p: P}> = ({p}) => {
         <div style={{marginTop: 16}}><Words text={p.t ?? ''} size={vert ? 64 : T.head * 0.9} align="left" max={vert ? W - 160 : W * 0.8} hl={p.hl ?? []} hlc={YEL} /></div>
       </div>
       {p.cap && <div style={{position: 'absolute', left: 0, width: '100%', textAlign: 'center', bottom: vert ? H * 0.2 : H * 0.12, fontFamily: SW, fontWeight: 600, fontSize: 34 * u, color: GOLD2, opacity: ease(1.0, 1.7, t)}}>{p.cap}</div>}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- SCENE: text left, big animated illustration right (replaces bare text cards) ----------
+const GRN = '#4fd37f';
+const Motif: React.FC<{m: string; c: string; t: number}> = ({m, c, t}) => {
+  const pulse = 1 + 0.04 * Math.sin(t * 3);
+  const st = {fill: 'none', stroke: c, strokeWidth: 9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+  const glow = {filter: `drop-shadow(0 0 22px ${c})`};
+  const ear = <g style={glow}><path d="M-60 170 C-140 100 -170 -40 -90 -140 C-20 -220 110 -190 130 -80 C145 0 60 40 40 100 C25 150 -10 190 -60 170 Z" {...st} /><path d="M-60 -70 C-20 -120 60 -100 60 -40 C60 10 0 20 -10 70" {...st} strokeWidth={7} /></g>;
+  const waves = (n: number, amp: number, jit: boolean) => <g style={glow}>{Array.from({length: n}).map((_, i) => { const x = -240 + (i * 480) / (n - 1); const h = amp * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.3 + t * 4))) * (jit ? 0.4 + rnd(i + Math.floor(t * 6)) : 1); const dx = jit ? (rnd(i * 5 + Math.floor(t * 5)) - 0.5) * 30 : 0; return <line key={i} x1={x + dx} y1={-h} x2={x + dx} y2={h} stroke={c} strokeWidth={14} strokeLinecap="round" />; })}</g>;
+  const brain = <g style={glow}><path d="M-30 -150 C-140 -170 -230 -90 -200 0 C-250 50 -200 150 -110 150 C-80 190 -20 190 0 150 C20 190 90 190 110 150 C200 150 250 50 200 0 C230 -90 140 -170 30 -150 C20 -190 -20 -190 -30 -150 Z" {...st} /><path d="M0 -150 L0 150 M-120 -60 C-60 -40 -60 20 -120 40 M120 -60 C60 -40 60 20 120 40" {...st} strokeWidth={6} /></g>;
+  switch (m) {
+    case 'baby': return <g transform={`scale(${pulse})`} style={glow}><circle r={150} fill={`${c}22`} stroke={c} strokeWidth={9} /><circle cx={-50} cy={-20} r={12} fill={c} /><circle cx={50} cy={-20} r={12} fill={c} /><path d="M-45 50 C-15 80 15 80 45 50" {...st} /><path d="M-20 -150 C-5 -190 25 -190 30 -150" {...st} strokeWidth={7} /></g>;
+    case 'sun': return <g style={glow}><circle r={90} fill={`${c}33`} stroke={c} strokeWidth={9} />{Array.from({length: 12}).map((_, i) => { const a = (i / 12) * Math.PI * 2 + t * 0.4; return <line key={i} x1={Math.cos(a) * 130} y1={Math.sin(a) * 130} x2={Math.cos(a) * 190} y2={Math.sin(a) * 190} stroke={c} strokeWidth={9} strokeLinecap="round" />; })}</g>;
+    case 'nosun': return <g><Motif m="sun" c={c} t={t} /><line x1={-200} y1={-200} x2={200} y2={200} stroke={RED} strokeWidth={22} strokeLinecap="round" style={{filter: `drop-shadow(0 0 20px ${RED})`}} /></g>;
+    case 'ear': return ear;
+    case 'wave': return <g><g transform="translate(0 -20)">{waves(15, 150, false)}</g></g>;
+    case 'scatter': return waves(15, 150, true);
+    case 'brain': return brain;
+    case 'hitbrain': return <g>{brain}{Array.from({length: 14}).map((_, i) => <circle key={i} cx={Math.cos(i * 2.1) * (40 + 120 * ((t * 0.4 + rnd(i)) % 1))} cy={Math.sin(i * 2.1) * (30 + 90 * ((t * 0.4 + rnd(i)) % 1))} r={9} fill={YEL} style={{filter: `drop-shadow(0 0 10px ${YEL})`}} />)}</g>;
+    case 'drop': return <path d="M0 -190 C70 -90 150 -20 150 70 C150 150 80 200 0 200 C-80 200 -150 150 -150 70 C-150 -20 -70 -90 0 -190 Z" fill={`${c}33`} stroke={c} strokeWidth={9} style={glow} transform={`scale(${pulse})`} />;
+    case 'liver': return <g style={glow}><path d="M-220 -40 C-200 -140 -60 -150 60 -130 C180 -110 240 -50 220 30 C200 110 110 150 20 130 C-60 110 -90 60 -150 60 C-200 60 -230 20 -220 -40 Z" fill={`${c}22`} stroke={c} strokeWidth={9} /><path d="M-40 -60 C-20 -10 20 30 60 50" {...st} strokeWidth={6} /></g>;
+    case 'wall': return <g style={glow}>{Array.from({length: 6}).map((_, i) => <rect key={i} x={-34} y={-200 + i * 68} width={68} height={58} rx={8} fill={`${c}33`} stroke={c} strokeWidth={6} />)}{Array.from({length: 5}).map((_, i) => <circle key={i} cx={-190 + ((t * 70 + i * 60) % 150)} cy={-130 + i * 65} r={11} fill={YEL} />)}</g>;
+    case 'clock': return <g style={glow}><circle r={170} fill="none" stroke={c} strokeWidth={10} /><line x1={0} y1={0} x2={0} y2={-110} {...st} /><line x1={0} y1={0} x2={Math.cos(t * 2) * 80} y2={Math.sin(t * 2) * 80} {...st} /></g>;
+    case 'lamp': return <g style={glow}>{[-120, -60, 0, 60, 120].map((x, i) => <line key={i} x1={x * 0.4} y1={-190} x2={x * 1.5} y2={170} stroke={c} strokeWidth={12} strokeLinecap="round" opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}<rect x={-150} y={-230} width={300} height={44} rx={14} fill={`${c}55`} stroke={c} strokeWidth={8} /></g>;
+    case 'tick': return <g style={glow}><circle r={180} fill={`${c}22`} stroke={c} strokeWidth={10} /><path d="M-90 5 L-25 70 L95 -65" {...st} strokeWidth={22} /></g>;
+    case 'cross': return <g style={glow}><circle r={180} fill={`${c}22`} stroke={c} strokeWidth={10} /><path d="M-70 -70 L70 70 M70 -70 L-70 70" {...st} strokeWidth={22} /></g>;
+    case 'plus': return <g style={glow}><rect x={-170} y={-170} width={340} height={340} rx={50} fill={`${c}22`} stroke={c} strokeWidth={9} /><path d="M0 -100 L0 100 M-100 0 L100 0" {...st} strokeWidth={30} /></g>;
+    case 'q': return <g style={glow}><circle r={180} fill={`${c}18`} stroke={c} strokeWidth={9} /><text y={85} textAnchor="middle" fill={c} fontFamily={CD} fontWeight={700} fontSize={250}>?</text></g>;
+    case 'speech': return <g style={glow}><path d="M-200 -120 H200 Q240 -120 240 -80 V60 Q240 100 200 100 H20 L-80 180 L-70 100 H-200 Q-240 100 -240 60 V-80 Q-240 -120 -200 -120 Z" fill={`${c}18`} stroke={c} strokeWidth={9} />{[-90, 0, 90].map((x, i) => <circle key={i} cx={x} cy={-10} r={16} fill={c} opacity={0.3 + 0.7 * Math.abs(Math.sin(t * 3 + i))} />)}</g>;
+    case 'infinity': return <path d="M0 0 C-60 -110 -230 -110 -230 0 C-230 110 -60 110 0 0 C60 -110 230 -110 230 0 C230 110 60 110 0 0 Z" {...st} strokeWidth={16} style={glow} />;
+    case 'doc': return <g style={glow}><rect x={-140} y={-190} width={280} height={380} rx={26} fill={`${c}14`} stroke={c} strokeWidth={9} />{[-110, -50, 10, 70].map((y, i) => <line key={i} x1={-90} y1={y} x2={i === 3 ? 20 : 90} y2={y} {...st} strokeWidth={9} />)}</g>;
+    default: return <circle r={150} {...st} />;
+  }
+};
+
+export const Scene: React.FC<{p: P}> = ({p}) => {
+  const {W, H, vert, u} = useCfg(); const t = useS();
+  const hc = p.hlc ?? GOLD; const accent = p.mc ?? hc;
+  const enter = ease(0, 0.7, t);
+  const label: string = p.k ?? (p.hl ?? []).slice(0, 2).join(' ');
+  const drift = Math.sin(t * 0.8) * 10;
+  return (
+    <AbsoluteFill>
+      <Bg hue={p.hue ?? GOLD} />
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+        <g transform={`translate(${W / 2} ${(vert ? H * 0.42 : H * 0.44) + drift}) scale(${(vert ? 1.5 : 1.55) * (0.85 + 0.15 * enter)})`} opacity={enter}>
+          {[330, 400].map((r, i) => <circle key={i} r={r} fill="none" stroke={`${accent}${i ? '14' : '26'}`} strokeWidth={3} />)}
+          <circle r={290} fill={`${accent}0d`} stroke={`${accent}33`} strokeWidth={3} />
+          <g transform={`rotate(${t * 18})`}>{Array.from({length: 10}).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <circle key={i} cx={Math.cos(a) * 345} cy={Math.sin(a) * 345} r={i % 3 ? 6 : 10} fill={accent} opacity={0.35 + 0.5 * Math.abs(Math.sin(t * 2 + i))} />; })}</g>
+          <g transform={`rotate(${-t * 10})`}><circle r={400} fill="none" stroke={`${accent}30`} strokeWidth={3} strokeDasharray="30 40" /></g>
+          <g transform={`scale(${1 + 0.035 * Math.sin(t * 2.2)}) rotate(${3 * Math.sin(t * 1.3)})`}><Motif m={p.m ?? 'q'} c={accent} t={t} /></g>
+        </g>
+      </svg>
+      {p.kicker && <div style={{position: 'absolute', left: 0, width: '100%', top: H * 0.07, display: 'flex', justifyContent: 'center'}}><Lab t={p.kicker} c={hc} /></div>}
+      <div style={{position: 'absolute', left: 0, width: '100%', top: vert ? H * 0.78 : H * 0.8, display: 'flex', justifyContent: 'center'}}>
+        <Words text={label} size={vert ? 84 : T.head * 1.0} align="center" hl={p.hl ?? []} hlc={hc} max={W - 240} />
+      </div>
     </AbsoluteFill>
   );
 };

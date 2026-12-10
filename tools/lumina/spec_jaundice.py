@@ -106,3 +106,26 @@ def _t(a):
         t = t0; nxt = t0 + 1.5
     return round(t + min(wo * 0.32, max(0.0, (nxt - t) - 0.2)), 2)
 for _b in SPEC: _b['a'] = '@%.2f' % _t(_b['a'])
+
+# ---- v2: bare text cards -> Scene (text + illustration); keep a few pure Statements for rhythm ----
+MOT = {'Subah ki':('sun','#f2c230'),'Dhoop ke bharose':('nosun','#ee3b52'),'Woh hissa':('ear','#5ad1c7'),'Saalon ki':('speech','#f2c230'),'Unke case':('doc','#f2c230'),
+ 'Khoon ka ek':('drop','#ee3b52'),'Banta zyaada':('liver','#f2c230'),'Bahut saare':('baby','#f2c230'),'Zyaadatar halka':('tick','#5ad1c7'),'Jab bilirubin':('drop','#ee3b52'),
+ 'Yeh deewar':('wall','#f2c230'),'Waqt par':('clock','#ee3b52'),'Dimaag ka kaun':('brain','#f2c230'),'Jawaab:':('ear','#5ad1c7'),'Bilirubin poore':('brain','#f2c230'),
+ 'Isse ek condition':('scatter','#f5b942'),'Sunai deta':('wave','#f5b942'),'Jo bachcha':('speech','#f5b942'),'Toh kya yeh':('q','#4fd37f'),'Bahut zyaada':('tick','#4fd37f'),
+ 'Yeh ilaaj':('plus','#4fd37f'),'Agar kaafi':('baby','#ee3b52'),'A N S D':('scatter','#ee3b52'),'Peela rang':('baby','#5ad1c7'),'Lekin agar':('clock','#f5b942'),
+ 'Nuksaan umar':('infinity','#ee3b52'),'Do din':('baby','#f2c230'),'Permanent nuksaan':('hitbrain','#ee3b52'),'Khaas taur':('hitbrain','#ee3b52'),'Lekin signal':('scatter','#f5b942'),
+ 'Bina taal':('scatter','#f5b942'),'Lekin shabd':('speech','#f5b942'),'Par samajh':('speech','#f5b942'),'Woh bolna':('speech','#f5b942'),'Lambe samay':('speech','#4fd37f'),
+ 'Ek khaas neeli':('lamp','#5ad1c7'),'Bilirubin ko sharir':('lamp','#5ad1c7'),'Exchange blood':('drop','#ee3b52'),'Brain tak jaate':('cross','#ee3b52'),'Seedha nerve':('wave','#4fd37f'),
+ 'Bahut saare chhote':('baby','#f2c230'),'Ab ek baat':('q','#f2c230')}
+for _b in SPEC:
+    if _b['comp'] == 'Statement':
+        for k, (m, c) in MOT.items():
+            if _b['p'].get('l1', '').startswith(k):
+                _b['comp'] = 'Scene'; _b['p']['m'] = m; _b['p']['mc'] = c; break
+print('scenes', sum(b['comp'] == 'Scene' for b in SPEC), 'statements left', sum(b['comp'] == 'Statement' for b in SPEC))
+
+KW = {'Subah ki':'Dhoop = ilaaj?','Dhoop ke bharose':'Khatarnaak galti','Woh hissa':'Sunne ka hissa','Saalon ki':'Saalon ki therapy','Unke case':'Sirf unke doctors','Khoon ka ek':'Khoon ka waste','Banta zyaada':'Zyaada banta, kam nikalta','Bahut saare':'Aam baat','Zyaadatar halka':'Zyaadatar halka','Jab bilirubin':'Bilirubin bahut high','Yeh deewar':'Deewar rokti hai','Waqt par':'Waqt par ilaaj','Dimaag ka kaun':'Kaun sa hissa?','Jawaab:':'Sunne ka raasta','Bilirubin poore':'Sab par ek jaisa nahi','Isse ek':'ANSD','Sunai deta':'Sunai deta hai','Jo bachcha':'Shabd samajh nahi','Toh kya yeh':'Roka ja sakta hai?','Bahut zyaada':'Pehle pakdo','Yeh ilaaj':'Doctor ki nigrani','Agar kaafi':'Zyaada jaundice','A N S D':'ANSD chhoot sakta','Peela rang':'Peela utar jaata hai','Lekin agar':'Jaanch late = nuksaan','Nuksaan umar':'Umar bhar ka nuksaan','Do din':'Do din baad','Permanent nuksaan':'Permanent nuksaan','Khaas taur':'Khaas sensitive','Lekin signal':'Signal bikhra hua','Bina taal':'Bina taal ke','Lekin shabd':'Shabd samajhna mushkil','Par samajh':'Sunai deta, samajh nahi','Woh bolna':'Bolna kaise seekhega?','Lambe samay':'Lambi speech therapy','Ek khaas neeli':'Phototherapy','Bilirubin ko sharir':'Bilirubin bahar nikalta hai','Exchange blood':'Exchange transfusion','Brain tak jaate':'Brain tak ka signal','Seedha nerve':'Nerve + brainstem check','Ab ek baat':'Ek aur baat'}
+for _b in SPEC:
+    if _b['comp'] == 'Scene':
+        for k, v in KW.items():
+            if _b['p'].get('l1', '').startswith(k): _b['p']['k'] = v; break
