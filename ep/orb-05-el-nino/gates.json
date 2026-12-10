@@ -20,11 +20,12 @@
   },
   "packaging": {
     "title_score": 8.1,
-    "thumbnail_score": 8.7,
+    "thumbnail_score": 8.1,
     "description_score": 8.2,
     "chat": "https://gemini.google.com/app/db8895de3ae546b0",
-    "thumbnail": "out/thumb/b0.jpg (OrbThumbB0)",
-    "description_file": "ep/orb-05-el-nino/youtube_final.md"
+    "thumbnail": "out/thumb/b5.jpg (OrbThumbB3)",
+    "description_file": "ep/orb-05-el-nino/youtube_final.md",
+    "note": "Rahul rejected bare +2.73 thumb (b0, Gemini 8.7). Plain-language b3 7.8, b4/b5 8.1 (Gemini, same chat). Live thumbnail = b5."
   },
   "upload": {
     "channel_id_verified": "UC7mXjg6JEl0o26DiI3p6x3w",
@@ -38,7 +39,8 @@
     },
     "url": "https://youtu.be/4xiG1-YmsTo",
     "visibility": "public",
-    "published": "2026-12-10"
+    "published": "2026-12-10",
+    "hindi": "Hindi audio track + Hindi title/description added via Studio Languages (audio processing)"
   },
   "audio_checked_by_ear": false,
   "waivers": []
