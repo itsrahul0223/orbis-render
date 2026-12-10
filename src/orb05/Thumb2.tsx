@@ -31,8 +31,9 @@ export const OrbThumb2: React.FC<{k: number}> = ({k}) => {
           <path d={pa(LAND) || ''} fill="rgba(143,188,255,.22)" stroke="rgba(190,215,255,.85)" strokeWidth={1.6} />
           <Glow cx={ht[0]} cy={ht[1]} rx={330} ry={70} />
         </svg>
-        <div style={{position: 'absolute', left: 48, top: 34, fontFamily: BODY, fontWeight: 800, fontSize: 112, lineHeight: 0.98, color: '#fff', letterSpacing: '-0.03em', textShadow: stroke}}>STRONGEST<br /><span style={{color: C.accent}}>EL NIÑO</span><br />ON RECORD</div>
+        <div style={{position: 'absolute', left: 48, top: 34, fontFamily: BODY, fontWeight: 800, fontSize: 112, lineHeight: 0.98, color: '#fff', letterSpacing: '-0.03em', textShadow: stroke}}>STRONGEST<br /><span style={{color: C.accent}}>EL NIÑO</span><br />SINCE 1950</div>
         <div style={{position: 'absolute', left: 48, bottom: 44, padding: '10px 26px', borderRadius: 16, background: C.accent, fontFamily: BODY, fontWeight: 800, fontSize: 64, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.35)', ...TNUM}}>Pacific +2.73°C above normal</div>
+        <div style={{position: 'absolute', left: 48, top: 506, whiteSpace: 'nowrap', padding: '8px 20px', borderRadius: 12, background: 'rgba(5,11,26,0.82)', border: '3px solid #fff', fontFamily: BODY, fontWeight: 800, fontSize: 40, color: '#fff', letterSpacing: 1}}>YOUR GROCERY BILL IS NEXT</div>
         <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', right: 30, top: 28, width: 70, height: 70, borderRadius: 35}} />
       </AbsoluteFill>);
   }
