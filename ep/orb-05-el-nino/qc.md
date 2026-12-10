@@ -1,5 +1,5 @@
-# QC — orb-05-el-nino  ·  FAIL
-Stage: pre · video: — · run 2026-12-10 08:35
+# QC — orb-05-el-nino  ·  PASS
+Stage: pre · video: — · run 2026-12-10 10:16
 
 | Gate | Status |
 |---|---|
@@ -8,7 +8,7 @@ Stage: pre · video: — · run 2026-12-10 08:35
 | G2 Script | PASS |
 | G3 Style frames | PASS |
 | G4 Beat sheet | PASS |
-| G5 Stills review | FAIL |
+| G5 Stills review | PASS |
 
 ## G0 Channel & brief — PASS
 - **PASS** episode.json present
@@ -82,8 +82,8 @@ Stage: pre · video: — · run 2026-12-10 08:35
 - **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
 - **INFO** 196 beats, 8 chapters, mix: DATA 94, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34
 
-## G5 Stills review — FAIL
-- **FAIL** stills review score ≥ 8.0 (got None, by ?)
-- **FAIL** no open must-fix items (got None)
+## G5 Stills review — PASS
+- **PASS** stills review score ≥ 8.0 (got 8.5, by gemini)
+- **PASS** no open must-fix items (got 0)
 
 _Written by tools/gates/gates.py — do not edit by hand. Rules: GATES.md_
