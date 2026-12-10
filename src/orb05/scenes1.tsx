@@ -215,7 +215,7 @@ export const PacificMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur})
 // ---------- cross-section: normal vs El Niño (METAPHOR/HERO) ----------
 export const Walker: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const sub = id === 'ch1_sub';
-  const nino = sub ? 1 : ein(at(cues, 'weak', 70), at(cues, 'weak', 70) + 90, f); const loop = cue(cues, 'loop', f, 20); const plume = sub ? ein(at(cues, 'plume', 20), at(cues, 'plume', 20) + 60, f) : 0;
+  const nino = sub ? 1 : ein(at(cues, 'weak', 70), at(cues, 'weak', 70) + 90, f); const loop = sub ? ein(at(cues, 'plume', 20) + 90, at(cues, 'plume', 20) + 120, f) : cue(cues, 'loop', f, 20); const plume = sub ? ein(at(cues, 'plume', 20), at(cues, 'plume', 20) + 60, f) : 0;
   const X0 = 150, X1 = 1770, SY = 430;
   const tilt = lerp(-70, 10, nino);        // surface height shift (west high in normal)
   const warmX = lerp(0.3, 0.72, nino);     // centre of the warm layer, 0=Asia .. 1=S. America
@@ -254,7 +254,7 @@ export const Walker: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
           <text x={X1 - 10} y={SY + 150} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={26} fill={C.ink.tertiary}>SOUTH AMERICA</text>
           <text x={X1 - 10} y={SY + 425} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={32} fill={C.ink.secondary}>THERMOCLINE · warm / cold boundary</text>
           {/* feedback loop */}
-          {loop > 0 ? <g opacity={loop} transform="translate(900,615)"><g transform={`rotate(${f * 0.8})`}><path d="M0,-120 A120,120 0 0 1 104,60" fill="none" stroke={C.accent} strokeWidth={7} strokeLinecap="round" /><path d="M104,60 l-4,-26 m4,26 l-26,-6" stroke={C.accent} strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M0,120 A120,120 0 0 1 -104,-60" fill="none" stroke={C.signal} strokeWidth={7} strokeLinecap="round" /><path d="M-104,-60 l4,26 m-4,-26 l26,6" stroke={C.signal} strokeWidth={7} strokeLinecap="round" fill="none" /></g><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
+          {loop > 0 ? <g opacity={loop} transform="translate(900,615)"><circle r={100} fill="rgba(5,11,26,0.8)" /><g transform={`rotate(${f * 0.8})`}><path d="M0,-120 A120,120 0 0 1 104,60" fill="none" stroke={C.accent} strokeWidth={7} strokeLinecap="round" /><path d="M104,60 l-4,-26 m4,26 l-26,-6" stroke={C.accent} strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M0,120 A120,120 0 0 1 -104,-60" fill="none" stroke={C.signal} strokeWidth={7} strokeLinecap="round" /><path d="M-104,-60 l4,26 m-4,-26 l26,6" stroke={C.signal} strokeWidth={7} strokeLinecap="round" fill="none" /></g><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
         </svg>
         <div style={{position: 'absolute', left: 150, top: 160, display: 'flex', gap: 14}}>
           <Tag t="NORMAL" x={0} y={0} p={1 - nino} c={C.signal} size={30} />
