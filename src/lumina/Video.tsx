@@ -6,10 +6,11 @@ import longData from './data/lumina-50-propranolol.json';
 import s1Data from './data/lumina-50-propranolol-s1.json';
 import s2Data from './data/lumina-50-propranolol-s2.json';
 import s3Data from './data/lumina-50-propranolol-s3.json';
+import jlData from './data/lumina-jaundice.json';
 
 type Beat = {t: number; end: number; ch: string; comp: string; p: P; tr: string};
 type Data = {id: string; fps: number; duration: number; frames: number; vertical: boolean; beats: Beat[]};
-export const LUMINA: Record<string, Data> = {long: longData as Data, s1: s1Data as Data, s2: s2Data as Data, s3: s3Data as Data};
+export const LUMINA: Record<string, Data> = {long: longData as Data, s1: s1Data as Data, s2: s2Data as Data, s3: s3Data as Data, jl: jlData as Data};
 
 // camera drift on every hold (docs/style: slow camera drift on every hold)
 const Drift: React.FC<{i: number; len: number; children: React.ReactNode}> = ({i, len, children}) => {
@@ -40,7 +41,7 @@ const Overlay: React.FC<{vertical: boolean; total: number; ending: boolean}> = (
   );
 };
 
-export const LuminaVideo: React.FC<{which: 'long' | 's1' | 's2' | 's3'}> = ({which}) => {
+export const LuminaVideo: React.FC<{which: 'long' | 's1' | 's2' | 's3' | 'jl'}> = ({which}) => {
   const d = LUMINA[which]; const {durationInFrames} = useVideoConfig();
   const f = useCurrentFrame();
   const ending = f > durationInFrames - 150;

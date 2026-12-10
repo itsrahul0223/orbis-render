@@ -607,4 +607,5 @@ export const Players: React.FC<{p: P}> = ({p}) => {
   );
 };
 
-export const COMPONENTS: Record<string, React.FC<{p: P}>> = {HeartHero, Statement, Source, Timeline, Split, Receptor, PhoneDesk, People, Hall, Bars, BeforeAfter, BodyMap, Checklist, Action, Scale, Decode, Players};
+import {Pathway, Bili} from './jaundice';
+export const COMPONENTS: Record<string, React.FC<{p: P}>> = {Pathway, Bili, HeartHero, Statement, Source, Timeline, Split, Receptor, PhoneDesk, People, Hall, Bars, BeforeAfter, BodyMap, Checklist, Action, Scale, Decode, Players};
