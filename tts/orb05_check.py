@@ -1,6 +1,6 @@
 # G2b voice-consistency check: Gemini (API, audio input) scores every trimmed chunk's accent/pronunciation/pace vs chunk 1.
 # Writes tts/out/voice_check_<lang>.json. Does not use the TTS model; uses the text model with audio parts.
-import os, json, glob, base64, urllib.request, urllib.error
+import os, json, glob, base64, time, urllib.request, urllib.error
 KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
 MODEL = os.environ.get("CHECK_MODEL", "models/gemini-3.8-flash")
 def call(parts, key):
@@ -18,9 +18,15 @@ for lang in os.environ.get("LANGS", "en hi").split():
              + ("Indian English" if lang == "en" else "Hindi") + ". Score B against A from 1 to 10 for: accent consistency, pronunciation consistency (numbers, places, English words), "
              "pace consistency, and voice/timbre identity. List any timestamp (mm:ss) in B where the accent or voice clearly changes. "
              'Reply JSON only: {"accent":n,"pronunciation":n,"pace":n,"voice":n,"flagged":["mm:ss reason"],"note":"..."}')
-        for key in KEYS:
-            try: j = call([{"text": q}, {"text": "Audio A:"}, aud(ref), {"text": "Audio B:"}, aud(f)], key); j["part"] = i; res.append(j); break
-            except Exception as e: j = dict(part=i, error=repr(e)[:200])
-        else: res.append(j)
+        prev = {r.get("part"): r for r in (json.load(open(f"tts/out/voice_check_{lang}.json")) if os.path.exists(f"tts/out/voice_check_{lang}.json") else []) if "error" not in r}
+        if i in prev and os.environ.get("RESCORE") != "1": res.append(prev[i]); print(lang, 'kept', i, flush=True); continue
+        done = False
+        for attempt in range(8):
+            for key in KEYS:
+                try: j = call([{"text": q}, {"text": "Audio A:"}, aud(ref), {"text": "Audio B:"}, aud(f)], key); j["part"] = i; done = True; break
+                except Exception as e: j = dict(part=i, error=repr(e)[:200])
+            if done: break
+            time.sleep(25)
+        res.append(j)
         print(lang, res[-1], flush=True)
     json.dump(res, open(f"tts/out/voice_check_{lang}.json", "w"), indent=1, ensure_ascii=False)

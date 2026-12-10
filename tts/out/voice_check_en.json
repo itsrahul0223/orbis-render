@@ -1,0 +1,50 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B perfectly matches Audio A in speaker timbre, pace, tone, Indian English accent, and technical pronunciation.",
+  "part": 1
+ },
+ {
+  "accent": 10,
+  "pronunciation": 9,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [
+   "00:52 acronym NOAA pronounced as a word ('Noah's') instead of letter-by-letter as in Chunk A"
+  ],
+  "note": "The speaker, tone, recording acoustics, and pacing are exceptionally well matched. The only discrepancy is pronouncing NOAA as 'Noah's' at 00:52, whereas it was spelled out letter-by-letter in Audio A and earlier in Audio B.",
+  "part": 2
+ },
+ {
+  "part": 3,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ {
+  "part": 4,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ {
+  "part": 5,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ {
+  "part": 6,
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ {
+  "part": 7,
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+ }
+]
