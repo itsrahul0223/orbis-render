@@ -50,7 +50,7 @@ export const OrbThumb2: React.FC<{k: number}> = ({k}) => {
         <Glow cx={hot[0]} cy={hot[1]} rx={k === 0 ? 330 : 250} ry={k === 0 ? 70 : 62} />
       </svg>
       <div style={{position: 'absolute', left: 50, top: k === 0 ? 372 : 60, fontFamily: BODY, fontWeight: 800, fontSize: 250, lineHeight: 1, color: '#fff', letterSpacing: '-0.04em', textShadow: stroke, ...TNUM}}><span style={{color: C.accent}}>+</span>2.73</div>
-      <div style={{position: 'absolute', left: 56, top: k === 0 ? 622 : 350, fontFamily: BODY, fontWeight: 800, fontSize: 46, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.6)', letterSpacing: 2}}>RECORD EL NIÑO · HIGHEST SINCE 1950</div>
+      <div style={{position: 'absolute', left: 56, top: k === 0 ? 598 : 350, fontFamily: BODY, fontWeight: 800, fontSize: k === 0 ? 66 : 46, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.6)', letterSpacing: 2}}>{k === 0 ? 'HIGHEST SINCE 1950' : 'RECORD EL NIÑO · HIGHEST SINCE 1950'}</div>
       <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', right: 30, top: 28, width: 70, height: 70, borderRadius: 35}} />
     </AbsoluteFill>
   );
