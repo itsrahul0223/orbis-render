@@ -1,5 +1,5 @@
 # QC — orb-05-el-nino  ·  FAIL
-Stage: pre · video: — · run 2026-12-10 07:31
+Stage: pre · video: — · run 2026-12-10 08:25
 
 | Gate | Status |
 |---|---|
@@ -80,7 +80,7 @@ Stage: pre · video: — · run 2026-12-10 07:31
 - **PASS** ≤ 3 transition kinds besides cuts (got ['wipe', 'zoom'])
 - **PASS** LITERAL footage ≤ 50% of beats (got 0%)
 - **PASS** enough METAPHOR/HERO beats (≥ 1 per chapter)
-- **INFO** 195 beats, 8 chapters, mix: DATA 93, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34
+- **INFO** 196 beats, 8 chapters, mix: DATA 94, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34
 
 ## G5 Stills review — FAIL
 - **FAIL** stills review score ≥ 8.0 (got None, by ?)

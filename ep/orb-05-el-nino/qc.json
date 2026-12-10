@@ -1,7 +1,7 @@
 {
  "overall": "FAIL",
  "stage": "pre",
- "run": "2026-12-10 07:31",
+ "run": "2026-12-10 08:25",
  "gates": [
   {
    "id": "G0",
@@ -282,7 +282,7 @@
     ],
     [
      "INFO",
-     "195 beats, 8 chapters, mix: DATA 93, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34"
+     "196 beats, 8 chapters, mix: DATA 94, EVIDENCE 35, HERO 17, MAP 14, METAPHOR 2, STATEMENT 34"
     ]
    ]
   },

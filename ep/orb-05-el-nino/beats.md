@@ -6,196 +6,197 @@ type: LITERAL | DATA | EVIDENCE | METAPHOR | MAP | ARCHIVE | STATEMENT | HERO
 |---|---|---|---|---|---|---|---|---|---|---|
 | -1:59.9 | 0 | A patch of the Pacific Ocean is… | The real NOAA ONI line 1950 to 2026 draws across the screen | HERO | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut | low drone + whoosh | yes |  |
 | 0:00.8 | 0 | A patch of the Pacific Ocean is… | Line draws | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | 1950 to 2026 |
-| 0:03.8 | 0 | degrees Celsius above normal… | Key-term chip: degrees Celsius above normal | DATA | OniChart | designed | cut |  | yes | degrees Celsius above normal |
-| 0:07.1 | 0 | The UN Secretary General calls it a… | UN quote card: planetary pressure cooker | EVIDENCE | Quote | UN SG, 3 Dec 2026 | cut |  | yes |  |
-| 0:09.6 | 0 | The UN Secretary General calls it a… | Name and role card | EVIDENCE | Quote | UN SG, 3 Dec 2026 | cut |  | yes | António Guterres |
-| 0:10.9 | 0 | And NOAA's measured index for September to… | The line reaches 2026: +2.73 lights up above the 2015-16 and 1997-98 peaks | HERO | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut | riser into hit | yes |  |
-| 0:13.7 | 0 | just hit plus 2 .73, the highest… | Red tip pulses; +2.73 odometer | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.73 |
+| 0:03.7 | 0 | degrees Celsius above normal… | Key-term chip: degrees Celsius above normal | DATA | OniChart | designed | cut |  | yes | degrees Celsius above normal |
+| 0:06.9 | 0 | The UN Secretary General calls it a… | UN quote card: planetary pressure cooker | EVIDENCE | Quote | UN SG, 3 Dec 2026 | cut |  | yes |  |
+| 0:09.4 | 0 | The UN Secretary General calls it a… | Name and role card | EVIDENCE | Quote | UN SG, 3 Dec 2026 | cut |  | yes | António Guterres |
+| 0:10.8 | 0 | And NOAA's measured index for September to… | The line reaches 2026: +2.73 lights up above the 2015-16 and 1997-98 peaks | HERO | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut | riser into hit | yes |  |
+| 0:13.8 | 0 | just hit plus 2 .73, the highest… | Red tip pulses; +2.73 odometer | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.73 |
 | 0:17.3 | 0 | all seasons since beating… | Key-term chip: all seasons since beating | DATA | OniChart | designed | cut |  | yes | all seasons since beating |
-| 0:21.1 | 0 | beating 2015's peak of plus 2 .59… | 2015-16 peak line +2.59 | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.59 |
-| 0:24.3 | 0 | and 1997's plus 2 .37. On 3… | 1997-98 peak line +2.37 | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.37 |
-| 0:27.6 | 0 | On 3 December 2026, the World Meteorological… | Three stat cards: 3.6°C forecast, +2.73 measured, ~100% odds | DATA | StatCards | WMO, NOAA | zoom |  | yes |  |
-| 0:30.1 | 0 | World Meteorological Organization put the odds that… | 3.6°C card | DATA | StatCards | WMO, NOAA | cut |  | yes | 3.6 |
-| 0:31.5 | 0 | put the odds that this El Nino… | +2.73 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 2.73 |
-| 0:35.2 | 0 | close to 100%, a forecast it has… | 100% card | DATA | StatCards | WMO, NOAA | cut |  | yes | 100 |
-| 0:37.4 | 0 | forecast it has never… | Key-term chip: forecast it has never | DATA | StatCards | designed | cut |  | yes | forecast it has never |
-| 0:39.6 | 0 | Governments are already declaring states of emergency… | Governments are already declaring states of emergency; the peak has not even arrived | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 0:41.7 | 0 | and the peak has not even arrived.… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 0:44.2 | 0 | So, what is hiding in the ocean… | Kinetic question: what is hiding in the ocean that can reach your grocery shelf? | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 0:46.9 | 0 | weather, your electricity bill… | Key-term chip: weather, your electricity bill | DATA | Statement | designed | cut |  | yes | weather, your electricity bill |
-| 0:50.3 | 0 | The answer starts with water you cannot… | Sub-line: water you cannot see | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 0:53.4 | 1 | Normally, trade winds blow west along the… | Chapter card 01: the engine under the Pacific | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 0:56.7 | 1 | Normally, trade winds blow west along the… | HERO cross-section: trade winds push warm water west; the thermocline tilts; then the winds weaken and the warm water slides east | HERO | Walker | schematic | cut | whoosh | yes |  |
-| 0:59.5 | 1 | Cold water rises off South America to… | Cold water rises off South America | METAPHOR | Walker | schematic | cut |  | yes |  |
-| 1:02.3 | 1 | That tilt in the ocean is the… | Tilt tag | METAPHOR | Walker | schematic | cut |  | yes |  |
-| 1:06.2 | 1 | and dry air in… | Key-term chip: and dry air in | DATA | Walker | designed | cut |  | yes | and dry air in |
-| 1:09.7 | 1 | those winds weaken and the warm water… | Winds weaken; warm water slides east | HERO | Walker | schematic | cut |  | yes |  |
-| 1:13.8 | 1 | NOAA's standard yardstick, the Oceanic Nino Index,… | Pacific map: the Niño boxes light up, the warm pool drifts east | MAP | PacificMap | NOAA region definitions | cut |  | yes |  |
-| 1:17.1 | 1 | tracks a box in the central Pacific… | Niño three point four box | MAP | PacificMap | NOAA region definitions | cut |  | yes | +2.73 |
-| 1:20.9 | 1 | For September to November it read… | Key-term chip: For September to November it read | DATA | PacificMap | designed | cut |  | yes | For September to November it read |
-| 1:24.6 | 1 | Closer to South America, it runs hotter.… | Warm pool slides east | MAP | PacificMap | NOAA region definitions | cut |  | yes |  |
-| 1:27.3 | 1 | NOAA's November update shows… | Key-term chip: NOAA's November update shows | DATA | PacificMap | designed | cut |  | yes | NOAA's November update shows |
-| 1:29.6 | 1 | in the Nino 3 box and plus… | Niño 3 box +3.6 | MAP | PacificMap | NOAA region definitions | cut |  | yes | 3.6 |
-| 1:32.8 | 1 | hugging the coast of Peru, with sea… | Peru coast box +4.4 | MAP | PacificMap | NOAA region definitions | cut |  | yes | 4.4 |
-| 1:34.1 | 1 | with sea surface anomalies already exceeding 4… | Document card: NOAA ENSO Diagnostic Discussion, 12 Nov 2026 | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes |  |
-| 1:35.2 | 1 | with sea surface anomalies already exceeding 4… | Highlighter on strong-to-very strong | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes |  |
-| 1:36.8 | 1 | with sea surface anomalies already exceeding 4… | Highlighter on 4.0°C | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes | 4.0 |
-| 1:38.6 | 1 | The mechanism feeds itself. Weaker winds let… | Weaker winds, warmer water, weaker winds: the feedback loop | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 1:40.9 | 1 | Weaker winds let warm water spread… | Key-term chip: Weaker winds let warm water spread | DATA | Statement | designed | cut |  | yes | Weaker winds let warm water spread |
-| 1:44.2 | 1 | Warmer water in the east weakens… | Key-term chip: Warmer water in the east weakens | DATA | Statement | designed | cut |  | yes | Warmer water in the east weakens |
-| 1:47.4 | 1 | Meteorologists call that loop a feedback. And… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 1:50.7 | 1 | small shift in the… | Key-term chip: small shift in the | DATA | Statement | designed | cut |  | yes | small shift in the |
-| 1:54.2 | 1 | And that is only the surface. Below… | HERO: below the surface a heat plume more than 8°C above average lights up | HERO | Walker | schematic | cut |  | yes |  |
-| 1:56.5 | 1 | Below it, parts of the equatorial Pacific… | Subsurface plume glows | HERO | Walker | schematic | cut |  | yes | 8 |
-| 1:59.1 | 1 | than degrees Celsius above… | Key-term chip: than degrees Celsius above | DATA | Walker | designed | cut |  | yes | than degrees Celsius above |
-| 2:01.6 | 1 | That is a battery of heat… | Key-term chip: That is a battery of heat | DATA | Walker | designed | cut |  | yes | That is a battery of heat |
-| 2:03.8 | 1 | It is why forecasters… | Key-term chip: It is why forecasters | DATA | Walker | designed | cut |  | yes | It is why forecasters |
-| 2:06.1 | 1 | They are talking about months… | Key-term chip: They are talking about months | DATA | Walker | designed | cut |  | yes | They are talking about months |
-| 2:08.9 | 2 | El Nino returns irregularly, every two to… | Chapter card 02: why this one breaks the scale | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 2:13.0 | 2 | This one began in June 2026. By… | Began June 2026. Very strong by August to October. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 2:15.9 | 2 | By August to October, it had already… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 2:18.4 | 2 | very strong intensity. WMO's… | Key-term chip: very strong intensity. WMO's | DATA | Statement | designed | cut |  | yes | very strong intensity. WMO's |
-| 2:20.7 | 2 | WMO's official categories stop at very strong.… | Category ladder: nothing above very strong, Saulo quote | DATA | Ladder | WMO | cut |  | yes |  |
-| 2:22.3 | 2 | stop at very strong. WMO's Secretary General… | Nothing above very strong | DATA | Ladder | WMO | cut |  | yes |  |
-| 2:24.3 | 2 | WMO's Secretary-General Celeste Saulo put… | Key-term chip: WMO's Secretary-General Celeste Saulo put | DATA | Ladder | designed | cut |  | yes | WMO's Secretary-General Celeste Saulo put |
-| 2:27.7 | 2 | we are running out of superlatives for… | Saulo: running out of superlatives | EVIDENCE | Ladder | WMO | cut |  | yes |  |
-| 2:30.8 | 2 | NOAA gives better than even odds that… | HERO: five strongest El Niños since 1950, 2026 tops them all | HERO | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
-| 2:34.1 | 2 | historic El Nino. One stronger than every… | 2026 bar +2.73 | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | 2.73 |
-| 2:35.6 | 2 | One stronger than every El Nino back… | 2015-16 bar | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
-| 2:37.3 | 2 | back to 1950. Here is the part… | 1997-98 bar | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
-| 2:39.6 | 2 | Here is the part that stands out.… | Document card: WMO news release, 3 Dec 2026 | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
-| 2:41.2 | 2 | Here is the part that stands out.… | Highlighter on near 100% | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
-| 2:44.2 | 2 | a near forecast for… | Key-term chip: a near forecast for | DATA | Doc | designed | cut |  | yes | a near forecast for |
-| 2:47.2 | 2 | Its numbers, about 100 % through March,… | Highlighter on 90% / 80% | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
-| 2:48.4 | 2 | about 100 % through March, 90 %… | Probability bars Dec to May: ~100%, 90%, 80% | DATA | ProbTimeline | WMO | cut |  | yes |  |
-| 2:48.5 | 2 | about 100 % through March, 90 %… | ~100% bar | DATA | ProbTimeline | WMO | cut |  | yes | 100 |
-| 2:50.6 | 2 | 90 % for February to April and… | 90% bar | DATA | ProbTimeline | WMO | cut |  | yes | 90 |
-| 2:51.2 | 2 | Its numbers, about 100 % through March,… | Highlighter on record 3.6 | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes | 3.6 |
-| 2:52.6 | 2 | 80 % for March to May. If… | 80% bar | DATA | ProbTimeline | WMO | cut |  | yes | 80 |
-| 2:54.9 | 2 | If those odds hold, this event does… | Tag: never issued before | STATEMENT | ProbTimeline | WMO | cut |  | yes |  |
-| 2:56.8 | 2 | does not fade after Christmas. It lingers.… | This event does not fade after Christmas. It lingers. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 2:59.1 | 2 | It lingers. If you have seen two… | Sub-line with probabilities | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 3:00.4 | 2 | If you have seen two different numbers… | Two numbers in the headlines. Both are real. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 3:03.4 | 2 | here is why. The 3 .6 is… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 3:04.4 | 2 | The 3 .6 is WMO's forecast for… | Two cards: WMO 3.6°C winter forecast (whole region) vs NOAA +2.73 measured (Niño three point four) | DATA | StatCards | WMO, NOAA | cut |  | yes |  |
-| 3:04.5 | 2 | The 3 .6 is WMO's forecast for… | 3.6 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 3.6 |
-| 3:07.6 | 2 | average across the whole… | Key-term chip: average across the whole | DATA | StatCards | designed | cut |  | yes | average across the whole |
-| 3:11.1 | 2 | NOAA's plus 2 .73 is a measured… | +2.73 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 2.73 |
-| 3:15.1 | 2 | the smaller Nino box… | Key-term chip: the smaller Nino box | DATA | StatCards | designed | cut |  | yes | the smaller Nino box |
-| 3:19.1 | 2 | They answer different questions and any… | Key-term chip: They answer different questions and any | DATA | StatCards | designed | cut |  | yes | They answer different questions and any |
-| 3:22.8 | 2 | makes this event sounds… | Key-term chip: makes this event sounds | DATA | StatCards | designed | cut |  | yes | makes this event sounds |
-| 3:26.6 | 3 | Those ocean numbers look distant on a… | Chapter card 03: a planet with a fever | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 3:29.8 | 3 | see what they are… | Key-term chip: see what they are | DATA | Chapter | designed | cut |  | yes | see what they are |
-| 3:33.0 | 3 | Global daily temperature records have been broken… | Document card: WMO / Down To Earth: records since 18 Nov, +2°C first time | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes |  |
-| 3:34.1 | 3 | Global daily temperature records have been broken… | Highlighter on records since 18 Nov | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes | 18 |
-| 3:37.3 | 3 | November's global anomaly crossed… | Key-term chip: November's global anomaly crossed | DATA | Doc | designed | cut |  | yes | November's global anomaly crossed |
-| 3:40.4 | 3 | crossed 2 degrees Celsius for the first… | Highlighter on 2°C | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes | 2 |
-| 3:43.9 | 3 | That should sound familiar. The last El… | HERO thermometer to +2°C; years chain 2023, 2024, 2026, 2027 | HERO | HeatYears | WMO | cut | riser | yes |  |
-| 3:45.6 | 3 | The last El Nino came right before… | Thermometer rises, +2°C odometer | HERO | HeatYears | WMO | cut |  | yes | 2 |
-| 3:47.5 | 3 | 2023, the second hottest year on record,… | 2023 second hottest | DATA | HeatYears | WMO | cut |  | yes | 2023 |
-| 3:50.6 | 3 | and then 2024, the hottest. WMO now… | 2024 hottest | DATA | HeatYears | WMO | cut |  | yes | 2024 |
-| 3:53.6 | 3 | WMO now says 2026 is on track… | 2026 on track | DATA | HeatYears | WMO | cut |  | yes | 2026 |
-| 3:56.4 | 3 | to be one of… | Key-term chip: to be one of | DATA | HeatYears | designed | cut |  | yes | to be one of |
-| 3:59.0 | 3 | and that El Nino will add to… | 2027 hotter | DATA | HeatYears | WMO | cut |  | yes | 2027 |
-| 4:02.6 | 3 | And the peak is still ahead. WMO's… | Column chart: WMO forecast Dec 3.7, Jan 3.8, Feb 3.4 | DATA | MonthlyPeak | WMO | cut |  | yes |  |
-| 4:05.4 | 3 | about 3 .7 degrees Celsius above normal… | December column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.7 |
-| 4:07.6 | 3 | Celsius above normal in… | Key-term chip: Celsius above normal in | DATA | MonthlyPeak | designed | cut |  | yes | Celsius above normal in |
-| 4:10.1 | 3 | .8 in January, and 3 .4 in… | January column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.8 |
-| 4:11.9 | 3 | and 3 .4 in February. So where… | February column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.4 |
-| 4:14.0 | 4 | So where does all that heat go?… | Chapter card 04: floods, fires and failing rain | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 4:17.5 | 4 | So where does all that heat go?… | A stone dropped in a pond: drought in some regions, floods in others (Saulo) | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 4:19.6 | 4 | The ripples are drought in some regions… | Sub-line: Saulo | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 4:23.5 | 4 | Across the Pacific, that stone is already… | HERO globe turns to Peru and Ecuador: torrential rain turned into flooding | HERO | ImpactGlobe | WMO, Al Jazeera | cut |  | yes |  |
-| 4:25.6 | 4 | sending waves in opposite… | Key-term chip: sending waves in opposite | DATA | ImpactGlobe | designed | cut |  | yes | sending waves in opposite |
-| 4:28.1 | 4 | Torrential rain turned into flooding in Peru… | Pin: Peru and Ecuador | MAP | ImpactGlobe | WMO, Al Jazeera | cut |  | yes |  |
-| 4:30.8 | 4 | In Ecuador alone, about 47 ,000 people… | Stat cards: 47,000 people affected, 34 deaths in Ecuador | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes |  |
-| 4:31.9 | 4 | about 47 ,000 people were affected and… | 47,000 card | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes | 47,000 |
-| 4:34.5 | 4 | 34 deaths were reported. Powerful storms and… | 34 card | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes | 34 |
-| 4:36.6 | 4 | Powerful storms and king tides have hit… | HERO globe: California, then across the ocean to Indonesia, the Bay of Bengal and India | HERO | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:36.7 | 4 | Powerful storms and king tides have hit… | Pin: California | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:39.7 | 4 | On the other side… | Key-term chip: On the other side | DATA | ImpactGlobe | designed | cut |  | yes | On the other side |
-| 4:42.6 | 4 | Unprecedented wildfires in Indonesia created a public… | Pin: Indonesia wildfires | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:45.4 | 4 | health crisis across several… | Key-term chip: health crisis across several | DATA | ImpactGlobe | designed | cut |  | yes | health crisis across several |
-| 4:48.0 | 4 | Cyclone activity has increased in the southern… | Pin: Bay of Bengal | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:50.8 | 4 | and India's southwest monsoon delivered below normal… | Pin: India monsoon | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
-| 4:53.4 | 4 | rain, with droughts in… | Key-term chip: rain, with droughts in | DATA | ImpactGlobe | designed | cut |  | yes | rain, with droughts in |
-| 4:55.9 | 4 | Different places, one cause. And the next… | Different places. One cause. Next on the list: your grocery bill. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 4:58.4 | 4 | And the next place on the list… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 5:01.4 | 5 | That shortfall in India is where a… | Chapter card 05: when a monsoon becomes a global problem | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 5:04.9 | 5 | That shortfall in India is where a… | HERO India map dries out; rainfall gauge falls to 85-90% of normal | HERO | IndiaMonsoon | Newsweek / Maycock | cut |  | yes |  |
-| 5:06.1 | 5 | The southwest monsoon delivers most of the… | Map dries out | HERO | IndiaMonsoon | Newsweek / Maycock | cut |  | yes |  |
-| 5:10.1 | 5 | And one climate scientist, Amanda Maycock of… | Quote card: Amanda Maycock, University of Leeds | EVIDENCE | Quote | Newsweek, 26 Sep 2026 | cut |  | yes |  |
-| 5:13.2 | 5 | And one climate scientist, Amanda Maycock of… | Name card | EVIDENCE | Quote | Newsweek, 26 Sep 2026 | cut |  | yes | Amanda Maycock |
-| 5:15.4 | 5 | at lower than… | Key-term chip: at lower than | DATA | Quote | designed | cut |  | yes | at lower than |
-| 5:17.8 | 5 | Rice is the pressure point. India, Thailand… | Asia map: India, Thailand and Vietnam light up; reservoirs and foodgrain buffers | MAP | RiceMap | Newsweek | cut |  | yes |  |
-| 5:20.1 | 5 | India, Thailand and Vietnam are the three… | India highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
-| 5:20.8 | 5 | Thailand and Vietnam are the three countries… | Thailand highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
-| 5:21.0 | 5 | and Vietnam are the three countries named… | Vietnam highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
-| 5:23.2 | 5 | in the warning about… | Key-term chip: in the warning about | DATA | RiceMap | designed | cut |  | yes | in the warning about |
-| 5:25.5 | 5 | When a monsoon weakens, governments lean on… | Buffer cards: reservoirs, stored foodgrain | STATEMENT | RiceMap | Newsweek | cut |  | yes |  |
-| 5:28.4 | 5 | and stored food grain… | Key-term chip: and stored food grain | DATA | RiceMap | designed | cut |  | yes | and stored food grain |
-| 5:31.3 | 5 | The question nobody can answer yet… | Key-term chip: The question nobody can answer yet | DATA | RiceMap | designed | cut |  | yes | The question nobody can answer yet |
-| 5:34.7 | 5 | last if this El… | Key-term chip: last if this El | DATA | RiceMap | designed | cut |  | yes | last if this El |
-| 5:38.1 | 6 | This is where a weather event becomes… | Chapter card 06: the grocery bill | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 5:41.8 | 6 | This is where a weather event becomes… | HERO bars: FAO highest since 2022; mid-teens % (Mohaddes); ~16% (Goldman) | HERO | FoodBars | Newsweek | cut | riser | yes |  |
-| 5:44.1 | 6 | world's biggest food growers… | Key-term chip: world's biggest food growers | DATA | FoodBars | designed | cut |  | yes | world's biggest food growers |
-| 5:46.7 | 6 | FAO says world food prices in August… | FAO card | DATA | FoodBars | Newsweek | cut |  | yes | 2022 |
-| 5:49.5 | 6 | at their highest since… | Key-term chip: at their highest since | DATA | FoodBars | designed | cut |  | yes | at their highest since |
-| 5:52.4 | 6 | Cambridge economist Kamiar Mohaddis expects a mid… | Mohaddes bar | DATA | FoodBars | Newsweek | cut |  | yes | 15 |
-| 5:54.6 | 6 | a mid -teens percentage… | Key-term chip: a mid -teens percentage | DATA | FoodBars | designed | cut |  | yes | a mid -teens percentage |
-| 5:56.7 | 6 | global food prices, with… | Key-term chip: global food prices, with | DATA | FoodBars | designed | cut |  | yes | global food prices, with |
-| 6:00.8 | 6 | Goldman Sachs estimated nearly a 16 %… | Goldman bar 16% | DATA | FoodBars | Newsweek | cut |  | yes | 16 |
-| 6:03.4 | 6 | in global food commodity… | Key-term chip: in global food commodity | DATA | FoodBars | designed | cut |  | yes | in global food commodity |
-| 6:05.9 | 6 | Chocolate and sugar are expected to move… | Chocolate and sugar first; coffee and palm oil lag 3 to 16 months | DATA | LagBar | Newsweek | cut |  | yes |  |
-| 6:06.0 | 6 | Chocolate and sugar are expected to move… | Chocolate, sugar chips | DATA | LagBar | Newsweek | cut |  | yes |  |
-| 6:08.4 | 6 | global buffers are unusually… | Key-term chip: global buffers are unusually | DATA | LagBar | designed | cut |  | yes | global buffers are unusually |
-| 6:11.1 | 6 | Coffee and palm oil lack the climate… | Lag bar 3 to 16 months | DATA | LagBar | Newsweek | cut |  | yes | 16 |
-| 6:15.0 | 6 | so those price spikes… | Key-term chip: so those price spikes | DATA | LagBar | designed | cut |  | yes | so those price spikes |
-| 6:18.3 | 6 | The most severe effects are expected in… | Document card: Newsweek, 26 Sep 2026: regional severity | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
-| 6:19.2 | 6 | The most severe effects are expected in… | Highlighter on South Asia, Southeast Asia, Western Africa | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
-| 6:21.6 | 6 | Asia and Western Africa… | Key-term chip: Asia and Western Africa | DATA | Doc | designed | cut |  | yes | Asia and Western Africa |
-| 6:24.2 | 6 | Experts expect the United States to avoid… | Highlighter on US avoids shortages | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
-| 6:27.7 | 6 | But higher grocery receipts are only the… | Higher grocery receipts are only the opening shock. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 6:29.4 | 6 | only the opening shock. Even after the… | Accent | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 6:31.3 | 7 | Even after the Pacific cools, the real… | Chapter card 07: the bill that arrives later | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 6:34.6 | 7 | Even after the Pacific cools, the real… | Document card: Dartmouth, Science 2023 | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes |  |
-| 6:37.2 | 7 | that the El Nino… | Key-term chip: that the El Nino | DATA | Doc | designed | cut |  | yes | that the El Nino |
-| 6:39.6 | 7 | cost the global economy $4 .1 trillion… | Highlighter on $4.1T | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes | 4.1 |
-| 6:42.5 | 7 | over the following five years. The 1997… | Highlighter on $5.7T | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes | 5.7 |
-| 6:45.1 | 7 | The 1997 -1998 El Nino cost $5… | HERO bars: $4.1T (1982-83) vs $5.7T (1997-98); 14-year slowdown | HERO | CostBars | Science 2023, NSF | cut | riser | yes |  |
-| 6:45.2 | 7 | The 1997 -1998 El Nino cost $5… | $5.7T bar | DATA | CostBars | Science 2023, NSF | cut |  | yes | 5.7 |
-| 6:47.7 | 7 | cost trillion. The growth… | Key-term chip: cost trillion. The growth | DATA | CostBars | designed | cut |  | yes | cost trillion. The growth |
-| 6:50.5 | 7 | The growth slowdown could last as long… | 14 years | DATA | CostBars | Science 2023, NSF | cut |  | yes | 14 |
-| 6:54.3 | 7 | and most of the… | Key-term chip: and most of the | DATA | CostBars | designed | cut |  | yes | and most of the |
-| 6:58.3 | 7 | On health, one University of Chicago estimate… | Dot grid: 450,000 heat deaths could be exceeded; model estimate stamp | DATA | DotGrid | Newsweek / Greenstone | cut |  | yes |  |
-| 7:00.9 | 7 | warns that heat deaths… | Key-term chip: warns that heat deaths | DATA | DotGrid | designed | cut |  | yes | warns that heat deaths |
-| 7:03.5 | 7 | could exceed 450 ,000. That is a… | Dots fill to 450,000 | DATA | DotGrid | Newsweek / Greenstone | cut |  | yes | 450,000 |
-| 7:06.4 | 7 | That is a model estimate, not a… | Stamp: model estimate, not a count | STATEMENT | DotGrid | Newsweek / Greenstone | cut |  | yes |  |
-| 7:09.3 | 7 | it as a range… | Key-term chip: it as a range | DATA | DotGrid | designed | cut |  | yes | it as a range |
-| 7:12.0 | 7 | So how much of this can still… | So how much of this can still be changed? | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 7:13.2 | 7 | can still be changed? The peak has… | Accent | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 7:14.4 | 8 | The peak has not even arrived yet.… | Chapter card 08: the warning with a date on it | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
-| 7:17.0 | 8 | Temperatures crest in December and January. NOAA… | Peak window glows | HERO | Outlook | NOAA, WMO | cut |  | yes |  |
-| 7:17.5 | 8 | The peak has not even arrived yet.… | HERO timeline Dec to Jun: peak in December and January, weakens in early 2027, effects continue | HERO | Outlook | NOAA, WMO | cut |  | yes |  |
-| 7:20.1 | 8 | NOAA expects El Nino to keep strengthening… | Weakens in early 2027 | DATA | Outlook | NOAA, WMO | cut |  | yes |  |
-| 7:22.9 | 8 | it weakens in early… | Key-term chip: it weakens in early | DATA | Outlook | designed | cut |  | yes | it weakens in early |
-| 7:25.5 | 8 | And WMO says the disruption to temperature,… | Effects continue | DATA | Outlook | NOAA, WMO | cut |  | yes |  |
-| 7:29.2 | 8 | marine ecosystems continues well… | Key-term chip: marine ecosystems continues well | DATA | Outlook | designed | cut |  | yes | marine ecosystems continues well |
-| 7:32.6 | 8 | Three things will tell us how bad… | Three watch cards: NOAA 10 Dec update, WMO monthly bulletins, FAO food price index | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
-| 7:35.7 | 8 | NOAA's next update due on 10 December… | Card: NOAA 10 Dec | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes | 10 |
-| 7:37.8 | 8 | December WMO's monthly bulletins… | Key-term chip: December WMO's monthly bulletins | DATA | Watch | designed | cut |  | yes | December WMO's monthly bulletins |
-| 7:40.0 | 8 | WMO's monthly bulletins, and the FAO food… | Card: WMO monthly | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
-| 7:42.2 | 8 | and the FAO food price index, which… | Card: FAO index | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
-| 7:44.9 | 8 | whether these warnings are… | Key-term chip: whether these warnings are | DATA | Watch | designed | cut |  | yes | whether these warnings are |
-| 7:47.9 | 8 | Solow's point is the useful one. Accurate… | Quote card: Saulo, accurate forecasts gave months of notice | EVIDENCE | Quote | WMO 3 Dec 2026 | cut |  | yes |  |
-| 7:52.0 | 8 | Solow's point is the useful one. Accurate… | Name card | EVIDENCE | Quote | WMO 3 Dec 2026 | cut |  | yes | Celeste Saulo |
-| 7:54.8 | 8 | for the coming year… | Key-term chip: for the coming year | DATA | Quote | designed | cut |  | yes | for the coming year |
-| 7:57.6 | 8 | This was not a surprise. It is… | This was not a surprise. It is a warning with a date on it. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 8:01.4 | 8 | The only open question is whether the… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
-| 8:04.1 | 8 | the world uses the… | Key-term chip: the world uses the | DATA | Statement | designed | cut |  | yes | the world uses the |
-| 8:06.7 | 8 | given.… | Sources card | EVIDENCE | Sources | sources | cut |  | yes |  |
-| 8:09.0 | 8 | given.… | Source lines | EVIDENCE | Sources | sources | cut |  | yes |  |
-| 8:11.4 | 8 | given.… | More sources | EVIDENCE | Sources | sources | cut |  | yes |  |
-| 8:13.2 | 8 | given.… | More sources | EVIDENCE | Sources | sources | cut |  | yes |  |
-| 8:14.8 | 8 | given.… | AI voice note | EVIDENCE | Sources | sources | cut |  | yes |  |
-| 8:15.6 | 8 | given.… | End card: Orbis Report logo and tagline | STATEMENT | Finale | NOAA/WMO | wipe |  | yes |  |
+| 0:20.8 | 0 | beating 2015's peak of plus 2 .59… | 2015-16 peak line +2.59 | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.59 |
+| 0:23.7 | 0 | and 1997's plus 2 .37. On 3rd… | 1997-98 peak line +2.37 | DATA | OniChart | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | +2.37 |
+| 0:27.3 | 0 | On 3rd December, 2026, the World Meteorological… | Three stat cards: 3.6°C forecast, +2.73 measured, ~100% odds | DATA | StatCards | WMO, NOAA | zoom |  | yes |  |
+| 0:29.9 | 0 | World Meteorological Organization put the odds that… | 3.6°C card | DATA | StatCards | WMO, NOAA | cut |  | yes | 3.6 |
+| 0:31.4 | 0 | put the odds that this El Nino… | +2.73 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 2.73 |
+| 0:35.0 | 0 | close to 100 percent, a forecast it… | 100% card | DATA | StatCards | WMO, NOAA | cut |  | yes | 100 |
+| 0:37.4 | 0 | it has never issued… | Key-term chip: it has never issued | DATA | StatCards | designed | cut |  | yes | it has never issued |
+| 0:40.0 | 0 | Governments are already declaring states of emergency… | Governments are already declaring states of emergency; the peak has not even arrived | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 0:42.0 | 0 | and the peak has not even arrived.… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 0:44.6 | 0 | So what is hiding in the ocean… | Kinetic question: what is hiding in the ocean that can reach your grocery shelf? | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 0:48.0 | 0 | your electricity bill and… | Key-term chip: your electricity bill and | DATA | Statement | designed | cut |  | yes | your electricity bill and |
+| 0:50.8 | 0 | The answer starts with water you cannot… | Sub-line: water you cannot see | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 0:53.7 | 1 | Normally, trade winds blow west along the… | Chapter card 01: the engine under the Pacific | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 0:57.0 | 1 | Normally, trade winds blow west along the… | HERO cross-section: trade winds push warm water west; the thermocline tilts; then the winds weaken and the warm water slides east | HERO | Walker | schematic | cut | whoosh | yes |  |
+| 1:00.6 | 1 | Cold water rises off South America to… | Cold water rises off South America | METAPHOR | Walker | schematic | cut |  | yes |  |
+| 1:03.3 | 1 | That tilt in the ocean is the… | Tilt tag | METAPHOR | Walker | schematic | cut |  | yes |  |
+| 1:06.1 | 1 | rain over the western… | Key-term chip: rain over the western | DATA | Walker | designed | cut |  | yes | rain over the western |
+| 1:08.9 | 1 | In an El Niño those winds… | Key-term chip: In an El Niño those winds | DATA | Walker | designed | cut |  | yes | In an El Niño those winds |
+| 1:10.1 | 1 | those winds weaken and the warm water… | Winds weaken; warm water slides east | HERO | Walker | schematic | cut |  | yes |  |
+| 1:14.2 | 1 | NOAA's standard yardstick, the Oceanic Nino Index,… | Pacific map: the Niño boxes light up, the warm pool drifts east | MAP | PacificMap | NOAA region definitions | cut |  | yes |  |
+| 1:17.7 | 1 | tracks a box in the central Pacific… | Niño three point four box | MAP | PacificMap | NOAA region definitions | cut |  | yes | +2.73 |
+| 1:21.4 | 1 | For September to November it read… | Key-term chip: For September to November it read | DATA | PacificMap | designed | cut |  | yes | For September to November it read |
+| 1:24.0 | 1 | plus Closer to South… | Key-term chip: plus Closer to South | DATA | PacificMap | designed | cut |  | yes | plus Closer to South |
+| 1:26.7 | 1 | Closer to South America, it runs hotter.… | Warm pool slides east | MAP | PacificMap | NOAA region definitions | cut |  | yes |  |
+| 1:29.2 | 1 | NOAA's November update shows… | Key-term chip: NOAA's November update shows | DATA | PacificMap | designed | cut |  | yes | NOAA's November update shows |
+| 1:32.1 | 1 | in the Nino 3 box and plus… | Niño 3 box +3.6 | MAP | PacificMap | NOAA region definitions | cut |  | yes | 3.6 |
+| 1:35.2 | 1 | hugging the coast of Peru, with sea… | Peru coast box +4.4 | MAP | PacificMap | NOAA region definitions | cut |  | yes | 4.4 |
+| 1:36.6 | 1 | with sea surface anomalies already exceeding 4… | Document card: NOAA ENSO Diagnostic Discussion, 12 Nov 2026 | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes |  |
+| 1:37.7 | 1 | with sea surface anomalies already exceeding 4… | Highlighter on strong-to-very strong | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes |  |
+| 1:39.3 | 1 | with sea surface anomalies already exceeding 4… | Highlighter on 4.0°C | EVIDENCE | Doc | NOAA CPC 12 Nov 2026 | cut |  | yes | 4.0 |
+| 1:41.9 | 1 | The mechanism feeds itself. Weaker winds let… | Weaker winds, warmer water, weaker winds: the feedback loop | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 1:44.2 | 1 | Weaker winds let warm water spread… | Key-term chip: Weaker winds let warm water spread | DATA | Statement | designed | cut |  | yes | Weaker winds let warm water spread |
+| 1:47.0 | 1 | Warmer water in the east weakens… | Key-term chip: Warmer water in the east weakens | DATA | Statement | designed | cut |  | yes | Warmer water in the east weakens |
+| 1:49.8 | 1 | Meteorologists call that loop a feedback, and… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 1:53.5 | 1 | in the ocean snowballs… | Key-term chip: in the ocean snowballs | DATA | Statement | designed | cut |  | yes | in the ocean snowballs |
+| 1:57.1 | 1 | And that is only the surface. Below… | HERO: below the surface a heat plume more than 8°C above average lights up | HERO | Walker | schematic | cut |  | yes |  |
+| 1:59.4 | 1 | Below it, parts of the equatorial Pacific… | Subsurface plume glows | HERO | Walker | schematic | cut |  | yes | 8 |
+| 2:01.9 | 1 | more than degrees Celsius… | Key-term chip: more than degrees Celsius | DATA | Walker | designed | cut |  | yes | more than degrees Celsius |
+| 2:04.6 | 1 | That is a battery of heat… | Key-term chip: That is a battery of heat | DATA | Walker | designed | cut |  | yes | That is a battery of heat |
+| 2:06.9 | 1 | It is why forecasters… | Key-term chip: It is why forecasters | DATA | Walker | designed | cut |  | yes | It is why forecasters |
+| 2:09.7 | 1 | They are talking about months… | Key-term chip: They are talking about months | DATA | Walker | designed | cut |  | yes | They are talking about months |
+| 2:12.0 | 2 | El Nino returns irregularly every two to… | Chapter card 02: why this one breaks the scale | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 2:15.5 | 2 | This one began in June 2026. By… | Began June 2026. Very strong by August to October. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 2:18.2 | 2 | By August to October, it had already… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 2:22.2 | 2 | WMO's official categories stop at very strong.… | Category ladder: nothing above very strong, Saulo quote | DATA | Ladder | WMO | cut |  | yes |  |
+| 2:24.0 | 2 | stop at very strong. WMO's Secretary General… | Nothing above very strong | DATA | Ladder | WMO | cut |  | yes |  |
+| 2:26.2 | 2 | WMO's Secretary-General Celeste Saulo put… | Key-term chip: WMO's Secretary-General Celeste Saulo put | DATA | Ladder | designed | cut |  | yes | WMO's Secretary-General Celeste Saulo put |
+| 2:30.1 | 2 | we are running out of superlatives for… | Saulo: running out of superlatives | EVIDENCE | Ladder | WMO | cut |  | yes |  |
+| 2:33.6 | 2 | NOAA gives better than even odds that… | HERO: five strongest El Niños since 1950, 2026 tops them all | HERO | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
+| 2:37.2 | 2 | historical Nino, one stronger than every El… | 2026 bar +2.73 | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes | 2.73 |
+| 2:38.8 | 2 | one stronger than every El Nino back… | 2015-16 bar | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
+| 2:40.6 | 2 | back to 1950. Here is the part… | 1997-98 bar | DATA | RankBars | NOAA CPC ONI (oni.ascii.txt) | cut |  | yes |  |
+| 2:42.5 | 2 | Here is the part that stands out.… | Document card: WMO news release, 3 Dec 2026 | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
+| 2:44.1 | 2 | Here is the part that stands out.… | Highlighter on near 100% | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
+| 2:47.1 | 2 | near forecast for an… | Key-term chip: near forecast for an | DATA | Doc | designed | cut |  | yes | near forecast for an |
+| 2:50.0 | 2 | Its numbers, about 100 % through March,… | Highlighter on 90% / 80% | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes |  |
+| 2:51.1 | 2 | about 100 % through March, 90 %… | Probability bars Dec to May: ~100%, 90%, 80% | DATA | ProbTimeline | WMO | cut |  | yes |  |
+| 2:51.2 | 2 | about 100 % through March, 90 %… | ~100% bar | DATA | ProbTimeline | WMO | cut |  | yes | 100 |
+| 2:53.1 | 2 | 90 % for February to April, and… | 90% bar | DATA | ProbTimeline | WMO | cut |  | yes | 90 |
+| 2:54.0 | 2 | Its numbers, about 100 % through March,… | Highlighter on record 3.6 | EVIDENCE | Doc | WMO 3 Dec 2026 | cut |  | yes | 3.6 |
+| 2:55.6 | 2 | 80 % for March to May. If… | 80% bar | DATA | ProbTimeline | WMO | cut |  | yes | 80 |
+| 2:57.8 | 2 | If those odds hold, this event does… | Tag: never issued before | STATEMENT | ProbTimeline | WMO | cut |  | yes |  |
+| 2:59.7 | 2 | does not fade after Christmas, it lingers.… | This event does not fade after Christmas. It lingers. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 3:01.7 | 2 | it lingers. If you have seen two… | Sub-line with probabilities | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 3:03.3 | 2 | If you have seen two different numbers… | Two numbers in the headlines. Both are real. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 3:06.2 | 2 | here is why. The 3 .6 is… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 3:07.4 | 2 | The 3 .6 is WMO's forecast for… | Two cards: WMO 3.6°C winter forecast (whole region) vs NOAA +2.73 measured (Niño three point four) | DATA | StatCards | WMO, NOAA | cut |  | yes |  |
+| 3:07.5 | 2 | The 3 .6 is WMO's forecast for… | 3.6 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 3.6 |
+| 3:10.8 | 2 | average across the whole… | Key-term chip: average across the whole | DATA | StatCards | designed | cut |  | yes | average across the whole |
+| 3:14.5 | 2 | NOAA's plus 2 .73 is a measured… | +2.73 card | DATA | StatCards | WMO, NOAA | cut |  | yes | 2.73 |
+| 3:18.5 | 2 | the smaller Nino box… | Key-term chip: the smaller Nino box | DATA | StatCards | designed | cut |  | yes | the smaller Nino box |
+| 3:22.4 | 2 | They answer different questions and any… | Key-term chip: They answer different questions and any | DATA | StatCards | designed | cut |  | yes | They answer different questions and any |
+| 3:26.0 | 2 | makes this event sound… | Key-term chip: makes this event sound | DATA | StatCards | designed | cut |  | yes | makes this event sound |
+| 3:29.3 | 3 | Those ocean numbers look distant on a… | Chapter card 03: a planet with a fever | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 3:32.4 | 3 | you see what they're… | Key-term chip: you see what they're | DATA | Chapter | designed | cut |  | yes | you see what they're |
+| 3:35.7 | 3 | Global daily temperature records have been broken… | Document card: WMO / Down To Earth: records since 18 Nov, +2°C first time | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes |  |
+| 3:36.8 | 3 | Global daily temperature records have been broken… | Highlighter on records since 18 Nov | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes | 18 |
+| 3:40.0 | 3 | November, November's global anomaly… | Key-term chip: November, November's global anomaly | DATA | Doc | designed | cut |  | yes | November, November's global anomaly |
+| 3:43.1 | 3 | crossed two degrees Celsius for the first… | Highlighter on 2°C | EVIDENCE | Doc | WMO, Down To Earth | cut |  | yes | 2 |
+| 3:47.0 | 3 | That should sound familiar. The last El… | HERO thermometer to +2°C; years chain 2023, 2024, 2026, 2027 | HERO | HeatYears | WMO | cut | riser | yes |  |
+| 3:48.6 | 3 | The last El Nino came right before… | Thermometer rises, +2°C odometer | HERO | HeatYears | WMO | cut |  | yes | 2 |
+| 3:50.5 | 3 | 2023, the second hottest year on record,… | 2023 second hottest | DATA | HeatYears | WMO | cut |  | yes | 2023 |
+| 3:53.5 | 3 | and then 2024, the hottest. WMO now… | 2024 hottest | DATA | HeatYears | WMO | cut |  | yes | 2024 |
+| 3:56.2 | 3 | WMO now says 2026 is on track… | 2026 on track | DATA | HeatYears | WMO | cut |  | yes | 2026 |
+| 3:58.7 | 3 | to be one of… | Key-term chip: to be one of | DATA | HeatYears | designed | cut |  | yes | to be one of |
+| 4:01.0 | 3 | and then El Nino will add to… | 2027 hotter | DATA | HeatYears | WMO | cut |  | yes | 2027 |
+| 4:05.2 | 3 | And the peak is still ahead. WMO's… | Column chart: WMO forecast Dec 3.7, Jan 3.8, Feb 3.4 | DATA | MonthlyPeak | WMO | cut |  | yes |  |
+| 4:08.4 | 3 | about 3 .7 degrees Celsius above normal… | December column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.7 |
+| 4:10.6 | 3 | Celsius above normal in… | Key-term chip: Celsius above normal in | DATA | MonthlyPeak | designed | cut |  | yes | Celsius above normal in |
+| 4:12.7 | 3 | 3 .8 in January, and 3 .4… | January column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.8 |
+| 4:14.3 | 3 | and 3 .4 in February. So where… | February column | DATA | MonthlyPeak | WMO | cut |  | yes | 3.4 |
+| 4:16.4 | 4 | So where does all that heat go?… | Chapter card 04: floods, fires and failing rain | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 4:19.9 | 4 | So where does all that heat go?… | A stone dropped in a pond: drought in some regions, floods in others (Saulo) | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 4:22.3 | 4 | The ripples are dropped in some regions… | Sub-line: Saulo | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 4:26.3 | 4 | Across the Pacific, that stone is already… | HERO globe turns to Peru and Ecuador: torrential rain turned into flooding | HERO | ImpactGlobe | WMO, Al Jazeera | cut |  | yes |  |
+| 4:28.7 | 4 | sending waves in opposite… | Key-term chip: sending waves in opposite | DATA | ImpactGlobe | designed | cut |  | yes | sending waves in opposite |
+| 4:31.2 | 4 | Torrential rain turned into flooding in Peru… | Pin: Peru and Ecuador | MAP | ImpactGlobe | WMO, Al Jazeera | cut |  | yes |  |
+| 4:33.8 | 4 | In Ecuador alone, about 47 ,000 people… | Stat cards: 47,000 people affected, 34 deaths in Ecuador | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes |  |
+| 4:35.2 | 4 | about 47 ,000 people were affected and… | 47,000 card | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes | 47,000 |
+| 4:37.5 | 4 | 34 deaths were reported. Powerful storms and… | 34 card | EVIDENCE | StatCards | Al Jazeera 3 Dec 2026 | cut |  | yes | 34 |
+| 4:39.7 | 4 | Powerful storms and king tides have hit… | HERO globe: California, then across the ocean to Indonesia, the Bay of Bengal and India | HERO | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
+| 4:39.8 | 4 | Powerful storms and king tides have hit… | Pin: California | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
+| 4:42.3 | 4 | On the other side… | Key-term chip: On the other side | DATA | ImpactGlobe | designed | cut |  | yes | On the other side |
+| 4:45.5 | 4 | Unprecedented wildfires in Indonesia created a public… | Pin: Indonesia wildfires | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
+| 4:48.6 | 4 | public health crisis across… | Key-term chip: public health crisis across | DATA | ImpactGlobe | designed | cut |  | yes | public health crisis across |
+| 4:51.7 | 4 | Cyclone activity has increased in the southern… | Pin: Bay of Bengal | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
+| 4:55.0 | 4 | and India's southwest monsoon delivered below normal… | Pin: India monsoon | MAP | ImpactGlobe | WMO, Down To Earth | cut |  | yes |  |
+| 4:58.0 | 4 | rain, with droughts in… | Key-term chip: rain, with droughts in | DATA | ImpactGlobe | designed | cut |  | yes | rain, with droughts in |
+| 5:00.8 | 4 | Different places, one cause. And the next… | Different places. One cause. Next on the list: your grocery bill. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 5:02.6 | 4 | And the next place on the list… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 5:06.5 | 5 | That shortfall in India is where a… | Chapter card 05: when a monsoon becomes a global problem | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 5:10.0 | 5 | That shortfall in India is where a… | HERO India map dries out; rainfall gauge falls to 85-90% of normal | HERO | IndiaMonsoon | Newsweek / Maycock | cut |  | yes |  |
+| 5:11.6 | 5 | The southwest monsoon delivers most of the… | Map dries out | HERO | IndiaMonsoon | Newsweek / Maycock | cut |  | yes |  |
+| 5:15.6 | 5 | And one climate scientist, Amanda Maycock of… | Quote card: Amanda Maycock, University of Leeds | EVIDENCE | Quote | Newsweek, 26 Sep 2026 | cut |  | yes |  |
+| 5:18.7 | 5 | And one climate scientist, Amanda Maycock of… | Name card | EVIDENCE | Quote | Newsweek, 26 Sep 2026 | cut |  | yes | Amanda Maycock |
+| 5:22.0 | 5 | to percent lower than… | Key-term chip: to percent lower than | DATA | Quote | designed | cut |  | yes | to percent lower than |
+| 5:25.3 | 5 | Rice is the pressure point. India, Thailand,… | Asia map: India, Thailand and Vietnam light up; reservoirs and foodgrain buffers | MAP | RiceMap | Newsweek | cut |  | yes |  |
+| 5:27.2 | 5 | India, Thailand, and Vietnam are the three… | India highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
+| 5:28.0 | 5 | Thailand, and Vietnam are the three countries… | Thailand highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
+| 5:28.4 | 5 | and Vietnam are the three countries named… | Vietnam highlights | MAP | RiceMap | Newsweek | cut |  | yes |  |
+| 5:32.6 | 5 | When a monsoon weakens, governments lean on… | Buffer cards: reservoirs, stored foodgrain | STATEMENT | RiceMap | Newsweek | cut |  | yes |  |
+| 5:35.5 | 5 | reservoirs and stored food… | Key-term chip: reservoirs and stored food | DATA | RiceMap | designed | cut |  | yes | reservoirs and stored food |
+| 5:38.7 | 5 | The question nobody can answer yet… | Key-term chip: The question nobody can answer yet | DATA | RiceMap | designed | cut |  | yes | The question nobody can answer yet |
+| 5:41.9 | 5 | buffers last if this… | Key-term chip: buffers last if this | DATA | RiceMap | designed | cut |  | yes | buffers last if this |
+| 5:45.2 | 6 | This is where a weather event becomes… | Chapter card 06: the grocery bill | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 5:48.9 | 6 | This is where a weather event becomes… | HERO bars: FAO highest since 2022; mid-teens % (Mohaddes); ~16% (Goldman) | HERO | FoodBars | Newsweek | cut | riser | yes |  |
+| 5:51.7 | 6 | the world's biggest food… | Key-term chip: the world's biggest food | DATA | FoodBars | designed | cut |  | yes | the world's biggest food |
+| 5:54.4 | 6 | FAO says world food prices in August… | FAO card | DATA | FoodBars | Newsweek | cut |  | yes | 2022 |
+| 5:57.6 | 6 | at their highest since… | Key-term chip: at their highest since | DATA | FoodBars | designed | cut |  | yes | at their highest since |
+| 6:00.6 | 6 | Cambridge economist Kamiar Mohaddis expects a mid… | Mohaddes bar | DATA | FoodBars | Newsweek | cut |  | yes | 15 |
+| 6:02.8 | 6 | expects a mid -teens… | Key-term chip: expects a mid -teens | DATA | FoodBars | designed | cut |  | yes | expects a mid -teens |
+| 6:05.4 | 6 | global food prices, with… | Key-term chip: global food prices, with | DATA | FoodBars | designed | cut |  | yes | global food prices, with |
+| 6:08.0 | 6 | up to two years… | Key-term chip: up to two years | DATA | FoodBars | designed | cut |  | yes | up to two years |
+| 6:10.1 | 6 | Goldman Sachs estimated nearly a 16 percent… | Goldman bar 16% | DATA | FoodBars | Newsweek | cut |  | yes | 16 |
+| 6:12.9 | 6 | global food commodity prices… | Key-term chip: global food commodity prices | DATA | FoodBars | designed | cut |  | yes | global food commodity prices |
+| 6:15.6 | 6 | Chocolate and sugar are expected to move… | Chocolate and sugar first; coffee and palm oil lag 3 to 16 months | DATA | LagBar | Newsweek | cut |  | yes |  |
+| 6:15.7 | 6 | Chocolate and sugar are expected to move… | Chocolate, sugar chips | DATA | LagBar | Newsweek | cut |  | yes |  |
+| 6:18.3 | 6 | global buffers are unusually… | Key-term chip: global buffers are unusually | DATA | LagBar | designed | cut |  | yes | global buffers are unusually |
+| 6:21.2 | 6 | Coffee and palm oil lag the climate… | Lag bar 3 to 16 months | DATA | LagBar | Newsweek | cut |  | yes | 16 |
+| 6:23.4 | 6 | by to months, so… | Key-term chip: by to months, so | DATA | LagBar | designed | cut |  | yes | by to months, so |
+| 6:25.5 | 6 | those price spikes can… | Key-term chip: those price spikes can | DATA | LagBar | designed | cut |  | yes | those price spikes can |
+| 6:29.5 | 6 | The most severe effects are expected in… | Document card: Newsweek, 26 Sep 2026: regional severity | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
+| 6:30.4 | 6 | The most severe effects are expected in… | Highlighter on South Asia, Southeast Asia, Western Africa | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
+| 6:33.4 | 6 | Southeast Asia, and Western… | Key-term chip: Southeast Asia, and Western | DATA | Doc | designed | cut |  | yes | Southeast Asia, and Western |
+| 6:36.5 | 6 | Experts expect the United States to avoid… | Highlighter on US avoids shortages | EVIDENCE | Doc | Newsweek | cut |  | yes |  |
+| 6:40.4 | 6 | But higher grocery receipts are only the… | Higher grocery receipts are only the opening shock. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 6:42.4 | 6 | only the opening shock. Even after the… | Accent | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 6:44.0 | 7 | Even after the Pacific cools, the real… | Chapter card 07: the bill that arrives later | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 6:47.3 | 7 | Even after the Pacific cools, the real… | Document card: Dartmouth, Science 2023 | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes |  |
+| 6:50.2 | 7 | that the to El… | Key-term chip: that the to El | DATA | Doc | designed | cut |  | yes | that the to El |
+| 6:53.2 | 7 | cost the global economy $4 .1 trillion… | Highlighter on $4.1T | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes | 4.1 |
+| 6:56.3 | 7 | over the following five years. The 1997… | Highlighter on $5.7T | EVIDENCE | Doc | Science 2023, NSF | cut |  | yes | 5.7 |
+| 6:59.0 | 7 | The 1997 to 1998 El Nino cost… | HERO bars: $4.1T (1982-83) vs $5.7T (1997-98); 14-year slowdown | HERO | CostBars | Science 2023, NSF | cut | riser | yes |  |
+| 6:59.1 | 7 | The 1997 to 1998 El Nino cost… | $5.7T bar | DATA | CostBars | Science 2023, NSF | cut |  | yes | 5.7 |
+| 7:01.5 | 7 | cost trillion. The growth… | Key-term chip: cost trillion. The growth | DATA | CostBars | designed | cut |  | yes | cost trillion. The growth |
+| 7:04.3 | 7 | The growth slowdown could last as long… | 14 years | DATA | CostBars | Science 2023, NSF | cut |  | yes | 14 |
+| 7:07.9 | 7 | most of the losses… | Key-term chip: most of the losses | DATA | CostBars | designed | cut |  | yes | most of the losses |
+| 7:11.7 | 7 | On health, one University of Chicago estimate… | Dot grid: 450,000 heat deaths could be exceeded; model estimate stamp | DATA | DotGrid | Newsweek / Greenstone | cut |  | yes |  |
+| 7:14.2 | 7 | warns that heat deaths… | Key-term chip: warns that heat deaths | DATA | DotGrid | designed | cut |  | yes | warns that heat deaths |
+| 7:16.7 | 7 | could exceed 450 ,000. That is a… | Dots fill to 450,000 | DATA | DotGrid | Newsweek / Greenstone | cut |  | yes | 450,000 |
+| 7:19.9 | 7 | That is a moral estimate, not a… | Stamp: model estimate, not a count | STATEMENT | DotGrid | Newsweek / Greenstone | cut |  | yes |  |
+| 7:22.9 | 7 | as a range of… | Key-term chip: as a range of | DATA | DotGrid | designed | cut |  | yes | as a range of |
+| 7:26.1 | 7 | So how much of this can still… | So how much of this can still be changed? | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 7:27.0 | 7 | can still be changed? The peak has… | Accent | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 7:28.9 | 8 | The peak has not even arrived yet.… | Chapter card 08: the warning with a date on it | STATEMENT | Chapter | NOAA/WMO | wipe | sub hit | yes |  |
+| 7:31.4 | 8 | Temperatures crest in December and January. NOA… | Peak window glows | HERO | Outlook | NOAA, WMO | cut |  | yes |  |
+| 7:32.0 | 8 | The peak has not even arrived yet.… | HERO timeline Dec to Jun: peak in December and January, weakens in early 2027, effects continue | HERO | Outlook | NOAA, WMO | cut |  | yes |  |
+| 7:34.4 | 8 | NOA expects El Nino to keep strengthening… | Weakens in early 2027 | DATA | Outlook | NOAA, WMO | cut |  | yes |  |
+| 7:37.0 | 8 | weakens in early and… | Key-term chip: weakens in early and | DATA | Outlook | designed | cut |  | yes | weakens in early and |
+| 7:39.6 | 8 | and WMO says the disruption to temperature,… | Effects continue | DATA | Outlook | NOAA, WMO | cut |  | yes |  |
+| 7:43.1 | 8 | marine ecosystems continues well… | Key-term chip: marine ecosystems continues well | DATA | Outlook | designed | cut |  | yes | marine ecosystems continues well |
+| 7:46.4 | 8 | Three things will tell us how bad… | Three watch cards: NOAA 10 Dec update, WMO monthly bulletins, FAO food price index | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
+| 7:49.1 | 8 | NOA's next update due on 10 December… | Card: NOAA 10 Dec | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes | 10 |
+| 7:53.1 | 8 | WMO's monthly bulletins and the FAO Food… | Card: WMO monthly | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
+| 7:54.6 | 8 | and the FAO Food Price Index, which… | Card: FAO index | EVIDENCE | Watch | NOAA, WMO, FAO | cut |  | yes |  |
+| 7:57.4 | 8 | show whether these warnings… | Key-term chip: show whether these warnings | DATA | Watch | designed | cut |  | yes | show whether these warnings |
+| 8:00.2 | 8 | Sollow's point is the useful one. Accurate… | Quote card: Saulo, accurate forecasts gave months of notice | EVIDENCE | Quote | WMO 3 Dec 2026 | cut |  | yes |  |
+| 8:04.3 | 8 | Sollow's point is the useful one. Accurate… | Name card | EVIDENCE | Quote | WMO 3 Dec 2026 | cut |  | yes | Celeste Saulo |
+| 8:07.1 | 8 | for the coming year… | Key-term chip: for the coming year | DATA | Quote | designed | cut |  | yes | for the coming year |
+| 8:10.1 | 8 | This was not a surprise. It is… | This was not a surprise. It is a warning with a date on it. | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 8:13.8 | 8 | The only open question is whether the… | Sub-line | STATEMENT | Statement | NOAA/WMO | cut |  | yes |  |
+| 8:16.4 | 8 | uses the notice it… | Key-term chip: uses the notice it | DATA | Statement | designed | cut |  | yes | uses the notice it |
+| 8:18.7 | 8 | given.… | Sources card | EVIDENCE | Sources | sources | cut |  | yes |  |
+| 8:21.0 | 8 | given.… | Source lines | EVIDENCE | Sources | sources | cut |  | yes |  |
+| 8:23.4 | 8 | given.… | More sources | EVIDENCE | Sources | sources | cut |  | yes |  |
+| 8:25.2 | 8 | given.… | More sources | EVIDENCE | Sources | sources | cut |  | yes |  |
+| 8:26.8 | 8 | given.… | AI voice note | EVIDENCE | Sources | sources | cut |  | yes |  |
+| 8:27.6 | 8 | given.… | End card: Orbis Report logo and tagline | STATEMENT | Finale | NOAA/WMO | wipe |  | yes |  |
