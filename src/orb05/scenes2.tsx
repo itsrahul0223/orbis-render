@@ -115,11 +115,11 @@ export const IndiaMonsoon: React.FC<SceneProps & {id: string}> = ({cues, dur}) =
   return (
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.04}>
-        <Backdrop x={30} y={50} c="rgba(255,179,71,0.10)" />
+        <Backdrop x={30} y={50} c="rgba(255,143,126,0.10)" />
         <Kicker t="India · southwest monsoon 2026" y={96} />
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <defs><linearGradient id="indg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={C.signal} /><stop offset="100%" stopColor={C.warm} /></linearGradient></defs>
-          <path d={path(india) || ''} fill={`rgba(255,179,71,${0.15 + 0.5 * dry})`} stroke={C.warm} strokeWidth={3} />
+          <path d={path(india) || ''} fill={`rgba(255,143,126,${0.15 + 0.5 * dry})`} stroke={C.warm} strokeWidth={3} />
           <path d={path(geoGraticule10()) || ''} fill="none" stroke={C.stroke} strokeWidth={1} />
           {Array.from({length: 18}).map((_, i) => { const x = 380 + rnd(i) * 340, y = 300 + rnd(i + 40) * 520; const a = (1 - dry) * 0.9; return <line key={i} x1={x} y1={y} x2={x - 14} y2={y + 34} stroke={C.signal} strokeWidth={3} strokeLinecap="round" opacity={a * (0.4 + 0.6 * rnd(i + 9))} />; })}
         </svg>
@@ -148,7 +148,7 @@ export const RiceMap: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
   return (
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.05}>
-        <Backdrop x={35} y={50} c="rgba(255,179,71,0.10)" />
+        <Backdrop x={35} y={50} c="rgba(255,143,126,0.10)" />
         <Kicker t="Rice imports under threat · drought risk" y={96} />
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d={path(LAND) || ''} fill="rgba(234,242,255,0.07)" stroke="rgba(234,242,255,0.35)" strokeWidth={1.2} />
@@ -181,7 +181,7 @@ export const FoodBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         {bars.map((b, i) => { const p = cue(cues, b.k, f, 40); return (
           <div key={b.k} style={{position: 'absolute', left: space.margin, top: 400 + i * 200, width: 1700}}>
             <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 32, color: C.ink.secondary, marginBottom: 12, opacity: p}}>{b.l} · {b.note}</div>
-            <div style={{height: 84, width: 1500 * (b.v / 20) * p, borderRadius: 12, background: i === 1 ? `linear-gradient(90deg, ${C.warm}, ${C.accent})` : 'linear-gradient(90deg, rgba(255,179,71,0.5), rgba(255,74,58,0.8))', position: 'relative'}}>
+            <div style={{height: 84, width: 1500 * (b.v / 20) * p, borderRadius: 12, background: i === 1 ? `linear-gradient(90deg, ${C.warm}, ${C.accent})` : 'linear-gradient(90deg, rgba(255,143,126,0.5), rgba(255,74,58,0.8))', position: 'relative'}}>
               <div style={{position: 'absolute', left: '100%', marginLeft: 24, top: 0, fontFamily: BODY, fontWeight: 700, fontSize: 70, color: C.ink.primary, whiteSpace: 'nowrap', ...TNUM}}>{b.t}</div>
             </div>
           </div>); })}
@@ -197,7 +197,7 @@ export const LagBar: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
   return (
     <AbsoluteFill>
       <Camera len={dur} from={1} to={1.04}>
-        <Backdrop x={55} y={55} c="rgba(255,179,71,0.10)" />
+        <Backdrop x={55} y={55} c="rgba(255,143,126,0.10)" />
         <Kicker t="What moves first, and what lags" y={96} />
         <div style={{position: 'absolute', left: space.margin, top: 170, display: 'flex', gap: 24, opacity: first, transform: `translateY(${(1 - first) * 20}px)`}}>
           {['Chocolate', 'Sugar'].map((g) => <div key={g} style={{padding: '20px 40px', borderRadius: 18, background: 'rgba(255,74,58,0.18)', border: `2px solid ${C.accent}`, fontFamily: HEAD, fontWeight: 700, fontSize: 64, color: C.ink.primary}}>{g}</div>)}
