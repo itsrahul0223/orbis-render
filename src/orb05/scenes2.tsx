@@ -94,11 +94,12 @@ export const ImpactGlobe: React.FC<SceneProps & {id: string}> = ({id, cues, dur}
           <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(143,188,255,0.55)" strokeWidth={2.5} />
           {order.map((k, i) => { const P = PINS[k]; const p = ein(t[i], t[i] + 20, f); const xy = proj(P.ll); if (!xy || p <= 0) return null; const d = Math.hypot(xy[0] - cx, xy[1] - cy); if (d > r - 4) return null; return (
             <g key={k} opacity={p}><circle cx={xy[0]} cy={xy[1]} r={10} fill={P.col} /><circle cx={xy[0]} cy={xy[1]} r={26 + 10 * Math.sin(f / 7 + i)} fill="none" stroke={P.col} strokeWidth={3} /></g>); })}
+          {id === 'ch4_globe1' ? (() => { const P = PINS.ec; const xy = proj(P.ll); const p = ein(t[0], t[0] + 24, f); if (!xy || p <= 0) return null; return <g opacity={p}><circle cx={xy[0]} cy={xy[1]} r={52} fill="rgba(255,74,58,0.22)" stroke={C.accent} strokeWidth={4} /><line x1={space.margin + 700} y1={470} x2={xy[0] - 52} y2={xy[1]} stroke={C.accent} strokeWidth={4} /></g>; })() : null}
         </svg>
-        <div style={{position: 'absolute', left: space.margin, top: 250, width: 640}}>
+        <div style={{position: 'absolute', left: space.margin, top: id === 'ch4_globe1' ? 400 : 250, width: 640}}>
           {order.map((k, i) => { const P = PINS[k]; const p = ein(t[i], t[i] + 22, f); return (
             <div key={k} style={{marginBottom: 30, opacity: p, transform: `translateX(${(1 - p) * -30}px)`, borderLeft: `6px solid ${P.col}`, paddingLeft: 24}}>
-              <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 56, color: C.ink.primary, lineHeight: 1}}>{P.lab}</div>
+              <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: id === 'ch4_globe1' ? 72 : 56, color: C.ink.primary, lineHeight: 1}}>{P.lab}</div>
               <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 32, color: C.ink.secondary, marginTop: 8}}>{P.sub}</div>
             </div>); })}
         </div>
@@ -143,7 +144,7 @@ export const IndiaMonsoon: React.FC<SceneProps & {id: string}> = ({cues, dur}) =
 
 // ---------- rice pressure points (MAP) ----------
 export const RiceMap: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
-  const f = useCurrentFrame(); const proj = geoEquirectangular().rotate([-98, 0]).center([0, 16]).scale(640).translate([760, 560]); const path = geoPath(proj);
+  const f = useCurrentFrame(); const proj = geoEquirectangular().rotate([-98, 0]).center([0, 16]).scale(520).translate([620, 580]); const path = geoPath(proj);
   const ids = [['356', 'India', 'in'], ['764', 'Thailand', 'th'], ['704', 'Vietnam', 'vn']]; const buf = cue(cues, 'buf', f, 30);
   return (
     <AbsoluteFill>
@@ -153,9 +154,9 @@ export const RiceMap: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <path d={path(LAND) || ''} fill="rgba(234,242,255,0.07)" stroke="rgba(234,242,255,0.35)" strokeWidth={1.2} />
           {ids.map(([id, n, k]) => { const p = cue(cues, k, f, 24) || ein(20, 44, f) * 0; const ft = countryFeat(id); return <path key={id} d={path(ft) || ''} fill={`rgba(255,74,58,${0.1 + 0.55 * p})`} stroke={C.accent} strokeWidth={2 + 2 * p} />; })}
-          {ids.map(([id, n, k]) => { const ft = countryFeat(id); const c = ft ? path.centroid(ft) : [0, 0]; const p = cue(cues, k, f, 24); return <g key={id} opacity={p}><circle cx={c[0]} cy={c[1]} r={9} fill={C.accent} /><text x={c[0] + 22} y={c[1] + 10} fontFamily={BODY} fontWeight={700} fontSize={36} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={8}>{n}</text></g>; })}
+          {ids.map(([id, n, k]) => { const ft = countryFeat(id); const c = ft ? path.centroid(ft) : [0, 0]; const p = cue(cues, k, f, 24); return <g key={id} opacity={p}><circle cx={c[0]} cy={c[1]} r={9} fill={C.accent} /><text x={k === 'th' ? c[0] - 22 : c[0] + 22} y={c[1] + (k === 'vn' ? -14 : k === 'th' ? 40 : 10)} textAnchor={k === 'th' ? 'end' : 'start'} fontFamily={BODY} fontWeight={700} fontSize={36} fill={C.ink.primary} paintOrder="stroke" stroke={C.bg.base} strokeWidth={8}>{n}</text></g>; })}
         </svg>
-        <div style={{position: 'absolute', left: 1240, top: 250, width: 560, opacity: buf, transform: `translateY(${(1 - buf) * 20}px)`}}>
+        <div style={{position: 'absolute', left: 1290, top: 250, width: 520, opacity: buf, transform: `translateY(${(1 - buf) * 20}px)`}}>
           <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 26, letterSpacing: 2, color: C.ink.tertiary, marginBottom: 14}}>THE BUFFERS</div>
           {['Reservoirs', 'Stored foodgrain'].map((b, i) => <div key={b} style={{marginBottom: 22, padding: '22px 28px', borderRadius: 16, background: 'rgba(16,34,74,0.85)', border: `1.5px solid ${C.stroke}`, fontFamily: HEAD, fontWeight: 700, fontSize: 52, color: C.ink.primary}}>{b}</div>)}
           <div style={{marginTop: 30, fontFamily: HEAD, fontStyle: 'italic', fontWeight: 600, fontSize: 48, lineHeight: 1.1, color: C.warm}}>How long will they last if El Niño persists into spring?</div>
@@ -180,8 +181,8 @@ export const FoodBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         </div>
         {bars.map((b, i) => { const p = cue(cues, b.k, f, 40); return (
           <div key={b.k} style={{position: 'absolute', left: space.margin, top: 400 + i * 200, width: 1700}}>
-            <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 32, color: C.ink.secondary, marginBottom: 12, opacity: p}}>{b.l} · {b.note}</div>
-            <div style={{height: 84, width: 1500 * (b.v / 20) * p, borderRadius: 12, background: i === 1 ? `linear-gradient(90deg, ${C.warm}, ${C.accent})` : 'linear-gradient(90deg, rgba(255,143,126,0.5), rgba(255,74,58,0.8))', position: 'relative'}}>
+            <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 32, color: '#CBD5E1', marginBottom: 12, opacity: p}}>{b.l} · {b.note}</div>
+            <div style={{height: 84, width: 1230 * (b.v / 20) * p, borderRadius: 12, background: i === 1 ? `linear-gradient(90deg, ${C.warm}, ${C.accent})` : 'linear-gradient(90deg, rgba(255,143,126,0.5), rgba(255,74,58,0.8))', position: 'relative'}}>
               <div style={{position: 'absolute', left: '100%', marginLeft: 24, top: 0, fontFamily: BODY, fontWeight: 700, fontSize: 70, color: C.ink.primary, whiteSpace: 'nowrap', ...TNUM}}>{b.t}</div>
             </div>
           </div>); })}
@@ -312,7 +313,7 @@ export const Sources: React.FC<SceneProps> = ({cues}) => {
     <AbsoluteFill>
       <Backdrop x={30} y={40} c="rgba(143,188,255,0.10)" />
       <Kicker t="Sources" y={110} />
-      {L.map(([k, t], i) => { const p = cue(cues, k, f, 24) || ein(10 + i * 40, 34 + i * 40, f); return <div key={i} style={{position: 'absolute', left: space.margin, top: 230 + i * 148, width: 1600, opacity: p, transform: `translateY(${(1 - p) * 20}px)`, fontFamily: BODY, fontWeight: 600, fontSize: 34, lineHeight: 1.3, color: i === 4 ? C.accent : C.ink.primary}}>{t}</div>; })}
+      {L.map(([k, t], i) => { const p = cue(cues, k, f, 24) || ein(10 + i * 40, 34 + i * 40, f); return <div key={i} style={{position: 'absolute', left: space.margin, top: 230 + i * 148, width: 1640, opacity: p, transform: `translateY(${(1 - p) * 20}px)`, fontFamily: BODY, fontWeight: 600, fontSize: 38, lineHeight: 1.28, color: i === 4 ? '#94A3B8' : C.ink.primary}}>{t}</div>; })}
     </AbsoluteFill>
   );
 };
