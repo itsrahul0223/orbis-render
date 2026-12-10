@@ -33,7 +33,7 @@ export const OrbThumb2: React.FC<{k: number}> = ({k}) => {
         </svg>
         <div style={{position: 'absolute', left: 48, top: 34, fontFamily: BODY, fontWeight: 800, fontSize: 112, lineHeight: 0.98, color: '#fff', letterSpacing: '-0.03em', textShadow: stroke}}>STRONGEST<br /><span style={{color: C.accent}}>EL NIÑO</span><br />SINCE 1950</div>
         <div style={{position: 'absolute', left: 48, bottom: 44, padding: '10px 26px', borderRadius: 16, background: C.accent, fontFamily: BODY, fontWeight: 800, fontSize: 64, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.35)', ...TNUM}}>Pacific +2.73°C above normal</div>
-        <div style={{position: 'absolute', left: 48, top: 506, whiteSpace: 'nowrap', padding: '8px 20px', borderRadius: 12, background: 'rgba(5,11,26,0.82)', border: '3px solid #fff', fontFamily: BODY, fontWeight: 800, fontSize: 40, color: '#fff', letterSpacing: 1}}>YOUR GROCERY BILL IS NEXT</div>
+        <div style={{position: 'absolute', left: 48, top: 488, whiteSpace: 'nowrap', padding: '8px 20px', borderRadius: 12, background: 'rgba(5,11,26,0.82)', border: '3px solid #fff', fontFamily: BODY, fontWeight: 800, fontSize: 40, color: '#fff', letterSpacing: 1}}>YOUR GROCERY BILL IS NEXT</div>
         <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', right: 30, top: 28, width: 70, height: 70, borderRadius: 35}} />
       </AbsoluteFill>);
   }
