@@ -35,4 +35,5 @@ jobs:
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add ep/lumina-jaundice
           git commit -qm "jaundice voice + word timings [skip ci]" || true
+          git pull -q --rebase origin ${GITHUB_REF_NAME}
           git push origin HEAD:${GITHUB_REF_NAME}
