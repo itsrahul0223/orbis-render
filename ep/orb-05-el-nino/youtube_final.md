@@ -23,7 +23,7 @@ Sources:
 • WMO news release, 3 Dec 2026 (record-breaking El Niño update)
 • NOAA Climate Prediction Center: ENSO Diagnostic Discussion (12 Nov 2026) and Oceanic Niño Index (oni.ascii.txt)
 • Al Jazeera and Down To Earth, 3 Dec 2026
-• Newsweek, 26 Sep 2026 (FAO, Kamiar Mohaddes of Cambridge, Goldman Sachs, Amanda Maycock of Leeds)
+• Newsweek, 26 Sep 2026 (FAO, Kamiar Mohaddes of Cambridge, Goldman Sachs, Amanda Maycock of Leeds, Michael Greenstone of the University of Chicago)
 • Callahan & Mankin, Science (2023), Dartmouth, via NSF
 
 AI disclosure: narration is an AI voice; charts use NOAA data; maps and cross-sections are original, schematic motion graphics.
