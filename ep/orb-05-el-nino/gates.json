@@ -27,15 +27,18 @@
     "description_file": "ep/orb-05-el-nino/youtube_final.md"
   },
   "upload": {
-    "channel_id_verified": "",
+    "channel_id_verified": "UC7mXjg6JEl0o26DiI3p6x3w",
     "expected_channel_id": "UC7mXjg6JEl0o26DiI3p6x3w",
     "checklist": {
-      "ai_label": null,
-      "not_for_kids": null,
-      "category": "",
-      "language": "",
+      "ai_label": true,
+      "not_for_kids": true,
+      "category": "News & politics (channel default)",
+      "language": "English",
       "location": ""
-    }
+    },
+    "url": "https://youtu.be/4xiG1-YmsTo",
+    "visibility": "public",
+    "published": "2026-12-10"
   },
   "audio_checked_by_ear": false,
   "waivers": []
