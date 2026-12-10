@@ -26,3 +26,6 @@ New visual information every 3–5 s; chapter 1.5–2.5 min; hook ≤ 30 s; musi
 
 ## Style frames to make (G3)
 cold-open, chapter-card, stat, chart, evidence, map → `out/style/money-machine/*.png` via `remotion still`.
+
+## Maps of India (Rahul 2026-12-10)
+Any map showing India uses the official Government of India map (Survey of India outline). Not the default world-atlas shape.

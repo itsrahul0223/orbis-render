@@ -20,3 +20,6 @@ Charon, locked spec (Indian English newsreader), English master + Hindi track, s
 
 ## Style frames (G3)
 cold-open, chapter-card, stat, chart, evidence, map → out/style/orbis-report/*.png via `remotion still`.
+
+## Maps of India (all channels, from the next video, Rahul 2026-12-10)
+Any map that shows India uses the official Government of India map (Survey of India outline, J&K, Ladakh and Arunachal Pradesh as India claims them). Never the default world-atlas / Natural Earth / d3 India shape. Add the official outline as `public/maps/india_official.*` and draw India from it. Orbis ep05 still uses the generic outline (left as is by Rahul's decision).

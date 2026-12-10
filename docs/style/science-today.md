@@ -25,3 +25,6 @@ Visual change every 3–5 s; ≥ 60% designed-graphic runtime; hook ≤ 30 s; mu
 
 ## Style frames (G3)
 cold-open, chapter-card, stat, chart, evidence, map → out/style/science-today/*.png via `remotion still`.
+
+## Maps of India (Rahul 2026-12-10)
+Any map showing India uses the official Government of India map (Survey of India outline). Not the default world-atlas shape.

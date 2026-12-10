@@ -46,3 +46,6 @@ CI: `.github/workflows/gates.yml` runs the post gates on any `render-*` branch t
 - A FAIL is fixed, not argued with. Thresholds change only by editing this file with Rahul's OK.
 - Gemini scores are pasted into `gates.json` with the chat link; Claude never invents a score.
 - "Not checked by ear" must stay visible in `qc.md` until Rahul or a phone listen confirms the mix.
+
+## Standing rule: India maps (Rahul, 2026-12-10, all channels, from the next video)
+G4 and G7: any scene showing a map of India must draw India from the official Government of India (Survey of India) outline asset, never the default world-atlas shape. Reviewer fails the gate if the default shape is used. (Orb05 ep05 is the one exemption.)
