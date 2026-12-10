@@ -3,7 +3,7 @@ Y = '#f2c230'
 def B(a, typ, comp, vis, p=None, tr='cut', sfx='', on=''):
     return dict(a=str(a), type=typ, comp=comp, vis=vis, p=p or {}, tr=tr, sfx=sfx, on=on)
 
-IE = dict(journal='The Indian Express · Health · 7 Dec 2026', title="Hearing loss after jaundice at birth: how can it damage a baby's brain?", lines=['Severe jaundice soon after birth can affect hearing', 'Bilirubin can damage the auditory nerve and brainstem', 'Auditory neuropathy: sound is heard, words are not understood', 'Babies with high bilirubin may need ABR testing'])
+IE = dict(dark=True, journal='The Indian Express · Health · 7 Dec 2026', title="Hearing loss after jaundice at birth: how can it damage a baby's brain?", lines=['Severe jaundice soon after birth can affect hearing', 'Bilirubin can damage the auditory nerve and brainstem', 'Auditory neuropathy: sound is heard, words are not understood', 'Babies with high bilirubin may need ABR testing'])
 SPEC = [
  B(0, 'HERO', 'Bili', 'Baby-born hook: yellow particles', dict(mode='make', kicker='A newborn, day two', t='Aankhein halki peeli, chehra peela', hl=['peela']), 'cut', 'low drone'),
  B(4, 'STATEMENT', 'Statement', 'Elders say: dhoop dikha do', dict(l1='“Subah ki dhoop dikha do”', l2='peelia utar jayega', hl=['dhoop']), 'cut'),
@@ -129,3 +129,9 @@ for _b in SPEC:
     if _b['comp'] == 'Scene':
         for k, v in KW.items():
             if _b['p'].get('l1', '').startswith(k): _b['p']['k'] = v; break
+
+RM = {'Isse ek':'network','Lekin signal':'sync','Bina taal':'network','Sunai deta':'ear','Jo bachcha':'mouth','Lekin shabd':'book','Par samajh':'sync','Woh bolna':'mouth','Lambe samay':'book','Saalon ki':'mouth','Bilirubin ko sharir':'exit','A N S D':'sync','Seedha nerve':'network','Toh kya yeh':'q','Bahut zyaada':'tick'}
+for _b in SPEC:
+    if _b['comp'] == 'Scene':
+        for k, v in RM.items():
+            if _b['p'].get('l1', '').startswith(k): _b['p']['m'] = v; break
