@@ -16,6 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git push origin --delete upload-w50 || true
+          git push origin --delete upload-jaundice || true
           for id in $(gh api repos/${{ github.repository }}/releases --jq '.[]|select(.draft)|.id'); do
             gh api -X DELETE repos/${{ github.repository }}/releases/$id || true
           done
