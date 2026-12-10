@@ -70,8 +70,8 @@ const PINS: Record<string, {ll: [number, number]; lab: string; sub: string; col:
   bb: {ll: [88, 14], lab: 'Bay of Bengal', sub: 'More cyclone activity', col: C.warm, rot: [-92, -12]},
   in: {ll: [79, 22], lab: 'India', sub: 'Below-normal monsoon', col: C.accent, rot: [-80, -18]},
 };
-export const ImpactGlobe: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
-  const f = useCurrentFrame(); const order = ['ec', 'ca', 'id', 'bb', 'in']; const t = order.map((k) => at(cues, k, 20 + order.indexOf(k) * 100));
+export const ImpactGlobe: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
+  const f = useCurrentFrame(); const order = id === 'ch4_globe1' ? ['ec'] : ['ec', 'ca', 'id', 'bb', 'in']; const t = order.map((k) => at(cues, k, 20 + order.indexOf(k) * 100));
   // rotation eases between pin rotations at each cue
   let rot: [number, number] = PINS.ec.rot;
   order.forEach((k, i) => { const p = ein(t[i] - 30, t[i] + 20, f); const prev = i ? PINS[order[i - 1]].rot : [PINS.ec.rot[0] - 20, -6]; rot = [lerp(prev[0], PINS[k].rot[0], p), lerp(prev[1], PINS[k].rot[1], p)] as [number, number]; if (f < t[i] - 30) rot = (i ? [PINS[order[i - 1]].rot[0], PINS[order[i - 1]].rot[1]] : [PINS.ec.rot[0] - 20, -6]) as [number, number]; });

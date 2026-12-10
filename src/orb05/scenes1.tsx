@@ -58,6 +58,9 @@ const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> 
   s8_change: {t: 'So how much of this can still be changed?', hi: [4, 5, 6, 7], key: 'sub'},
   fin_q: {t: 'This was not a surprise. It is a warning with a date on it.', hi: [8, 9, 10, 11, 12], sub: 'The only open question: will the world use the notice it was given?', key: 'sub'},
 };
+ST.hook_gov = {t: 'Governments are already declaring states of emergency.', hi: [3, 4, 5, 6], sub: 'And the peak has not even arrived.', key: 'sub'};
+ST.ch1_loop = ST.s2_loop; ST.ch2_linger = ST.s3_lingers; ST.ch2_two = ST.s3_two; ST.ch4_stone = ST.s5_stone; ST.ch4_next = ST.s5_next; ST.ch6_first = ST.s7_first; ST.ch7_change = ST.s8_change;
+ST.ch2_start = {t: 'Began June 2026. Very strong by August to October.', hi: [1, 2, 3, 6, 7, 8], sub: 'Strong already; the peak is still ahead.', key: 'sub'};
 export const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const s = ST[id]; const sub = s.key ? cue(cues, s.key, f) : 0; const wide = !s.sub || s.t.length > 50;
   return (
@@ -78,6 +81,8 @@ const QUOTES: Record<string, {q: string; who: string; role: string; hi: string[]
   q_saulo: {q: 'It is the strongest El Niño since the start of modern datasets in 1950.', who: 'Celeste Saulo', role: 'WMO Secretary-General · 3 Dec 2026', hi: ['strongest', 'since', '1950.']},
   q_maycock: {q: 'Indian monsoon rainfall was 10% to 15% lower this summer.', who: 'Amanda Maycock', role: 'Climate scientist, University of Leeds · via Newsweek, Sep 2026', hi: ['10%', 'to', '15%', 'lower']},
 };
+QUOTES.hook_un = QUOTES.q_un; QUOTES.ch5_quote = QUOTES.q_maycock;
+QUOTES.ch8_notice = {q: 'Accurate advance forecasts gave us months of notice to prepare for this event.', who: 'Celeste Saulo', role: 'WMO Secretary-General · 3 Dec 2026', hi: ['Accurate', 'months', 'notice']};
 export const Quote: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const Q = QUOTES[id]; const p = ein(0, M.l, f);
   return (
@@ -144,6 +149,8 @@ const STATS: Record<string, {a: [number, string, string, number]; b: [number, st
   hook_stat: {a: [3.6, '°C', 'WMO forecast, winter average above normal', 1], b: [2.73, '', 'NOAA ONI Sep–Nov, highest since 1950', 2], c: [100, '%', 'odds El Niño lasts through March', 0], src: 'WMO news release 3 Dec 2026 · NOAA CPC'},
   s5_ec: {a: [47000, '', 'people affected in Ecuador', 0], b: [34, '', 'deaths reported in Ecuador', 0], c: [0, '', '', 0], src: 'Al Jazeera, 3 Dec 2026'},
 };
+STATS.ch4_ec = STATS.s5_ec;
+STATS.ch2_cmp = {a: [3.6, '°C', 'WMO forecast · winter average · whole central and eastern Pacific', 1], b: [2.73, '', 'NOAA measured · 3-month average · Niño three point four box', 2], c: [0, '', '', 0], src: 'WMO news release 3 Dec 2026 · NOAA CPC'};
 export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const S = STATS[id]; const items = [S.a, S.b, S.c].filter((x) => x[2]);
   const w = items.length === 3 ? 520 : 700;
@@ -334,6 +341,9 @@ const DOCS: Record<string, {j: string; m: string; t: string; l: string[]; hi: nu
   doc_wmo: {j: 'World Meteorological Organization', m: 'News release · 3 December 2026', t: 'Record-breaking El Niño set to continue until at least March 2027', l: ['El Niño conditions are close to 100% certain to persist through March 2027.', 'Probability is 90% for February–April and 80% for March–May.', 'December–February is forecast at a record 3.6°C above normal.', 'WMO had never before issued such a near-100% forecast for an El Niño.', 'Governments have declared states of emergency.'], hi: [0, 2, 3]},
   doc_heat: {j: 'World Meteorological Organization', m: 'State of the climate · Nov–Dec 2026', t: 'Global temperatures', l: ['Global daily temperature records have been broken multiple times since 18 November 2026.', 'November 2026 anomaly crossed 2°C for the first time on record.', '2026 is on track to be one of the hottest years on record.', 'El Niño is expected to add to the heat in 2027.'], hi: [0, 1]},
 };
+DOCS.ch1_doc = DOCS.doc_noaa; DOCS.ch2_doc = DOCS.doc_wmo; DOCS.ch3_doc = DOCS.doc_heat;
+DOCS.ch6_doc = {j: 'Newsweek', m: '26 September 2026 · El Niño and food prices', t: 'Where the food-price shock lands first', l: ['The most severe effects are expected in South Asia, Southeast Asia and Western Africa.', 'Chocolate and sugar are expected to move first because global buffers are unusually thin.', 'Coffee and palm oil lag the climate signal by 3 to 16 months.', 'The United States is expected to avoid major shortages.'], hi: [0, 2]};
+DOCS.ch7_doc = {j: 'Dartmouth College · Science', m: 'Peer-reviewed study · 2023 (NSF-funded)', t: 'The long economic shadow of El Niño', l: ['The 1982 to 1983 El Niño cost the global economy 4.1 trillion dollars over the following five years.', 'The 1997 to 1998 El Niño cost 5.7 trillion dollars.', 'Growth slowdowns can last as long as 14 years.', 'Most of the losses fall on tropical countries.'], hi: [0, 1, 2]};
 export const Doc: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const D = DOCS[id]; const hiAts = D.hi.map((_, i) => at(cues, 'h' + i, 40 + i * 50));
   return (
