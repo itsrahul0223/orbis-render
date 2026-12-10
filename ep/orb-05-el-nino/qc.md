@@ -1,5 +1,5 @@
 # QC — orb-05-el-nino  ·  FAIL
-Stage: pre · video: — · run 2026-12-10 08:25
+Stage: pre · video: — · run 2026-12-10 08:35
 
 | Gate | Status |
 |---|---|

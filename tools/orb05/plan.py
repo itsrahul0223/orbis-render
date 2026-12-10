@@ -111,7 +111,18 @@ S('end', '8', ('sec:%.1f' % (VIDEO_END - 4.5)), 'STATEMENT', 'Finale', 'End card
 CHIPS = []
 STOP = set('a an the of and or if that to in on at is are was were be it its this these those for from by with as but so than then there their his her not no what which who how why when where while about into over after before also just only'.split())
 def chip_text(toks):
-    t = [x.strip(',.;:\u201c\u201d"') for x in toks[:6]]
+    t = [x.strip(',.;:\u201c\u201d"') for x in toks[:12]]
+    best, cur = [], []
+    for x, raw in zip(t, toks[:12]):
+        if norm(x) in STOP or re.search(r'[\d%]', x) or not norm(x): cur = []; continue
+        cur.append(x)
+        if raw.endswith(('.', '!', '?')): 
+            if len(cur) > len(best): best = list(cur)
+            cur = []; continue
+        if len(cur) > len(best): best = list(cur)
+        if len(cur) == 4: break
+    if len(best) >= 2: return ' '.join(best[:4])
+    t = t[:6]
     while len(t) > 2 and norm(t[-1]) in STOP: t.pop()
     return ' '.join(t)
 def build():
@@ -146,8 +157,9 @@ def build():
                     _, w, txt = min(cand); extra[WS[w]['s']] = (WS[w]['s'], txt)
                 else:
                     wmid = min(range(len(WS)), key=lambda k: abs(WS[k]['s'] - mid))
-                    tk = [x['w'] for x in WS[wmid:wmid + 6] if not re.search(r'[\d%]', x['w'])][:4]
-                    extra[WS[wmid]['s']] = (WS[wmid]['s'], (' '.join(tk).strip(',.;:-') if len(tk) >= 2 else 'The numbers so far'))
+                    ws12 = [x['w'] for x in WS[wmid:wmid + 14]]
+                    txt = chip_text(ws12); ok = len([w for w in txt.split() if norm(w) not in STOP]) >= 2 and not re.search(r'[\d%]', txt)
+                    extra[WS[wmid]['s']] = (WS[wmid]['s'], txt if ok else 'Key point')
                 changed = True; break
     for s, a, b in zip(SC, starts, ends):
         f0, f1 = round(a * FPS), round(b * FPS)
