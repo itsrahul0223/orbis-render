@@ -23,6 +23,7 @@ import {StThumb} from './st01/Thumbs';
 import {St02, ST02_TOTAL} from './st02/St02';
 import {Thumb2} from './st02/Thumbs';
 import {StyleFrame as OrbStyle, STYLE_FRAMES as ORB_SF} from './orb05/StyleFrames';
+import {OrbThumb} from './orb05/Thumb';
 import {Orb05, ORB05_TOTAL} from './orb05/Orb05';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -59,6 +60,7 @@ export const Root: React.FC = () => (
     {[0, 1, 2].map((k) => <Composition key={'t' + k} id={`StThumb${k}`} component={StThumb as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
     {[0, 1].map((k) => <Composition key={"t2" + k} id={`St02Thumb${k}`} component={Thumb2 as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
     {ORB_SF.map((_, k) => <Composition key={"os" + k} id={`OrbStyle${k}`} component={OrbStyle as any} durationInFrames={400} fps={30} width={1920} height={1080} defaultProps={{k}} />)}
+    {[0, 1, 2].map((k) => <Composition key={"ot" + k} id={`OrbThumb${k}`} component={OrbThumb as any} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{k}} />)}
     <Composition id="Orb05" component={Orb05} durationInFrames={ORB05_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="St02" component={St02} durationInFrames={ST02_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="St01" component={St01} durationInFrames={ST01_TOTAL} fps={30} width={1920} height={1080} />
