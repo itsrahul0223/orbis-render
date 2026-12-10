@@ -20,11 +20,13 @@ jobs:
           set -e
           RUN=$(grep -v '^#' stage-lumina.txt | head -1 | tr -d ' \r')
           mkdir -p dl
-          for c in PropranololLong PropranololS1 PropranololS2 PropranololS3; do
+          for c in JaundiceLong; do
             gh run download "$RUN" -n "final-$c" -D "dl/$c"
           done
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          ffmpeg -v error -y -i dl/JaundiceLong/JaundiceLong.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k dl/JaundiceLong/JaundiceLong_ln.mp4 && mv dl/JaundiceLong/JaundiceLong_ln.mp4 dl/JaundiceLong/JaundiceLong.mp4
           ls -la dl/*
-          TAG=lumina-w50-draft
+          TAG=lumina-jaundice-draft
           gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" --draft --title "Lumina W50 propranolol finals (draft)" --notes "Unpublished finals. Draft = not public." dl/*/*.mp4
+          gh release create "$TAG" --draft --title "Lumina jaundice final (draft)" --notes "Unpublished finals. Draft = not public." dl/*/*.mp4
           gh release view "$TAG" --json assets --jq '.assets[]|[.name,.size]|@tsv'
