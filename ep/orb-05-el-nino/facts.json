@@ -1,0 +1,457 @@
+{
+ "facts": [
+  {
+   "id": "wmo_djf",
+   "claim": "WMO forecast DJF 2026/27 average above normal, central and eastern equatorial Pacific",
+   "value": 3.6,
+   "unit": "°C",
+   "forms": [
+    "3.6",
+    "3.6°C",
+    "+3.6°C"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_persist",
+   "claim": "El Niño persistence through March 2027 (near 100%)",
+   "value": 100,
+   "unit": "%",
+   "forms": [
+    "100",
+    "100%",
+    "~100%"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_fma",
+   "claim": "Probability through Feb–Apr 2027",
+   "value": 90,
+   "unit": "%",
+   "forms": [
+    "90",
+    "90%"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_mam",
+   "claim": "Probability Mar–May 2027",
+   "value": 80,
+   "unit": "%",
+   "forms": [
+    "80",
+    "80%"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_dec",
+   "claim": "Monthly anomaly Dec",
+   "value": 3.7,
+   "unit": "°C",
+   "forms": [
+    "3.7",
+    "3.7°C"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_jan",
+   "claim": "Monthly anomaly Jan",
+   "value": 3.8,
+   "unit": "°C",
+   "forms": [
+    "3.8",
+    "3.8°C"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_feb",
+   "claim": "Monthly anomaly Feb",
+   "value": 3.4,
+   "unit": "°C",
+   "forms": [
+    "3.4",
+    "3.4°C"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_sub",
+   "claim": "Subsurface waters exceed 8°C above average in parts of equatorial Pacific",
+   "value": 8,
+   "unit": "°C",
+   "forms": [
+    "8",
+    "8°C"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_since",
+   "claim": "Strongest since modern datasets began",
+   "value": 1950,
+   "unit": "year",
+   "forms": [
+    "1950"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "wmo_date",
+   "claim": "WMO release date",
+   "value": 3,
+   "unit": "Dec 2026",
+   "forms": [
+    "3 December 2026",
+    "3"
+   ],
+   "source": "https://wmo.int/media/news/record-breaking-el-nino-set-continue-until-least-march-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_sst",
+   "claim": "SST anomalies exceeded 4.0°C (NOAA 12 Nov)",
+   "value": 4.0,
+   "unit": "°C",
+   "forms": [
+    "4.0",
+    "4.0°C"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_n34",
+   "claim": "Niño-3.4 +2.5 (12 Nov)",
+   "value": 2.5,
+   "unit": "°C",
+   "forms": [
+    "2.5",
+    "+2.5",
+    "plus 2.5"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_n3",
+   "claim": "Niño-3 +3.6 (12 Nov)",
+   "value": 3.6,
+   "unit": "°C",
+   "forms": [
+    "3.6"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_n12",
+   "claim": "Niño-1+2 +4.4 (12 Nov)",
+   "value": 4.4,
+   "unit": "°C",
+   "forms": [
+    "4.4",
+    "+4.4"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_hist",
+   "claim": "Chance of historic event RONI≥+2.5, better than even (~60%)",
+   "value": 60,
+   "unit": "%",
+   "forms": [
+    "60",
+    "better than even"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "noaa_next",
+   "claim": "Next NOAA discussion 10 Dec 2026",
+   "value": 10,
+   "unit": "Dec 2026",
+   "forms": [
+    "10 December 2026",
+    "10"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "start",
+   "claim": "El Niño began June 2026",
+   "value": 2026,
+   "unit": "year",
+   "forms": [
+    "2026",
+    "June 2026"
+   ],
+   "source": "https://www.downtoearth.org.in/climate-change/planetary-pressure-cooker-strongest-el-niño-since-1950-to-drive-extreme-weather-well-into-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "freq",
+   "claim": "El Niño recurs every 2 to 7 years",
+   "value": 7,
+   "unit": "years",
+   "forms": [
+    "2",
+    "7",
+    "2 to 7"
+   ],
+   "source": "https://www.aljazeera.com/amp/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "records",
+   "claim": "Global daily temperature records broken since 18 Nov 2026; Nov anomaly crossed 2°C first time",
+   "value": 2,
+   "unit": "°C",
+   "forms": [
+    "2",
+    "2°C",
+    "18"
+   ],
+   "source": "https://www.downtoearth.org.in/climate-change/planetary-pressure-cooker-strongest-el-niño-since-1950-to-drive-extreme-weather-well-into-2027",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "prior",
+   "claim": "Last El Niño preceded 2023 (2nd hottest) and 2024 (hottest)",
+   "value": 2023,
+   "unit": "year",
+   "forms": [
+    "2023",
+    "2024"
+   ],
+   "source": "https://www.aljazeera.com/amp/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "ecuador",
+   "claim": "Ecuador ~47,000 affected, 34 deaths (Al Jazeera 3 Dec)",
+   "value": 47000,
+   "unit": "people",
+   "forms": [
+    "47,000",
+    "34"
+   ],
+   "source": "https://www.aljazeera.com/amp/news/2026/12/3/strongest-el-nino-on-record-to-peak-in-december-and-january-un-warns",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "monsoon",
+   "claim": "Indian monsoon rainfall 10–15% lower this summer (Maycock via Newsweek)",
+   "value": 15,
+   "unit": "%",
+   "forms": [
+    "10",
+    "15",
+    "10 to 15 percent"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "fao",
+   "claim": "FAO food prices in August highest since 2022",
+   "value": 2022,
+   "unit": "year",
+   "forms": [
+    "2022"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "mohaddes",
+   "claim": "Mohaddes: mid-teens % food price rise; effects up to 2 years",
+   "value": 2,
+   "unit": "years",
+   "forms": [
+    "2",
+    "mid-teens"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "goldman",
+   "claim": "Goldman Sachs: nearly 16% jump in global food commodity prices",
+   "value": 16,
+   "unit": "%",
+   "forms": [
+    "16",
+    "16%"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "lag",
+   "claim": "Coffee, palm oil lag 3–16 months",
+   "value": 16,
+   "unit": "months",
+   "forms": [
+    "3",
+    "16",
+    "3 to 16"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "heat",
+   "claim": "Heat deaths could exceed 450,000 (Greenstone, Univ. of Chicago)",
+   "value": 450000,
+   "unit": "deaths",
+   "forms": [
+    "450,000"
+   ],
+   "source": "https://www.newsweek.com/foods-that-could-become-more-expensive-during-el-nino-12490323",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "d82",
+   "claim": "1982–83 El Niño cost $4.1 trillion over next five years (Dartmouth, Science 2023)",
+   "value": 4.1,
+   "unit": "USD trillion",
+   "forms": [
+    "4.1",
+    "1982",
+    "1983",
+    "five",
+    "5"
+   ],
+   "source": "https://www.nsf.gov/news/years-after-el-nino-global-economy-loses-trillions",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "d97",
+   "claim": "1997–98 El Niño cost $5.7 trillion",
+   "value": 5.7,
+   "unit": "USD trillion",
+   "forms": [
+    "5.7",
+    "1997",
+    "1998"
+   ],
+   "source": "https://www.nsf.gov/news/years-after-el-nino-global-economy-loses-trillions",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "d14",
+   "claim": "Growth slowdown could last as long as 14 years",
+   "value": 14,
+   "unit": "years",
+   "forms": [
+    "14"
+   ],
+   "source": "https://www.nsf.gov/news/years-after-el-nino-global-economy-loses-trillions",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "aso",
+   "claim": "Very strong intensity reached Aug–Oct 2026",
+   "value": 2026,
+   "unit": "year",
+   "forms": [
+    "August"
+   ],
+   "source": "https://wmo.int/sites/default/files/2026-12/Factsheet-ENSO-Update-November-2026_en.pdf",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "oni_son",
+   "claim": "NOAA ONI SON 2026 = +2.73, highest of 922 seasons since DJF 1950",
+   "value": 2.73,
+   "unit": "°C",
+   "forms": [
+    "2.73",
+    "plus 2.73"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "oni_2015",
+   "claim": "ONI peak 2015-16 = 2.59 (NDJ 2015); 1997-98 = 2.37 (NDJ 1997)",
+   "value": 2.59,
+   "unit": "°C",
+   "forms": [
+    "2.59",
+    "2.37",
+    "2015",
+    "1997"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "n34",
+   "claim": "Niño 3.4 box wording",
+   "value": 3.4,
+   "unit": "",
+   "forms": [
+    "three point four",
+    "3.4"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "oni_n",
+   "claim": "ONI series has 922 overlapping 3-month seasons, DJF 1950 to SON 2026",
+   "value": 922,
+   "unit": "seasons",
+   "forms": [
+    "922"
+   ],
+   "source": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+   "checked": "2026-12-10"
+  }
+ ],
+ "allow_numbers": [
+  "2026",
+  "2027",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "1982",
+  "1983",
+  "1997",
+  "1998",
+  "1950"
+ ]
+}

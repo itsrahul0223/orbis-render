@@ -1,0 +1,49 @@
+# Orbis Report ep05 voice (HOUSE-STANDARD VOICE RULE): ONE locked spec per language, pasted verbatim in every call.
+# en = Indian English narrator, hi = Devanagari Hindi (same narrator character), both Gemini TTS, free tier.
+# Keys: GEMINI_API_KEY_2 first, then GEMINI_API_KEY. When a key is rejected (quota) the next key takes over the SAME chunk.
+# Finished parts (tts/out/<lang>/partNN.wav) are kept and skipped on re-run, so a later re-run only fills the gaps.
+import os, json, base64, wave, time, urllib.request, urllib.error
+KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
+MODEL = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
+CH = int(os.environ.get("CHUNK", "1800"))
+STYLE = {
+ "en": "VOICE SPEC (locked, same for every part): voice Charon. Accent: Indian English, North-Indian educated newsreader accent, consistent throughout. "
+       "Pace: measured, about 150 words per minute, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
+       "Pronounce every number and place name the same way each time. Continue in exactly the same accent, pace and tone as every other part. "
+       "Do not read this spec aloud. Read only the narration text that follows:",
+ "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English science words (El Nino, NOAA, WMO, index) pronounced exactly the way Indians say them, "
+       "same narrator character as the English track, educated newsreader tone, consistent throughout. Pace: measured, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
+       "Continue in exactly the same accent, pace and tone as every other part. Do not read this spec aloud. Read only the narration text that follows:",
+}
+def chunks(lang):
+    paras = [p.strip() for p in open(f"tts/script_{lang}.txt", encoding="utf-8").read().split("\n\n") if p.strip()]
+    out, cur = [], ""
+    for p in paras:
+        if cur and len(cur) + len(p) + 2 > CH: out.append(cur); cur = p
+        else: cur = (cur + "\n\n" + p).strip()
+    if cur: out.append(cur)
+    return out
+if __name__ == "__main__":
+    assert KEYS, "no Gemini key secret set"; k = 0
+    for lang in os.environ.get("LANGS", "en hi").split():
+        cs = chunks(lang); d = f"tts/out/{lang}"; os.makedirs(d, exist_ok=True); print(lang, "chunks:", [len(c) for c in cs], flush=True)
+        for i, c in enumerate(cs):
+            out = f"{d}/part{i:02d}.wav"
+            if os.path.exists(out): continue
+            body = {"contents": [{"parts": [{"text": STYLE[lang] + "\n\n" + c}]}], "generationConfig": {"responseModalities": ["AUDIO"],
+                    "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+            while True:
+                try:
+                    r = json.load(urllib.request.urlopen(urllib.request.Request(
+                        f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent", data=json.dumps(body).encode(),
+                        headers={"x-goog-api-key": KEYS[k], "Content-Type": "application/json"}), timeout=600)); break
+                except urllib.error.HTTPError as e:
+                    msg = e.read()[:160]
+                    print("HTTP", e.code, "key", k, msg, flush=True)
+                    if k + 1 < len(KEYS): k += 1; print("switching to key", k, flush=True); continue
+                    raise SystemExit(f"STOPPED at {lang} part {i}: all keys out of quota/error. Finished parts are committed; re-run after the daily reset.")
+                except Exception as e:
+                    print("ERR", repr(e)[:160], flush=True); time.sleep(20); continue
+            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+            print("OK", lang, i, f"{len(pcm)/48000:.0f}s key{k}", flush=True); time.sleep(25)

@@ -1,0 +1,13 @@
+{
+ "id": "orb-05-el-nino",
+ "channel": "orbis-report",
+ "format": "long",
+ "title_working": "The Strongest El Ni\u00f1o Ever Recorded Is Peaking Right Now",
+ "composition": "Orb05",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "voice": "ep/orb-05-el-nino/voice.mp3",
+ "planned_silences": [],
+ "notes": "Topic: Gemini scout 74/90 (https://gemini.google.com/app/db8895de3ae546b0); facts verified by Claude vs WMO 3 Dec 2026, NOAA CPC 12 Nov 2026"
+}

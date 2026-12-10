@@ -21,5 +21,12 @@
     "logo": "public/brand/science-today/logo_900.png",
     "requires_evidence_per_chapter": true,
     "footer": "Educational content. Sources in the description."
+  },
+  "orbis-report": {
+    "youtube_channel_id": "UC7mXjg6JEl0o26DiI3p6x3w",
+    "tokens": "src/brand/orbis-report.ts",
+    "style_guide": "docs/style/orbis-report.md",
+    "requires_evidence_per_chapter": true,
+    "footer": "Educational content only. Forecast figures from WMO and NOAA."
   }
 }

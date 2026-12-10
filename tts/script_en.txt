@@ -1,53 +1,61 @@
-About twelve hundred kilometres south-west of Kanyakumari, in the middle of the Indian Ocean, the sea surface sits up to a hundred and six metres lower than it should.
+A patch of the Pacific Ocean is forecast to average a record 3.6 degrees Celsius above normal this winter. The UN Secretary-General calls it a planetary pressure cooker. And NOAA's measured index for September to November just hit plus 2.73, the highest of all 922 seasons since 1950, beating 2015's peak of plus 2.59 and 1997's plus 2.37.
 
-Sail a ship across that patch of water and your eyes would see a flat blue horizon in every direction. Nothing on the surface looks broken. Yet across roughly three million square kilometres, an area about the size of India itself, Earth's gravity is slightly weaker than almost anywhere else on the planet.
+On 3 December 2026, the World Meteorological Organization put the odds that this El Niño lasts through March at close to 100 percent, a forecast it has never issued before. Governments are already declaring states of emergency, and the peak has not even arrived. So what is hiding in the ocean that can reach your weather, your electricity bill and your grocery shelf?
 
-For seventy-five years, geophysicists struggled to explain it. How can a planet made of rock and iron carry a permanent, continent-sized dent in its ocean? And what is hiding deep below it?
+The answer starts with water you cannot see.
 
-Before we go looking, we need to clear up a common misunderstanding. The ocean here does not look like a giant bowl. You could not see this dip from an aeroplane window. Waves still roll across it. Tides still rise and fall.
+Normally, trade winds blow west along the equator and push warm surface water toward Indonesia. Cold water rises off South America to replace it. That tilt in the ocean is the engine that sets up rain over the western Pacific and dry air in the east.
 
-So what exactly is dipping? Scientists call it the geoid. Imagine the shape the global ocean would take if water covered the entire Earth, and moved only under gravity and the planet's rotation, with no winds, no tides and no currents. That smooth, imaginary surface is the geoid.
+In an El Niño, those winds weaken and the warm water slides back east. NOAA's standard yardstick, the Oceanic Niño Index, tracks a box in the central Pacific called Niño three point four. For September to November it read plus 2.73. Closer to South America it runs hotter. NOAA's November update shows plus 3.6 in the Niño three box, and plus 4.4 in the box hugging the coast of Peru, with sea surface anomalies already exceeding 4.0 degrees Celsius.
 
-If Earth were a perfectly uniform ball of rock, the geoid would match a smooth mathematical oval called the reference ellipsoid. But the real Earth is lumpy. Dense rock deep inside pulls a little extra water towards it, and the geoid bulges. Lighter, hotter rock pulls a little less, and the geoid sinks.
+The mechanism feeds itself. Weaker winds let warm water spread east. Warmer water in the east weakens the winds further. Meteorologists call that loop a feedback, and it is how a small shift in the ocean snowballs into a planet-wide event.
 
-In the Indian Ocean Geoid Low, gravity is weaker by about fifty milligals. That is roughly zero point zero zero five percent. You would never feel it on a ship's deck. But spread across thousands of kilometres, that tiny difference lets the ideal sea surface sag up to a hundred and six metres below the reference ellipsoid.
+And that is only the surface. Below it, parts of the equatorial Pacific sit more than 8 degrees Celsius above average. That is a battery of heat. It is why forecasters are not talking about a blip. They are talking about months.
 
-So the dent is real, but it is a dent in gravity, not a visible pit in the water. Spread over more than a thousand kilometres, a drop of a hundred and six metres is a slope far too gentle to see or feel. But satellites can measure it, because satellites are patient, and they never stop counting.
+El Niño returns irregularly, every 2 to 7 years. This one began in June 2026. By August to October, it had already reached very strong intensity.
 
-And this matters beyond curiosity. The geoid is the true reference for height on Earth. Every time a map says a place is so many metres above sea level, that number quietly depends on a model of gravity. Understanding why the geoid dips, and where, helps us understand how the planet is built inside.
+WMO's official categories stop at very strong. WMO's Secretary-General, Celeste Saulo, put it simply: we are running out of superlatives for this event. NOAA gives better than even odds that this becomes a historic El Niño, one stronger than every El Niño back to 1950.
 
-The story begins in nineteen forty-eight. A Dutch geophysicist named Felix Andries Vening Meinesz reported results from his gravity surveys at sea. As his measurements crossed this part of the Indian Ocean, they showed something odd. Gravity here was weaker than the rest of his data suggested.
+Here is the part that stands out. WMO had never before issued a near-100 percent forecast for an El Niño. Its numbers: about 100 percent through March, 90 percent for February to April, and 80 percent for March to May. If those odds hold, this event does not fade after Christmas. It lingers.
 
-For decades, that was all anyone had: a handful of ship tracks, and a puzzle. Then satellites changed everything.
+If you have seen two different numbers in the headlines, here is why. The 3.6 is WMO's forecast for the winter average across the whole central and eastern Pacific. NOAA's plus 2.73 is a measured three-month average over the smaller Niño three point four box. Both are real. They answer different questions, and any report that confuses them makes this event sound scarier or safer than it is.
 
-Radar altimeter satellites measure the height of the sea surface from orbit. After scientists remove the effect of tides and currents, what remains traces the shape of the geoid. Suddenly there was a continuous global map, and the dent south of India stood out clearly.
+Those ocean numbers look distant on a map, until you see what they are already doing to the air above land. Global daily temperature records have been broken several times since 18 November 2026. November's global anomaly crossed 2 degrees Celsius for the first time on record.
 
-A second kind of mission measured gravity directly. NASA and Germany's GRACE satellites flew as a pair, one following the other, about two hundred and twenty kilometres apart. When the leading satellite passed over extra mass, it was pulled slightly ahead, and the gap between them stretched. Over a region of weaker gravity, the pull was weaker, and the gap behaved differently. By tracking those tiny changes in distance, again and again, scientists mapped how mass is spread out beneath the surface.
+That should sound familiar. The last El Niño came right before 2023, the second hottest year on record, and then 2024, the hottest. WMO now says 2026 is on track to be one of the hottest years ever recorded, and that El Niño will add to the heat in 2027.
 
-The conclusion was clear. Something deep inside Earth, below the Indian Ocean, was lighter than its surroundings.
+And the peak is still ahead. WMO's forecast: about 3.7 degrees Celsius above normal in December, 3.8 in January, and 3.4 in February.
 
-Gravity depends on mass. So a broad zone of unusually hot, low-density rock in the mantle could explain a weaker pull at the surface. But that raised a harder question. Why there? Why so wide, and why so deep a dip, parked right next to India?
+So where does all that heat go? WMO's Saulo describes it as a stone dropped in a pond. The ripples are drought in some regions and floods in others.
 
-To answer, scientists use seismic waves from earthquakes. Just as a doctor uses a CT scan to look inside a body, seismologists use those waves to look inside the Earth. They show that deep below Africa, near the boundary with the core, sits a continent-sized region of hot, dense rock where earthquake waves slow down. Geophysicists call it the African Large Low Shear Velocity Province, or African L-L-V-P. You may also see it called the African blob.
+Across the Pacific, that stone is already sending waves in opposite directions. Torrential rain turned into flooding in Peru and Ecuador. In Ecuador alone, about 47,000 people were affected and 34 deaths were reported. Powerful storms and king tides have hit California.
 
-For years, researchers tried to explain the Indian Ocean low using snapshots of today's mantle. Snapshots can show what is there now. They cannot show how it got there.
+On the other side of the ocean, the rain failed. Unprecedented wildfires in Indonesia created a public health crisis across several countries. Cyclone activity has increased in the southern Bay of Bengal. And India's southwest monsoon delivered below normal rain, with droughts in several states.
 
-In twenty twenty-three, Debanjan Pal and Attreyee Ghosh at the Indian Institute of Science in Bengaluru tried something different. They would not just look at the Earth today. They would rewind it.
+Different places, one cause. And the next place on the list is your grocery bill.
 
-Their team ran more than a dozen supercomputer models of mantle convection and plate tectonics, going back one hundred and forty million years. Then they asked a simple question: which models end up with a gravity hole in the right place, with the right depth?
+That shortfall in India is where a weather map turns into a global supply problem. The southwest monsoon delivers most of the water Indian farms depend on, and one climate scientist, Amanda Maycock of the University of Leeds, put this summer's Indian rainfall at 10 to 15 percent lower than normal.
 
-A hundred and forty million years ago, India sat far in the south, separated from Asia by an ancient sea called the Tethys Ocean. As India drifted north, the floor of the Tethys slid down into the mantle, in a process called subduction. Over millions of years, those cold, heavy slabs sank deeper and deeper.
+Rice is the pressure point. India, Thailand and Vietnam are the three countries named in the warning about rice imports. When a monsoon weakens, governments lean on reservoirs and stored foodgrain to protect prices. The question nobody can answer yet is how long those buffers last if this El Niño persists into the spring.
 
-In the models that matched reality, the sinking Tethys slabs disturbed the edge of that African blob. The disturbance pushed hot, low-density rock upwards, in plumes that spread out beneath the Indian Ocean. Lighter rock down there means less mass, and less mass means weaker gravity.
+This is where a weather event becomes an inflation story, because the regions that go dry are some of the world's biggest food growers.
 
-According to the simulations, the geoid low took roughly its present shape about twenty million years ago, and it has been there ever since.
+FAO says world food prices in August were already at their highest since 2022. Cambridge economist Kamiar Mohaddes expects a mid-teens percentage rise in global food prices, with effects lasting up to two years. Goldman Sachs estimated nearly a 16 percent jump in global food commodity prices.
 
-Now, let us be careful about what this proves. The Indian Institute of Science result is the best current explanation we have, but it is a model-based reconstruction. Nobody has watched the Tethys slabs sink. The conclusion comes from comparing computer models against the gravity we measure today.
+Chocolate and sugar are expected to move first, because global buffers are unusually thin. Coffee and palm oil lag the climate signal by 3 to 16 months, so those price spikes can land well into 2027. The most severe effects are expected in South Asia, Southeast Asia and Western Africa. Experts expect the United States to avoid major shortages.
 
-The authors themselves point out that other structures in the surrounding mantle also contribute, not just the plumes. And scientists who were not part of the study have called the work careful, but they do not treat it as the final word.
+But higher grocery receipts are only the opening shock.
 
-Many questions remain open. How hot and how dense are those plumes, exactly? How rigid do sinking slabs stay as they fall thousands of kilometres towards the core? And how long will this gravity hole last? The researchers expect it to persist for many millions of years, and then slowly fade as the deep heat patterns move away.
+Even after the Pacific cools, the real bill takes years to arrive. Researchers at Dartmouth found that the 1982 to 1983 El Niño cost the global economy 4.1 trillion dollars over the following five years. The 1997 to 1998 El Niño cost 5.7 trillion dollars. The growth slowdown could last as long as 14 years, and most of the losses fall on the poorest tropical countries.
 
-Which brings us back to the surface. The sea that sailors call level is not flat at all. It is a map of what lies far below. A dead ocean, sunk long ago, is still tugging on the water above it today.
+On health, one University of Chicago estimate warns that heat deaths from a strong El Niño could exceed 450,000. That is a model estimate, not a count, so treat it as a range of risk, not a prediction.
 
-So if the hidden past of the Tethys Ocean can bend the shape of the sea, what else is the deep Earth quietly writing onto the surface that we have not learned to read yet?
+So how much of this can still be changed?
+
+The peak has not even arrived yet. Temperatures crest in December and January. NOAA expects El Niño to keep strengthening before it weakens in early 2027, and WMO says the disruption to temperature, rainfall and marine ecosystems continues well after that.
+
+Three things will tell us how bad it gets. NOAA's next update, due on 10 December 2026. WMO's monthly bulletins. And the FAO food price index, which will show whether these warnings are turning into receipts.
+
+Saulo's point is the useful one. Accurate forecasts gave the world months of notice, and planning and budgets for the coming year must account for El Niño.
+
+This was not a surprise. It is a warning with a date on it. The only open question is whether the world uses the notice it was given.

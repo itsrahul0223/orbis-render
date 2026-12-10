@@ -1,0 +1,40 @@
+name: tts-orb05
+on:
+  push:
+    branches: ['tts-orb05*']
+permissions:
+  contents: write
+jobs:
+  t:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -y -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - name: voice (en + hi), key switch on quota
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+        timeout-minutes: 90
+        run: python3 tts/orb05_voice.py
+      - name: keep outputs
+        if: always()
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD || echo "nothing to commit"
+      - name: trim, join, normalise
+        run: PYTHONPATH=tts python3 tts/orb05_trim.py && ls -la tts/out
+      - name: accent consistency check (Gemini, audio in)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+        run: python3 tts/orb05_check.py
+      - name: keep final outputs
+        if: always()
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f tts/out && git commit -qm "tts final [skip ci]" && git push origin HEAD || echo "nothing to commit"
