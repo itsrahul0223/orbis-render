@@ -135,3 +135,10 @@ for _b in SPEC:
     if _b['comp'] == 'Scene':
         for k, v in RM.items():
             if _b['p'].get('l1', '').startswith(k): _b['p']['m'] = v; break
+
+for _b in SPEC:
+    l1 = _b['p'].get('l1', '')
+    for k, (m, c) in {'Ek zaroori':('q','#f2c230'),'Natija?':('network','#f5b942'),'Haan.':('tick','#4fd37f'),'Asli kunji':('plus','#4fd37f'),'Toh kya yeh':('q','#4fd37f')}.items():
+        if _b['comp'] in ('Statement', 'Scene') and l1.startswith(k):
+            _b['comp'] = 'Scene'; _b['p'].update(m=m, mc=c, k=l1.rstrip('.?') if k != 'Toh kya yeh' else 'Roka ja sakta hai?')
+    if l1.startswith('Jo bachcha'): _b['p']['m'] = 'network'

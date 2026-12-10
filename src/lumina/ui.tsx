@@ -183,13 +183,13 @@ export const Timeline: React.FC<{p: P}> = ({p}) => {
 // ---------- 5. METAPHOR split: two documents with different jobs ----------
 export const Split: React.FC<{p: P}> = ({p}) => {
   const {W, H, vert, u} = useCfg(); const s = useS();
-  const cw = vert ? W - 140 : W * 0.38; const ch = vert ? H * 0.28 : H * 0.36;
+  const cw = vert ? W - 140 : W * 0.38; const ch = vert ? H * 0.3 : H * 0.5;
   const card = (x: number, y: number, title: string, body: string, c: string, d: number, on: boolean, mark?: string) => {
     const q = ease(d, d + 0.7, s);
     return (
       <div style={{position: 'absolute', left: x, top: y + (1 - q) * 40, width: cw, height: ch, opacity: q * (on ? 1 : 0.45), borderRadius: 22, padding: 44 * u, boxSizing: 'border-box', background: 'linear-gradient(145deg, rgba(24,36,62,.96), rgba(12,18,34,.96))', border: `2px solid ${on ? c : c + '55'}`, boxShadow: on ? `0 0 60px ${c}44, 0 24px 60px rgba(0,0,0,.6)` : '0 24px 60px rgba(0,0,0,.6)'}}>
-        <div style={{fontFamily: SW, fontWeight: 600, fontSize: vert ? 30 : 32, letterSpacing: 5, color: c}}>{title}</div>
-        <div style={{marginTop: 24, fontFamily: CD, fontWeight: 600, fontSize: vert ? 62 : 70, color: INK, lineHeight: 1.18}}>{body}</div>
+        <div style={{fontFamily: SW, fontWeight: 600, fontSize: vert ? 34 : 40, letterSpacing: 5, color: c}}>{title}</div>
+        <div style={{marginTop: 24, fontFamily: CD, fontWeight: 600, fontSize: vert ? 66 : 78, color: INK, lineHeight: 1.15}}>{body}</div>
         {mark && <div style={{position: 'absolute', right: 34, bottom: 24, fontFamily: CD, fontWeight: 700, fontSize: 40, color: c, opacity: ease(d + 0.9, d + 1.3, s)}}>{mark}</div>}
       </div>
     );
@@ -198,8 +198,8 @@ export const Split: React.FC<{p: P}> = ({p}) => {
     <AbsoluteFill>
       <Bg />
       {p.kicker && <div style={{position: 'absolute', left: vert ? 80 : W * 0.08, top: vert ? H * 0.14 : H * 0.16}}><Label t={p.kicker} /></div>}
-      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.3, p.lt, p.lb, TEAL, 0.1, p.hl !== 'r', p.lm)}
-      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.3, p.rt, p.rb, GOLD, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
+      {card(vert ? 70 : W * 0.08, vert ? H * 0.16 : H * 0.26, p.lt, p.lb, TEAL, 0.1, p.hl !== 'r', p.lm)}
+      {card(vert ? 70 : W * 0.54, vert ? H * 0.52 : H * 0.26, p.rt, p.rb, GOLD, p.rd ?? 0.9, p.hl !== 'l', p.rm)}
       {p.mid && <div style={{position: 'absolute', left: 0, width: W, top: vert ? H * 0.46 : H * 0.84, textAlign: 'center', fontFamily: CD, fontWeight: 600, fontSize: vert ? 44 : 64, color: GOLD2, opacity: ease(p.midd ?? 1.8, (p.midd ?? 1.8) + 0.6, s)}}>{p.mid}</div>}
     </AbsoluteFill>
   );
@@ -494,7 +494,7 @@ export const Checklist: React.FC<{p: P}> = ({p}) => {
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 28, marginBottom: (vert ? 34 : 24) * u, opacity: q, transform: `translateX(${(1 - q) * -50}px)`}}>
               <Mark ok={it.ok ?? true} size={(vert ? 76 : 84)} />
-              <div style={{fontFamily: CD, fontWeight: 600, fontSize: vert ? 46 : 66, color: INK, maxWidth: vert ? W - 260 : W * 0.7, lineHeight: 1.15}}>{it.t}</div>
+              <div style={{fontFamily: CD, fontWeight: 600, fontSize: vert ? 52 : 80, color: INK, maxWidth: vert ? W - 260 : W * 0.8, lineHeight: 1.15}}>{it.t}</div>
             </div>
           );
         })}
@@ -572,7 +572,7 @@ export const Decode: React.FC<{p: P}> = ({p}) => {
     <AbsoluteFill>
       <Bg />
       <div style={{position: 'absolute', left: vert ? 80 : W * 0.1, top: vert ? H * 0.14 : H * 0.16}}><Label t="Split the name in two" /></div>
-      <TermDecode x={vert ? 120 : W * 0.14} y={vert ? H * 0.3 : H * 0.34} d={0.3} parts={p.parts} size={vert ? 110 : 150} step={0.9} vertical={vert} />
+      <TermDecode x={vert ? 120 : W * 0.14} y={vert ? H * 0.3 : H * 0.34} d={0.3} parts={p.parts} size={vert ? 120 : 190} step={0.9} vertical={vert} />
     </AbsoluteFill>
   );
 };
