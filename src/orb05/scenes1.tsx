@@ -126,11 +126,11 @@ export const OniChart: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =
           <path d={pts} fill="none" stroke={C.signal} strokeWidth={3.2} strokeLinejoin="round" />
           {draw > 0.97 ? <path d={ONI.slice(ONI.length - 14).map((v, i) => `${i ? 'L' : 'M'}${xOf(t0 + (ONI.length - 14 + i) / 12, X0, CW).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ')} fill="none" stroke={C.accent} strokeWidth={5} /> : null}
           <circle cx={tipX} cy={tipY} r={10} fill={draw > 0.97 ? C.accent : C.signal} />
-          {now > 0 ? <g opacity={now}><circle cx={tipX} cy={tipY} r={22 + 8 * Math.sin(f / 7)} fill="none" stroke={C.accent} strokeWidth={3} /><line x1={tipX} y1={tipY - 24} x2={tipX} y2={170} stroke={C.accent} strokeWidth={3} /><line x1={tipX} y1={170} x2={tipX - 40} y2={170} stroke={C.accent} strokeWidth={3} /></g> : null}
+          {now > 0 ? <g opacity={now}><circle cx={tipX} cy={tipY} r={22 + 8 * Math.sin(f / 7)} fill="none" stroke={C.accent} strokeWidth={3} /><line x1={tipX} y1={tipY - 24} x2={tipX} y2={150} stroke={C.accent} strokeWidth={3} /><line x1={tipX} y1={150} x2={tipX - 40} y2={150} stroke={C.accent} strokeWidth={3} /></g> : null}
         </svg>
-        {now > 0 ? <div style={{position: 'absolute', left: tipX - 790, top: 118, width: 740, textAlign: 'right', opacity: now}}>
-          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 132, color: C.accent, ...TNUM, letterSpacing: '-0.03em', lineHeight: 1}}>+<Odometer v={PEAKS.p26.v} dec={2} d={at(cues, 'now', 120)} size={132} c={C.accent} dur={26} /></div>
-          <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 30, color: C.ink.primary, marginTop: 8}}>SEP–NOV 2026 · HIGHEST SINCE 1950</div>
+        {now > 0 ? <div style={{position: 'absolute', left: tipX - 790, top: 92, width: 740, textAlign: 'right', opacity: now}}>
+          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 112, color: C.accent, ...TNUM, letterSpacing: '-0.03em', lineHeight: 1}}>+<Odometer v={PEAKS.p26.v} dec={2} d={at(cues, 'now', 120)} size={112} c={C.accent} dur={26} /></div>
+          <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink.primary, marginTop: 4}}>SEP–NOV 2026 · HIGHEST SINCE 1950</div>
         </div> : null}
         <Tag t="922 overlapping 3-month seasons · NOAA CPC" x={X0} y={Y0 - 66} p={ein(20, 36, f)} size={26} c={C.ink.secondary} />
         <SourceTag t="NOAA Climate Prediction Center, oni.ascii.txt (fetched 10 Dec 2026)" d={30} />
@@ -141,7 +141,7 @@ export const OniChart: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) =
 
 // ---------- stat cards ----------
 const STATS: Record<string, {a: [number, string, string, number]; b: [number, string, string, number]; c: [number, string, string, number]; src: string}> = {
-  hook_stat: {a: [3.6, '°C', 'WMO winter forecast above normal', 1], b: [2.73, '', 'NOAA ONI Sep–Nov, highest since 1950', 2], c: [100, '%', 'odds El Niño lasts through March', 0], src: 'WMO news release 3 Dec 2026 · NOAA CPC'},
+  hook_stat: {a: [3.6, '°C', 'WMO forecast, winter average above normal', 1], b: [2.73, '', 'NOAA ONI Sep–Nov, highest since 1950', 2], c: [100, '%', 'odds El Niño lasts through March', 0], src: 'WMO news release 3 Dec 2026 · NOAA CPC'},
   s5_ec: {a: [47000, '', 'people affected in Ecuador', 0], b: [34, '', 'deaths reported in Ecuador', 0], c: [0, '', '', 0], src: 'Al Jazeera, 3 Dec 2026'},
 };
 export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
@@ -153,8 +153,8 @@ export const StatCards: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) 
         <Backdrop x={50} y={50} c="rgba(255,74,58,0.08)" />
         {items.map(([v, u, lab, dec], i) => { const k = ['a', 'b', 'c'][i]; const p = cue(cues, k, f, 24) || ein(8 + i * 22, 32 + i * 22, f); const x = (W - (items.length * w + (items.length - 1) * 40)) / 2 + i * (w + 40); return (
           <Panel key={i} x={x} y={260} w={w} h={520} p={p}>
-            <div style={{position: 'absolute', left: 44, top: 60, fontFamily: BODY, fontWeight: 700, fontSize: items.length === 3 ? 170 : 200, color: i === 0 ? C.accent : C.ink.primary, ...TNUM, letterSpacing: '-0.04em', lineHeight: 1}}>
-              {i === 1 && id === 'hook_stat' ? '+' : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={i === 0 ? C.accent : C.ink.primary} dur={30} />
+            <div style={{position: 'absolute', left: 44, top: 60, fontFamily: BODY, fontWeight: 700, fontSize: items.length === 3 ? 170 : 200, color: C.ink.primary, ...TNUM, letterSpacing: '-0.04em', lineHeight: 1}}>
+              {i === 1 && id === 'hook_stat' ? '+' : ''}<Odometer v={v} dec={dec} d={(at(cues, k, 8 + i * 22))} size={items.length === 3 ? 170 : 200} c={C.ink.primary} dur={30} />
               <span style={{fontSize: 80, color: C.accent, marginLeft: 8}}>{u}</span>
             </div>
             <div style={{position: 'absolute', left: 44, bottom: 56, right: 44}}><div style={{width: 120, height: 4, background: C.accent, marginBottom: 18}} /><div style={{fontFamily: BODY, fontWeight: 600, fontSize: 36, lineHeight: 1.25, color: C.ink.secondary}}>{lab}</div></div>
@@ -184,16 +184,16 @@ export const PacificMap: React.FC<SceneProps & {id: string}> = ({id, cues, dur})
           <g clipPath="url(#pm)">
             <ellipse cx={pool[0]} cy={pool[1]} rx={380 + 120 * warm} ry={120} fill="url(#pw)" />
             <path d={path(geoGraticule10()) || ''} fill="none" stroke={C.stroke} strokeWidth={1} />
-            <path d={path(LAND) || ''} fill="rgba(234,242,255,0.12)" stroke="rgba(234,242,255,0.6)" strokeWidth={1.4} />
+            <path d={path(LAND) || ''} fill="rgba(234,242,255,0.12)" stroke="rgba(143,188,255,0.55)" strokeWidth={1.8} />
             <line x1={100} x2={1820} y1={proj([0, 0])![1]} y2={proj([0, 0])![1]} stroke="rgba(234,242,255,0.3)" strokeDasharray="6 8" />
             <rect x={b34.x} y={b34.y} width={b34.w} height={b34.h} fill="rgba(255,74,58,0.14)" stroke={C.accent} strokeWidth={4} opacity={k34} />
-            <rect x={b3.x} y={b3.y - 22} width={b3.w} height={b3.h + 44} fill="none" stroke={C.signal} strokeWidth={3} strokeDasharray="10 8" opacity={k3} />
-            <rect x={b12.x - 6} y={b12.y} width={b12.w + 12} height={b12.h} fill="rgba(255,74,58,0.2)" stroke={C.warm} strokeWidth={4} opacity={k12} />
+            <rect x={b3.x} y={b3.y - 30} width={b3.w} height={b3.h + 60} fill="none" stroke={C.signal} strokeWidth={3} strokeDasharray="10 8" opacity={k3} />
+            <rect x={b12.x - 6} y={b12.y} width={b12.w + 12} height={b12.h} fill="rgba(255,74,58,0.2)" stroke={C.accent} strokeWidth={4} opacity={k12} />
           </g>
         </svg>
         <Tag t="Niño three point four · +2.73 (Sep–Nov)" x={b34.x + b34.w / 2} y={b34.y - 120} p={k34} anchor="center" c={C.accent} />
         <Tag t="Niño 3 · +3.6" x={b3.x + 260} y={b3.y + b3.h + 60} p={k3} anchor="center" c={C.signal} />
-        <Tag t="Peru coast · +4.4" x={b12.x - 40} y={b12.y + b12.h + 150} p={k12} anchor="center" c={C.warm} />
+        <Tag t="Peru coast · +4.4" x={b12.x - 40} y={b12.y + b12.h + 150} p={k12} anchor="center" c={C.accent} />
         <Tag t="SCHEMATIC warm pool · not satellite data" x={1780} y={1010} anchor="right" p={ein(30, 46, f)} size={24} c={C.ink.tertiary} />
         <SourceTag t="NOAA CPC · ENSO discussion 12 Nov 2026 · region definitions: NOAA" d={30} />
       </Camera>
@@ -232,25 +232,25 @@ export const Walker: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => 
           <path d={thermoD} fill="none" stroke={C.ink.secondary} strokeWidth={2.5} strokeDasharray="12 9" />
           {sub ? <ellipse cx={X0 + (X1 - X0) * 0.58} cy={SY + 190} rx={460 * plume} ry={120 * plume} fill="url(#pl)" /> : null}
           {/* coasts */}
-          <path d={`M${X0 - 80},${SY - 30} L${X0},${SY - 4} L${X0},${SY + 440} L${X0 - 80},${SY + 440} Z`} fill="rgba(234,242,255,0.14)" stroke="rgba(234,242,255,0.5)" strokeWidth={1.5} />
-          <path d={`M${X1 + 80},${SY - 90} L${X1},${SY - 4} L${X1},${SY + 440} L${X1 + 80},${SY + 440} Z`} fill="rgba(234,242,255,0.14)" stroke="rgba(234,242,255,0.5)" strokeWidth={1.5} />
+          <path d={`M${X0 - 80},${SY - 30} L${X0},${SY - 4} L${X0},${SY + 440} L${X0 - 80},${SY + 440} Z`} fill="rgba(143,188,255,0.16)" stroke="rgba(143,188,255,0.8)" strokeWidth={3} />
+          <path d={`M${X1 + 80},${SY - 90} L${X1},${SY - 4} L${X1},${SY + 440} L${X1 + 80},${SY + 440} Z`} fill="rgba(143,188,255,0.16)" stroke="rgba(143,188,255,0.8)" strokeWidth={3} />
           {/* convection clouds over warm pool */}
-          {[0, 1, 2].map((k) => <g key={k} transform={`translate(${warmCx - 120 + k * 120},${SY - 120 - (k % 2) * 40 - 20 * Math.sin(f / 20 + k)})`} opacity={0.75}><ellipse rx={70} ry={26} fill="rgba(234,242,255,0.55)" /><ellipse cx={-34} cy={8} rx={44} ry={20} fill="rgba(234,242,255,0.45)" /><ellipse cx={36} cy={10} rx={46} ry={20} fill="rgba(234,242,255,0.45)" /></g>)}
+          {[0, 1, 2, 3, 4].map((k) => { const ph = ((f * 1.6 + k * 40) % 200) / 200; const x = warmCx - 260 + k * 130; const y = SY - 40 - ph * 170; return <g key={k} opacity={Math.sin(Math.PI * ph) * 0.9}><path d={`M${x - 26},${y + 22} L${x},${y - 6} L${x + 26},${y + 22}`} fill="none" stroke={C.accent} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /><path d={`M${x - 26},${y + 52} L${x},${y + 24} L${x + 26},${y + 52}`} fill="none" stroke="#ff8a7a" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></g>; })}
           {/* trade winds: arrows pointing west, fading when weak */}
           {[0, 1, 2, 3].map((k) => { const a = lerp(1, 0.14, nino); const x = X1 - 200 - k * 340 - (f * 2.2 * a) % 340; const y = 312; return <g key={k} opacity={0.35 + 0.65 * a}><line x1={x} y1={y} x2={x - 150 * a - 20} y2={y} stroke={C.signal} strokeWidth={6} strokeLinecap="round" /><path d={`M${x - 150 * a - 20},${y} l22,-14 l0,28 z`} fill={C.signal} /></g>; })}
-          <text x={X1 - 20} y={278} textAnchor="end" fontFamily={BODY} fontWeight={700} fontSize={28} fill={C.signal} letterSpacing={2}>TRADE WINDS {nino > 0.55 ? 'WEAKEN' : 'BLOW WEST'}</text>
+          <text x={X0 + 10} y={278} textAnchor="start" fontFamily={BODY} fontWeight={700} fontSize={28} fill={C.signal} letterSpacing={2}>TRADE WINDS {nino > 0.55 ? 'WEAKEN' : 'BLOW WEST'}</text>
           <text x={X0 + 10} y={SY + 150} fontFamily={BODY} fontWeight={600} fontSize={26} fill={C.ink.tertiary}>INDONESIA · ASIA</text>
           <text x={X1 - 10} y={SY + 150} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={26} fill={C.ink.tertiary}>SOUTH AMERICA</text>
-          <text x={X0 + 10} y={SY + 410} fontFamily={BODY} fontWeight={600} fontSize={24} fill={C.ink.secondary}>THERMOCLINE (boundary between warm and cold water)</text>
+          <text x={X1 - 10} y={SY + 425} textAnchor="end" fontFamily={BODY} fontWeight={600} fontSize={32} fill={C.ink.secondary}>THERMOCLINE · warm / cold boundary</text>
           {/* feedback loop */}
-          {loop > 0 ? <g opacity={loop} transform="translate(900,760)"><circle r={120} fill="none" stroke={C.accent} strokeWidth={4} strokeDasharray="14 10" transform={`rotate(${f * 2})`} /><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
+          {loop > 0 ? <g opacity={loop} transform="translate(900,760)"><g transform={`rotate(${f * 0.8})`}><path d="M0,-120 A120,120 0 0 1 104,60" fill="none" stroke={C.accent} strokeWidth={7} strokeLinecap="round" /><path d="M104,60 l-4,-26 m4,26 l-26,-6" stroke={C.accent} strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M0,120 A120,120 0 0 1 -104,-60" fill="none" stroke={C.signal} strokeWidth={7} strokeLinecap="round" /><path d="M-104,-60 l4,26 m-4,-26 l26,6" stroke={C.signal} strokeWidth={7} strokeLinecap="round" fill="none" /></g><text textAnchor="middle" y={-6} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.ink.primary}>WEAKER WINDS</text><text textAnchor="middle" y={28} fontFamily={BODY} fontWeight={700} fontSize={26} fill={C.accent}>WARMER EAST</text></g> : null}
         </svg>
         <div style={{position: 'absolute', left: 150, top: 160, display: 'flex', gap: 14}}>
           <Tag t="NORMAL" x={0} y={0} p={1 - nino} c={C.signal} size={30} />
           <Tag t="EL NIÑO" x={0} y={0} p={nino} c={C.accent} size={30} />
         </div>
         {sub ? <Tag t="Parts of the equatorial Pacific: more than 8°C above average" x={X0 + (X1 - X0) * 0.58} y={SY + 330} p={plume} anchor="center" c={C.ink.primary} /> : null}
-        <Tag t="SCHEMATIC · not to scale" x={X1 - 20} y={900} p={ein(20, 36, f)} anchor="right" size={24} c={C.ink.tertiary} />
+        <Tag t="SCHEMATIC · not to scale" x={X1 - 20} y={930} p={ein(20, 36, f)} anchor="right" size={32} c={C.ink.tertiary} />
       </Camera>
     </AbsoluteFill>
   );
@@ -270,7 +270,7 @@ export const RankBars: React.FC<SceneProps & {id: string}> = ({cues, dur}) => {
         {rows.map((r, i) => { const d = at(cues, 'r' + i, 20 + i * 22); const p = ein(d, d + 40, f); return (
           <div key={i} style={{position: 'absolute', left: space.margin, top: 330 + i * 114, width: 1700, height: 84}}>
             <div style={{position: 'absolute', left: 0, top: 18, width: 400, fontFamily: BODY, fontWeight: 600, fontSize: 40, color: i === 0 ? C.accent : C.ink.secondary}}>{r.l}</div>
-            <div style={{position: 'absolute', left: X0 - space.margin, top: 6, width: BW * (r.v / 3) * p, height: 72, borderRadius: 10, background: i === 0 ? `linear-gradient(90deg, ${C.warm}, ${C.accent})` : 'linear-gradient(90deg, rgba(143,188,255,0.25), rgba(143,188,255,0.7))'}} />
+            <div style={{position: 'absolute', left: X0 - space.margin, top: 6, width: BW * (r.v / 3) * p, height: 72, borderRadius: 10, background: i === 0 ? `linear-gradient(90deg, #b3261a, ${C.accent})` : 'linear-gradient(90deg, rgba(143,188,255,0.4), rgba(143,188,255,0.8))'}} />
             <div style={{position: 'absolute', left: X0 - space.margin + BW * (r.v / 3) * p + 20, top: 12, fontFamily: BODY, fontWeight: 700, fontSize: 52, color: i === 0 ? C.accent : C.ink.primary, ...TNUM, opacity: p}}>+{(r.v * p).toFixed(2)}</div>
           </div>); })}
         <SourceTag t="NOAA CPC Oceanic Niño Index (3-month running mean of Niño three point four)" d={40} />
