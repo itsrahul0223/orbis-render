@@ -17,7 +17,16 @@ Note: "76-year" is derived (1950 to 2026); the ONI series starts DJF 1950. Gemin
 ## Description (draft)
 A patch of the Pacific is forecast to run a record 3.6°C above normal this winter, and NOAA's own index for September to November just hit +2.73, the highest of all 922 seasons since 1950. Here is what that means: how El Niño works, why this one breaks the scale, where the floods, fires and failed rains are landing, and why your grocery bill is the first invoice.
 
-Chapters: (filled after final render)
+Chapters:
+0:00 The strongest El Niño on record
+0:53 The engine under the Pacific
+2:12 Why this one breaks the scale
+3:29 A planet with a fever
+4:16 Floods, fires and failing rain
+5:06 When a monsoon becomes a global problem
+5:45 The grocery bill
+6:44 The bill that arrives later
+7:28 The warning with a date on it
 
 Sources: WMO news release 3 Dec 2026; NOAA CPC ENSO Diagnostic Discussion 12 Nov 2026; NOAA CPC Oceanic Niño Index (oni.ascii.txt); Al Jazeera 3 Dec 2026; Down To Earth; Newsweek 26 Sep 2026; Dartmouth / Science 2023 (NSF).
 
