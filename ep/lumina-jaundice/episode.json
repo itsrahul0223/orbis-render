@@ -1,0 +1,13 @@
+{
+ "id": "lumina-jaundice",
+ "channel": "lumina",
+ "format": "long",
+ "title_working": "Newborn jaundice: when yellow reaches the brain",
+ "composition": "JaundiceLong",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "voice": "ep/lumina-jaundice/voice.mp3",
+ "planned_silences": [],
+ "notes": "Single-take ElevenLabs eleven_v4, voice ZZ9wgfi5sIx2m7YCjkKU, flow 702p3LgiLg3BqAK8J6Je, 254.5 s. Hinglish."
+}

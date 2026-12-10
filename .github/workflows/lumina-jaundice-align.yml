@@ -1,0 +1,36 @@
+name: lumina-jaundice-align
+# Fetch the single-take ElevenLabs MP3 (runner can reach the file host), master it, and get FREE word timings (faster-whisper).
+on:
+  push:
+    branches: ['lumina-jaundice-r']
+    paths: ['ep/lumina-jaundice/voice-urls.txt']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: pip install faster-whisper
+      - run: |
+          set -e
+          read -r tag url < ep/lumina-jaundice/voice-urls.txt
+          curl -fsSL --retry 3 -o raw.mp3 "$url"
+          ls -l raw.mp3
+          ffmpeg -v error -y -i raw.mp3 -ac 1 -ar 44100 -c:a libmp3lame -b:a 192k ep/lumina-jaundice/voice.mp3
+          python3 tools/lumina/align_words.py ep/lumina-jaundice/voice.mp3 ep/lumina-jaundice/script.md ep/lumina-jaundice/words.json --lang en --model small
+          python3 - <<'PY'
+          from faster_whisper import WhisperModel
+          import json
+          m = WhisperModel('small', device='cpu', compute_type='int8')
+          segs, info = m.transcribe('ep/lumina-jaundice/voice.mp3', language='hi', word_timestamps=True, beam_size=5)
+          out = [dict(s=round(s.start,2), e=round(s.end,2), t=s.text.strip()) for s in segs]
+          json.dump(out, open('ep/lumina-jaundice/asr_hi_segments.json','w'), ensure_ascii=False, indent=0)
+          PY
+          git rm -q --ignore-unmatch ep/lumina-jaundice/voice-urls.txt
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-jaundice
+          git commit -qm "jaundice voice + word timings [skip ci]" || true
+          git push origin HEAD:${GITHUB_REF_NAME}
