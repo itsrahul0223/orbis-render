@@ -1,0 +1,12 @@
+name: cleanup-orb05
+on:
+  push:
+    branches: [cleanup-orb05]
+permissions:
+  contents: write
+jobs:
+  del:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for b in upload-orb05-e1; do curl -s -X DELETE -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" "https://api.github.com/repos/${{ github.repository }}/git/refs/heads/$b" -o /dev/null -w "$b %{http_code}\n"; done
