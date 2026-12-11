@@ -44,14 +44,39 @@ const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> 
   no: {t: 'So is it a Brahmastra? Not yet.', hi: [5, 6, 7], sub: 'The name belongs to headlines, not to DRDO.', key: 'sub'},
   fin: {t: 'Measured. Announced. Or only imagined?', hi: [0, 1, 2, 3, 4, 5], sub: 'Ask it of every number you read.', key: 'sub'},
 };
+const SWords: React.FC<{t: string; y: number; w: number; size: number; hi: number[]; dur: number}> = ({t, y, w, size, hi, dur}) => {
+  const f = useCurrentFrame(); const ws = t.split(' '); const step = Math.max(4, Math.min(16, (dur * 0.55) / ws.length));
+  return (
+    <div style={{position: 'absolute', left: space.margin, top: y, width: w, fontFamily: HEAD, fontWeight: 700, fontSize: size, lineHeight: 1.04, letterSpacing: '-0.015em', color: C.ink.primary}}>
+      {ws.map((wd, i) => { const f0 = 4 + i * step; const p = ein(f0, f0 + 12, f); const lit = hi.includes(i); const pulse = lit ? 1 + 0.04 * Math.sin((f - f0) / 9) * p : 1; const dim = i < ws.length - 1 && f > f0 + step * 3 && !lit ? 0.72 : 1; return (
+        <span key={i} style={{display: 'inline-block', marginRight: '0.26em', opacity: p * dim, transform: `translateY(${(1 - p) * 40}px) scale(${pulse})`, filter: `blur(${(1 - p) * 6}px)`, color: lit ? C.accent : undefined, textShadow: lit ? `0 0 ${24 * p}px rgba(255,74,58,0.35)` : undefined}}>{wd}</span>); })}
+    </div>
+  );
+};
 const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const s = ST[id]; const sub = s.key ? cue(cues, s.key, f) : 0; const wide = !s.sub || s.t.length > 50;
+  const prog = Math.min(1, f / Math.max(1, dur)); const ring = 260 + 40 * Math.sin(f / 40);
   return (
-    <AbsoluteFill><Camera len={dur} from={1} to={1.035}>
-      <Backdrop x={72} y={40} c="rgba(143,188,255,0.12)" />
-      <Words t={s.t} y={wide ? 300 : 340} w={1560} size={wide ? 100 : 120} hi={s.hi} d={3} />
+    <AbsoluteFill><Camera len={dur} from={1} to={1.06}>
+      <Backdrop x={30 + 50 * prog} y={40} c="rgba(143,188,255,0.14)" />
+      <svg width={W} height={H} style={{position: 'absolute'}}>
+        <circle cx={1560} cy={820} r={ring} fill="none" stroke={C.stroke} strokeWidth={2} opacity={0.5} />
+        <circle cx={1560} cy={820} r={ring + 70} fill="none" stroke={C.accentDim} strokeWidth={2} strokeDasharray="14 18" strokeDashoffset={-f * 1.5} opacity={0.6} />
+        <circle cx={1560 + (ring + 70) * Math.cos(f / 30)} cy={820 + (ring + 70) * Math.sin(f / 30)} r={7} fill={C.accent} />
+      </svg>
+      {id === 'booster' ? (() => { const sep = ein(dur * 0.45, dur * 0.7, f); const fx = 1180 + prog * 360; return (
+        <svg width={W} height={H} style={{position: 'absolute'}}>
+          <g transform={`translate(${fx},${620 - prog * 40}) rotate(-8)`}>
+            <rect x={-150 - sep * 60} y={-16 + sep * 70} width={130} height={32} rx={8} fill={C.signal} opacity={1 - sep * 0.6} />
+            <path d={`M${-150 - sep * 60} ${sep * 70} l-${60 * (1 - sep) + 20} -${14 * (1 - sep)} l0 ${28 * (1 - sep)} z`} fill={C.accent} opacity={1 - sep} />
+            <path d="M-20 -14 L170 -14 L260 0 L170 14 L-20 14 Z" fill={C.ink.primary} />
+            <path d={`M-20 0 L${-60 - 80 * sep} 0`} stroke={C.accent} strokeWidth={10 + 6 * sep} opacity={0.4 + 0.6 * sep} strokeLinecap="round" />
+          </g>
+        </svg>); })() : null}
+      <SWords t={s.t} y={wide ? 300 : 340} w={1560} size={wide ? 100 : 120} hi={s.hi} dur={dur} />
       {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 780, maxWidth: 1600, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
-      <div style={{position: 'absolute', left: space.margin, top: 720, width: 220 * sub, height: 4, background: C.accent}} />
+      <div style={{position: 'absolute', left: space.margin, top: 720, width: 220 * sub + 1400 * prog * 0.0, height: 4, background: C.accent}} />
+      <div style={{position: 'absolute', left: 0, bottom: 0, width: W * prog, height: 5, background: C.accent, opacity: 0.8}} />
     </Camera></AbsoluteFill>
   );
 };
