@@ -9,8 +9,8 @@ import plan from './plan.json';
 
 export const ORB06_TOTAL: number = (plan as any).total;
 const CH: Record<string, [number, string]> = {
-  c1: [1, 'Why BrahMos is not enough'], c2: [2, 'The scramjet idea'], c3: [3, 'Small steps to a big engine'], c4: [4, 'From seconds to minutes'],
-  c5: [5, 'The numbers behind the headline'], c6: [6, 'Why speed changes the game'], c8: [7, 'How we know what we know'], c9: [8, 'What still has to happen'],
+  c2: [1, 'The maths behind the headline'], c4: [2, 'Why BrahMos cannot do it'], c5: [3, 'The scramjet idea'], c6: [4, 'Twenty seconds, then twenty minutes'],
+  c6b: [5, 'Twenty minutes on the ground'], c7: [6, 'So why twenty minutes?'], c8: [7, 'Who else is in the race'], c9: [8, 'What still has to happen'],
 };
 const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
   const f = useCurrentFrame(); const [n, title] = CH[id]; const p = ein(0, M.l, f); const sweep = ein(2, 46, f);
@@ -27,21 +27,22 @@ const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
   );
 };
 const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> = {
-  hook_claim: {t: 'The bigger brother of BrahMos? 1,000 km in about 500 seconds.', hi: [3, 4, 8, 9, 10, 11], sub: 'That is what a DRDL scientist said it is expected to do.', key: 'sub'},
-  hook_q: {t: 'Headlines call it Brahmastra. How much is real?', hi: [3, 4, 7], sub: 'Let us separate the facts from the fireworks.', key: 'sub'},
-  ramjet_need: {t: 'To go faster, you need a different engine.', hi: [5, 6, 7]},
-  few_ms: {t: 'A few thousandths of a second to mix, ignite and burn.', hi: [1, 2, 3, 5, 6, 7, 8]},
-  booster: {t: 'No moving parts. No standing start. A rocket booster goes first.', hi: [0, 1, 2, 3, 4, 8, 9], sub: 'After that, it breathes air for as long as it has fuel.', key: 'sub'},
-  twenty: {t: 'Twenty seconds proved the idea. It did not prove a weapon.', hi: [0, 1, 2, 3, 7, 8, 9], sub: 'A weapon needs an engine that runs for minutes.', key: 'sub'},
-  notflight: {t: 'A combustor. On the ground. In a controlled cell. Not a missile in flight.', hi: [8, 9, 10, 11, 12], sub: 'It was not a missile in flight.', key: 'sub'},
-  label: {t: 'Envisioned specifications. Not yet shown in flight.', hi: [0, 1, 5, 6], sub: 'G Sai Krishna Prasad, DRDL: what the missile is expected to achieve.', key: 'sub'},
+  hook_claim: {t: 'The bigger brother of BrahMos? 1,000 km in about 500 seconds.', hi: [3, 4, 8, 9, 10, 11], sub: 'Headlines have already named it: Brahmastra.', key: 'sub'},
+  hook_gap: {t: 'Twenty seconds in 2020. Twenty minutes in 2026.', hi: [0, 1, 4, 5, 6], sub: 'Roughly sixty times longer.', key: 'sub'},
+  hook_q: {t: 'How does an engine survive that heat? What would it change? How far from a real weapon?', hi: [3, 4, 10, 11, 12, 13, 14], sub: 'One step at a time.', key: 'sub'},
+  promise: {t: 'Treat it as a promise. Then ask what it would change.', hi: [3, 4, 5, 6, 7], key: 'sub'},
   notmagic: {t: 'Hard to stop. Not impossible. No weapon is unstoppable.', hi: [0, 1, 2, 3, 4, 5, 6], sub: 'Speed buys time pressure on the other side.', key: 'sub'},
-  hard: {t: 'Attractive. Difficult. Only a handful of countries have tried.', hi: [0, 1, 2, 3], sub: 'Several have had failures along the way.', key: 'sub'},
-  ask: {t: 'Measured. Announced. Or only imagined?', hi: [0, 1, 2, 3, 4, 5], sub: 'Ask it of every number you read.', key: 'sub'},
+  problem: {t: 'One problem: at that speed a normal jet engine would destroy itself.', hi: [0, 1, 9, 10, 11, 12], key: 'sub'},
+  ramjet_need: {t: 'To go faster you need an engine where the air never slows down.', hi: [6, 7, 8, 9, 10, 11, 12]},
+  booster: {t: 'No moving parts. No standing start. A rocket booster goes first.', hi: [0, 1, 2, 3, 4, 8, 9], sub: 'After that, it breathes air for as long as it has fuel.', key: 'sub'},
+  twenty: {t: 'In missile warfare, twenty seconds is useless.', hi: [1, 2, 3, 4, 5, 6], sub: 'A weapon needs an engine that runs for minutes.', key: 'sub'},
+  heat: {t: 'The enemy is heat. Well over 1,000 degrees at the leading edges.', hi: [2, 3, 4, 5, 6, 7], sub: 'The combustor is cooled by the very fuel it is about to burn.', key: 'sub'},
+  notflight: {t: 'A combustor. On the ground. In a controlled cell.', hi: [4, 5, 6, 7, 8, 9], sub: 'Vibration, altitude, manoeuvres and booster separation arrive only in flight.', key: 'sub'},
+  ifgood: {t: 'If scramjets are this good, why has nobody replaced every cruise missile?', hi: [3, 4, 5, 10, 11, 12], sub: 'Because they are very hard to build.', key: 'sub'},
+  hard: {t: 'Only a handful of countries have tried. Several have failed.', hi: [0, 1, 2, 3, 4, 5, 6, 7], sub: 'India is in a small and difficult club.', key: 'sub'},
   bm: {t: 'BrahMos itself took years of development and testing.', hi: [0, 1, 2, 3, 4], sub: 'That is how long this road usually is.', key: 'sub'},
   no: {t: 'So is it a Brahmastra? Not yet.', hi: [5, 6, 7], sub: 'The name belongs to headlines, not to DRDO.', key: 'sub'},
-  real: {t: 'The real story is quieter. Twenty minutes of heat survived.', hi: [3, 4, 5, 6, 7, 8, 9], sub: 'Real progress on one of the hardest parts of scramjet engineering.', key: 'sub'},
-  fin: {t: 'Until then, treat 500 seconds as a promise, not a fact.', hi: [6, 7, 8, 9, 10, 11], sub: 'Orbis Report will follow the engine from test cell to sky.', key: 'sub'},
+  fin: {t: 'Measured. Announced. Or only imagined?', hi: [0, 1, 2, 3, 4, 5], sub: 'Ask it of every number you read.', key: 'sub'},
 };
 const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   const f = useCurrentFrame(); const s = ST[id]; const sub = s.key ? cue(cues, s.key, f) : 0; const wide = !s.sub || s.t.length > 50;
@@ -218,11 +219,11 @@ const Cards: React.FC<SceneProps> = ({cues, dur}) => {
 };
 // ---- ledger: measured / announced / projected / nickname ----
 const Ledger: React.FC<SceneProps> = ({cues, dur}) => {
-  const f = useCurrentFrame(); const rows: [string, string, string, string, string][] = [['MEASURED', 'Test dates and run times', 'MoD / DRDO releases', 'm', C.signal], ['ANNOUNCED', '7 Sep 2020 flight', 'Press Information Bureau', 'a', C.signal], ['PROJECTED', '1,000 km in 500 s, "bigger brother"', 'DRDL scientist on a news channel', 'p', C.accent], ['NICKNAME', '"Brahmastra"', 'Media, not DRDO', 'n', C.accent]];
+  const f = useCurrentFrame(); const rows: [string, string, string, string, string][] = [['PROJECTED', '1,000 km in 500 s, "bigger brother"', 'DRDL scientist, on a news channel', 'p', C.accent], ['NICKNAME', '"Brahmastra"', 'Media, not DRDO', 'n', C.accent], ['SHOWN IN FLIGHT', 'None of it yet', 'No flight test announced', 'f', C.signal]];
   return (
     <AbsoluteFill><Camera len={dur} from={1} to={1.03}>
       <Backdrop x={50} y={50} c="rgba(143,188,255,0.10)" /><Kicker t="Where each claim comes from" y={110} />
-      {rows.map(([tag, what, src, k, col], i) => { const p = i === 0 ? ein(6, 30, f) : cue(cues, k, f, 24); return (
+      {rows.map(([tag, what, src, k, col], i) => { const p = cue(cues, k, f, 24); return (
         <div key={i} style={{position: 'absolute', left: space.margin, top: 250 + i * 185, width: 1680, height: 150, borderRadius: radius.lg, border: `1.5px solid ${C.stroke}`, background: 'rgba(10,22,48,0.8)', opacity: p, transform: `translateX(${(1 - p) * 60}px)`, display: 'flex', alignItems: 'center', gap: 40, padding: '0 44px'}}>
           <div style={{width: 280, fontFamily: HEAD, fontWeight: 700, fontSize: 40, letterSpacing: '0.08em', color: col}}>{tag}</div>
           <div style={{flex: 1}}><div style={{fontFamily: BODY, fontWeight: 700, fontSize: 44, color: C.ink.primary}}>{what}</div><div style={{fontFamily: BODY, fontWeight: 500, fontSize: 30, color: C.ink.secondary, marginTop: 6}}>{src}</div></div>
@@ -241,6 +242,35 @@ const Checklist: React.FC<SceneProps> = ({cues, dur}) => {
           <div style={{fontFamily: BODY, fontWeight: 600, fontSize: 48, color: done ? C.ink.primary : C.ink.secondary}}>{t}</div>
           {!done && k ? <Tag t="not yet" x={1500} y={0} p={cue(cues, k, f, 20)} c={C.accent} size={28} /> : null}
         </div>); })}
+    </Camera></AbsoluteFill>
+  );
+};
+const Rungs: React.FC<SceneProps> = ({cues, dur}) => {
+  const f = useCurrentFrame(); const it: [string, string, string, string, boolean][] = [['r1', '1', 'Demonstrator', '2020 flight: the idea works', true], ['r2', '2', 'Endurance', 'Ground tests: the engine can last', true], ['r3', '3', 'Real missile', 'Booster, guidance, airframe: not shown yet', false]];
+  return (
+    <AbsoluteFill><Camera len={dur} from={1} to={1.03}>
+      <Backdrop x={50} y={50} c="rgba(143,188,255,0.10)" /><Kicker t="Three rungs on the ladder" y={110} />
+      {it.map(([k, n, a, b, done], i) => { const p = cue(cues, k, f, 24); return (
+        <div key={i} style={{position: 'absolute', left: space.margin + i * 420, top: 700 - i * 190, width: 1000, height: 150, borderRadius: radius.lg, border: `2px solid ${done ? C.signal : C.accent}`, background: 'rgba(10,22,48,0.85)', opacity: p, transform: `translateY(${(1 - p) * 40}px)`, display: 'flex', alignItems: 'center', gap: 30, padding: '0 40px'}}>
+          <div style={{fontFamily: BODY, fontWeight: 700, fontSize: 90, color: done ? C.signal : C.accent, ...TNUM}}>{n}</div>
+          <div><div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 56, color: C.ink.primary}}>{a}</div><div style={{fontFamily: BODY, fontWeight: 500, fontSize: 30, color: C.ink.secondary, marginTop: 4}}>{b}</div></div>
+        </div>); })}
+    </Camera></AbsoluteFill>
+  );
+};
+const Margin: React.FC<SceneProps> = ({cues, dur}) => {
+  const f = useCurrentFrame(); const a = ein(6, 40, f), b = cue(cues, 'a', f, 40); const full = 1300;
+  return (
+    <AbsoluteFill><Camera len={dur} from={1} to={1.03}>
+      <Backdrop x={50} y={50} c="rgba(255,74,58,0.08)" /><Kicker t="Margin, in kilometres of flight" y={110} />
+      <div style={{position: 'absolute', left: space.margin, top: 300, fontFamily: BODY, fontWeight: 600, fontSize: 34, color: C.ink.secondary}}>Missile range (envisioned)</div>
+      <div style={{position: 'absolute', left: space.margin, top: 350, width: (1000 / 2400) * full * a, height: 80, borderRadius: 14, background: C.signal}} />
+      <div style={{position: 'absolute', left: space.margin + (1000 / 2400) * full * a + 24, top: 362, fontFamily: BODY, fontWeight: 700, fontSize: 52, color: C.ink.primary, ...TNUM, opacity: a}}>1,000 km</div>
+      <div style={{position: 'absolute', left: space.margin, top: 560, fontFamily: BODY, fontWeight: 600, fontSize: 34, color: C.ink.secondary, opacity: b}}>1,200 s of burn at 2 km/s</div>
+      <div style={{position: 'absolute', left: space.margin, top: 610, width: full * b, height: 80, borderRadius: 14, background: C.accent}} />
+      <div style={{position: 'absolute', left: space.margin + full * b + 24, top: 622, fontFamily: BODY, fontWeight: 700, fontSize: 52, color: C.ink.primary, ...TNUM, opacity: b}}>2,400 km</div>
+      <Tag t="More than twice the distance: that is margin" x={space.margin} y={800} p={b} />
+      <SourceTag t="Orbis calculation from MoD figures and DRDL's envisioned speed" d={30} />
     </Camera></AbsoluteFill>
   );
 };
@@ -278,7 +308,7 @@ const Finale: React.FC<SceneProps> = () => {
 };
 type Scene = {id: string; comp: string; from_: number; dur: number; cues: Record<string, number>; chips: [number, string][]; tr: string};
 const SCENES: Scene[] = (plan as any).scenes;
-const REG: Record<string, React.FC<any>> = {Chapter, Statement, Timer, SpeedBars, Engine, Doc, TestBars, MathCards, Race, Window, Cards, Ledger, Checklist, Watch, Sources, Finale};
+const REG: Record<string, React.FC<any>> = {Chapter, Statement, Timer, SpeedBars, Engine, Doc, TestBars, MathCards, Race, Window, Cards, Ledger, Checklist, Rungs, Margin, Watch, Sources, Finale};
 const Wipe: React.FC = () => { const f = useCurrentFrame(); const p = ein(0, 14, f); if (f > 16) return null; return (<AbsoluteFill style={{pointerEvents: 'none'}}><div style={{position: 'absolute', top: 0, bottom: 0, left: `${p * 110 - 10}%`, right: 0, background: C.bg.base}} /><div style={{position: 'absolute', top: 0, bottom: 0, left: `${p * 110 - 10}%`, width: 14, background: C.accent}} /></AbsoluteFill>); };
 const Settle: React.FC<{children: React.ReactNode}> = ({children}) => { const f = useCurrentFrame(); const p = ein(0, 8, f); return <AbsoluteFill style={{opacity: 0.6 + 0.4 * p, transform: `scale(${1.012 - 0.012 * p})`}}>{children}</AbsoluteFill>; };
 export const Orb06: React.FC = () => (

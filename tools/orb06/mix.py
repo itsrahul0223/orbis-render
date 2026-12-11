@@ -63,17 +63,17 @@ for s in plan['scenes']:
         for k in ('hl',):
             if k in s['cues']: ev.append(('shimmer', T(s['id'], k) + 0.3, 0.16))
 # number landings (odometer settles ~1 s after its cue)
-for sid, k in [('hook_timer', 'min'), ('math', 'a'), ('math', 'b'), ('math', 'c'), ('race', 'a'), ('race', 'b'), ('tests', 'apr'), ('tests', 'may')]:
+for sid, k in [('hook_timer', 'min'), ('math', 'a'), ('math', 'b'), ('math', 'c'), ('race', 'a'), ('race', 'b'), ('tests', 'apr'), ('tests', 'may'), ('margin', 'a')]:
     if sid in S and k in S[sid]['cues']: ev.append(('tick', T(sid, k) + 1.0, 0.22))
 # reveals: riser into the biggest moments
-for sid, k in [('hook_timer', 'min'), ('scram', 'match'), ('math', 'c'), ('race', 'b'), ('fin', None)]:
+for sid, k in [('hook_timer', 'min'), ('scram', 'match'), ('math', 'c'), ('margin', 'a'), ('fin', None)]:
     if sid in S and (k is None or k in S[sid]['cues']):
         t = T(sid, k); ev += [('riser', t - 2.2, 0.22), ('hit', t, 0.3)]
 ev = sorted([e for e in ev if 0 <= e[1] < TOT], key=lambda e: e[1])
 print(len(ev), 'sfx events')
 
 # ---------- original score: slow pad, one harmonic colour per chapter ----------
-ch_starts = [0] + [T(i) for i in ('c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c8', 'c9')] + [T('end')]
+ch_starts = [0] + [T(i) for i in ('c2', 'c4', 'c5', 'c6', 'c6b', 'c7', 'c8', 'c9')] + [T('end')]
 # chord roots (Hz) per section: hook, ch1..ch6, end — D minor world, lifts at the end
 CH = [[146.8, 174.6, 220.0], [146.8, 174.6, 220.0, 261.6], [116.5, 146.8, 174.6, 220.0], [130.8, 155.6, 196.0, 233.1],
       [110.0, 130.8, 164.8, 196.0], [116.5, 146.8, 174.6, 220.0], [123.5, 146.8, 185.0, 220.0], [110.0, 130.8, 164.8, 196.0], [116.5, 146.8, 174.6, 220.0], [146.8, 185.0, 220.0, 277.2]]
