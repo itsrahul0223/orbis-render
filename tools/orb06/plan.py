@@ -51,11 +51,10 @@ S('hook_claim', '0', 'A few days ago', 'STATEMENT', 'Statement', 'Bigger brother
 S('hook_q', '0', 'Headlines have started', 'STATEMENT', 'Statement', 'Headlines call it Brahmastra. How much is real?', [C('Let us separate', 'sub', 'Sub-line', 'STATEMENT')])
 S('c1', '1', 'BrahMos is the supersonic cruise missile', 'STATEMENT', 'Chapter', 'Chapter 01', tr='wipe', sfx='sub hit')
 S('speed', '1', 'It flies at roughly Mach', 'DATA', 'SpeedBars', 'Mach bars: sound, BrahMos 2.8, hypersonic 5+', [C('close to three times', 'b', 'Hypersonic bar', 'DATA', 'Mach 5'), C('Army, Navy and Air Force', 'svc', 'Service pills', 'EVIDENCE')])
-S('ramjet', '1', 'Its engine is a ramjet', 'HERO', 'Engine', 'HERO ramjet cross-section: air squeezed and slowed below sound, fuel burns', [C('slows that air down', 'slow', 'Slowdown label', 'HERO'), C('Past that point', 'limit', 'Limit label', 'HERO'), C('uses the missile', 'burn', 'Burn glow', 'HERO')])
+S('ramjet', '1', 'Its engine is a ramjet', 'HERO', 'Engine', 'HERO ramjet cross-section: air squeezed and slowed below sound, fuel burns', [C('uses the missiles', 'burn', 'Burn glow', 'HERO'), C('slows that air down', 'slow', 'Slowdown label', 'HERO'), C('Past that point', 'limit', 'Limit label', 'HERO')])
 S('ramjet_need', '1', 'To go faster, you need', 'STATEMENT', 'Statement', 'To go faster, you need a different engine')
 S('c2', '2', 'A scramjet is a supersonic combustion', 'STATEMENT', 'Chapter', 'Chapter 02', tr='wipe', sfx='sub hit')
-S('scram', '2', 'The air stays supersonic', 'HERO', 'Engine', 'HERO scramjet: air stays supersonic, fuel burns in the flow, needs a booster', [C('lighting a match', 'match', 'Flame lights', 'HERO'), C('The air spends only', 'ms', 'Few ms label', 'HERO'), C('There is one more catch', 'boost', 'Booster label', 'HERO')])
-S('few_ms', '2', 'In that time the fuel', 'STATEMENT', 'Statement', 'A few thousandths of a second to mix, ignite and burn')
+S('scram', '2', 'The air stays supersonic', 'HERO', 'Engine', 'HERO scramjet: air stays supersonic, fuel burns in the flow, needs a booster', [C('lighting a match', 'match', 'Flame lights', 'HERO'), C('The air spends only', 'ms', 'Few ms label', 'HERO'), C('In that time the fuel', 'boost', 'Mix-ignite-burn label', 'HERO')])
 S('booster', '2', 'There is one more catch', 'STATEMENT', 'Statement', 'No moving parts, no standing start, booster first', [C('After that, it breathes', 'sub', 'Sub-line', 'STATEMENT')])
 S('c3', '3', 'India\'s road to this engine', 'STATEMENT', 'Chapter', 'Chapter 03', tr='wipe', sfx='sub hit')
 S('doc_pib', '3', 'On 7 September 2020', 'EVIDENCE', 'Doc', 'PIB document card: HSTDV flight 7 Sep 2020', [C('A solid rocket carried', 'a', 'Highlight 30 km', 'EVIDENCE'), C('Then the scramjet took over', 'b', 'Highlight 20 s', 'EVIDENCE'), C('at roughly six times', 'c', 'Highlight six times', 'EVIDENCE')], asset='PIB PRID 1651956')
@@ -123,13 +122,15 @@ def build():
             if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(i), chip_text(toks), len(toks)))
             i += len(toks)
     extra = {}
+    tried = set()
     changed = True
     while changed:
         changed = False
         ts = sorted([b[0] for b in beats] + [e[0] for e in extra.values()]) if extra else sorted(b[0] for b in beats)
         ts = sorted(set(ts + [x for x in extra]))
         for a, b in zip(ts, ts[1:]):
-            if b - a > 4.2:
+            if b - a > 4.2 and (a, b) not in tried:
+                tried.add((a, b))
                 cand = [(abs(WS[w]['s'] - (a + 3.0)), w, txt) for w, txt, n in sent_starts if a + 1.8 < WS[w]['s'] < b - 1.2 and WS[w]['s'] not in extra]
                 mid = a + (b - a) / 2
                 if cand:

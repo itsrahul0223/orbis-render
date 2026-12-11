@@ -111,7 +111,7 @@ const Engine: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
       </svg>
       <Tag t="Air in" x={cx} y={mid - 380} p={ein(10, 24, f)} /><Tag t={scram ? 'Fuel burns in supersonic air' : 'Subsonic zone: fuel burns'} x={cx + cw * 0.5} y={mid - 260} p={burn} anchor="center" /><Tag t="Thrust out" x={cx + cw} y={mid - 380} p={ein(14, 28, f)} anchor="right" />
       <Tag t={scram ? 'A few thousandths of a second in the combustor' : 'Air slowed to subsonic: the squeeze'} x={W / 2} y={mid + 300} p={lab1} anchor="center" c={C.accent} />
-      <Tag t={scram ? 'Cannot start from standstill: needs a rocket booster' : 'Past ≈ Mach 5 the slowdown wastes energy and heats the air'} x={W / 2} y={mid + 380} p={lab2} anchor="center" c={C.signal} />
+      <Tag t={scram ? 'In that time the fuel must mix, ignite and burn' : 'Past ≈ Mach 5 the slowdown wastes energy and heats the air'} x={W / 2} y={mid + 380} p={lab2} anchor="center" c={C.signal} />
     </Camera></AbsoluteFill>
   );
 };
