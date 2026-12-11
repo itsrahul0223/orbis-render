@@ -110,15 +110,15 @@ const Days: React.FC = () => {
 };
 const Gauge: React.FC = () => {
   const f = useCurrentFrame() / FPS;
-  const zones: [number, number, string, string, number][] = [[4, 5.7, K.teal, 'Normal  <5.7', 1], [5.7, 6.5, K.amber, 'Prediabetes  5.7-6.4', 6], [6.5, 9, K.coral, 'Diabetes  6.5+', 11]];
+  const zones: [number, number, string, string, number][] = [[4, 5.7, K.teal, 'Normal  <5.7', 1], [5.7, 6.5, K.amber, 'Prediabetes  5.7-6.4', 2.6], [6.5, 9, K.coral, 'Diabetes  6.5+', 4.2]];
   const X = (v: number) => 160 + (v - 4) / 5 * 1600;
-  const nv = 4 + 2.6 * ez(14, 18, f, Easing.inOut(Easing.cubic));
+  const nv = 4 + 2.4 * ez(6.5, 14, f, Easing.inOut(Easing.cubic));
   return <><Bg2 /><Title t="Number kya batata hai" sub="HbA1c ranges" />
     <svg width={W} height={H} style={{position: 'absolute'}}>
       {zones.map(([a, b, c, l, t0], i) => { const p = ez(t0, t0 + 1.4, f, Easing.out(Easing.exp)); const lp = ez(t0 + 0.9, t0 + 1.5, f); return <g key={i}><rect x={X(a)} y={520} width={(X(b) - X(a)) * p} height={80} fill={c} rx={i === 0 ? 40 : 0} /><text x={X(a) + 16} y={690 + i * 64} fill={c} fontSize={46} fontFamily={SANS} fontWeight={700} opacity={lp}>{l}</text></g>; })}
-      <g opacity={ez(13.5, 14.2, f)}><polygon points={`${X(nv) - 22},470 ${X(nv) + 22},470 ${X(nv)},516`} fill={K.ice} /><text x={X(nv)} y={450} fill={K.ice} fontSize={56} fontFamily={SANS} fontWeight={700} textAnchor="middle">{nv.toFixed(1)}%</text></g>
+      <g opacity={ez(6, 6.6, f)}><polygon points={`${X(nv) - 22},470 ${X(nv) + 22},470 ${X(nv)},516`} fill={K.ice} /><text x={X(nv)} y={450} fill={K.ice} fontSize={56} fontFamily={SANS} fontWeight={700} textAnchor="middle">{nv.toFixed(1)}%</text></g>
     </svg>
-    <Glass x={110} y={800} w={1500} t0={19}><div style={{fontSize: 44}}>Ek report se label mat lagaiye. Doosre tests ke saath padhiye.</div></Glass></>;
+    <Glass x={110} y={800} w={1500} t0={15}><div style={{fontSize: 44}}>Ek report se label mat lagaiye. Doosre tests ke saath padhiye.</div></Glass></>;
 };
 const G6pd: React.FC = () => {
   const f = useCurrentFrame() / FPS;
@@ -145,16 +145,20 @@ const Hb: React.FC = () => {
 };
 const Iron: React.FC = () => {
   const f = useCurrentFrame() / FPS;
-  const Cell = ({x, y, r, pale}: {x: number; y: number; r: number; pale?: boolean}) => <g transform={`translate(${x} ${y + Math.sin(f * 1.2 + x) * 8})`}><ellipse rx={r} ry={r * 0.92} fill={pale ? '#e8a2ac' : K.coral} /><ellipse rx={r * (pale ? 0.72 : 0.45)} ry={r * (pale ? 0.66 : 0.4)} fill={pale ? 'rgba(10,26,51,.85)' : 'rgba(0,0,0,.28)'} /></g>;
-  const p = ez(1, 3, f);
+  const Cell = ({x, y, r, pale, t0}: {x: number; y: number; r: number; pale?: boolean; t0: number}) => {
+    const q = ez(t0, t0 + 0.7, f, Easing.out(Easing.back(1.6))); const m = pale ? ez(t0 + 0.7, t0 + 2.6, f, Easing.inOut(Easing.cubic)) : 0;
+    const rr = r * q * (1 - 0.28 * m);
+    return <g transform={`translate(${x} ${y + Math.sin(f * 1.2 + x) * 8})`} opacity={Math.min(1, q)}><ellipse rx={rr} ry={rr * 0.92} fill={pale ? `rgb(${Math.round(255 - 23 * m)},${Math.round(113 + 49 * m)},${Math.round(133 + 39 * m)})` : K.coral} /><ellipse rx={rr * (0.45 + 0.27 * m)} ry={rr * (0.4 + 0.26 * m)} fill={pale ? 'rgba(10,26,51,.85)' : 'rgba(0,0,0,.28)'} /></g>;
+  };
+  const lab = (t0: number) => ez(t0, t0 + 0.5, f);
   return <><Bg2 /><Title t="Anaemia mein HbA1c galat ho sakta hai" sub="Iron-deficiency anaemia" />
-    <svg width={W} height={H} style={{position: 'absolute'}} opacity={p}>
-      <text x={160} y={400} fill={K.teal} fontSize={44} fontFamily={SANS} fontWeight={700}>NORMAL</text>
-      {[0, 1, 2, 3, 4].map(i => <Cell key={i} x={260 + i * 190} y={500} r={76} />)}
-      <text x={160} y={700} fill={K.amber} fontSize={44} fontFamily={SANS} fontWeight={700}>IRON KI KAMI</text>
-      {[0, 1, 2, 3, 4, 5].map(i => <Cell key={i} x={250 + i * 160} y={800} r={54} pale />)}
+    <svg width={W} height={H} style={{position: 'absolute'}}>
+      <text x={160} y={400} fill={K.teal} fontSize={44} fontFamily={SANS} fontWeight={700} opacity={lab(0.4)}>NORMAL</text>
+      {[0, 1, 2, 3, 4].map(i => <Cell key={i} x={260 + i * 190} y={500} r={76} t0={0.8 + i * 0.35} />)}
+      <text x={160} y={700} fill={K.amber} fontSize={44} fontFamily={SANS} fontWeight={700} opacity={lab(3.4)}>IRON KI KAMI</text>
+      {[0, 1, 2, 3, 4, 5].map(i => <Cell key={i} x={250 + i * 160} y={800} r={76} pale t0={3.8 + i * 0.3} />)}
     </svg>
-    <Glass x={1180} y={420} w={640} t0={4}><div style={{fontSize: 40, lineHeight: 1.3}}>Chhote, peele red cells: haemoglobin kam, number <b style={{color: K.amber}}>bigad sakta hai</b>.</div></Glass></>;
+    <Glass x={1180} y={470} w={680} t0={8}><div style={{fontSize: 38, lineHeight: 1.3}}>Chhote, peele red cells: haemoglobin kam, number <b style={{color: K.amber}}>bigad sakta hai</b>.</div></Glass></>;
 };
 const Nfhs: React.FC = () => {
   const f = useCurrentFrame() / FPS; const p0 = ez(0.4, 3, f, Easing.out(Easing.exp)), p1 = ez(2.2, 4.6, f, Easing.out(Easing.exp));
@@ -179,7 +183,7 @@ const Overlay: React.FC = () => {
   return <>
     <Img src={staticFile('emblem.png')} style={{position: 'absolute', left: 60, top: 44, width: 74, height: 74}} />
     <div style={{position: 'absolute', left: 150, top: 62, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 8, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 28, textAlign: 'center', fontFamily: SANS, fontSize: 27, color: 'rgba(190,208,228,.95)'}}>Educational content only, not medical advice · AI-generated narration</div>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 28, textAlign: 'center', fontFamily: SANS, fontSize: 27, color: '#eaf6ff', textShadow: '0 2px 12px rgba(0,0,0,.9)', fontWeight: 500}}>Educational content only, not medical advice · AI-generated narration</div>
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 5, width: W * f / DUR, background: K.teal}} />
   </>;
 };
