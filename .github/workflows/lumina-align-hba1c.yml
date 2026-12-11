@@ -1,0 +1,25 @@
+name: lumina-align-hba1c
+on:
+  push:
+    branches: ['lumina-hba1c*']
+    paths: ['ep/lumina-hba1c/voice.mp3', 'ep/lumina-hba1c/script.md', '.github/workflows/lumina-align-hba1c.yml']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: pip install faster-whisper
+      - run: |
+          python3 tools/lumina/align_words.py ep/lumina-hba1c/voice.mp3 ep/lumina-hba1c/script.md ep/lumina-hba1c/words.json --lang en --model small
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ep/lumina-hba1c/voice.mp3
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-hba1c/words.json
+          git commit -qm "hba1c word timings [skip ci]" || echo nothing
+          git push origin HEAD:${GITHUB_REF_NAME}
