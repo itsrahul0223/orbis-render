@@ -21,23 +21,24 @@ _sm = difflib.SequenceMatcher(None, [x for _, x in _E2], [x for _, x in _H2], au
 ANCH = []
 for a_, b_, n_ in _sm.get_matching_blocks():
     for k in range(n_): ANCH.append((_E2[a_ + k][0], _H2[b_ + k][0]))
+_r = len(HTOK) / len(STOK)
+ANCH = [(a, b) for a, b in ANCH if abs(b - a * _r) < 28]
 print('EN<->Hinglish anchors:', len(ANCH))
 def en2hi(i):
     lo = [a for a in ANCH if a[0] <= i]; hi = [a for a in ANCH if a[0] >= i]
     l = lo[-1] if lo else (0, 0); h = hi[0] if hi else (len(STOK) - 1, len(HTOK) - 1)
     if h[0] == l[0]: return l[1]
     return round(l[1] + (h[1] - l[1]) * (i - l[0]) / (h[0] - l[0]))
-sm = difflib.SequenceMatcher(None, HN, WN, autojunk=False); MAP = {}
-for a_, b_, n_ in sm.get_matching_blocks():
-    for k in range(n_): MAP[a_ + k] = b_ + k
-KEYS = sorted(MAP)
-print('hinglish tokens matched to whisper:', len(MAP), '/', len(HN))
-def s2w(i):
-    if i in MAP: return MAP[i]
-    lo = max([k for k in KEYS if k < i], default=None); hi = min([k for k in KEYS if k > i], default=None)
-    if lo is None: return MAP[hi]
-    if hi is None: return MAP[lo]
-    return round(MAP[lo] + (MAP[hi] - MAP[lo]) * (i - lo) / (hi - lo))
+import bisect
+def _cum(L):
+    c = [0]
+    for x in L: c.append(c[-1] + max(1, len(x)))
+    return [v / c[-1] for v in c]
+_CH, _CW = _cum(HN), _cum(WN)
+print('hinglish tokens', len(HN), 'whisper tokens', len(WN))
+def s2w(j):
+    f = (_CH[j] + _CH[j + 1]) / 2 if j + 1 < len(_CH) else _CH[-1]
+    return min(len(WS) - 1, max(0, bisect.bisect_left(_CW, f) - 1))
 def find_phrase(ph, after=0):
     toks = [norm(w) for w in ph.split()]; toks = [t for t in toks if t]
     en = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in STOK]
@@ -141,27 +142,28 @@ def build():
     sent_starts = []
     i = 0
     for line in SCRIPT:
-        for sent in re.split(r'(?<=[.!?:])\s+', line):
+        for sent in re.split(r'(?<=[.!?:,])\s+', line):
             toks = sent.split()
-            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(en2hi(i)), chip_text(toks), len(toks)))
+            if len(toks) >= 3 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(en2hi(i)), chip_text(toks), len(toks)))
             i += len(toks)
     extra = {}
+    tried = set()
     changed = True
     while changed:
         changed = False
         ts = sorted([b[0] for b in beats] + [e[0] for e in extra.values()]) if extra else sorted(b[0] for b in beats)
         ts = sorted(set(ts + [x for x in extra]))
         for a, b in zip(ts, ts[1:]):
-            if b - a > 4.2:
+            if b - a > 4.2 and (a, b) not in tried:
+                tried.add((a, b))
                 cand = [(abs(WS[w]['s'] - (a + 3.0)), w, txt) for w, txt, n in sent_starts if a + 1.8 < WS[w]['s'] < b - 1.2 and WS[w]['s'] not in extra]
                 mid = a + (b - a) / 2
                 if cand:
                     _, w, txt = min(cand); extra[WS[w]['s']] = (WS[w]['s'], txt)
                 else:
-                    wmid = min(range(len(WS)), key=lambda k: abs(WS[k]['s'] - mid))
-                    ws12 = [x['w'] for x in WS[wmid:wmid + 14]]
-                    txt = chip_text(ws12); ok = len([w for w in txt.split() if norm(w) not in STOP]) >= 2 and not re.search(r'[\d%]', txt)
-                    extra[WS[wmid]['s']] = (WS[wmid]['s'], txt if ok else 'Key point')
+                    near = [(abs(WS[w]['s'] - mid), w, txt) for w, txt, n in sent_starts if a + 0.8 < WS[w]['s'] < b - 0.8 and WS[w]['s'] not in extra]
+                    if near:
+                        _, w, txt = min(near); extra[WS[w]['s']] = (WS[w]['s'], txt)
                 changed = True; break
     for s, a, b in zip(SC, starts, ends):
         f0, f1 = round(a * FPS), round(b * FPS)
