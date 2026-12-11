@@ -1,1 +1,27 @@
-{"script":{"score":8.2,"chat":"https://gemini.google.com/app/a6080ad26f9cacb6"},"graphics":{"score":null},"animations":{"score":null}}
+{
+ "script": {
+  "score": 8.2,
+  "chat": "https://gemini.google.com/app/a6080ad26f9cacb6"
+ },
+ "graphics": {
+  "score": 6.7,
+  "round": 2,
+  "chat": "https://gemini.google.com/app/18c6774bfcaa09f7",
+  "status": "FAIL, approach changed, round 3 pending"
+ },
+ "animations": {
+  "score": 6.9,
+  "round": 2,
+  "chat": "https://gemini.google.com/app/18c6774bfcaa09f7",
+  "status": "FAIL, round 3 pending"
+ },
+ "tools": {
+  "transcription": "faster-whisper (done: lumina-align-hba1c workflow, clause timings)",
+  "editing_rules": "herk-edit-kit rules (to read and apply before round 2 fixes and sound)",
+  "motion_graphics": "Remotion house template; hyperframes for captions/Shorts (planned)",
+  "sound_effects": "earshot (planned, before mix)",
+  "cutting": "video-use for Shorts cut from this long (planned)",
+  "render": "Remotion chunked, local + GitHub Actions, only after gates pass",
+  "excluded": "claude-video-effects (PolyForm Shield, no permission)"
+ }
+}
