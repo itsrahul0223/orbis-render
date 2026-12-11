@@ -62,6 +62,16 @@ India is not alone. Russia has fielded the Zircon, a scramjet cruise missile it 
 
 Scramjets are attractive because they fly level at low altitude and can manoeuvre. They are also hard. Only a handful of countries have even attempted flight tests, and several have had failures along the way.
 
+## S8a | Why Twenty Minutes Matters
+
+Here is why that twenty minute number matters. The 2020 flight cruised for a little over twenty seconds. The May 2026 ground test ran for 1,200 seconds. That is roughly sixty times longer.
+
+At the envisioned speed of 2 kilometres per second, 1,200 seconds of burn equals 2,400 kilometres of flying. That is more than twice the distance the missile is meant to cover. Engineers call this margin, and weapons need margin.
+
+The enemy is heat. At hypersonic speed, air friction can heat the leading edges of a vehicle to well over 1,000 degrees Celsius. The combustor is exposed to the same extremes, and it is cooled by the very fuel it is about to burn.
+
+One caution. A ground test recreates flight conditions, but it cannot reproduce everything. Vibration, changing altitude, manoeuvres and a real booster separation all arrive only in flight. That is why the ground test is a foundation, and not a finish line.
+
 ## S8b | How We Know What We Know
 
 Here is how to read the news. The test dates and durations come from official Ministry of Defence and DRDO releases. The 7 September 2020 flight came from the Press Information Bureau.

@@ -97,6 +97,23 @@
    ],
    "source": "https://en.wikipedia.org/wiki/3M22_Zircon",
    "checked": "2026-12-11"
+  },
+  {
+   "id": "sixty",
+   "claim": "1,200 s vs >20 s flight = ~60x; 1,200 s x 2 km/s = 2,400 km (derived)",
+   "value": 2400,
+   "unit": "km",
+   "forms": [
+    "2,400",
+    "60",
+    "sixty",
+    "1,000",
+    "1,200",
+    "20",
+    "2"
+   ],
+   "source": "computed from MoD/PIB figures",
+   "checked": "2026-12-11"
   }
  ]
 }
