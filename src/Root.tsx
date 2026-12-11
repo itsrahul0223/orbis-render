@@ -17,6 +17,8 @@ import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
+import {DreaddShort, DREADD_FRAMES} from './dreadd/Dreadd';
+import {DreaddThumb} from './dreadd/Thumb';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -49,5 +51,7 @@ export const Root: React.FC = () => (
     <Composition id="AntThumbB" component={AntThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AntThumbC" component={AntThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="DreaddThumb" component={DreaddThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="DreaddShort" component={DreaddShort} durationInFrames={DREADD_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
