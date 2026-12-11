@@ -3,3 +3,4 @@ PropranololS1 ep/lumina-50-propranolol-s1 1059 530
 PropranololS2 ep/lumina-50-propranolol-s2 1337 670
 PropranololS3 ep/lumina-50-propranolol-s3 1102 551
 # 1796636230
+Hba1c ep/lumina-hba1c-mix 10296 600
