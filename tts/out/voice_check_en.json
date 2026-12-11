@@ -63,5 +63,14 @@
   "flagged": [],
   "note": "Audio B is perfectly consistent with Audio A in voice identity, accent, pacing, and pronunciation.",
   "part": 6
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Chunk B demonstrates near-perfect consistency with Chunk A across all parameters, maintaining identical vocal timbre, acoustic environment, deliberate pacing, and natural Indian English pronunciation.",
+  "part": 7
  }
 ]
