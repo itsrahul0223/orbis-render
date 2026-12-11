@@ -13,12 +13,13 @@ const CH: Record<string, [number, string]> = {
   c6b: [5, 'Twenty minutes on the ground'], c7: [6, 'So why twenty minutes?'], c8: [7, 'Who else is in the race'], c9: [8, 'What still has to happen'],
 };
 const CHP: Record<string, [string, string]> = {c2: ['bm_launch.jpg', 'BrahMos: today\'s supersonic benchmark'], c4: ['bm_su30.jpg', 'BrahMos on a Su-30MKI'], c5: ['scram_engine.jpg', 'DRDO scramjet combustor test'], c6: ['hstdv_booster.jpg', 'HSTDV on its booster, 7 Sep 2020'], c6b: ['scram_engine.jpg', 'The 1,200 s ground-test engine'], c7: ['scram_engine.jpg', 'Ground test is not a flight'], c8: ['hstdv_render.jpg', 'Others have tried; several failed'], c9: ['bm_launch.jpg', 'BrahMos took years too']};
-const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
+const Chapter: React.FC<SceneProps & {id: string}> = ({id, dur}) => {
   const f = useCurrentFrame(); const [n, title] = CH[id]; const p = ein(0, M.l, f); const sweep = ein(2, 46, f);
   return (
     <AbsoluteFill>
       <Backdrop x={72} y={50} c="rgba(143,188,255,0.12)" />
-      <PhotoCard src={CHP[id][0]} cap={CHP[id][1]} dur={120} />
+      <PhotoCard src={CHP[id][0]} cap={CHP[id][1]} dur={dur} />
+      <div style={{position: 'absolute', left: space.margin, top: 640, width: 520 * sweep, height: 5, background: C.accent}} />
       <div style={{position: 'absolute', left: space.margin, top: 300, fontFamily: BODY, fontWeight: 700, fontSize: 160, color: C.accent, ...TNUM, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>{String(n).padStart(2, '0')}</div>
       <Headline t={title} x={space.margin} y={500} w={980} size={92} d={6} />
     </AbsoluteFill>
@@ -50,7 +51,9 @@ const PhotoCard: React.FC<{src: string; cap: string; dur: number}> = ({src, cap,
   const f = useCurrentFrame(); const p = ein(10, 34, f); const t = Math.min(1, f / Math.max(1, dur)); const sc = 1.04 + 0.1 * t; const px = -30 * t;
   return (
     <div style={{position: 'absolute', left: 1020, top: 170, width: 800, height: 600, borderRadius: radius.lg, overflow: 'hidden', border: `1.5px solid ${C.stroke}`, opacity: p, transform: `translateX(${(1 - p) * 60}px)`, boxShadow: '0 30px 80px rgba(0,0,0,0.5)'}}>
-      <Img src={staticFile(`ep06/${src}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${sc}) translateX(${px}px)`}} />
+      <Img src={staticFile(`ep06/${src}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${sc}) translateX(${px}px)`, filter: 'brightness(1.12) contrast(1.08)'}} />
+      <div style={{position: 'absolute', top: 0, bottom: 0, left: `${-20 + 140 * ((f % 150) / 150)}%`, width: '14%', background: 'linear-gradient(90deg, transparent, rgba(143,188,255,0.22), transparent)'}} />
+      <div style={{position: 'absolute', left: 28, top: 24, padding: '6px 16px', borderRadius: 999, background: 'rgba(255,74,58,0.92)', color: '#fff', fontFamily: BODY, fontWeight: 700, fontSize: 22, letterSpacing: '0.08em', opacity: ein(30, 44, f)}}>OFFICIAL PHOTO</div>
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '60px 24px 18px', background: 'linear-gradient(transparent, rgba(5,11,26,0.92))', fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink.primary}}>{cap}<div style={{fontWeight: 500, fontSize: 20, color: C.ink.secondary, marginTop: 4}}>Image: DRDO / Govt. of India (GODL-India), via Wikimedia Commons</div></div>
     </div>
   );
