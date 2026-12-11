@@ -8,4 +8,7 @@ jobs:
   c:
     runs-on: ubuntu-latest
     steps:
-      - run: git push https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} --delete upload-orb06 upload-orb06b || true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for b in upload-orb06 upload-orb06b; do gh api -X DELETE repos/${{ github.repository }}/git/refs/heads/$b || true; done
