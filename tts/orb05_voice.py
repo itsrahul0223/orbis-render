@@ -11,7 +11,7 @@ STYLE = {
        "Pace: measured, about 150 words per minute, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
        "Pronounce every number and place name the same way each time. Continue in exactly the same accent, pace and tone as every other part. "
        "Do not read this spec aloud. Read only the narration text that follows:",
- "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English science words (El Nino, NOAA, WMO, index) pronounced exactly the way Indians say them, "
+ "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English science words (DRDO, BrahMos, scramjet, Mach, Mach number) pronounced exactly the way Indians say them, "
        "same narrator character as the English track, educated newsreader tone, consistent throughout. Pace: measured, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
        "Continue in exactly the same accent, pace and tone as every other part. Do not read this spec aloud. Read only the narration text that follows:",
 }
