@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, Easing, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
-import {K, FPS, SERIF, SANS, cl, useT, ez, rng, Head, Tag, Bg, BgImg, Chrome, Net, Count, Stamp, FontLoader2} from './kit';
+import {K, FPS, SERIF, SANS, cl, useT, ez, rng, Head, Tag, Bg, BgImg, BgVid, Chrome, Net, Count, Stamp, FontLoader2} from './kit';
 import SC from './scenes.json';
 
 const CX = 540, CY = 640;
@@ -38,6 +38,7 @@ const Truth: React.FC = () => { const t = useT(); return (<><Tag x={CX} y={170} 
 const Limits: React.FC = () => { const t = useT(); const L = ['Dawa ke off-target asar', 'Virus galat jagah', 'Chhote promoters ki limit']; return (<>{t < 6.2 ? (<>{L.map((s, i) => <Card key={s} x={110} y={230 + i * 230} w={860} h={190} t0={0.3 + i * 1.5} c={[K.coral, K.amber, K.violet][i]}><div style={{fontWeight: 700, fontSize: 54}}>{s}</div></Card>)}<Head lines={[['Abhi solve hona baaki', K.ice]]} y={960} size={96} t0={0.5} /></>) : (<><div style={{position: 'absolute', top: 280, width: 1080, textAlign: 'center'}}><Big size={260} c={K.coral}><Count to={56.1} t0={6.4} dur={1.8} fmt={(n) => n.toFixed(1) + '%'} /></Big><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 50, color: K.ice, marginTop: 20, padding: '0 90px'}}>experiments mein off-target asar check hi nahi hua</div></div><Svg><rect x={150} y={780} width={780} height={46} rx={23} fill="#16325a" /><rect x={150} y={780} width={780 * 0.561 * ez(6.6, 8.4, t)} height={46} rx={23} fill={K.coral} /></Svg><Head lines={[['Aadhe se zyada', K.coral], ['bina check', K.ice]]} y={1000} size={104} t0={6.6} /></>)}</>); };
 const Close: React.FC = () => { const t = useT(); return (<><Net cx={CX} cy={CY} w={760} h={620} lit={(i, tt) => (i % 3 === 0 ? Math.min(1, tt / 3) : 0)} color={() => K.cyan} spikes={1.4} /><Head lines={[['Insaanon tak pahuncha,', K.ice], ]} y={1020} size={88} /></>); };
 
+const VID: Record<string, string> = {hook: 'violet.mp4', need: 'cyan.mp4', name: 'cyan.mp4', twist: 'cyan.mp4', truth: 'cyan.mp4', close: 'violet.mp4'};
 const IMG: Record<string, [string, number]> = {hook: ['neuron.png', 0.24], whole: ['brain.png', 0.28], count: ['brain.png', 0.24], need: ['neuron.png', 0.16], name: ['neuron.png', 0.16], step1: ['virus.png', 0.18], step2: ['virus.png', 0.26], step3: ['brain.png', 0.24], twist: ['neuron.png', 0.14], cno: ['virus.png', 0.16], opto: ['mouse.png', 0.2], uses: ['mouse.png', 0.2], future: ['brain.png', 0.22], truth: ['neuron.png', 0.14], limits: ['virus.png', 0.16], close: ['neuron.png', 0.26]};
 const MAP: Record<string, React.FC> = {hook: Hook, whole: Whole, count: CountS, need: Need, name: Name, step1: Step1, step2: Step2, step3: Step3, twist: Twist, cno: Cno, opto: Opto, uses: Uses, future: Future, truth: Truth, limits: Limits, close: Close};
 const Wrap: React.FC<{children: React.ReactNode; N: number}> = ({children, N}) => { const f = useCurrentFrame(); const a = interpolate(f, [0, 7], [0, 1], cl) * interpolate(f, [N - 5, N], [1, 0.0], cl); const z = interpolate(f, [0, N], [1.025, 1.0], cl); return <AbsoluteFill style={{opacity: a, transform: `scale(${z})`}}>{children}</AbsoluteFill>; };
@@ -46,7 +47,7 @@ export const DreaddShort: React.FC = () => (
   <AbsoluteFill style={{background: K.ink}}>
     <FontLoader2 />
     <Bg />
-    {SC.map((s, i) => { const from = Math.round(s.t0 * FPS); const end = i === SC.length - 1 ? DREADD_FRAMES : Math.round(SC[i + 1].t0 * FPS); const N = end - from + 4; const C = MAP[s.id]; return <Sequence key={s.id} from={from} durationInFrames={N}><Wrap N={N}><BgImg src={IMG[s.id][0]} dim={IMG[s.id][1]} N={N} /><C /></Wrap></Sequence>; })}
+    {SC.map((s, i) => { const from = Math.round(s.t0 * FPS); const end = i === SC.length - 1 ? DREADD_FRAMES : Math.round(SC[i + 1].t0 * FPS); const N = end - from + 4; const C = MAP[s.id]; return <Sequence key={s.id} from={from} durationInFrames={N}><Wrap N={N}>{VID[s.id] ? <BgVid src={VID[s.id]} dim={IMG[s.id][1] + 0.12} N={N} /> : <BgImg src={IMG[s.id][0]} dim={IMG[s.id][1]} N={N} />}<C /></Wrap></Sequence>; })}
     <Chrome />
     <Audio src={staticFile('dreadd/voice.mp3')} />
   </AbsoluteFill>

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, Easing, useCurrentFrame, staticFile, Img, delayRender, continueRender} from 'remotion';
+import {AbsoluteFill, interpolate, Easing, useCurrentFrame, staticFile, Img, OffthreadVideo, Loop, delayRender, continueRender} from 'remotion';
 export const FPS = 30;
 export const K = {ink: '#050d1b', navy: '#0a1a33', teal: '#2dd4bf', cyan: '#5eead4', amber: '#ffb347', coral: '#fb7185', ice: '#eaf6ff', dim: '#8fa8c4', blue: '#60a5fa', violet: '#a78bfa'};
 export const SERIF = "'IS','Georgia',serif";
@@ -96,3 +96,10 @@ export const BgImg: React.FC<{src: string; dim?: number; N: number; shift?: numb
     </AbsoluteFill>
   );
 };
+
+export const BgVid: React.FC<{src: string; dim?: number; N: number}> = ({src, dim = 0.3, N}) => (
+  <AbsoluteFill style={{overflow: 'hidden', background: '#050d1b'}}>
+    <Loop durationInFrames={300}><OffthreadVideo src={staticFile('dreadd/vid/' + src)} muted style={{position: 'absolute', width: 1080, height: 1920, objectFit: 'cover', filter: `brightness(${dim}) saturate(1.1)`}} /></Loop>
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.55) 0%, rgba(5,13,27,0) 28%, rgba(5,13,27,0) 46%, rgba(5,13,27,.82) 72%, rgba(5,13,27,.95) 100%)'}} />
+  </AbsoluteFill>
+);
