@@ -1,0 +1,67 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 8,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [
+   "00:01 pronunciation inconsistency: 'Mach' pronounced as 'mark' (/mɑːk/), whereas Audio A at 00:43 pronounced it 'Mack' (/mæk/)",
+   "00:05 pronunciation inconsistency: 'Mach' again pronounced as 'mark'"
+  ],
+  "note": "Voice timbre, pace, and accent are perfectly matched to Audio A. The only issue is the inconsistent pronunciation of 'Mach' ('mark' in Audio B vs 'mack' in Audio A).",
+  "part": 1
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B exhibits seamless consistency with Audio A across all metrics, maintaining identical speaker timbre, pacing, pronunciation quality, and recording acoustics.",
+  "part": 2
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B perfectly matches Audio A in voice identity, timbre, pacing, and Indian English accentuation. Technical terms, numbers, and proper nouns are pronounced with high clarity and consistency.",
+  "part": 3
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Both chunks demonstrate flawless consistency across accent, pronunciation, pacing, audio mixing, and speaker voice identity.",
+  "part": 4
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is perfectly consistent with Audio A in terms of speaker identity, accent, pacing, and pronunciation.",
+  "part": 5
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is perfectly consistent with Audio A in voice identity, accent, pacing, and pronunciation.",
+  "part": 6
+ }
+]
