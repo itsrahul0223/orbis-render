@@ -12,15 +12,13 @@ const CH: Record<string, [number, string]> = {
   c2: [1, 'The maths behind the headline'], c4: [2, 'Why BrahMos cannot do it'], c5: [3, 'The scramjet idea'], c6: [4, 'Twenty seconds, then twenty minutes'],
   c6b: [5, 'Twenty minutes on the ground'], c7: [6, 'So why twenty minutes?'], c8: [7, 'Who else is in the race'], c9: [8, 'What still has to happen'],
 };
+const CHP: Record<string, [string, string]> = {c2: ['bm_launch.jpg', 'BrahMos: today\'s supersonic benchmark'], c4: ['bm_su30.jpg', 'BrahMos on a Su-30MKI'], c5: ['scram_engine.jpg', 'DRDO scramjet combustor test'], c6: ['hstdv_render.jpg', 'HSTDV: 2020 flight demonstrator (render)'], c6b: ['scram_engine.jpg', 'The 1,200 s ground-test engine'], c7: ['scram_engine.jpg', 'Ground test is not a flight'], c8: ['hstdv_render.jpg', 'Others have tried; several failed'], c9: ['bm_launch.jpg', 'BrahMos took years too']};
 const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
   const f = useCurrentFrame(); const [n, title] = CH[id]; const p = ein(0, M.l, f); const sweep = ein(2, 46, f);
   return (
     <AbsoluteFill>
       <Backdrop x={72} y={50} c="rgba(143,188,255,0.12)" />
-      <svg width={W} height={H} style={{position: 'absolute'}}>
-        {[0, 1, 2].map((k) => { const rr = 250 + k * 70; const c = 2 * Math.PI * rr; return <circle key={k} cx={1450} cy={540} r={rr} fill="none" stroke={k === 0 ? C.accent : C.signalDim} strokeWidth={k === 0 ? 4 : 2} strokeDasharray={c} strokeDashoffset={c * (1 - sweep)} transform="rotate(-90 1450 540)" />; })}
-        <circle cx={1450} cy={540} r={14} fill={C.accent} opacity={p} />
-      </svg>
+      <PhotoCard src={CHP[id][0]} cap={CHP[id][1]} dur={120} />
       <div style={{position: 'absolute', left: space.margin, top: 300, fontFamily: BODY, fontWeight: 700, fontSize: 160, color: C.accent, ...TNUM, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>{String(n).padStart(2, '0')}</div>
       <Headline t={title} x={space.margin} y={500} w={980} size={92} d={6} />
     </AbsoluteFill>
@@ -44,6 +42,19 @@ const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> 
   no: {t: 'So is it a Brahmastra? Not yet.', hi: [5, 6, 7], sub: 'The name belongs to headlines, not to DRDO.', key: 'sub'},
   fin: {t: 'Measured. Announced. Or only imagined?', hi: [0, 1, 2, 3, 4, 5], sub: 'Ask it of every number you read.', key: 'sub'},
 };
+const PH: Record<string, [string, string]> = {
+  hook_q: ['scram_engine.jpg', 'DRDO scramjet combustor under test'], notflight: ['scram_engine.jpg', 'DRDO scramjet combustor, ground test cell'], twenty: ['scram_engine.jpg', 'Ground test: the engine burns, nothing flies'],
+  bm: ['bm_launch.jpg', 'BrahMos fired from INS Delhi, 20 April 2022'], no: ['bm_su30.jpg', 'BrahMos carried by a Su-30MKI'], hard: ['hstdv_render.jpg', 'HSTDV: the 2020 scramjet demonstrator (render)'],
+  problem: ['bm_su30.jpg', 'A conventional jet engine cannot survive these speeds'], notmagic: ['hstdv_render.jpg', 'HSTDV demonstrator (render)'], promise: ['scram_engine.jpg', 'DRDO scramjet test'], fin: ['bm_launch.jpg', 'BrahMos launch: the benchmark']};
+const PhotoCard: React.FC<{src: string; cap: string; dur: number}> = ({src, cap, dur}) => {
+  const f = useCurrentFrame(); const p = ein(10, 34, f); const t = Math.min(1, f / Math.max(1, dur)); const sc = 1.04 + 0.1 * t; const px = -30 * t;
+  return (
+    <div style={{position: 'absolute', left: 1020, top: 170, width: 800, height: 600, borderRadius: radius.lg, overflow: 'hidden', border: `1.5px solid ${C.stroke}`, opacity: p, transform: `translateX(${(1 - p) * 60}px)`, boxShadow: '0 30px 80px rgba(0,0,0,0.5)'}}>
+      <Img src={staticFile(`ep06/${src}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${sc}) translateX(${px}px)`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '60px 24px 18px', background: 'linear-gradient(transparent, rgba(5,11,26,0.92))', fontFamily: BODY, fontWeight: 600, fontSize: 28, color: C.ink.primary}}>{cap}<div style={{fontWeight: 500, fontSize: 20, color: C.ink.secondary, marginTop: 4}}>Image: DRDO / Govt. of India (GODL-India), via Wikimedia Commons</div></div>
+    </div>
+  );
+};
 const SWords: React.FC<{t: string; y: number; w: number; size: number; hi: number[]; dur: number}> = ({t, y, w, size, hi, dur}) => {
   const f = useCurrentFrame(); const ws = t.split(' '); const step = Math.max(4, Math.min(16, (dur * 0.55) / ws.length));
   return (
@@ -59,11 +70,7 @@ const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
   return (
     <AbsoluteFill><Camera len={dur} from={1} to={1.06}>
       <Backdrop x={30 + 50 * prog} y={40} c="rgba(143,188,255,0.14)" />
-      <svg width={W} height={H} style={{position: 'absolute'}}>
-        <circle cx={1560} cy={820} r={ring} fill="none" stroke={C.stroke} strokeWidth={2} opacity={0.5} />
-        <circle cx={1560} cy={820} r={ring + 70} fill="none" stroke={C.accentDim} strokeWidth={2} strokeDasharray="14 18" strokeDashoffset={-f * 1.5} opacity={0.6} />
-        <circle cx={1560 + (ring + 70) * Math.cos(f / 30)} cy={820 + (ring + 70) * Math.sin(f / 30)} r={7} fill={C.accent} />
-      </svg>
+      {PH[id] ? <PhotoCard src={PH[id][0]} cap={PH[id][1]} dur={dur} /> : null}
       {id === 'booster' ? (() => { const sep = ein(dur * 0.45, dur * 0.7, f); const fx = 1180 + prog * 360; return (
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <g transform={`translate(${fx},${620 - prog * 40}) rotate(-8)`}>
@@ -73,8 +80,8 @@ const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
             <path d={`M-20 0 L${-60 - 80 * sep} 0`} stroke={C.accent} strokeWidth={10 + 6 * sep} opacity={0.4 + 0.6 * sep} strokeLinecap="round" />
           </g>
         </svg>); })() : null}
-      <SWords t={s.t} y={wide ? 300 : 340} w={1560} size={wide ? 100 : 120} hi={s.hi} dur={dur} />
-      {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 780, maxWidth: 1600, fontFamily: BODY, fontWeight: 600, fontSize: 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
+      <SWords t={s.t} y={PH[id] ? 250 : wide ? 300 : 340} w={PH[id] ? 880 : 1560} size={PH[id] ? 74 : wide ? 100 : 120} hi={s.hi} dur={dur} />
+      {s.sub ? <div style={{position: 'absolute', left: space.margin, top: 780, maxWidth: PH[id] ? 880 : 1600, fontFamily: BODY, fontWeight: 600, fontSize: PH[id] ? 38 : 44, color: C.ink.secondary, opacity: sub, transform: `translateY(${(1 - sub) * 16}px)`}}>{s.sub}</div> : null}
       <div style={{position: 'absolute', left: space.margin, top: 720, width: 220 * sub + 1400 * prog * 0.0, height: 4, background: C.accent}} />
       <div style={{position: 'absolute', left: 0, bottom: 0, width: W * prog, height: 5, background: C.accent, opacity: 0.8}} />
     </Camera></AbsoluteFill>
