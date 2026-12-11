@@ -1,0 +1,13 @@
+{
+ "id": "orb-06-brahmastra",
+ "channel": "orbis-report",
+ "format": "long",
+ "title_working": "India's Hypersonic Missile: What Is Real, What Is Hype",
+ "composition": "Orb06",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "voice": "ep/orb-06-brahmastra/voice.mp3",
+ "planned_silences": [],
+ "notes": "Topic seen in Prashant Dhawan video awMo3ebbPes; ORIGINAL script from PIB/DRDO/AIR sources, no reuse"
+}

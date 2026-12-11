@@ -1,0 +1,102 @@
+{
+ "facts": [
+  {
+   "id": "may_1200",
+   "claim": "DRDO full-scale actively cooled scramjet combustor ground test, May 2026, Hyderabad",
+   "value": 1200,
+   "unit": "s",
+   "forms": [
+    "1,200",
+    "1200"
+   ],
+   "source": "https://www.newsonair.gov.in/drdo-successfully-conducts-long-duration-scramjet-combustor-test-in-hyderabad/",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "jan_700",
+   "claim": "Jan 2026 full-scale actively cooled test >700 s",
+   "value": 700,
+   "unit": "s",
+   "forms": [
+    "700"
+   ],
+   "source": "https://www.newsonair.gov.in/drdo-conducts-successful-ground-test-of-full-scale-actively-cooled-long-duration-scramjet-engine-for-hypersonic-missile-programme",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "apr_1000",
+   "claim": "Apr 2025 scramjet combustor ground test >1,000 s",
+   "value": 1000,
+   "unit": "s",
+   "forms": [
+    "1,000",
+    "1000"
+   ],
+   "source": "https://www.newsonair.gov.in/drdo-achieves-major-milestone-in-scramjet-engine-development-with-successful-1000-second-ground-test",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "hstdv",
+   "claim": "HSTDV flight 7 Sep 2020, >20 s cruise, ~6x speed of sound, 30 km booster",
+   "value": 20,
+   "unit": "s",
+   "forms": [
+    "20",
+    "30",
+    "2020"
+   ],
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=1651956",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "claim_1000_500",
+   "claim": "DRDL scientist G Sai Krishna Prasad via NDTV: ~1,000 km in ~500 s (envisioned), ~twice BrahMos speed",
+   "value": 500,
+   "unit": "s",
+   "forms": [
+    "500",
+    "1,000",
+    "2"
+   ],
+   "source": "https://www.thehitavada.com/Encyc/2026/12/11/scramjet-cruise-missiles-big-brother-of-brahmos-under-development-by-drdo.html",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "brahmos_mach",
+   "claim": "BrahMos about Mach 2.8",
+   "value": 2.8,
+   "unit": "Mach",
+   "forms": [
+    "2.8"
+   ],
+   "source": "https://en.wikipedia.org/wiki/BrahMos",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "derived",
+   "claim": "Derived: 1000/500=2 km/s=7,200 km/h; BrahMos ~0.95 km/s -> ~17 min for 1,000 km (hypothetical)",
+   "value": 7200,
+   "unit": "km/h",
+   "forms": [
+    "7,200",
+    "0.95",
+    "17",
+    "9",
+    "2"
+   ],
+   "source": "computed from above",
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "zircon",
+   "claim": "Russia says Zircon ~Mach 9 (claim)",
+   "value": 9,
+   "unit": "Mach",
+   "forms": [
+    "9"
+   ],
+   "source": "https://en.wikipedia.org/wiki/3M22_Zircon",
+   "checked": "2026-12-11"
+  }
+ ]
+}
