@@ -12,7 +12,7 @@ const CH: Record<string, [number, string]> = {
   c2: [1, 'The maths behind the headline'], c4: [2, 'Why BrahMos cannot do it'], c5: [3, 'The scramjet idea'], c6: [4, 'Twenty seconds, then twenty minutes'],
   c6b: [5, 'Twenty minutes on the ground'], c7: [6, 'So why twenty minutes?'], c8: [7, 'Who else is in the race'], c9: [8, 'What still has to happen'],
 };
-const CHP: Record<string, [string, string]> = {c2: ['bm_launch.jpg', 'BrahMos: today\'s supersonic benchmark'], c4: ['bm_su30.jpg', 'BrahMos on a Su-30MKI'], c5: ['scram_engine.jpg', 'DRDO scramjet combustor test'], c6: ['hstdv_render.jpg', 'HSTDV: 2020 flight demonstrator (render)'], c6b: ['scram_engine.jpg', 'The 1,200 s ground-test engine'], c7: ['scram_engine.jpg', 'Ground test is not a flight'], c8: ['hstdv_render.jpg', 'Others have tried; several failed'], c9: ['bm_launch.jpg', 'BrahMos took years too']};
+const CHP: Record<string, [string, string]> = {c2: ['bm_launch.jpg', 'BrahMos: today\'s supersonic benchmark'], c4: ['bm_su30.jpg', 'BrahMos on a Su-30MKI'], c5: ['scram_engine.jpg', 'DRDO scramjet combustor test'], c6: ['hstdv_booster.jpg', 'HSTDV on its booster, 7 Sep 2020'], c6b: ['scram_engine.jpg', 'The 1,200 s ground-test engine'], c7: ['scram_engine.jpg', 'Ground test is not a flight'], c8: ['hstdv_render.jpg', 'Others have tried; several failed'], c9: ['bm_launch.jpg', 'BrahMos took years too']};
 const Chapter: React.FC<SceneProps & {id: string}> = ({id}) => {
   const f = useCurrentFrame(); const [n, title] = CH[id]; const p = ein(0, M.l, f); const sweep = ein(2, 46, f);
   return (
@@ -43,7 +43,7 @@ const ST: Record<string, {t: string; hi: number[]; sub?: string; key?: string}> 
   fin: {t: 'Measured. Announced. Or only imagined?', hi: [0, 1, 2, 3, 4, 5], sub: 'Ask it of every number you read.', key: 'sub'},
 };
 const PH: Record<string, [string, string]> = {
-  hook_q: ['scram_engine.jpg', 'DRDO scramjet combustor under test'], notflight: ['scram_engine.jpg', 'DRDO scramjet combustor, ground test cell'], twenty: ['scram_engine.jpg', 'Ground test: the engine burns, nothing flies'],
+  booster: ['hstdv_booster.jpg', 'HSTDV on its solid booster at the launch site (2020)'], hook_q: ['scram_engine.jpg', 'DRDO scramjet combustor under test'], notflight: ['scram_engine.jpg', 'DRDO scramjet combustor, ground test cell'], twenty: ['scram_engine.jpg', 'Ground test: the engine burns, nothing flies'],
   bm: ['bm_launch.jpg', 'BrahMos fired from INS Delhi, 20 April 2022'], no: ['bm_su30.jpg', 'BrahMos carried by a Su-30MKI'], hard: ['hstdv_render.jpg', 'HSTDV: the 2020 scramjet demonstrator (render)'],
   problem: ['bm_su30.jpg', 'A conventional jet engine cannot survive these speeds'], notmagic: ['hstdv_render.jpg', 'HSTDV demonstrator (render)'], promise: ['scram_engine.jpg', 'DRDO scramjet test'], fin: ['bm_launch.jpg', 'BrahMos launch: the benchmark']};
 const PhotoCard: React.FC<{src: string; cap: string; dur: number}> = ({src, cap, dur}) => {
@@ -71,7 +71,7 @@ const Statement: React.FC<SceneProps & {id: string}> = ({id, cues, dur}) => {
     <AbsoluteFill><Camera len={dur} from={1} to={1.06}>
       <Backdrop x={30 + 50 * prog} y={40} c="rgba(143,188,255,0.14)" />
       {PH[id] ? <PhotoCard src={PH[id][0]} cap={PH[id][1]} dur={dur} /> : null}
-      {id === 'booster' ? (() => { const sep = ein(dur * 0.45, dur * 0.7, f); const fx = 1180 + prog * 360; return (
+      {false && id === 'booster' ? (() => { const sep = ein(dur * 0.45, dur * 0.7, f); const fx = 1180 + prog * 360; return (
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <g transform={`translate(${fx},${620 - prog * 40}) rotate(-8)`}>
             <rect x={-150 - sep * 60} y={-16 + sep * 70} width={130} height={32} rx={8} fill={C.signal} opacity={1 - sep * 0.6} />
