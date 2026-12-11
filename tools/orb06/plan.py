@@ -98,7 +98,7 @@ S('margin', '7', 'At the envisioned speed of 2', 'DATA', 'Margin', 'Bars: 1,000 
 S('heat', '7', 'The enemy is heat', 'STATEMENT', 'Statement', 'Heat over 1,000 C, cooled by its own fuel', [C('The combustor is exposed', 'sub', 'Sub-line', 'STATEMENT')])
 S('notflight', '7', 'But notice what was tested', 'STATEMENT', 'Statement', 'Combustor, ground, controlled cell', [C('Vibration, changing altitude', 'sub', 'Sub-line', 'STATEMENT')])
 S('c8', '8', 'If scramjets are this good', 'STATEMENT', 'Chapter', 'Chapter 07', tr='wipe', sfx='sub hit')
-S('cards', '8', 'Russia says its Zircon', 'DATA', 'Cards', 'Four cards: India, Russia Zircon, USA, China glide', [C('The United States is developing', 'us', 'USA card', 'DATA'), C('China has tested', 'cn', 'China card', 'DATA'), C('Russia says its Zircon', 'ru', 'Russia card', 'DATA')])
+S('cards', '8', 'Russia says its Zircon', 'DATA', 'Cards', 'Four cards: India, Russia Zircon, USA, China glide', [C('Russia says its Zircon', 'ru', 'Russia card', 'DATA'), C('The United States is developing', 'us', 'USA card', 'DATA'), C('China has tested', 'cn', 'China card', 'DATA')])
 S('hard', '8', 'Only a handful of countries', 'STATEMENT', 'Statement', 'Few have tried, several failed', [C('India is in a small', 'sub', 'Sub-line', 'STATEMENT')])
 S('c9', '9', 'Be honest about the gap', 'STATEMENT', 'Chapter', 'Chapter 08', tr='wipe', sfx='sub hit')
 S('check', '9', 'The engine must now be integrated', 'HERO', 'Checklist', 'HERO checklist', [C('It must then fly', 'fly', 'Not-yet tag', 'HERO'), C('No flight test of this missile', 'nf', 'Not-yet tag', 'HERO'), C('No service date has been given', 'ns', 'Not-yet tag', 'HERO')])
