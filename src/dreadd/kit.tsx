@@ -14,14 +14,10 @@ export const Head: React.FC<{lines: [string, string?][]; y?: number; size?: numb
   const t = useT(); let k = 0;
   return (
     <div style={{position: 'absolute', left: 80, right: 80, top: y, textAlign: align, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 400, fontSize: size * 1.12, lineHeight: 1.02, letterSpacing: -1.5}}>
-      {lines.map(([txt, c], li) => (
-        <div key={li}>
-          {txt.split(' ').map((w, wi) => {
-            const p = ez(t0 + k * 0.07, t0 + k * 0.07 + 0.5, t, Easing.out(Easing.exp)); k++;
-            return <span key={wi} style={{display: 'inline-block', marginRight: '0.28em', color: c || K.ice, opacity: p, transform: `translateY(${(1 - p) * 38}px)`, textShadow: '0 4px 30px rgba(0,0,0,.6)'}}>{w}</span>;
-          })}
-        </div>
-      ))}
+      {lines.map(([txt, c], li) => {
+        const p = ez(t0 + li * 0.25, t0 + li * 0.25 + 0.55, t, Easing.out(Easing.exp));
+        return <div key={li} style={{opacity: p, transform: `translateY(${(1 - p) * 34}px)`, color: c || K.ice, textShadow: '0 4px 30px rgba(0,0,0,.6)'}}>{txt}</div>;
+      })}
     </div>
   );
 };
