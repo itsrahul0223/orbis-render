@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, Easing, useCurrentFrame, staticFile, Img, OffthreadVideo, Loop, delayRender, continueRender} from 'remotion';
 export const FPS = 30;
-export const K = {ink: '#050d1b', navy: '#0a1a33', teal: '#2dd4bf', cyan: '#5eead4', amber: '#ffb347', coral: '#fb7185', ice: '#eaf6ff', dim: '#8fa8c4', blue: '#60a5fa', violet: '#a78bfa'};
+export const K = {ink: '#050d1b', navy: '#0a1a33', teal: '#2dd4bf', sky: '#7DD3FC', cyan: '#5eead4', amber: '#ffb347', coral: '#fb7185', ice: '#eaf6ff', dim: '#8fa8c4', blue: '#60a5fa', violet: '#a78bfa'};
 export const SERIF = "'IS','Georgia',serif";
 export const SANS = "'SG','Helvetica',sans-serif";
 export const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
