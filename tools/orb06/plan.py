@@ -4,15 +4,34 @@
 import json, re, difflib, sys
 EP = 'ep/orb-06-brahmastra'; FPS = 30
 WS = json.load(open(f'{EP}/words.json'))
-SCRIPT = [p for p in open(f'{EP}/script.md', encoding='utf-8').read().split('\n') if p.strip() and not p.startswith('##')]
-STOK = [w for line in SCRIPT for w in line.split()]
-def norm(w): return re.sub(r'[^a-z0-9]', '', w.lower())
-SN = [norm(w) for w in STOK]; WN = [norm(x['w']) for x in WS]
-# numbers: script "3.6" -> "36"; whisper may say "3.6" -> "36" too. Map script idx -> whisper idx with SequenceMatcher blocks.
-sm = difflib.SequenceMatcher(None, SN, WN, autojunk=False); MAP = {}
-for a, b, n in sm.get_matching_blocks():
-    for k in range(n): MAP[a + k] = b + k
+import unicodedata
+def norm(w):
+    w = unicodedata.normalize('NFC', w.lower())
+    return ''.join(ch for ch in w if ch.isalnum() or unicodedata.category(ch).startswith('M'))
+def paras(fn):
+    return [[l for l in p.split('\n') if l.strip()] for p in open(f'{EP}/{fn}', encoding='utf-8').read().split('\n\n') if p.strip() and not p.startswith('##')]
+def toks_of(P): return [w for p in P for w in ' '.join(p).split()]
+PEN, PHI = paras('script.md'), paras('script_hinglish.md')
+STOK = toks_of(PEN); SN = [norm(w) for w in STOK]
+HTOK = toks_of(PHI); HN = [norm(w) for w in HTOK]; WN = [norm(x['w']) for x in WS]
+SCRIPT = [l for p in PEN for l in p]
+_E = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in STOK]; _H = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in HTOK]
+_E2 = [(i, x) for i, x in enumerate(_E) if x]; _H2 = [(j, x) for j, x in enumerate(_H) if x]
+_sm = difflib.SequenceMatcher(None, [x for _, x in _E2], [x for _, x in _H2], autojunk=False)
+ANCH = []
+for a_, b_, n_ in _sm.get_matching_blocks():
+    for k in range(n_): ANCH.append((_E2[a_ + k][0], _H2[b_ + k][0]))
+print('EN<->Hinglish anchors:', len(ANCH))
+def en2hi(i):
+    lo = [a for a in ANCH if a[0] <= i]; hi = [a for a in ANCH if a[0] >= i]
+    l = lo[-1] if lo else (0, 0); h = hi[0] if hi else (len(STOK) - 1, len(HTOK) - 1)
+    if h[0] == l[0]: return l[1]
+    return round(l[1] + (h[1] - l[1]) * (i - l[0]) / (h[0] - l[0]))
+sm = difflib.SequenceMatcher(None, HN, WN, autojunk=False); MAP = {}
+for a_, b_, n_ in sm.get_matching_blocks():
+    for k in range(n_): MAP[a_ + k] = b_ + k
 KEYS = sorted(MAP)
+print('hinglish tokens matched to whisper:', len(MAP), '/', len(HN))
 def s2w(i):
     if i in MAP: return MAP[i]
     lo = max([k for k in KEYS if k < i], default=None); hi = min([k for k in KEYS if k > i], default=None)
@@ -21,8 +40,10 @@ def s2w(i):
     return round(MAP[lo] + (MAP[hi] - MAP[lo]) * (i - lo) / (hi - lo))
 def find_phrase(ph, after=0):
     toks = [norm(w) for w in ph.split()]; toks = [t for t in toks if t]
-    for i in range(after, len(SN) - len(toks) + 1):
-        if SN[i:i + len(toks)] == toks: return i
+    en = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in STOK]
+    toks = [re.sub(r'[^a-z0-9]', '', t) for t in toks]
+    for i in range(after, len(en) - len(toks) + 1):
+        if en[i:i + len(toks)] == toks: return i
     raise SystemExit(f'phrase not found in script: {ph!r} (after word {after})')
 _last = [0]
 def T(spec):
@@ -30,11 +51,11 @@ def T(spec):
     if isinstance(spec, tuple): spec, off = spec
     if spec.startswith('sec:'): return float(spec[4:]) + off
     i = find_phrase(spec, _last[0]); _last[0] = i
-    return WS[s2w(i)]['s'] + off
+    return WS[s2w(en2hi(i))]['s'] + off
 def widx(spec):
     if isinstance(spec, tuple): spec = spec[0]
     if spec.startswith('sec:'): return min(range(len(WS)), key=lambda i: abs(WS[i]['s'] - float(spec[4:])))
-    return s2w(find_phrase(spec, 0))
+    return s2w(en2hi(find_phrase(spec, 0)))
 VIDEO_END = max(WS[-1]['e'] + 14.0, 482.0)
 
 SC = []
@@ -122,7 +143,7 @@ def build():
     for line in SCRIPT:
         for sent in re.split(r'(?<=[.!?:])\s+', line):
             toks = sent.split()
-            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(i), chip_text(toks), len(toks)))
+            if len(toks) >= 4 and not re.search(r'\d', ' '.join(toks[:6])): sent_starts.append((s2w(en2hi(i)), chip_text(toks), len(toks)))
             i += len(toks)
     extra = {}
     changed = True

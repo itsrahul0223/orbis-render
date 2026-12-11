@@ -22,8 +22,8 @@ jobs:
           import json
           from faster_whisper import WhisperModel
           E="ep/orb-06-brahmastra"
-          m=WhisperModel("small.en",device="cpu",compute_type="int8")
-          segs,info=m.transcribe("tts/out/voice_en.mp3",word_timestamps=True,language="en")
+          m=WhisperModel("small",device="cpu",compute_type="int8")
+          segs,info=m.transcribe("tts/out/voice_hi.mp3",word_timestamps=True,language="hi")
           w=[{"w":x.word.strip(),"s":round(x.start,3),"e":round(x.end,3)} for s in segs for x in s.words]
           json.dump(w,open(f"{E}/words.json","w")); print("words",len(w),"dur",info.duration)
           PY
