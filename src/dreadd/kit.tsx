@@ -90,8 +90,8 @@ export const FontLoader2: React.FC = () => {
 export const BgImg: React.FC<{src: string; dim?: number; N: number; shift?: number}> = ({src, dim = 0.5, N, shift = 40}) => {
   const f = useCurrentFrame(); const p = f / Math.max(1, N);
   return (
-    <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Img src={staticFile('dreadd/img/' + src)} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${1.08 + 0.1 * p}) translateX(${(p - 0.5) * shift}px)`, filter: `brightness(${dim}) saturate(1.05) blur(6px)`}} />
+    <AbsoluteFill style={{overflow: 'hidden', background: '#050d1b'}}>
+      <Img src={staticFile('dreadd/imgb/' + src.replace('.png','.jpg'))} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${1.08 + 0.1 * p}) translateX(${(p - 0.5) * shift}px)`, opacity: dim}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.55) 0%, rgba(5,13,27,0) 28%, rgba(5,13,27,0) 46%, rgba(5,13,27,.82) 72%, rgba(5,13,27,.95) 100%)'}} />
     </AbsoluteFill>
   );
@@ -99,7 +99,7 @@ export const BgImg: React.FC<{src: string; dim?: number; N: number; shift?: numb
 
 export const BgVid: React.FC<{src: string; dim?: number; N: number}> = ({src, dim = 0.3, N}) => (
   <AbsoluteFill style={{overflow: 'hidden', background: '#050d1b'}}>
-    <Loop durationInFrames={300}><OffthreadVideo src={staticFile('dreadd/vid/' + src)} muted style={{position: 'absolute', width: 1080, height: 1920, objectFit: 'cover', filter: `brightness(${dim}) saturate(1.1)`}} /></Loop>
+    <Loop durationInFrames={300}><OffthreadVideo src={staticFile('dreadd/vid/' + src.replace('.mp4','_b.mp4'))} muted style={{position: 'absolute', width: 1080, height: 1920, objectFit: 'cover', opacity: dim}} /></Loop>
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.55) 0%, rgba(5,13,27,0) 28%, rgba(5,13,27,0) 46%, rgba(5,13,27,.82) 72%, rgba(5,13,27,.95) 100%)'}} />
   </AbsoluteFill>
 );
