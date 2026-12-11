@@ -1,0 +1,11 @@
+name: cleanup-orb06
+on:
+  push:
+    branches: ['cleanup-orb06']
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git push https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} --delete upload-orb06 || true
