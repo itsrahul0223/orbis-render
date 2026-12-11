@@ -1,0 +1,26 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "part": 1,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ },
+ {
+  "part": 2,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ },
+ {
+  "part": 3,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ },
+ {
+  "part": 4,
+  "error": "<HTTPError 429: 'Too Many Requests'>"
+ }
+]
