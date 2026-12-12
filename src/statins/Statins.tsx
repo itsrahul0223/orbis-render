@@ -28,27 +28,29 @@ const Num: React.FC<{v: number; d?: number; t0: number; t1: number; fmt?: (x: nu
   const f = useCurrentFrame() / FPS; const x = v * ez(t0, t1, f, Easing.out(Easing.quad));
   return <>{fmt ? fmt(x) : x.toFixed(d)}</>;
 };
+const cnt = (t: string, p: number) => { const m = t.match(/^([−-]?)(\d+(?:\.\d+)?)(%?)$/); if (!m) return t; const d = (m[2].split('.')[1] || '').length; return m[1] + (parseFloat(m[2]) * p).toFixed(d) + m[3]; };
 const Bar: React.FC<{x: number; y: number; w: number; label: string; val: number; max: number; c: string; t0: number; txt: string}> = ({x, y, w, label, val, max, c, t0, txt}) => {
   const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 1.4, f, Easing.out(Easing.exp));
   return <div style={{position: 'absolute', left: x, top: y, width: w, fontFamily: SANS}}>
     <div style={{fontSize: 36, color: K.ice, fontWeight: 500, opacity: ez(t0, t0 + 0.5, f)}}>{label}</div>
     <div style={{marginTop: 12, height: 70, width: w, background: 'rgba(255,255,255,.08)', borderRadius: 18, overflow: 'hidden'}}><div style={{height: 70, width: (w * val / max) * p, background: c, borderRadius: 18, boxShadow: `0 0 40px ${c}66`}} /></div>
-    <div style={{position: 'absolute', right: 0, top: 0, fontSize: 52, fontWeight: 700, color: c, opacity: ez(t0 + 0.8, t0 + 1.4, f)}}>{txt}</div>
+    <div style={{position: 'absolute', right: 0, top: 0, fontSize: 52, fontWeight: 700, color: c, opacity: ez(t0 + 0.3, t0 + 0.8, f)}}>{cnt(txt, p)}</div>
   </div>;
 };
+const CountBig: React.FC<{t: string; t0: number}> = ({t, t0}) => { const f = useCurrentFrame() / FPS; const p = ez(t0 + 0.2, t0 + 1.6, f, Easing.out(Easing.exp)); return <>{cnt(t, p)}</>; };
 const Stat: React.FC<{x: number; y: number; big: string; small: string; c: string; t0: number; w?: number}> = ({x, y, big, small, c, t0, w = 520}) => (
-  <Glass x={x} y={y} w={w} t0={t0} glow={c}><div style={{fontSize: 120, fontWeight: 700, letterSpacing: -4, color: c, lineHeight: 1}}>{big}</div><div style={{fontSize: 36, color: K.ice, marginTop: 10}}>{small}</div></Glass>
+  <Glass x={x} y={y} w={w} t0={t0} glow={c}><div style={{fontSize: 120, fontWeight: 700, letterSpacing: -4, color: c, lineHeight: 1}}><CountBig t={big} t0={t0} /></div><div style={{fontSize: 36, color: K.ice, marginTop: 10}}>{small}</div></Glass>
 );
 const Artery: React.FC = () => {
   const f = useCurrentFrame() / FPS; const grow = ez(1, 10, f); const drop = ez(11, 19, f);
-  const parts = Array.from({length: 22}, (_, i) => { const x = 240 + ((i * 197) % 1400); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
+  const parts = Array.from({length: 22}, (_, i) => { const x = 200 + ((i * 197 + f * 140 * (1 + drop * 2)) % 1500); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
   return <><Bg2 /><Title t="Statin kya karti hai?" sub="Jigar ka cholesterol enzyme dheema" />
     <div style={{position: 'absolute', left: 120, top: 380, width: 1680, height: 380, borderRadius: 190, border: '3px solid rgba(45,212,191,.5)', background: 'linear-gradient(180deg, rgba(45,212,191,.16), rgba(255,255,255,.04))', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: -60, right: -60, top: -90 + 0, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 100%, #fbbf24, #b45309)', opacity: .8, boxShadow: '0 20px 40px rgba(0,0,0,.4)'}} />
       <div style={{position: 'absolute', left: -60, right: -60, bottom: -90, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 0%, #fbbf24, #b45309)', opacity: .8, boxShadow: '0 -20px 40px rgba(0,0,0,.4)'}} />
       {parts.map((p, i) => <div key={i} style={{position: 'absolute', left: p.x - 120, top: p.y - 330 + 40, width: 34, height: 34, borderRadius: 17, background: 'radial-gradient(circle at 35% 30%, #fff, #fb7185 60%, #9f1239)', border: '2px solid rgba(255,255,255,.5)', opacity: p.o, boxShadow: `0 0 16px ${K.amber}`}} />)}
     </div>
-    <Glass x={120} y={790} w={900} t0={1} glow={K.amber}><div style={{fontSize: 52}}>LDL <span style={{color: K.amber, fontWeight: 700}}>{drop < 0.1 ? 'jamta hai, saalon tak' : 'kam hota hai'}</span></div></Glass>
+    <Glass x={120} y={790} w={900} t0={1} glow={K.amber}><div style={{fontSize: 52}}>LDL <span style={{color: K.amber, fontWeight: 700}}><span style={{display: 'inline-block', opacity: drop < 0.1 ? 1 : ez(11, 12, f), transform: `translateY(${drop < 0.1 ? 0 : (1 - ez(11, 12, f)) * 24}px)`}}>{drop < 0.1 ? 'jamta hai, saalon tak' : 'kam hota hai'}</span></span></div></Glass>
     <div style={{position: 'absolute', right: 120, top: 810, fontFamily: SANS, fontSize: 40, color: K.dim, opacity: ez(30, 36, f)}}>Report: mg/dL</div></>;
 };
 const Ctt1: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="Sabse bada saboot" sub="The Lancet, 2010 · CTT" />
@@ -70,7 +72,7 @@ const Bars2: React.FC = () => <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 �
 const Samson: React.FC = () => { const f = useCurrentFrame() / FPS; const kinds = ['s', 'p', 'e', 'p', 's', 'e', 'p', 's', 'e', 's', 'p', 'e']; const col: any = {s: K.teal, p: K.amber, e: '#6b7a90'};
   return <><Bg2 /><Title t="SAMSON trial" sub="60 log · 12 mahine · har mahine ek bottle" />
     {kinds.map((k, i) => { const p = ez(0.4 + i * 0.25, 1 + i * 0.25, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 340, width: 100, height: 120, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
-    <div style={{position: 'absolute', left: 120, top: 480, fontFamily: SANS, fontSize: 32, color: K.dim, opacity: ez(4, 5, f)}}><span style={{color: K.teal}}>■ statin</span>  <span style={{color: K.amber}}>■ placebo</span>  ■ khaali</div>
+    <div style={{position: 'absolute', left: 120, top: 480, fontFamily: SANS, fontSize: 40, color: K.dim, opacity: ez(0, 0.6, f)}}><span style={{color: K.teal}}>■ statin</span>  <span style={{color: K.amber}}>■ placebo</span>  ■ khaali</div>
     <Bar x={110} y={590} w={1500} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={9} txt="8.0" />
     <Bar x={110} y={730} w={1500} label="Placebo ke mahine" val={15.4} max={18} c={K.amber} t0={12} txt="15.4" />
     <Bar x={110} y={870} w={1500} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={15} txt="16.3" /></>; };
@@ -108,8 +110,8 @@ const Vid: React.FC<{id: string; seed: number}> = ({id, seed}) => {
 };
 const Bg2: React.FC = () => <AbsoluteFill style={{background: `radial-gradient(ellipse at 70% 30%, #12305a 0%, ${K.navy} 45%, ${K.ink} 85%)`}} />;
 const Glass: React.FC<React.PropsWithChildren<{x: number; y: number; w: number; h?: number; t0?: number; glow?: string}>> = ({x, y, w, h, t0 = 0, glow = K.teal, children}) => {
-  const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp));
-  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30, width: w, height: h, opacity: p, padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
+  const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp)); const sc = 0.94 + 0.06 * ez(t0, t0 + 0.7, f, Easing.out(Easing.back(2.2)));
+  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30, width: w, height: h, opacity: p, transform: `scale(${sc})`, transformOrigin: 'left center', padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
 };
 const Head: React.FC<{lines: [string, string?, boolean?][]; x?: number; y?: number; size?: number; t0?: number}> = ({lines, x = 110, y = 600, size = 104, t0 = 0.2}) => {
   const f = useCurrentFrame() / FPS;
