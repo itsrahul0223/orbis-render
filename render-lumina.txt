@@ -1,2 +1,2 @@
-Statins ep/lumina-statins 8545 600
-# v2 ambient motion 1797070243
+Statins ep/lumina-statins 3786 600
+# v4 plain script 1797072068

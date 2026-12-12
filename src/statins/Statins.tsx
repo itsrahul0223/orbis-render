@@ -22,9 +22,9 @@ export const SCENES: S[] = [
 ];
 const useT = (a: number) => useCurrentFrame() / FPS;
 const Flow: React.FC = () => { const A = 9.24; const t = (x: number) => x - A;
-  const nodes = [{x: 110, l: 'Liver', s: 'yaani jigar, cholesterol banata hai', at: 11.7, c: K.teal}, {x: 700, l: 'Dawai', s: 'factory ki speed dheemi', at: 15.6, c: K.amber}, {x: 1290, l: 'Kam cholesterol', s: 'naso mein kam charbi', at: 19.1, c: K.teal}];
+  const nodes = [{x: 110, l: 'Liver', s: 'yaani jigar, cholesterol banata hai', at: 11.7, c: K.teal}, {x: 675, l: 'Dawai', s: 'factory ki speed dheemi', at: 15.6, c: K.amber}, {x: 1240, l: 'Kam cholesterol', s: 'naso mein kam charbi', at: 19.1, c: K.teal}];
   return <><Bg2 /><Title t="Ye dawai karti kya hai?" sub="Simple si baat" />
-    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={520} t0={t(n.at)} glow={n.c}><div style={{fontSize: 66, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 40, marginTop: 10}}>{n.s}</div></Glass>)}
+    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={470} t0={t(n.at)} glow={n.c}><div style={{fontSize: 66, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 40, marginTop: 10}}>{n.s}</div></Glass>)}
     <Glass x={110} y={760} w={1700} t0={t(21.0)} glow={K.amber}><div style={{fontSize: 54}}>Cholesterol <b style={{color: K.amber}}>kam banta hai</b>, naso mein kam jamta hai</div></Glass></>; };
 const Artery: React.FC = () => { const f = useT(0); const A = 23.37; const grow = ez(0.3, 4.5, f); const drop = ez(5.5, 8.5, f); const t = (x: number) => x - A;
   const parts = Array.from({length: 22}, (_, i) => { const x = 200 + ((i * 197 + f * 140 * (1 + drop * 2)) % 1500); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
@@ -44,7 +44,7 @@ const Kidney: React.FC = () => { const A = 33.62; const t = (x: number) => x - A
 const Muscle: React.FC = () => { const f = useT(0); const A = 47.34; const t = (x: number) => x - A;
   return <><Bg2 /><Title t="Muscle dard: dawai ya kuch aur?" sub="Chhupa kar kiya gaya study" />
     <div style={{position: 'absolute', left: 120, top: 360, display: 'flex', gap: 24}}>{Array.from({length: 10}, (_, i) => { const at = t(51.5) + i * 0.35; const p = ez(at, at + 0.5, f, Easing.out(Easing.back(2.2))); return <div key={i} style={{width: 120, height: 120, borderRadius: 30, background: i < 9 ? K.teal : K.amber, transform: `scale(${p})`, opacity: p, boxShadow: `0 0 40px ${i < 9 ? K.teal : K.amber}66`}} />; })}</div>
-    <div style={{position: 'absolute', left: 120, top: 510, fontFamily: SANS, fontSize: 40, color: '#fff', opacity: ez(t(54), t(55), f)}}><span style={{color: K.teal}}>■ dard, par dawai ki wajah se nahi</span>   <span style={{color: K.amber}}>■ dawai ki wajah se</span></div>
+    <div style={{position: 'absolute', left: 120, top: 510, fontFamily: SANS, fontSize: 40, color: '#fff', opacity: ez(t(54), t(55), f) * (1 - ez(t(57.6), t(58.2), f))}}><span style={{color: K.teal}}>■ dard, par dawai ki wajah se nahi</span>   <span style={{color: K.amber}}>■ dawai ki wajah se</span></div>
     <Stat x={110} y={610} big="10 mein 9" small="baar dard ki wajah dawai nahi" c={K.teal} t0={t(58.2)} w={860} />
     <Glass x={1010} y={610} w={800} t0={t(50.0)} glow={K.amber}><div style={{fontSize: 46}}>Asli dawai ya <b style={{color: K.amber}}>bina asar wali goli</b>: dard lagbhag barabar</div></Glass></>; };
 const Flags: React.FC = () => { const A = 78.45; const t = (x: number) => x - A; const items = [['Peshab bahut gehra', 81.5], ['Bahut zyada kamzori', 84.0], ['Aankhein peeli', 86.5]] as [string, number][];
