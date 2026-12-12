@@ -1,1 +1,20 @@
-You are a strict YouTube motion-graphics reviewer. Attached is one contact sheet (2 columns x 4 rows, 8 stills captured MID-scene) from a rebuilt Hinglish medical explainer for Lumina Medical (Instrument Serif italic headings, Space Grotesk glass cards, teal/amber on dark navy, real Pexels clips). Scenes are timed to narration, so some frames are caught while elements are still animating in (empty bars, partial icons). Score GRAPHICS QUALITY 0-10 honestly (typography, cards, colour discipline, layout balance, legibility at phone size, premium feel; 8 = broadcast-premium YouTube documentary). Then list at most 5 issues that genuinely matter, specific and fixable.
+You are a strict YouTube script editor for a Hinglish health channel for the GENERAL PUBLIC in India (viewers are not medical, class-8 reading level). Rubric: hook in first 10 s; plain words; max 2 technical terms; trial/mechanism detail one line only; everyday examples; clear takeaway; view-worthy topic; medically accurate and not misleading (statin RCT meta-analyses show no kidney harm signal, SAMSON trial ~90% of muscle symptoms not due to the drug). Score 0-10 each: Hook, Plain language, Retention/structure, Accuracy, Ending/CTA, and OVERALL. Then list every word a non-medical viewer may not know and at most 5 concrete fixes. Script:
+Aapke WhatsApp pe ye message aaya hoga: cholesterol ki dawai kidney kharab kar deti hai, muscle gala deti hai. Kya ye sach hai? Aaj seedha jawab.
+
+Pehle samjhein ki ye dawai karti kya hai. Aapka jigar roz cholesterol banata hai. Ye dawai us factory ki speed thodi dheemi kar deti hai. Cholesterol kam banta hai, to nason mein jamne wali chikni parat bhi kam banti hai.
+
+Sochiye nal ki pipe. Roz thoda mail jamta rehta hai, ek din pipe band. Naso ke saath bhi yahi hota hai. Pipe band hui to dil ka daura ya stroke.
+
+Ab dar wali baat. Kya kidney kharab hoti hai? Itne saare logon par kiye gaye bade study mein kidney ko nuksan ka koi saboot nahi mila. Dawai lene wale aur na lene wale, dono mein kidney ka haal lagbhag ek jaisa raha.
+
+Ab muscle dard. Ye sach hai ki kuch logon ko dard hota hai. Lekin ek bade study mein logon ko kabhi asli dawai, kabhi bina asar wali goli di gayi, aur unhe pata nahi tha kaunsi hai. Nateeja chaunkane wala tha. Dard ki shikayat dono mein lagbhag barabar thi. Matlab 10 mein se 9 baar dard ki wajah dawai nahi thi.
+
+Phir bhi, agar aapko dard ho raha hai, to khud dawai band mat kijiye. Doctor kabhi dose kam karte hain, kabhi dawai badalte hain, aur kabhi dusri wajah dhoondhte hain, jaise thyroid ya vitamin D ki kami.
+
+Dhyan rakhne wali baat bhi hai. Agar dawai ke baad peshab bahut gehra ho jaye, bahut kamzori lage, ya aankhein peeli dikhein, to usi din doctor ko dikhayein. Ye bahut kam logon ko hota hai, par ignore nahi karna.
+
+Sabse bada sach bharat ka hai. Bahut se logon ko ye dawai chahiye hoti hai, par unhe mil hi nahi rahi. Jinko dil ki bimari hai ya cholesterol bahut zyada hai, unke liye ye jaan bachane wali dawai hai.
+
+To aap kya karein? Pehla, bina doctor ke dawai band ya shuru mat karein. Dusra, dard ho to doctor ko batayein. Teesra, saal mein ek baar blood test karwayein.
+
+Yaad rakhein: darr ke chakkar mein dawai chhodna, dawai se zyada khatarnaak ho sakta hai. Apne doctor se baat karein.
