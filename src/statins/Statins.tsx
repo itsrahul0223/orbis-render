@@ -3,85 +3,58 @@ import {AbsoluteFill, Sequence, Audio, OffthreadVideo, Loop, staticFile, useCurr
 import {K, SERIF, SANS, FPS, ez, cl, FontLoader2} from './kit';
 
 const W = 1920, H = 1080;
-export const DUR = Math.round(284.84 * FPS);
+export const DUR = Math.round(126.2 * FPS);
 
 
 type S = {a: number; b: number; k: string; clips?: string[]; head?: [string, string?, boolean?][]; tag?: string; sub?: string};
-// absolute times (s) come from ElevenLabs Scribe word timings of voice_v2
+// absolute times (s) from silence anchors of voice_v7 (plain-language script)
 export const SCENES: S[] = [
-  {a: 0, b: 20.4, k: 'clip', clips: ['6344516', '4492599', '4492623', '6344516', '4492599'], tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.amber]]},
-  {a: 20.4, b: 34.0, k: 'flow'},
-  {a: 34.0, b: 43.2, k: 'artery'},
-  {a: 43.2, b: 52.5, k: 'ctt1'},
-  {a: 52.5, b: 74.0, k: 'ctt2'},
-  {a: 74.0, b: 98.2, k: 'kidney'},
-  {a: 98.2, b: 109.3, k: 'clip', clips: ['8636873', '7299358', '7299360'], tag: 'Muscle dard', head: [['Statin se?', K.ice], ['Ya kisi aur wajah se?', K.amber]]},
-  {a: 109.3, b: 129.0, k: 'bars2'},
-  {a: 129.0, b: 132.6, k: 'clip', clips: ['7659130'], tag: 'SAMSON trial', head: [['Dard kahan', K.ice], ['se aata hai?', K.amber]]},
-  {a: 132.6, b: 169.0, k: 'samson'},
-  {a: 169.0, b: 199.4, k: 'flags'},
-  {a: 199.4, b: 224.0, k: 'india'},
-  {a: 224.0, b: 245.0, k: 'clip', clips: ['5453380', '5238594', '4352132'], tag: 'Kisko sabse zyada fayda', head: [['Dil ki beemari, stroke,', K.ice], ['bahut high LDL', K.teal]]},
-  {a: 245.0, b: 264.0, k: 'steps'},
-  {a: 264.0, b: 284.84, k: 'clip', clips: ['4352132', '5453380'], head: [['Darr nahi,', K.ice], ['sahi jaankari.', K.teal]]},
+  {a: 0, b: 9.24, k: 'clip', clips: ['6344516', '4492599'], tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.amber]]},
+  {a: 9.24, b: 23.37, k: 'flow'},
+  {a: 23.37, b: 33.62, k: 'artery'},
+  {a: 33.62, b: 47.34, k: 'kidney'},
+  {a: 47.34, b: 63.0, k: 'muscle'},
+  {a: 63.0, b: 78.45, k: 'clip', clips: ['5453380', '4352132'], tag: 'Dard ho to', head: [['Dawai band nahi,', K.ice], ['doctor ko batao', K.teal]]},
+  {a: 78.45, b: 90.93, k: 'flags'},
+  {a: 90.93, b: 102.75, k: 'clip', clips: ['5238594', '7659130'], tag: 'Bharat ka sach', head: [['Zaroorat hai,', K.ice], ['dawai mil nahi rahi', K.amber]]},
+  {a: 102.75, b: 113.42, k: 'steps'},
+  {a: 113.42, b: 126.2, k: 'clip', clips: ['4352132', '5453380'], head: [['Darr nahi,', K.ice], ['sahi jaankari.', K.teal]], sub: 'Share karein, doctor se baat karein'},
 ];
-const useT = (a: number) => useCurrentFrame() / FPS;  // local seconds; absolute = a + local
-const Flow: React.FC = () => { const f = useT(0); const A = 20.4; const t = (x: number) => x - A;
-  const nodes = [{x: 120, l: 'Jigar', s: 'cholesterol banata hai', at: 23.2, c: K.teal}, {x: 700, l: 'Enzyme', s: 'is kaam ka switch', at: 25.5, c: K.amber}, {x: 1280, l: 'LDL', s: 'khoon mein kharab cholesterol', at: 31.0, c: K.teal}];
-  return <><Bg2 /><Title t="Statin karti kya hai?" sub="Jigar ka cholesterol enzyme" />
-    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={520} t0={t(n.at)} glow={n.c}><div style={{fontSize: 74, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 42, marginTop: 8}}>{n.s}</div></Glass>)}
-    {[0, 1].map(i => { const p = ez(t(i ? 28.3 : 24.6), t(i ? 29.5 : 25.6), f); return <div key={i} style={{position: 'absolute', left: 650 + i * 580, top: 470, width: 60 * p, height: 8, background: K.ice, opacity: p, borderRadius: 4}} />; })}
-    <Glass x={700} y={640} w={520} t0={t(27.4)} glow={K.amber}><div style={{fontSize: 46, color: K.amber, fontWeight: 700}}>Statin: dheema</div></Glass>
-    <Glass x={1280} y={640} w={520} t0={t(32.0)} glow={K.teal}><div style={{fontSize: 46, color: K.teal, fontWeight: 700}}>LDL kam</div></Glass></>; };
-const Artery: React.FC = () => { const f = useT(0); const A = 34.0; const grow = ez(0.3, 5, f); const drop = ez(6.2, 8.8, f); const t = (x: number) => x - A;
+const useT = (a: number) => useCurrentFrame() / FPS;
+const Flow: React.FC = () => { const A = 9.24; const t = (x: number) => x - A;
+  const nodes = [{x: 110, l: 'Liver', s: 'yaani jigar, cholesterol banata hai', at: 11.7, c: K.teal}, {x: 700, l: 'Dawai', s: 'factory ki speed dheemi', at: 15.6, c: K.amber}, {x: 1290, l: 'Kam cholesterol', s: 'naso mein kam charbi', at: 19.1, c: K.teal}];
+  return <><Bg2 /><Title t="Ye dawai karti kya hai?" sub="Simple si baat" />
+    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={520} t0={t(n.at)} glow={n.c}><div style={{fontSize: 66, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 40, marginTop: 10}}>{n.s}</div></Glass>)}
+    <Glass x={110} y={760} w={1700} t0={t(21.0)} glow={K.amber}><div style={{fontSize: 54}}>Cholesterol <b style={{color: K.amber}}>kam banta hai</b>, naso mein kam jamta hai</div></Glass></>; };
+const Artery: React.FC = () => { const f = useT(0); const A = 23.37; const grow = ez(0.3, 4.5, f); const drop = ez(5.5, 8.5, f); const t = (x: number) => x - A;
   const parts = Array.from({length: 22}, (_, i) => { const x = 200 + ((i * 197 + f * 140 * (1 + drop * 2)) % 1500); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
-  return <><Bg2 /><Title t="LDL naali mein jamta hai" sub="Saalon tak, dheere dheere" />
+  return <><Bg2 /><Title t="Nal ki pipe jaisi nas" sub="Roz thoda mail jamta hai" />
     <div style={{position: 'absolute', left: 120, top: 380, width: 1680, height: 380, borderRadius: 190, border: '3px solid rgba(45,212,191,.5)', background: 'linear-gradient(180deg, rgba(45,212,191,.16), rgba(255,255,255,.04))', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: -60, right: -60, top: -90, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 100%, #fbbf24, #b45309)', opacity: .8}} />
       <div style={{position: 'absolute', left: -60, right: -60, bottom: -90, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 0%, #fbbf24, #b45309)', opacity: .8}} />
       {parts.map((p, i) => <div key={i} style={{position: 'absolute', left: p.x - 120, top: p.y - 330 + 40, width: 34, height: 34, borderRadius: 17, background: 'radial-gradient(circle at 35% 30%, #fff, #fb7185 60%, #9f1239)', border: '2px solid rgba(255,255,255,.5)', opacity: p.o}} />)}
     </div>
-    <Glass x={120} y={790} w={900} t0={0.6} glow={K.amber}><div style={{fontSize: 60}}>LDL <span style={{color: K.amber, fontWeight: 700}}>{drop < 0.15 ? 'jamta hai' : 'jab LDL kam ho'}</span></div></Glass>
-    <Glass x={1100} y={790} w={700} t0={t(40.0)} glow={K.sky}><div style={{fontSize: 44}}>Lab: <b>mg/dL</b></div></Glass></>; };
-const Ctt1: React.FC = () => { const A = 43.2; const t = (x: number) => x - A; return <><Bg2 /><Title t="Sabse bada saboot" sub="The Lancet, 2010 · CTT" />
-  <Stat x={110} y={400} big="26" small="trials jodkar dekhe" c={K.teal} t0={t(48.1)} w={760} /><Stat x={960} y={400} big="1,69,138" small="log" c={K.teal} t0={t(50.5)} w={800} /></>; };
-const Ctt2: React.FC = () => { const A = 52.5; const t = (x: number) => x - A; return <><Bg2 /><Title t="Kya badla?" sub="Har 39 mg/dL LDL kam hone par" />
-  <Stat x={110} y={330} big="−22%" small="Bade heart events" c={K.teal} t0={t(62.0)} w={800} /><Stat x={1010} y={330} big="−10%" small="Maut ka khatra" c={K.amber} t0={t(64.5)} w={800} />
-  <Stat x={110} y={640} big="−20%" small="Dil se maut" c={K.teal} t0={t(67.0)} w={800} /><Stat x={1010} y={640} big="0%" small="Cancer par asar: koi nahi" c={K.amber} t0={t(68.5)} w={800} /></>; };
-const Kidney: React.FC = () => { const f = useT(0); const A = 74.0; const t = (x: number) => x - A; return <><Bg2 /><Title t="Aur kidney?" sub="Cochrane, 2023 · kidney ke mareez" />
-  <Stat x={110} y={380} big="50,725" small="log, 63 studies" c={K.teal} t0={t(78.4)} w={640} />
-  <Bar x={830} y={400} w={900} label="Kidney failure: placebo" val={100} max={100} c={K.dim} t0={t(84.6)} txt="100" />
-  <Bar x={830} y={540} w={900} label="Kidney failure: statin" val={98} max={100} c={K.teal} t0={t(85.6)} txt="98" />
-  <Stat x={110} y={620} big="−28%" small="Dil ke bade events" c={K.amber} t0={t(89.4)} w={640} />
-  <Glass x={830} y={720} w={900} t0={t(91.2)} glow={K.teal}><div style={{fontSize: 52}}>Statin kidney ko kharab nahi karti.</div></Glass></>; };
-const Bars2: React.FC = () => { const f = useT(0); const A = 109.3; const t = (x: number) => x - A; return <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 · 19 trials · 1,23,940 log" />
-  <Bar x={110} y={420} w={1100} label="Statin lene wale" val={27.1} max={30} c={K.amber} t0={t(109.5)} txt="27.1%" />
-  <Bar x={110} y={600} w={1100} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.teal} t0={t(114.1)} txt="26.6%" />
-  <Glass x={110} y={800} w={1500} t0={t(116.0)} glow={K.teal}><div style={{fontSize: 50}}>Fark bahut chhota. Pehle saal ke baad koi extra dard nahi.</div></Glass>
-  <Stat x={1330} y={400} big="1 / 15" small="dard hi statin ki wajah se" c={K.amber} t0={t(122.4)} w={500} /></>; };
-const Samson: React.FC = () => { const f = useT(0); const A = 132.6; const t = (x: number) => x - A; const kinds = ['s', 's', 's', 's', 'p', 'p', 'p', 'p', 'e', 'e', 'e', 'e']; const col: any = {s: K.teal, p: K.amber, e: '#6b7a90'}; const at = [139.3, 139.7, 140.1, 140.4, 141.2, 141.5, 141.8, 142.0, 142.3, 142.5, 142.8, 143.0];
-  return <><Bg2 /><Title t="SAMSON trial" sub="60 log · 12 mahine · har mahine ek bottle" />
-    <div style={{position: 'absolute', left: 120, top: 450, fontFamily: SANS, fontSize: 38, color: K.dim, opacity: ez(t(133), t(134), f)}}><span style={{color: K.teal}}>■ asli statin</span>   <span style={{color: K.amber}}>■ placebo</span>   ■ khaali</div>
-    {kinds.map((k, i) => { const p = ez(t(at[i]), t(at[i]) + 0.5, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 335, width: 100, height: 100, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
-    <Bar x={110} y={530} w={1150} label="Placebo ke mahine: symptom score" val={15.4} max={18} c={K.amber} t0={t(145.6)} txt="15.4" />
-    <Bar x={110} y={670} w={1150} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={t(148.0)} txt="16.3" />
-    <Bar x={110} y={810} w={1150} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={t(150.9)} txt="8.0" />
-    <Stat x={1350} y={560} big="~90%" small="takleef goli se nahi" c={K.amber} t0={t(152.8)} w={470} /></>; };
-const Flags: React.FC = () => { const f = useT(0); const A = 169.0; const t = (x: number) => x - A; const items = [['Muscle dard + gehra peshab', 190.8], ['Bahut zyada kamzori', 192.0], ['Aankhein ya peshab peela', 193.8], ['Pet mein tez dard', 195.5]] as [string, number][];
-  const risks = [['Rhabdomyolysis', '10,000 mein 1', 174.7], ['Liver enzymes', 'kabhi kabhi badhte', 179.7], ['Blood sugar', 'thoda badh sakta', 185.0]] as [string, string, number][];
-  const ph = ez(t(188.0), t(189.0), f);
-  return <><Bg2 /><Title t={ph < 0.5 ? 'Khatra hai, par rare' : 'Ye red flags yaad rakho'} sub={ph < 0.5 ? 'Kaun si dikkat, kitni baar' : 'Usi din doctor se milein'} />
-    {risks.map(([a, b, at], i) => <div key={i} style={{opacity: 1 - ph}}><Glass x={110} y={340 + i * 190} w={1400} t0={t(at)} glow={K.teal}><div style={{fontSize: 56}}><b style={{color: K.teal}}>{a}</b>  {b}</div></Glass></div>)}
-    {items.map(([x, at], i) => <Glass key={'i' + i} x={110} y={340 + i * 150} w={1300} t0={t(at)} glow={K.amber}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.amber}}>● </span>{x}</div></Glass>)}</>; };
-const India: React.FC = () => { const A = 199.4; const t = (x: number) => x - A; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
-  <Sequence durationInFrames={Math.round(t(215.0) * 30)}><Glass x={110} y={740} w={1700} t0={0.5} glow={K.amber}><div style={{fontSize: 56}}>Bharat mein kitne logon ko statin <b style={{color: K.amber}}>milti</b> hai?</div></Glass></Sequence>
-  <Stat x={110} y={380} big="7%" small="ka ilaaj chal raha" c={K.teal} t0={t(204.4)} w={520} /><Stat x={690} y={380} big="4%" small="mein control" c={K.amber} t0={t(207.0)} w={520} />
-  <Stat x={1270} y={380} big="5%" small="statin par (PURE)" c={K.teal} t0={t(213.0)} w={560} />
-  <Glass x={110} y={740} w={1720} t0={t(215.2)} glow={K.teal}><div style={{fontSize: 54, lineHeight: 1.25}}>Kai logon ko zaroori dawa mil hi nahi rahi.<br />Data purana hai, disha saaf.</div></Glass></>; };
-const Steps: React.FC = () => { const A = 245.0; const t = (x: number) => x - A; const items = [['Dard ho to khud band mat karo', 245.2], ['Doctor pehle dusri wajah dekhta hai: thyroid, vitamin D', 247.9], ['Phir dose kam, dawa badalna ya gap test', 254.1]] as [string, number][]; return <><Bg2 /><Title t="To kya karein?" sub="Doctor ke saath chalo" />
-  {items.map(([x, at], i) => <Glass key={i} x={110} y={330 + i * 210} w={1700} h={150} t0={t(at)} glow={K.teal}><div style={{fontSize: 52, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 36, minHeight: 90}}><span style={{flex: '0 0 84px', height: 84, borderRadius: 42, background: K.teal, color: K.ink, fontWeight: 700, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</span><span>{x}</span></div></Glass>)}</>; };
+    <Glass x={110} y={800} w={1700} t0={t(30.4)} glow={K.amber}><div style={{fontSize: 54}}>Pipe band = <b style={{color: K.amber}}>dil ka daura</b> ya <b style={{color: K.amber}}>dimaag ka daura</b></div></Glass></>; };
+const Kidney: React.FC = () => { const A = 33.62; const t = (x: number) => x - A;
+  return <><Bg2 /><Title t="Kya kidney kharab hoti hai?" sub="Bade study ka jawab" />
+    <Stat x={110} y={380} big="Koi nahi" small="Dawai lene walon mein kidney nuksan" c={K.teal} t0={t(38.4)} w={560} />
+    <Stat x={730} y={380} big="Koi nahi" small="Na lene walon mein kidney nuksan" c={K.ice} t0={t(40.4)} w={560} />
+    <Glass x={1350} y={380} w={460} t0={t(42.0)} glow={K.teal}><div style={{fontSize: 54, fontFamily: SERIF, fontStyle: 'italic', color: K.teal}}>Lagbhag ek jaisa haal</div></Glass>
+    <Glass x={110} y={790} w={1700} t0={t(36.7)} glow={K.amber}><div style={{fontSize: 52}}>Kidney ko nuksan ka <b style={{color: K.amber}}>koi saboot nahi</b> mila</div></Glass></>; };
+const Muscle: React.FC = () => { const f = useT(0); const A = 47.34; const t = (x: number) => x - A;
+  return <><Bg2 /><Title t="Muscle dard: dawai ya kuch aur?" sub="Chhupa kar kiya gaya study" />
+    <div style={{position: 'absolute', left: 120, top: 360, display: 'flex', gap: 24}}>{Array.from({length: 10}, (_, i) => { const at = t(51.5) + i * 0.35; const p = ez(at, at + 0.5, f, Easing.out(Easing.back(2.2))); return <div key={i} style={{width: 120, height: 120, borderRadius: 30, background: i < 9 ? K.teal : K.amber, transform: `scale(${p})`, opacity: p, boxShadow: `0 0 40px ${i < 9 ? K.teal : K.amber}66`}} />; })}</div>
+    <div style={{position: 'absolute', left: 120, top: 510, fontFamily: SANS, fontSize: 40, color: '#fff', opacity: ez(t(54), t(55), f)}}><span style={{color: K.teal}}>■ dard, par dawai ki wajah se nahi</span>   <span style={{color: K.amber}}>■ dawai ki wajah se</span></div>
+    <Stat x={110} y={610} big="10 mein 9" small="baar dard ki wajah dawai nahi" c={K.teal} t0={t(58.2)} w={860} />
+    <Glass x={1010} y={610} w={800} t0={t(50.0)} glow={K.amber}><div style={{fontSize: 46}}>Asli dawai ya <b style={{color: K.amber}}>bina asar wali goli</b>: dard lagbhag barabar</div></Glass></>; };
+const Flags: React.FC = () => { const A = 78.45; const t = (x: number) => x - A; const items = [['Peshab bahut gehra', 81.5], ['Bahut zyada kamzori', 84.0], ['Aankhein peeli', 86.5]] as [string, number][];
+  return <><Bg2 /><Title t="Inme se kuch ho to" sub="Usi din doctor ko dikhayein" />
+    {items.map(([x, at], i) => <Glass key={i} x={110} y={340 + i * 190} w={1300} t0={t(at)} glow={K.amber}><div style={{fontSize: 60}}><b style={{color: K.amber}}>!</b>  {x}</div></Glass>)}
+    <Glass x={1000} y={800} w={800} t0={t(88.5)} glow={K.teal}><div style={{fontSize: 44}}>Bahut kam logon ko hota hai</div></Glass></>; };
+const Steps: React.FC = () => { const A = 102.75; const t = (x: number) => x - A; const items = [['Bina doctor dawai band ya shuru nahi', 103.0], ['Dard ho to doctor ko batao', 107.0], ['Saal mein ek baar blood test', 110.3]] as [string, number][]; return <><Bg2 /><Title t="To kya karein?" sub="3 aasaan kadam" />
+  {items.map(([x, at], i) => <Glass key={i} x={110} y={330 + i * 210} w={1700} h={150} t0={t(at)} glow={K.teal}><div style={{fontSize: 54, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 36, minHeight: 90}}><span style={{flex: '0 0 84px', height: 84, borderRadius: 42, background: K.teal, color: K.ink, fontWeight: 700, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</span><span>{x}</span></div></Glass>)}</>; };
 const Scene: React.FC<{s: S; i: number}> = ({s, i}) => {
-  const m: any = {flow: Flow, artery: Artery, ctt1: Ctt1, ctt2: Ctt2, kidney: Kidney, bars2: Bars2, samson: Samson, flags: Flags, india: India, steps: Steps};
+  const m: any = {flow: Flow, artery: Artery, kidney: Kidney, muscle: Muscle, flags: Flags, steps: Steps};
   if (m[s.k]) { const C = m[s.k]; return <C />; }
   const n = s.clips!.length; const len = Math.round(((s.b - s.a) / n) * FPS);
   return <>{s.clips!.map((c, k) => <Sequence key={k} from={k * len} durationInFrames={k === n - 1 ? 99999 : len}><Vid id={c} seed={i * 3 + k} /></Sequence>)}{s.tag && <Tag t={s.tag} />}{s.head && <Head lines={s.head} y={s.tag ? 530 : 470} size={104} />}{s.sub && <Sub t={s.sub} />}</>;
