@@ -61,17 +61,17 @@ const Bars2: React.FC = () => { const f = useT(0); const A = 109.3; const t = (x
   <Stat x={1330} y={400} big="1 / 15" small="dard hi statin ki wajah se" c={K.amber} t0={t(122.4)} w={500} /></>; };
 const Samson: React.FC = () => { const f = useT(0); const A = 132.6; const t = (x: number) => x - A; const kinds = ['s', 's', 's', 's', 'p', 'p', 'p', 'p', 'e', 'e', 'e', 'e']; const col: any = {s: K.teal, p: K.amber, e: '#6b7a90'}; const at = [139.3, 139.7, 140.1, 140.4, 141.2, 141.5, 141.8, 142.0, 142.3, 142.5, 142.8, 143.0];
   return <><Bg2 /><Title t="SAMSON trial" sub="60 log · 12 mahine · har mahine ek bottle" />
-    <div style={{position: 'absolute', left: 120, top: 420, fontFamily: SANS, fontSize: 40, color: K.dim, opacity: ez(t(133), t(134), f)}}><span style={{color: K.teal}}>■ asli statin</span>   <span style={{color: K.amber}}>■ placebo</span>   ■ khaali</div>
-    {kinds.map((k, i) => { const p = ez(t(at[i]), t(at[i]) + 0.5, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 300, width: 100, height: 100, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
-    <Bar x={110} y={500} w={1150} label="Placebo ke mahine: symptom score" val={15.4} max={18} c={K.amber} t0={t(145.6)} txt="15.4" />
-    <Bar x={110} y={650} w={1150} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={t(148.0)} txt="16.3" />
-    <Bar x={110} y={800} w={1150} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={t(150.9)} txt="8.0" />
+    <div style={{position: 'absolute', left: 120, top: 450, fontFamily: SANS, fontSize: 38, color: K.dim, opacity: ez(t(133), t(134), f)}}><span style={{color: K.teal}}>■ asli statin</span>   <span style={{color: K.amber}}>■ placebo</span>   ■ khaali</div>
+    {kinds.map((k, i) => { const p = ez(t(at[i]), t(at[i]) + 0.5, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 335, width: 100, height: 100, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
+    <Bar x={110} y={530} w={1150} label="Placebo ke mahine: symptom score" val={15.4} max={18} c={K.amber} t0={t(145.6)} txt="15.4" />
+    <Bar x={110} y={670} w={1150} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={t(148.0)} txt="16.3" />
+    <Bar x={110} y={810} w={1150} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={t(150.9)} txt="8.0" />
     <Stat x={1350} y={560} big="~90%" small="takleef goli se nahi" c={K.amber} t0={t(152.8)} w={470} /></>; };
 const Flags: React.FC = () => { const f = useT(0); const A = 169.0; const t = (x: number) => x - A; const items = [['Muscle dard + gehra peshab', 190.8], ['Bahut zyada kamzori', 192.0], ['Aankhein ya peshab peela', 193.8], ['Pet mein tez dard', 195.5]] as [string, number][];
   const risks = [['Rhabdomyolysis', '10,000 mein 1', 174.7], ['Liver enzymes', 'kabhi kabhi badhte', 179.7], ['Blood sugar', 'thoda badh sakta', 185.0]] as [string, string, number][];
   const ph = ez(t(188.0), t(189.0), f);
   return <><Bg2 /><Title t={ph < 0.5 ? 'Khatra hai, par rare' : 'Ye red flags yaad rakho'} sub={ph < 0.5 ? 'Kaun si dikkat, kitni baar' : 'Usi din doctor se milein'} />
-    {risks.map(([a, b, at], i) => <Glass key={i} x={110} y={340 + i * 190} w={1400} t0={t(at)} glow={K.teal}><div style={{opacity: 1 - ph, fontSize: 56}}><b style={{color: K.teal}}>{a}</b>  {b}</div></Glass>)}
+    {risks.map(([a, b, at], i) => <div key={i} style={{opacity: 1 - ph}}><Glass x={110} y={340 + i * 190} w={1400} t0={t(at)} glow={K.teal}><div style={{fontSize: 56}}><b style={{color: K.teal}}>{a}</b>  {b}</div></Glass></div>)}
     {items.map(([x, at], i) => <Glass key={'i' + i} x={110} y={340 + i * 150} w={1300} t0={t(at)} glow={K.amber}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.amber}}>● </span>{x}</div></Glass>)}</>; };
 const India: React.FC = () => { const A = 199.4; const t = (x: number) => x - A; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
   <Stat x={110} y={380} big="7%" small="ka ilaaj chal raha" c={K.teal} t0={t(204.4)} w={520} /><Stat x={690} y={380} big="4%" small="mein control" c={K.amber} t0={t(207.0)} w={520} />
