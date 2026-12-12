@@ -14,10 +14,10 @@ const Scene: React.FC<{s: typeof SC[0]; i: number}> = ({s, i}) => {
   const p = ez(0.05, 0.5, f, Easing.out(Easing.exp));
   return <AbsoluteFill style={{background: K.ink, overflow: 'hidden'}}>
     <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`thyroid/vid/${s.clip}.mp4`)} muted startFrom={(i * 40) % 100} style={{width: 1080 * 1.78 * 1.0, height: 1920, objectFit: 'cover', marginLeft: -((1080 * 1.78 - 1080) / 2), transform: `scale(${1.04 + f * 0.003})`}} /></Loop>
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.85) 0%, rgba(5,13,27,.35) 30%, rgba(5,13,27,.55) 60%, rgba(5,13,27,.92) 100%)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.92) 0%, rgba(5,13,27,.6) 30%, rgba(5,13,27,.72) 55%, rgba(5,13,27,.96) 100%)'}} />
     <div style={{position: 'absolute', left: 70, right: 70, top: 230, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', color: K.ice, fontSize: 130, lineHeight: 1.05, opacity: p, transform: `translateY(${(1 - p) * 40}px)`}}>
       {s.title[0]}<br /><span style={{color: K.amber, fontSize: 96}}>{s.title[1]}</span></div>
-    {s.cards.map(([x, at, c], k) => { const q = ez(at - s.a, at - s.a + 0.35, f, Easing.out(Easing.cubic)); return <div key={k} style={{position: 'absolute', left: 70, right: 70, top: 860 + k * 150, opacity: f < at - s.a ? 0 : q, transform: `translateY(${(1 - q) * 30}px)`, padding: '24px 40px', borderRadius: 36, background: 'rgba(255,255,255,.12)', border: '1.5px solid rgba(255,255,255,.25)', boxShadow: `0 0 70px ${c}44`, backdropFilter: 'blur(22px)', fontFamily: SANS, fontWeight: 600, fontSize: 50, color: '#fff'}}><span style={{color: c}}>● </span>{x}</div>; })}
+    {s.cards.map(([x, at, c], k) => { const q = ez(at - s.a, at - s.a + 0.35, f, Easing.out(Easing.cubic)); const nx = s.cards[k + 2]; const gone = nx ? ez(nx[1] - s.a, nx[1] - s.a + 0.3, f) : 0; const slot = Math.max(0, Math.min(k, (s.cards.filter((c, j) => j > k && j <= k + 1 && f >= c[1] - s.a).length ? k : k)) ); return <div key={k} style={{position: 'absolute', left: 70, right: 70, top: 760 + (k % 2) * 160, opacity: f < at - s.a ? 0 : q * (1 - gone), transform: `translateY(${(1 - q) * 30}px)`, padding: '24px 40px', minHeight: 70, display: 'flex', alignItems: 'center', borderRadius: 36, background: 'rgba(255,255,255,.12)', border: '1.5px solid rgba(255,255,255,.25)', boxShadow: `0 0 70px ${c}44`, backdropFilter: 'blur(22px)', fontFamily: SANS, fontWeight: 600, fontSize: 50, color: '#fff'}}><span style={{color: c}}>● </span>{x}</div>; })}
   </AbsoluteFill>;
 };
 export const ShortA: React.FC<{audio?: boolean}> = ({audio = true}) => {
@@ -27,7 +27,7 @@ export const ShortA: React.FC<{audio?: boolean}> = ({audio = true}) => {
     {SC.map((s, i) => <Sequence key={i} from={Math.round(s.a * FPS)} durationInFrames={Math.round((s.b - s.a) * FPS)}><Scene s={s} i={i} /></Sequence>)}
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 38, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 60, textAlign: 'center', fontFamily: SANS, fontSize: 28, color: '#eaf6ff', textShadow: '0 2px 12px rgba(0,0,0,.9)'}}>Educational content only, not medical advice · AI-generated narration</div>
-    {f > 54.2 && <div style={{position: 'absolute', left: 70, right: 70, top: 1560, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 80, color: K.amber}}>Poora video: Lumina Medical</div>}
+    {f > 54.2 && <div style={{position: 'absolute', left: 90, right: 90, top: 1330, textAlign: 'center', padding: '26px 30px', borderRadius: 40, background: 'rgba(255,184,77,.95)', fontFamily: SERIF, fontStyle: 'italic', fontSize: 72, color: '#0a1424'}}>Poora video: Lumina Medical</div>}
     {audio && <Audio src={staticFile('thyroid/voice.mp3')} endAt={Math.round(57.66 * FPS)} />}
   </AbsoluteFill>;
 };
