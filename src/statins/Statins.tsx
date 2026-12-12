@@ -64,25 +64,25 @@ const Kidney: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg
   <Stat x={110} y={620} big="−28%" small="Dil ke bade events" c={K.amber} t0={12} w={640} />
   <div style={{position: 'absolute', left: 114, top: 890, width: 1700, fontFamily: SANS, fontSize: 48, lineHeight: 1.3, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
 const Bars2: React.FC = () => <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 · 19 trials · 1,23,940 log" />
-  <Bar x={110} y={420} w={1500} label="Statin lene wale" val={27.1} max={30} c={K.amber} t0={0.6} txt="27.1%" />
-  <Bar x={110} y={620} w={1500} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.teal} t0={2.2} txt="26.6%" />
+  <Bar x={110} y={450} w={1500} label="Statin lene wale" val={27.1} max={30} c={K.amber} t0={0.6} txt="27.1%" />
+  <Bar x={110} y={650} w={1500} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.teal} t0={2.2} txt="26.6%" />
   <div style={{position: 'absolute', left: 114, top: 830, fontFamily: SANS, fontSize: 46, color: K.ice}}>Pehle saal ke 15 mein se sirf 1 dard statin ki wajah se</div></>;
 const Samson: React.FC = () => { const f = useCurrentFrame() / FPS; const kinds = ['s', 'p', 'e', 'p', 's', 'e', 'p', 's', 'e', 's', 'p', 'e']; const col: any = {s: K.teal, p: K.amber, e: '#6b7a90'};
   return <><Bg2 /><Title t="SAMSON trial" sub="60 log · 12 mahine · har mahine ek bottle" />
-    {kinds.map((k, i) => { const p = ez(0.4 + i * 0.25, 1 + i * 0.25, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 360, width: 100, height: 150, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
-    <div style={{position: 'absolute', left: 120, top: 535, fontFamily: SANS, fontSize: 32, color: K.dim, opacity: ez(4, 5, f)}}><span style={{color: K.teal}}>■ statin</span>  <span style={{color: K.amber}}>■ placebo</span>  ■ khaali</div>
-    <Bar x={110} y={640} w={1500} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={9} txt="8.0" />
-    <Bar x={110} y={760} w={1500} label="Placebo ke mahine" val={15.4} max={18} c={K.amber} t0={12} txt="15.4" />
-    <Bar x={110} y={880} w={1500} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={15} txt="16.3" /></>; };
+    {kinds.map((k, i) => { const p = ez(0.4 + i * 0.25, 1 + i * 0.25, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 340, width: 100, height: 120, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
+    <div style={{position: 'absolute', left: 120, top: 480, fontFamily: SANS, fontSize: 32, color: K.dim, opacity: ez(4, 5, f)}}><span style={{color: K.teal}}>■ statin</span>  <span style={{color: K.amber}}>■ placebo</span>  ■ khaali</div>
+    <Bar x={110} y={590} w={1500} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={9} txt="8.0" />
+    <Bar x={110} y={730} w={1500} label="Placebo ke mahine" val={15.4} max={18} c={K.amber} t0={12} txt="15.4" />
+    <Bar x={110} y={870} w={1500} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={15} txt="16.3" /></>; };
 const Flags: React.FC = () => { const items = ['Muscle dard + gehra peshab', 'Bahut zyada kamzori', 'Aankhein ya peshab peela', 'Pet mein tez dard']; return <><Bg2 /><Title t="Ye red flags yaad rakho" sub="Usi din doctor se milein" />
   {items.map((t, i) => <Glass key={i} x={110} y={340 + i * 150} w={1100} t0={1 + i * 2.2} glow={K.amber}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.amber}}>● </span>{t}</div></Glass>)}
   <div style={{position: 'absolute', right: 120, top: 380, width: 480}}><Glass x={0} y={0} w={560} t0={0.5} glow={K.teal}><div style={{fontSize: 76, fontWeight: 700, color: K.teal, lineHeight: 1.1}}>1 in 10,000</div><div style={{fontSize: 36, marginTop: 14}}>rhabdomyolysis, bahut rare</div></Glass></div></>; };
 const India: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
   <Stat x={110} y={380} big="7%" small="ko ilaaj mil raha" c={K.teal} t0={0.8} w={520} /><Stat x={690} y={380} big="4%" small="mein control" c={K.teal} t0={3.5} w={520} />
   <Stat x={1270} y={380} big="5%" small="statin par (PURE)" c={K.teal} t0={6.5} w={560} />
-  <Glass x={110} y={760} w={1700} t0={10} glow={K.teal}><div style={{fontSize: 48}}>Kai logon ko zaroori dawa mil hi nahi rahi. Data purana hai, disha saaf.</div></Glass></>; };
+  <Glass x={110} y={760} w={1720} t0={10} glow={K.teal}><div style={{fontSize: 48}}>Kai logon ko zaroori dawa mil hi nahi rahi. Data purana hai, disha saaf.</div></Glass></>; };
 const Steps: React.FC = () => { const items = ['Dard ho to khud band mat karo', 'Doctor pehle dusri wajah dekhta hai: thyroid, vitamin D', 'Phir dose kam, dawa badalna ya gap test']; return <><Bg2 /><Title t="To kya karein?" sub="Doctor ke saath chalo" />
-  {items.map((t, i) => <Glass key={i} x={110} y={340 + i * 200} w={1700} t0={1 + i * 4} glow={K.teal}><div style={{fontSize: 52, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 36, minHeight: 90}}><span style={{flex: '0 0 84px', height: 84, borderRadius: 42, background: K.teal, color: K.ink, fontWeight: 700, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</span><span>{t}</span></div></Glass>)}</>; };
+  {items.map((t, i) => <Glass key={i} x={110} y={330 + i * 210} w={1700} h={150} t0={1 + i * 4} glow={K.teal}><div style={{fontSize: 52, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 36, minHeight: 90}}><span style={{flex: '0 0 84px', height: 84, borderRadius: 42, background: K.teal, color: K.ink, fontWeight: 700, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</span><span>{t}</span></div></Glass>)}</>; };
 const Scene: React.FC<{s: S; i: number}> = ({s, i}) => {
   const m: any = {artery: Artery, ctt1: Ctt1, ctt2: Ctt2, kidney: Kidney, bars2: Bars2, samson: Samson, flags: Flags, india: India, steps: Steps};
   if (m[s.k]) { const C = m[s.k]; return <C />; }
@@ -102,7 +102,7 @@ const Vid: React.FC<{id: string; seed: number}> = ({id, seed}) => {
   return (
     <AbsoluteFill style={{background: K.ink, overflow: 'hidden'}}>
       <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`statins/vid/${id}.mp4`)} muted startFrom={(seed * 47) % 120} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${1.04 + f * 0.0004})`}} /></Loop>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,13,27,.94) 0%, rgba(5,13,27,.78) 42%, rgba(5,13,27,.15) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,13,27,.97) 0%, rgba(5,13,27,.88) 50%, rgba(5,13,27,.25) 100%)'}} />
     </AbsoluteFill>
   );
 };
