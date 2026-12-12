@@ -13,9 +13,10 @@ for name in ['GEMINI_API_KEY','GEMINI_API_KEY_2','GEMINI_API_KEY_3']:
         ms=[m['name'].split('/')[-1] for m in ml if 'generateContent' in m.get('supportedGenerationMethods',[]) and m['name'].split('/')[-1].startswith('gemini') and not any(x in m['name'] for x in ['image','tts','live','embedding','lite','audio','thinking-exp','robotics','computer'])]
     except Exception as e:
         print(name,'LISTERR',type(e).__name__); ms=[]
-    ms.sort(key=lambda n:(0 if 'pro' in n else 1, n), reverse=False)
+    ms=[m for m in ms if 'transcribe' not in m and 'customtools' not in m]
+    ms.sort(key=lambda n:(0 if '3.5-flash' in n else 1 if '3-flash' in n else 2 if '2.5-flash' in n else 3, n))
     print(name,'models',ms[:8])
-    for model in ms[:4]:
+    for model in ms[:6]:
         try:
             r=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=body,headers={'Content-Type':'application/json','x-goog-api-key':k})
             o=json.load(urllib.request.urlopen(r,timeout=180))
