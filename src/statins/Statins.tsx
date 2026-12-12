@@ -3,26 +3,26 @@ import {AbsoluteFill, Sequence, Audio, OffthreadVideo, Loop, staticFile, useCurr
 import {K, SERIF, SANS, FPS, ez, cl, FontLoader2} from './kit';
 
 const W = 1920, H = 1080;
-export const DUR = Math.round(286.5 * FPS);
+export const DUR = Math.round(284.84 * FPS);
 
 type S = {a: number; b: number; k: string; clip?: string; head?: [string, string?, boolean?][]; tag?: string; sub?: string};
 export const SCENES: S[] = [
-  {a: 0, b: 10.4, k: 'clip', clip: '6344516', tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.amber]]},
-  {a: 10.4, b: 16.5, k: 'clip', clip: '4492599', tag: 'Dawa band kar di', head: [['Phir LDL', K.ice], ['wapas upar.', K.amber]]},
-  {a: 16.5, b: 21.4, k: 'clip', clip: '4492623', head: [['Darr ya data?', K.teal]], sub: 'Trials ke asli numbers'},
-  {a: 21.4, b: 40.9, k: 'artery'},
-  {a: 40.9, b: 56, k: 'ctt1'},
-  {a: 56, b: 75.3, k: 'ctt2'},
-  {a: 75.3, b: 101.6, k: 'kidney'},
-  {a: 101.6, b: 110, k: 'clip', clip: '8636873', tag: 'Muscle dard', head: [['Statin se?', K.ice], ['Ya kisi aur wajah se?', K.teal]]},
-  {a: 110, b: 127, k: 'bars2'},
-  {a: 127, b: 140, k: 'clip', clip: '7299358', tag: 'SAMSON trial', head: [['Dard kahan', K.ice], ['se aata hai?', K.amber]]},
-  {a: 140, b: 173.1, k: 'samson'},
-  {a: 173.1, b: 199.5, k: 'flags'},
-  {a: 199.5, b: 223.5, k: 'india'},
-  {a: 223.5, b: 244, k: 'clip', clip: '5453380', tag: 'Kisko sabse zyada fayda', head: [['Dil ki beemari, stroke,', K.ice], ['bahut high LDL', K.teal]]},
-  {a: 244, b: 268, k: 'steps'},
-  {a: 268, b: 286.6, k: 'clip', clip: '4352132', head: [['Darr nahi,', K.ice], ['sahi jaankari.', K.teal]]},
+  {a: 0.0, b: 6.1, k: 'clip', clip: '6344516', tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.amber]]},
+  {a: 6.1, b: 16.3, k: 'clip', clip: '4492599', tag: 'Dawa band kar di', head: [['Phir LDL', K.ice], ['wapas upar.', K.amber]]},
+  {a: 16.3, b: 20.4, k: 'clip', clip: '4492623', head: [['Darr ya data?', K.teal]], sub: 'Trials ke asli numbers'},
+  {a: 20.4, b: 44.8, k: 'artery'},
+  {a: 44.8, b: 52.5, k: 'ctt1'},
+  {a: 52.5, b: 73.9, k: 'ctt2'},
+  {a: 73.9, b: 96.7, k: 'kidney'},
+  {a: 96.7, b: 106.5, k: 'clip', clip: '8636873', tag: 'Muscle dard', head: [['Statin se?', K.ice], ['Ya kisi aur wajah se?', K.teal]]},
+  {a: 106.5, b: 117.5, k: 'bars2'},
+  {a: 117.5, b: 129.1, k: 'clip', clip: '7299358', tag: 'SAMSON trial', head: [['Dard kahan', K.ice], ['se aata hai?', K.amber]]},
+  {a: 129.1, b: 163.3, k: 'samson'},
+  {a: 163.3, b: 193.2, k: 'flags'},
+  {a: 193.2, b: 217.7, k: 'india'},
+  {a: 217.7, b: 241.2, k: 'clip', clip: '5453380', tag: 'Kisko sabse zyada fayda', head: [['Dil ki beemari, stroke,', K.ice], ['bahut high LDL', K.teal]]},
+  {a: 241.2, b: 262.0, k: 'steps'},
+  {a: 262.0, b: 284.84, k: 'clip', clip: '4352132', head: [['Darr nahi,', K.ice], ['sahi jaankari.', K.teal]]},
 ];
 const Num: React.FC<{v: number; d?: number; t0: number; t1: number; fmt?: (x: number) => string}> = ({v, d = 0, t0, t1, fmt}) => {
   const f = useCurrentFrame() / FPS; const x = v * ez(t0, t1, f, Easing.out(Easing.quad));
