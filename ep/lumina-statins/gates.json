@@ -5,11 +5,11 @@
   "note": "v3 scored 8.3 (hook 8.2, retention 7.8, accuracy 8.6, clarity 8.3, ending 8.5); v4 = v3 + polish fixes, not re-scored"
  },
  "graphics": {
-  "score": 6.5,
-  "note": "API gemini-3.5-flash round 3, not passed"
+  "score": 8.5,
+  "note": "API gemini-3.5-flash, stills round 5"
  },
  "animations": {
-  "score": 6.0,
-  "note": "API gemini-3.5-flash round 3, not passed"
+  "score": 8.5,
+  "note": "API gemini-3.5-flash, frame strips round 2"
  }
 }
