@@ -7,7 +7,7 @@ export const DUR = Math.round(286.5 * FPS);
 
 type S = {a: number; b: number; k: string; clip?: string; head?: [string, string?, boolean?][]; tag?: string; sub?: string};
 export const SCENES: S[] = [
-  {a: 0, b: 10.4, k: 'clip', clip: '6344516', tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.coral]]},
+  {a: 0, b: 10.4, k: 'clip', clip: '6344516', tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.amber]]},
   {a: 10.4, b: 16.5, k: 'clip', clip: '4492599', tag: 'Dawa band kar di', head: [['Phir LDL', K.ice], ['wapas upar.', K.amber]]},
   {a: 16.5, b: 21.4, k: 'clip', clip: '4492623', head: [['Darr ya data?', K.teal]], sub: 'Trials ke asli numbers'},
   {a: 21.4, b: 40.9, k: 'artery'},
@@ -44,25 +44,25 @@ const Artery: React.FC = () => {
   const parts = Array.from({length: 22}, (_, i) => { const x = 240 + ((i * 197) % 1400); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
   return <><Bg2 /><Title t="Statin kya karti hai?" sub="Jigar ka cholesterol enzyme dheema" />
     <div style={{position: 'absolute', left: 120, top: 380, width: 1680, height: 380, borderRadius: 190, border: '3px solid rgba(45,212,191,.5)', background: 'linear-gradient(180deg, rgba(45,212,191,.16), rgba(255,255,255,.04))', overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 70 + grow * 60 * (1 - drop), background: K.amber, opacity: .55}} />
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 70 + grow * 60 * (1 - drop), background: K.amber, opacity: .55}} />
-      {parts.map((p, i) => <div key={i} style={{position: 'absolute', left: p.x - 120, top: p.y - 330 + 40, width: 34, height: 34, borderRadius: 17, background: K.amber, border: '3px solid #fff3', opacity: p.o, boxShadow: `0 0 16px ${K.amber}`}} />)}
+      <div style={{position: 'absolute', left: -60, right: -60, top: -90 + 0, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 100%, #fbbf24, #b45309)', opacity: .8, boxShadow: '0 20px 40px rgba(0,0,0,.4)'}} />
+      <div style={{position: 'absolute', left: -60, right: -60, bottom: -90, height: 160 + grow * 90 * (1 - drop), borderRadius: '50%', background: 'radial-gradient(ellipse at 50% 0%, #fbbf24, #b45309)', opacity: .8, boxShadow: '0 -20px 40px rgba(0,0,0,.4)'}} />
+      {parts.map((p, i) => <div key={i} style={{position: 'absolute', left: p.x - 120, top: p.y - 330 + 40, width: 34, height: 34, borderRadius: 17, background: 'radial-gradient(circle at 35% 30%, #fff, #fb7185 60%, #9f1239)', border: '2px solid rgba(255,255,255,.5)', opacity: p.o, boxShadow: `0 0 16px ${K.amber}`}} />)}
     </div>
     <Glass x={120} y={790} w={900} t0={1} glow={K.amber}><div style={{fontSize: 52}}>LDL <span style={{color: K.amber, fontWeight: 700}}>{drop < 0.1 ? 'jamta hai, saalon tak' : 'kam hota hai'}</span></div></Glass>
     <div style={{position: 'absolute', right: 120, top: 810, fontFamily: SANS, fontSize: 40, color: K.dim, opacity: ez(30, 36, f)}}>Report: mg/dL</div></>;
 };
 const Ctt1: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="Sabse bada saboot" sub="The Lancet, 2010 · CTT" />
-  <Stat x={110} y={400} big="1,69,138" small="log, 26 trials mein" c={K.teal} t0={0.5} w={760} /><Stat x={960} y={400} big="26" small="trials jodkar dekhe" c={K.sky} t0={1.5} w={760} />
+  <Stat x={110} y={400} big="1,69,138" small="log, 26 trials mein" c={K.teal} t0={0.5} w={760} /><Stat x={960} y={400} big="26" small="trials jodkar dekhe" c={K.teal} t0={1.5} w={760} />
   <Glass x={110} y={720} w={1610} t0={3} glow={K.sky}><div style={{fontSize: 52}}>Tulna: LDL lagbhag <b style={{color: K.sky}}>39 mg/dL</b> ghatane par</div></Glass></>; };
 const Ctt2: React.FC = () => <><Bg2 /><Title t="Kya badla?" sub="Har 39 mg/dL LDL kam hone par" />
-  <Stat x={110} y={330} big="−22%" small="Bade heart events" c={K.teal} t0={0.4} w={800} /><Stat x={1010} y={330} big="−10%" small="Maut ka khatra" c={K.sky} t0={2.2} w={800} />
-  <Stat x={110} y={640} big="−20%" small="Dil se maut" c={K.cyan} t0={4} w={800} /><Stat x={1010} y={640} big="0%" small="Cancer par asar: koi nahi" c={K.amber} t0={7} w={800} /></>;
+  <Stat x={110} y={330} big="−22%" small="Bade heart events" c={K.teal} t0={0.4} w={800} /><Stat x={1010} y={330} big="−10%" small="Maut ka khatra" c={K.teal} t0={2.2} w={800} />
+  <Stat x={110} y={640} big="−20%" small="Dil se maut" c={K.teal} t0={4} w={800} /><Stat x={1010} y={640} big="0%" small="Cancer par asar: koi nahi" c={K.amber} t0={7} w={800} /></>;
 const Kidney: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="Aur kidney?" sub="Cochrane, 2023 · kidney ke mareez" />
-  <Stat x={110} y={380} big="50,725" small="log, 63 studies" c={K.sky} t0={0.5} w={640} />
+  <Stat x={110} y={380} big="50,725" small="log, 63 studies" c={K.teal} t0={0.5} w={640} />
   <Bar x={830} y={400} w={900} label="Kidney failure: placebo" val={100} max={100} c={K.dim} t0={3} txt="barabar" />
   <Bar x={830} y={540} w={900} label="Kidney failure: statin" val={98} max={100} c={K.teal} t0={4.5} txt="98" />
-  <Stat x={830} y={700} big="−28%" small="Dil ke bade events" c={K.cyan} t0={12} w={640} />
-  <div style={{position: 'absolute', left: 114, top: 800, width: 1500, fontFamily: SANS, fontSize: 48, lineHeight: 1.3, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
+  <Stat x={110} y={620} big="−28%" small="Dil ke bade events" c={K.amber} t0={12} w={640} />
+  <div style={{position: 'absolute', left: 114, top: 890, width: 1700, fontFamily: SANS, fontSize: 48, lineHeight: 1.3, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
 const Bars2: React.FC = () => <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 · 19 trials · 1,23,940 log" />
   <Bar x={110} y={420} w={1500} label="Statin lene wale" val={27.1} max={30} c={K.amber} t0={0.6} txt="27.1%" />
   <Bar x={110} y={620} w={1500} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.teal} t0={2.2} txt="26.6%" />
@@ -76,10 +76,10 @@ const Samson: React.FC = () => { const f = useCurrentFrame() / FPS; const kinds 
     <Bar x={110} y={880} w={1500} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={15} txt="16.3" /></>; };
 const Flags: React.FC = () => { const items = ['Muscle dard + gehra peshab', 'Bahut zyada kamzori', 'Aankhein ya peshab peela', 'Pet mein tez dard']; return <><Bg2 /><Title t="Ye red flags yaad rakho" sub="Usi din doctor se milein" />
   {items.map((t, i) => <Glass key={i} x={110} y={340 + i * 150} w={1100} t0={1 + i * 2.2} glow={K.amber}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.amber}}>● </span>{t}</div></Glass>)}
-  <div style={{position: 'absolute', right: 120, top: 380, width: 480}}><Stat x={0} y={0} big="1 / 10,000" small="rhabdomyolysis, bahut rare" c={K.amber} t0={0.5} w={520} /></div></>; };
+  <div style={{position: 'absolute', right: 120, top: 380, width: 480}}><Glass x={0} y={0} w={560} t0={0.5} glow={K.teal}><div style={{fontSize: 76, fontWeight: 700, color: K.teal, lineHeight: 1.1}}>1 in 10,000</div><div style={{fontSize: 36, marginTop: 14}}>rhabdomyolysis, bahut rare</div></Glass></div></>; };
 const India: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
-  <Stat x={110} y={380} big="7%" small="ko ilaaj mil raha tha" c={K.amber} t0={0.8} w={520} /><Stat x={690} y={380} big="4%" small="mein cholesterol control" c={K.teal} t0={3.5} w={520} />
-  <Stat x={1270} y={380} big="5%" small="dil ke mareez statin par (PURE)" c={K.sky} t0={6.5} w={560} />
+  <Stat x={110} y={380} big="7%" small="ko ilaaj mil raha" c={K.teal} t0={0.8} w={520} /><Stat x={690} y={380} big="4%" small="mein control" c={K.teal} t0={3.5} w={520} />
+  <Stat x={1270} y={380} big="5%" small="statin par (PURE)" c={K.teal} t0={6.5} w={560} />
   <Glass x={110} y={760} w={1700} t0={10} glow={K.teal}><div style={{fontSize: 48}}>Kai logon ko zaroori dawa mil hi nahi rahi. Data purana hai, disha saaf.</div></Glass></>; };
 const Steps: React.FC = () => { const items = ['Dard ho to khud band mat karo', 'Doctor pehle dusri wajah dekhta hai: thyroid, vitamin D', 'Phir dose kam, dawa badalna ya gap test']; return <><Bg2 /><Title t="To kya karein?" sub="Doctor ke saath chalo" />
   {items.map((t, i) => <Glass key={i} x={110} y={340 + i * 200} w={1700} t0={1 + i * 4} glow={K.teal}><div style={{fontSize: 52, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 36, minHeight: 90}}><span style={{flex: '0 0 84px', height: 84, borderRadius: 42, background: K.teal, color: K.ink, fontWeight: 700, fontSize: 52, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</span><span>{t}</span></div></Glass>)}</>; };
