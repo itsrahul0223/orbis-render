@@ -108,10 +108,13 @@ const Vid: React.FC<{id: string; seed: number}> = ({id, seed}) => {
     </AbsoluteFill>
   );
 };
-const Bg2: React.FC = () => <AbsoluteFill style={{background: `radial-gradient(ellipse at 70% 30%, #12305a 0%, ${K.navy} 45%, ${K.ink} 85%)`}} />;
+const Bg2: React.FC = () => { const f = useCurrentFrame() / FPS; return <AbsoluteFill style={{background: `radial-gradient(ellipse at ${60 + 12 * Math.sin(f * 0.35)}% ${30 + 10 * Math.cos(f * 0.28)}%, #12305a 0%, ${K.navy} 45%, ${K.ink} 85%)`, overflow: 'hidden'}}>
+  {Array.from({length: 26}, (_, i) => { const sp = 8 + (i % 5) * 4; const x = ((i * 211) % 1920 + f * sp) % 1920; const y = 1080 - ((i * 97 + f * (14 + (i % 4) * 6)) % 1180); const o = 0.10 + 0.10 * Math.sin(f * 0.8 + i); return <div key={i} style={{position: 'absolute', left: x, top: y, width: 6 + (i % 3) * 4, height: 6 + (i % 3) * 4, borderRadius: 99, background: i % 2 ? K.teal : K.amber, opacity: o, filter: 'blur(1px)'}} />; })}
+  <div style={{position: 'absolute', left: -200 + 60 * Math.sin(f * 0.25), top: 500 + 40 * Math.cos(f * 0.3), width: 900, height: 500, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(45,212,191,.10), transparent)'}} />
+</AbsoluteFill>; };
 const Glass: React.FC<React.PropsWithChildren<{x: number; y: number; w: number; h?: number; t0?: number; glow?: string}>> = ({x, y, w, h, t0 = 0, glow = K.teal, children}) => {
-  const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp)); const sc = 0.94 + 0.06 * ez(t0, t0 + 0.7, f, Easing.out(Easing.back(2.2)));
-  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30, width: w, height: h, opacity: p, transform: `scale(${sc})`, transformOrigin: 'left center', padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
+  const f = useCurrentFrame() / FPS; const fl = Math.sin(f * 1.1 + x * 0.01) * 4; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp)); const sc = 0.94 + 0.06 * ez(t0, t0 + 0.7, f, Easing.out(Easing.back(2.2)));
+  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30 + fl, width: w, height: h, opacity: p, transform: `scale(${sc})`, transformOrigin: 'left center', padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
 };
 const Head: React.FC<{lines: [string, string?, boolean?][]; x?: number; y?: number; size?: number; t0?: number}> = ({lines, x = 110, y = 600, size = 104, t0 = 0.2}) => {
   const f = useCurrentFrame() / FPS;
