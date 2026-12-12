@@ -62,7 +62,7 @@ const Kidney: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg
   <Bar x={830} y={400} w={900} label="Kidney failure: placebo" val={100} max={100} c={K.dim} t0={3} txt="barabar" />
   <Bar x={830} y={540} w={900} label="Kidney failure: statin" val={98} max={100} c={K.teal} t0={4.5} txt="98" />
   <Stat x={830} y={700} big="−28%" small="Dil ke bade events" c={K.cyan} t0={12} w={640} />
-  <div style={{position: 'absolute', left: 114, top: 800, fontFamily: SANS, fontSize: 44, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
+  <div style={{position: 'absolute', left: 114, top: 560, width: 620, fontFamily: SANS, fontSize: 40, lineHeight: 1.3, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
 const Bars2: React.FC = () => <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 · 19 trials · 1,23,940 log" />
   <Bar x={110} y={420} w={1500} label="Statin lene wale" val={27.1} max={30} c={K.coral} t0={0.6} txt="27.1%" />
   <Bar x={110} y={620} w={1500} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.sky} t0={2.2} txt="26.6%" />
