@@ -8,7 +8,14 @@ body=json.dumps({"contents":[{"parts":parts}]}).encode()
 for name in ['GEMINI_API_KEY','GEMINI_API_KEY_2','GEMINI_API_KEY_3']:
     k=os.environ.get(name)
     if not k: continue
-    for model in ['gemini-2.5-pro','gemini-2.5-flash']:
+    try:
+        ml=json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',headers={'x-goog-api-key':k}),timeout=60))['models']
+        ms=[m['name'].split('/')[-1] for m in ml if 'generateContent' in m.get('supportedGenerationMethods',[]) and m['name'].split('/')[-1].startswith('gemini') and not any(x in m['name'] for x in ['image','tts','live','embedding','lite','audio','thinking-exp','robotics','computer'])]
+    except Exception as e:
+        print(name,'LISTERR',type(e).__name__); ms=[]
+    ms.sort(key=lambda n:(0 if 'pro' in n else 1, n), reverse=False)
+    print(name,'models',ms[:8])
+    for model in ms[:4]:
         try:
             r=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=body,headers={'Content-Type':'application/json','x-goog-api-key':k})
             o=json.load(urllib.request.urlopen(r,timeout=180))
