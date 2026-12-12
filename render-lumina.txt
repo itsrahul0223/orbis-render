@@ -1,2 +1,2 @@
-Statins ep/lumina-statins 3786 600
-# v4 plain script 1797072068
+Thyroid ep/lumina-thyroid 4023 600
+# thyroid v1 1797075171

@@ -10,6 +10,7 @@ import {Video, TOTAL_FRAMES} from './Video';
 import {Proto} from './math/Proto';
 import {Hba1c, DUR as HBA_DUR} from './hba1c/Hba1c';
 import {Statins, DUR as STAT_DUR} from './statins/Statins';
+import {Thyroid, DUR as THY_DUR} from './thyroid/Thyroid';
 import {AntLong} from './ant/AntLong';
 import {AntShort} from './ant/AntShort';
 import {AntThumb} from './ant/Thumb';
@@ -30,6 +31,7 @@ export const Root: React.FC = () => (
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
     <Composition id="Hba1c" component={Hba1c as any} width={1920} height={1080} fps={30} durationInFrames={HBA_DUR} />
     <Composition id="Statins" component={Statins as any} width={1920} height={1080} fps={30} durationInFrames={STAT_DUR} />
+    <Composition id="Thyroid" component={Thyroid as any} width={1920} height={1080} fps={30} durationInFrames={THY_DUR} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
     <Composition id="RbAurora" component={RbTest as any} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{kind: 'aurora'}} />
     <Composition id="RbGalaxy" component={RbTest as any} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{kind: 'galaxy'}} />
