@@ -29,7 +29,7 @@ const useT = (a: number) => useCurrentFrame() / FPS;  // local seconds; absolute
 const Flow: React.FC = () => { const f = useT(0); const A = 20.4; const t = (x: number) => x - A;
   const nodes = [{x: 120, l: 'Jigar', s: 'cholesterol banata hai', at: 23.2, c: K.teal}, {x: 700, l: 'Enzyme', s: 'is kaam ka switch', at: 25.5, c: K.amber}, {x: 1280, l: 'LDL', s: 'khoon mein kharab cholesterol', at: 31.0, c: K.teal}];
   return <><Bg2 /><Title t="Statin karti kya hai?" sub="Jigar ka cholesterol enzyme" />
-    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={520} t0={t(n.at)} glow={n.c}><div style={{fontSize: 74, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 34, marginTop: 8}}>{n.s}</div></Glass>)}
+    {nodes.map((n, i) => <Glass key={i} x={n.x} y={400} w={520} t0={t(n.at)} glow={n.c}><div style={{fontSize: 74, fontFamily: SERIF, fontStyle: 'italic', color: n.c}}>{n.l}</div><div style={{fontSize: 42, marginTop: 8}}>{n.s}</div></Glass>)}
     {[0, 1].map(i => { const p = ez(t(i ? 28.3 : 24.6), t(i ? 29.5 : 25.6), f); return <div key={i} style={{position: 'absolute', left: 650 + i * 580, top: 470, width: 60 * p, height: 8, background: K.ice, opacity: p, borderRadius: 4}} />; })}
     <Glass x={700} y={640} w={520} t0={t(27.4)} glow={K.amber}><div style={{fontSize: 46, color: K.amber, fontWeight: 700}}>Statin: dheema</div></Glass>
     <Glass x={1280} y={640} w={520} t0={t(32.0)} glow={K.teal}><div style={{fontSize: 46, color: K.teal, fontWeight: 700}}>LDL kam</div></Glass></>; };
@@ -74,6 +74,7 @@ const Flags: React.FC = () => { const f = useT(0); const A = 169.0; const t = (x
     {risks.map(([a, b, at], i) => <div key={i} style={{opacity: 1 - ph}}><Glass x={110} y={340 + i * 190} w={1400} t0={t(at)} glow={K.teal}><div style={{fontSize: 56}}><b style={{color: K.teal}}>{a}</b>  {b}</div></Glass></div>)}
     {items.map(([x, at], i) => <Glass key={'i' + i} x={110} y={340 + i * 150} w={1300} t0={t(at)} glow={K.amber}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.amber}}>● </span>{x}</div></Glass>)}</>; };
 const India: React.FC = () => { const A = 199.4; const t = (x: number) => x - A; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
+  <Sequence durationInFrames={Math.round(t(215.0) * 30)}><Glass x={110} y={740} w={1700} t0={0.5} glow={K.amber}><div style={{fontSize: 56}}>Bharat mein kitne logon ko statin <b style={{color: K.amber}}>milti</b> hai?</div></Glass></Sequence>
   <Stat x={110} y={380} big="7%" small="ka ilaaj chal raha" c={K.teal} t0={t(204.4)} w={520} /><Stat x={690} y={380} big="4%" small="mein control" c={K.amber} t0={t(207.0)} w={520} />
   <Stat x={1270} y={380} big="5%" small="statin par (PURE)" c={K.teal} t0={t(213.0)} w={560} />
   <Glass x={110} y={740} w={1720} t0={t(215.2)} glow={K.teal}><div style={{fontSize: 54, lineHeight: 1.25}}>Kai logon ko zaroori dawa mil hi nahi rahi.<br />Data purana hai, disha saaf.</div></Glass></>; };
@@ -89,14 +90,14 @@ const cnt = (t: string, p: number) => { const m = t.match(/^([−-]?)(\d+(?:\.\d
 const Bar: React.FC<{x: number; y: number; w: number; label: string; val: number; max: number; c: string; t0: number; txt: string}> = ({x, y, w, label, val, max, c, t0, txt}) => {
   const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 1.4, f, Easing.out(Easing.exp));
   return <div style={{position: 'absolute', left: x, top: y, width: w, fontFamily: SANS}}>
-    <div style={{fontSize: 36, color: K.ice, fontWeight: 500, opacity: ez(t0, t0 + 0.5, f)}}>{label}</div>
+    <div style={{fontSize: 44, color: '#ffffff', fontWeight: 500, opacity: ez(t0, t0 + 0.5, f)}}>{label}</div>
     <div style={{marginTop: 12, height: 70, width: w, background: 'rgba(255,255,255,.08)', borderRadius: 18, overflow: 'hidden'}}><div style={{height: 70, width: (w * val / max) * p, background: c, borderRadius: 18, boxShadow: `0 0 40px ${c}66`}} /></div>
     <div style={{position: 'absolute', right: 0, top: 0, fontSize: 52, fontWeight: 700, color: c, opacity: ez(t0 + 0.3, t0 + 0.8, f)}}>{cnt(txt, p)}</div>
   </div>;
 };
 const CountBig: React.FC<{t: string; t0: number}> = ({t, t0}) => { const f = useCurrentFrame() / FPS; const p = ez(t0 + 0.2, t0 + 1.6, f, Easing.out(Easing.exp)); return <>{cnt(t, p)}</>; };
 const Stat: React.FC<{x: number; y: number; big: string; small: string; c: string; t0: number; w?: number}> = ({x, y, big, small, c, t0, w = 520}) => (
-  <Glass x={x} y={y} w={w} t0={t0} glow={c}><div style={{fontSize: 120, fontWeight: 700, letterSpacing: -4, color: c, lineHeight: 1}}><CountBig t={big} t0={t0} /></div><div style={{fontSize: 36, color: K.ice, marginTop: 10}}>{small}</div></Glass>
+  <Glass x={x} y={y} w={w} t0={t0} glow={c}><div style={{fontSize: 120, fontWeight: 700, letterSpacing: -4, color: c, lineHeight: 1}}><CountBig t={big} t0={t0} /></div><div style={{fontSize: 46, color: '#ffffff', marginTop: 14}}>{small}</div></Glass>
 );
 export const Statins: React.FC<{audio?: boolean}> = ({audio = true}) => (
   <AbsoluteFill style={{background: K.ink}}>
@@ -112,7 +113,7 @@ const Vid: React.FC<{id: string; seed: number}> = ({id, seed}) => {
   return (
     <AbsoluteFill style={{background: K.ink, overflow: 'hidden'}}>
       <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`statins/vid/${id}.mp4`)} muted startFrom={(seed * 47) % 120} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${1.04 + f * 0.0004})`}} /></Loop>
-      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,13,27,.97) 0%, rgba(5,13,27,.88) 50%, rgba(5,13,27,.25) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,13,27,.97) 0%, rgba(5,13,27,.88) 50%, rgba(5,13,27,.55) 100%)'}} />
     </AbsoluteFill>
   );
 };
@@ -122,7 +123,7 @@ const Bg2: React.FC = () => { const f = useCurrentFrame() / FPS; return <Absolut
 </AbsoluteFill>; };
 const Glass: React.FC<React.PropsWithChildren<{x: number; y: number; w: number; h?: number; t0?: number; glow?: string}>> = ({x, y, w, h, t0 = 0, glow = K.teal, children}) => {
   const f = useCurrentFrame() / FPS; const fl = Math.sin(f * 1.1 + x * 0.01) * 4; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp)); const sc = 0.94 + 0.06 * ez(t0, t0 + 0.7, f, Easing.out(Easing.back(2.2)));
-  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30 + fl, width: w, height: h, opacity: p, transform: `scale(${sc})`, transformOrigin: 'left center', padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
+  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30 + fl, width: w, height: h, opacity: p, transform: `scale(${sc})`, transformOrigin: 'left center', padding: '46px 56px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
 };
 const Head: React.FC<{lines: [string, string?, boolean?][]; x?: number; y?: number; size?: number; t0?: number}> = ({lines, x = 110, y = 600, size = 104, t0 = 0.2}) => {
   const f = useCurrentFrame() / FPS;
