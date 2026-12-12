@@ -1,0 +1,132 @@
+import React from 'react';
+import {AbsoluteFill, Sequence, Audio, OffthreadVideo, Loop, staticFile, useCurrentFrame, interpolate, Easing, Img} from 'remotion';
+import {K, SERIF, SANS, FPS, ez, cl, FontLoader2} from './kit';
+
+const W = 1920, H = 1080;
+export const DUR = Math.round(286.5 * FPS);
+
+type S = {a: number; b: number; k: string; clip?: string; head?: [string, string?, boolean?][]; tag?: string; sub?: string};
+export const SCENES: S[] = [
+  {a: 0, b: 10.4, k: 'clip', clip: '6344516', tag: 'WhatsApp forward', head: [['"Kidney kharab,', K.ice], ['muscle gala deti hai"', K.coral]]},
+  {a: 10.4, b: 16.5, k: 'clip', clip: '4492599', tag: 'Dawa band kar di', head: [['Phir LDL', K.ice], ['wapas upar.', K.amber]]},
+  {a: 16.5, b: 21.4, k: 'clip', clip: '4492623', head: [['Darr ya data?', K.teal]], sub: 'Trials ke asli numbers'},
+  {a: 21.4, b: 40.9, k: 'artery'},
+  {a: 40.9, b: 56, k: 'ctt1'},
+  {a: 56, b: 75.3, k: 'ctt2'},
+  {a: 75.3, b: 101.6, k: 'kidney'},
+  {a: 101.6, b: 110, k: 'clip', clip: '8636873', tag: 'Muscle dard', head: [['Statin se?', K.ice], ['Ya kisi aur wajah se?', K.teal]]},
+  {a: 110, b: 127, k: 'bars2'},
+  {a: 127, b: 140, k: 'clip', clip: '7299358', tag: 'SAMSON trial', head: [['Dard kahan', K.ice], ['se aata hai?', K.amber]]},
+  {a: 140, b: 173.1, k: 'samson'},
+  {a: 173.1, b: 199.5, k: 'flags'},
+  {a: 199.5, b: 223.5, k: 'india'},
+  {a: 223.5, b: 244, k: 'clip', clip: '5453380', tag: 'Kisko sabse zyada fayda', head: [['Dil ki beemari, stroke,', K.ice], ['bahut high LDL', K.teal]]},
+  {a: 244, b: 268, k: 'steps'},
+  {a: 268, b: 286.6, k: 'clip', clip: '4352132', head: [['Darr nahi,', K.ice], ['sahi jaankari.', K.teal]], sub: 'Educational only. Doctor se baat karein.'},
+];
+const Num: React.FC<{v: number; d?: number; t0: number; t1: number; fmt?: (x: number) => string}> = ({v, d = 0, t0, t1, fmt}) => {
+  const f = useCurrentFrame() / FPS; const x = v * ez(t0, t1, f, Easing.out(Easing.quad));
+  return <>{fmt ? fmt(x) : x.toFixed(d)}</>;
+};
+const Bar: React.FC<{x: number; y: number; w: number; label: string; val: number; max: number; c: string; t0: number; txt: string}> = ({x, y, w, label, val, max, c, t0, txt}) => {
+  const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 1.4, f, Easing.out(Easing.exp));
+  return <div style={{position: 'absolute', left: x, top: y, width: w, fontFamily: SANS}}>
+    <div style={{fontSize: 36, color: K.ice, fontWeight: 500, opacity: ez(t0, t0 + 0.5, f)}}>{label}</div>
+    <div style={{marginTop: 12, height: 70, width: w, background: 'rgba(255,255,255,.08)', borderRadius: 18, overflow: 'hidden'}}><div style={{height: 70, width: (w * val / max) * p, background: c, borderRadius: 18, boxShadow: `0 0 40px ${c}66`}} /></div>
+    <div style={{position: 'absolute', right: 0, top: 0, fontSize: 52, fontWeight: 700, color: c, opacity: ez(t0 + 0.8, t0 + 1.4, f)}}>{txt}</div>
+  </div>;
+};
+const Stat: React.FC<{x: number; y: number; big: string; small: string; c: string; t0: number; w?: number}> = ({x, y, big, small, c, t0, w = 520}) => (
+  <Glass x={x} y={y} w={w} t0={t0} glow={c}><div style={{fontSize: 120, fontWeight: 700, letterSpacing: -4, color: c, lineHeight: 1}}>{big}</div><div style={{fontSize: 36, color: K.ice, marginTop: 10}}>{small}</div></Glass>
+);
+const Artery: React.FC = () => {
+  const f = useCurrentFrame() / FPS; const grow = ez(1, 10, f); const drop = ez(11, 19, f);
+  const parts = Array.from({length: 22}, (_, i) => { const x = 240 + ((i * 197) % 1400); const ph = (f * 0.5 + i * 0.137) % 1; return {x, y: 330 + ph * 260 * (1 - drop * 0.6), o: 1 - drop * 0.7}; });
+  return <><Bg2 /><Title t="Statin kya karti hai?" sub="Jigar ka cholesterol enzyme dheema" />
+    <div style={{position: 'absolute', left: 120, top: 380, width: 1680, height: 380, borderRadius: 190, border: '3px solid rgba(251,113,133,.55)', background: 'rgba(251,113,133,.10)', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 70 + grow * 60 * (1 - drop), background: K.amber, opacity: .55}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 70 + grow * 60 * (1 - drop), background: K.amber, opacity: .55}} />
+      {parts.map((p, i) => <div key={i} style={{position: 'absolute', left: p.x - 120, top: p.y - 330 + 40, width: 34, height: 34, borderRadius: 17, background: K.coral, opacity: p.o, boxShadow: `0 0 20px ${K.coral}`}} />)}
+    </div>
+    <div style={{position: 'absolute', left: 120, top: 810, fontFamily: SANS, fontSize: 50, color: K.ice}}>LDL <span style={{color: K.coral, fontWeight: 700}}>{drop < 0.1 ? 'jamta hai, saalon tak' : 'kam hota hai'}</span></div>
+    <div style={{position: 'absolute', right: 120, top: 810, fontFamily: SANS, fontSize: 40, color: K.dim, opacity: ez(30, 36, f)}}>Report: mg/dL</div></>;
+};
+const Ctt1: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="Sabse bada saboot" sub="The Lancet, 2010 · CTT" />
+  <Stat x={110} y={400} big="1,69,138" small="log" c={K.teal} t0={0.5} w={760} /><Stat x={960} y={400} big="26" small="trials jodkar dekhe" c={K.sky} t0={1.5} w={760} />
+  <div style={{position: 'absolute', left: 114, top: 800, fontFamily: SANS, fontSize: 44, color: K.ice, opacity: ez(3, 4, f)}}>LDL lagbhag 39 mg/dL ghatane par…</div></>; };
+const Ctt2: React.FC = () => <><Bg2 /><Title t="Kya badla?" sub="Har 39 mg/dL LDL kam hone par" />
+  <Stat x={110} y={330} big="−22%" small="Bade heart events" c={K.teal} t0={0.4} w={540} /><Stat x={690} y={330} big="−10%" small="Maut ka khatra" c={K.sky} t0={2.2} w={540} />
+  <Stat x={1270} y={330} big="−20%" small="Dil se maut" c={K.cyan} t0={4} w={540} /><Stat x={110} y={650} big="0%" small="Cancer par asar: koi nahi" c={K.amber} t0={7} w={700} /></>;
+const Kidney: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="Aur kidney?" sub="Cochrane, 2023 · kidney ke mareez" />
+  <Stat x={110} y={380} big="50,725" small="log, 63 studies" c={K.sky} t0={0.5} w={640} />
+  <Bar x={830} y={400} w={900} label="Kidney failure: placebo" val={100} max={100} c={K.dim} t0={3} txt="barabar" />
+  <Bar x={830} y={540} w={900} label="Kidney failure: statin" val={98} max={100} c={K.teal} t0={4.5} txt="98" />
+  <Stat x={830} y={700} big="−28%" small="Dil ke bade events" c={K.cyan} t0={12} w={640} />
+  <div style={{position: 'absolute', left: 114, top: 800, fontFamily: SANS, fontSize: 44, color: K.ice, opacity: ez(16, 17, f)}}>Statin kidney ko kharab nahi karti.</div></>; };
+const Bars2: React.FC = () => <><Bg2 /><Title t="Muscle dard" sub="Lancet 2022 · 19 trials · 1,23,940 log" />
+  <Bar x={110} y={420} w={1500} label="Statin lene wale" val={27.1} max={30} c={K.coral} t0={0.6} txt="27.1%" />
+  <Bar x={110} y={620} w={1500} label="Placebo (chini ki goli)" val={26.6} max={30} c={K.sky} t0={2.2} txt="26.6%" />
+  <div style={{position: 'absolute', left: 114, top: 830, fontFamily: SANS, fontSize: 46, color: K.ice}}>Pehle saal ke 15 mein se sirf 1 dard statin ki wajah se</div></>;
+const Samson: React.FC = () => { const f = useCurrentFrame() / FPS; const kinds = ['s', 'p', 'e', 'p', 's', 'e', 'p', 's', 'e', 's', 'p', 'e']; const col: any = {s: K.teal, p: K.amber, e: '#6b7a90'};
+  return <><Bg2 /><Title t="SAMSON trial" sub="60 log · 12 mahine · har mahine ek bottle" />
+    {kinds.map((k, i) => { const p = ez(0.4 + i * 0.25, 1 + i * 0.25, f, Easing.out(Easing.back(1.8))); return <div key={i} style={{position: 'absolute', left: 120 + i * 140, top: 360, width: 100, height: 150, borderRadius: 18, background: col[k], opacity: p, transform: `scale(${p})`, boxShadow: `0 0 30px ${col[k]}66`}} />; })}
+    <div style={{position: 'absolute', left: 120, top: 535, fontFamily: SANS, fontSize: 32, color: K.dim, opacity: ez(4, 5, f)}}><span style={{color: K.teal}}>■ statin</span>  <span style={{color: K.amber}}>■ placebo</span>  ■ khaali</div>
+    <Bar x={110} y={640} w={1500} label="Bina goli ke mahine" val={8} max={18} c="#6b7a90" t0={9} txt="8.0" />
+    <Bar x={110} y={760} w={1500} label="Placebo ke mahine" val={15.4} max={18} c={K.amber} t0={12} txt="15.4" />
+    <Bar x={110} y={880} w={1500} label="Statin ke mahine" val={16.3} max={18} c={K.teal} t0={15} txt="16.3" /></>; };
+const Flags: React.FC = () => { const items = ['Muscle dard + gehra peshab', 'Bahut zyada kamzori', 'Aankhein ya peshab peela', 'Pet mein tez dard']; return <><Bg2 /><Title t="Ye red flags yaad rakho" sub="Usi din doctor se milein" />
+  {items.map((t, i) => <Glass key={i} x={110} y={340 + i * 150} w={1100} t0={1 + i * 2.2} glow={K.coral}><div style={{fontSize: 52, fontWeight: 500}}><span style={{color: K.coral}}>● </span>{t}</div></Glass>)}
+  <div style={{position: 'absolute', right: 120, top: 380, width: 480}}><Stat x={0} y={0} big="1 / 10,000" small="rhabdomyolysis, bahut rare" c={K.amber} t0={0.5} w={520} /></div></>; };
+const India: React.FC = () => { const f = useCurrentFrame() / FPS; return <><Bg2 /><Title t="India ka sach" sub="Purani Indian studies" />
+  <Stat x={110} y={380} big="7%" small="ko ilaaj mil raha tha" c={K.amber} t0={0.8} w={520} /><Stat x={690} y={380} big="4%" small="mein cholesterol control" c={K.coral} t0={3.5} w={520} />
+  <Stat x={1270} y={380} big="5%" small="dil ke mareez statin par (PURE)" c={K.sky} t0={6.5} w={560} />
+  <div style={{position: 'absolute', left: 114, top: 830, fontFamily: SANS, fontSize: 44, color: K.ice, opacity: ez(10, 11, f)}}>Kai logon ko zaroori dawa mil hi nahi rahi. Data purana hai, disha saaf.</div></>; };
+const Steps: React.FC = () => { const items = ['Dard ho to khud band mat karo', 'Doctor pehle dusri wajah dekhta hai: thyroid, vitamin D', 'Phir dose kam, dawa badalna ya gap test']; return <><Bg2 /><Title t="To kya karein?" sub="Doctor ke saath chalo" />
+  {items.map((t, i) => <Glass key={i} x={110} y={360 + i * 190} w={1500} t0={1 + i * 4} glow={K.teal}><div style={{fontSize: 50, fontWeight: 500}}><span style={{color: K.teal}}>{i + 1}  </span>{t}</div></Glass>)}</>; };
+const Scene: React.FC<{s: S; i: number}> = ({s, i}) => {
+  const m: any = {artery: Artery, ctt1: Ctt1, ctt2: Ctt2, kidney: Kidney, bars2: Bars2, samson: Samson, flags: Flags, india: India, steps: Steps};
+  if (m[s.k]) { const C = m[s.k]; return <C />; }
+  return <><Vid id={s.clip!} seed={i} />{s.tag && <Tag t={s.tag} />}{s.head && <Head lines={s.head} y={s.tag ? 530 : 470} size={104} />}{s.sub && <Sub t={s.sub} />}</>;
+};
+export const Statins: React.FC<{audio?: boolean}> = ({audio = true}) => (
+  <AbsoluteFill style={{background: K.ink}}>
+    <FontLoader2 />
+    {SCENES.map((s, i) => <Sequence key={i} from={Math.round(s.a * FPS)} durationInFrames={Math.round((s.b - s.a) * FPS) + 1}><Scene s={s} i={i} /></Sequence>)}
+    <Overlay />
+    {audio && <Audio src={staticFile('statins/voice.mp3')} />}
+  </AbsoluteFill>
+);
+
+const Vid: React.FC<{id: string; seed: number}> = ({id, seed}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: K.ink, overflow: 'hidden'}}>
+      <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`statins/vid/${id}.mp4`)} muted startFrom={(seed * 47) % 120} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${1.04 + f * 0.0004})`}} /></Loop>
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,13,27,.94) 0%, rgba(5,13,27,.78) 42%, rgba(5,13,27,.15) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
+const Bg2: React.FC = () => <AbsoluteFill style={{background: `radial-gradient(ellipse at 70% 30%, #12305a 0%, ${K.navy} 45%, ${K.ink} 85%)`}} />;
+const Glass: React.FC<React.PropsWithChildren<{x: number; y: number; w: number; h?: number; t0?: number; glow?: string}>> = ({x, y, w, h, t0 = 0, glow = K.teal, children}) => {
+  const f = useCurrentFrame() / FPS; const p = ez(t0, t0 + 0.6, f, Easing.out(Easing.exp));
+  return <div style={{position: 'absolute', left: x, top: y + (1 - p) * 30, width: w, height: h, opacity: p, padding: '34px 44px', borderRadius: 36, background: 'rgba(255,255,255,.08)', border: '1.5px solid rgba(255,255,255,.22)', boxShadow: `0 0 80px ${glow}33, inset 0 1px 0 rgba(255,255,255,.25)`, backdropFilter: 'blur(22px)', fontFamily: SANS, color: K.ice}}>{children}</div>;
+};
+const Head: React.FC<{lines: [string, string?, boolean?][]; x?: number; y?: number; size?: number; t0?: number}> = ({lines, x = 110, y = 600, size = 104, t0 = 0.2}) => {
+  const f = useCurrentFrame() / FPS;
+  return <div style={{position: 'absolute', left: x, top: y, width: 1300, fontFamily: SERIF, fontStyle: 'italic', fontSize: size, lineHeight: 1.05, letterSpacing: -1.5}}>
+    {lines.map(([t, c, up], i) => { const p = ez(t0 + i * 0.3, t0 + i * 0.3 + 0.6, f, Easing.out(Easing.exp)); return <div key={i} style={{...(up ? {fontFamily: SANS, fontStyle: 'normal', fontWeight: 700, letterSpacing: -2} : {}), opacity: p, transform: `translateY(${(1 - p) * 36}px)`, color: c || K.ice, textShadow: '0 4px 30px rgba(0,0,0,.7)'}}>{t}</div>; })}
+  </div>;
+};
+const Tag: React.FC<{t: string}> = ({t}) => { const f = useCurrentFrame() / FPS; const p = ez(0, 0.5, f); return <div style={{position: 'absolute', left: 114, top: 470, fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 7, color: K.teal, opacity: p, textTransform: 'uppercase'}}>{t}</div>; };
+const Sub: React.FC<{t: string}> = ({t}) => { const f = useCurrentFrame() / FPS; const p = ez(1, 1.6, f); return <div style={{position: 'absolute', left: 114, top: 880, fontFamily: SANS, fontWeight: 500, fontSize: 46, color: K.ice, opacity: p}}>{t}</div>; };
+const Title: React.FC<{t: string; sub?: string}> = ({t, sub}) => <><div style={{position: 'absolute', left: 110, top: 200, fontFamily: SERIF, fontStyle: 'italic', fontSize: 92, color: K.ice}}>{t}</div>{sub && <div style={{position: 'absolute', left: 114, top: 160, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 8, color: K.teal, textTransform: 'uppercase'}}>{sub}</div>}</>;
+
+const Overlay: React.FC = () => {
+  const f = useCurrentFrame();
+  return <>
+    <Img src={staticFile('emblem.png')} style={{position: 'absolute', left: 60, top: 44, width: 74, height: 74}} />
+    <div style={{position: 'absolute', left: 150, top: 62, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 8, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 28, textAlign: 'center', fontFamily: SANS, fontSize: 27, color: '#eaf6ff', textShadow: '0 2px 12px rgba(0,0,0,.9)', fontWeight: 500}}>Educational content only, not medical advice · AI-generated narration</div>
+    <div style={{position: 'absolute', left: 0, bottom: 0, height: 5, width: W * f / DUR, background: K.teal}} />
+  </>;
+};
