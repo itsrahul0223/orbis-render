@@ -1,0 +1,14 @@
+name: asr
+on:
+  push:
+    branches: ['asr-*']
+    paths: ['asr/voice.mp3']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper -q
+      - run: python3 asr/run.py
