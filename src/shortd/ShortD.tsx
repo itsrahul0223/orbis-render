@@ -47,10 +47,10 @@ const Orb: React.FC<{k: 'sub' | 'save' | 'share'; label: string; q: number; t: n
     <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: 5, color: K.ice}}>{label}</div>
   </div>;
 };
-const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number}> = ({pulse, warm, op}) => {
+const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number; t: number}> = ({pulse, warm, op, t}) => {
   const sx = 1 + 0.10 * pulse, sy = 1 - 0.05 * pulse;
   const D = 'M200 372 C 52 272 14 176 38 106 C 62 34 156 26 200 98 C 244 26 338 34 362 106 C 386 176 348 272 200 372 Z';
-  return <div style={{position: 'absolute', left: CX - 260, top: CY - 300, width: 520, height: 520, opacity: op, transform: `scale(${sx}, ${sy})`, transformOrigin: '50% 85%', filter: warm ? 'drop-shadow(0 0 80px rgba(255,179,71,.85))' : 'drop-shadow(0 0 70px rgba(255,50,90,.75))'}}>
+  return <div style={{position: 'absolute', left: CX - 260, top: CY - 300, width: 520, height: 520, opacity: op, transform: `scale(${sx}, ${sy}) rotate(${Math.sin(t * 2.2) * 1.2}deg) translateY(${Math.sin(t * 1.1) * 10}px)`, transformOrigin: '50% 85%', filter: warm ? 'drop-shadow(0 0 80px rgba(255,179,71,.85))' : 'drop-shadow(0 0 70px rgba(255,50,90,.75))'}}>
     <svg viewBox="0 0 400 400" width={520} height={520}>
       <defs>
         <radialGradient id="hB" cx="38%" cy="28%" r="85%"><stop offset="0" stopColor="#ff9fb0" /><stop offset="0.32" stopColor="#e11d48" /><stop offset="0.75" stopColor="#7f0f27" /><stop offset="1" stopColor="#2a0410" /></radialGradient>
@@ -90,7 +90,7 @@ export const ShortD: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#04070f'}}>
       <FontLoader2 />
-      <AbsoluteFill style={{transform: `scale(${cam}) translateX(${sway}px)`, transformOrigin: `${CX}px ${CY}px`}}>
+      <AbsoluteFill style={{transform: `scale(${cam}) translateX(${sway}px) rotate(${Math.sin(t * 0.35) * 1.6}deg)`, transformOrigin: `${CX}px ${CY}px`}}>
         <svg width={W} height={H} style={{position: 'absolute'}}>
           <defs>
             <radialGradient id="wall" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#1a0508" /><stop offset="0.55" stopColor="#5a0f1c" /><stop offset="0.85" stopColor="#b3203a" /><stop offset="1" stopColor="#ff6b81" /></radialGradient>
@@ -131,8 +131,8 @@ export const ShortD: React.FC = () => {
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
         return <>
           <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
-          <Heart3D pulse={pulse} op={hp} />
-          <Heart3D pulse={pulse} warm op={hw} />
+          <Heart3D t={t} pulse={pulse} op={hp} />
+          <Heart3D t={t} pulse={pulse} warm op={hw} />
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
 
           <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
@@ -181,9 +181,10 @@ export const ShortD: React.FC = () => {
           </div>
         </>;
       })()}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(40,90,160,.18), rgba(0,0,0,0))', opacity: ez(0, 1, t) * (1 - ez(4.2, 4.8, t)) + ez(23.6, 24.4, t) * (1 - ez(35, 35.8, t)), mixBlendMode: 'screen'}} />
       {/* finishing: grain, scene light sweep, bloom vignette */}
       <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.16, pointerEvents: 'none'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 6} /><feColorMatrix type="saturate" values="0" /></filter><rect width={W} height={H} filter="url(#gr)" /></svg>
-      {SCN.map((c, i) => { const u = (t - c.a) / 0.55; if (u < 0 || u > 1) return null; return <div key={'ls' + i} style={{position: 'absolute', top: 0, bottom: 0, left: -300 + u * 1700, width: 260, background: 'linear-gradient(100deg, transparent, rgba(255,214,170,.28), transparent)', transform: 'skewX(-14deg)', mixBlendMode: 'screen'}} />; })}
+      {SCN.map((c, i) => { const u = (t - c.a) / 0.55; if (u < 0 || u > 1) return null; return <div key={'ls' + i} style={{position: 'absolute', top: 0, bottom: 0, left: -300 + u * 1700, width: 260, background: 'linear-gradient(100deg, transparent, rgba(255,214,170,.14), transparent)', transform: 'skewX(-14deg)', mixBlendMode: 'screen', filter: 'blur(30px)'}} />; })}
       {/* logo every frame */}
       <div style={{position: 'absolute', left: 60, top: 64, display: 'flex', alignItems: 'center', gap: 18}}>
         <Img src={staticFile('shortc/emblem.png')} style={{width: 64, height: 64, objectFit: 'contain'}} />
@@ -193,7 +194,7 @@ export const ShortD: React.FC = () => {
         <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 960 : 1130, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div>
           <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
-          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h}</div>
+          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h.split(' ').map((w, wi) => { const wp = ez(c.a + 0.15 + wi * 0.09, c.a + 0.55 + wi * 0.09, t, Easing.out(Easing.cubic)); return <span key={wi} style={{display: 'inline-block', marginRight: '0.28em', opacity: wp, transform: `translateY(${(1 - wp) * 28}px)`, filter: `blur(${(1 - wp) * 8}px)`}}>{w}</span>; })}</div>
         </div>); })}
       {(() => { const p = ez(20.8, 21.5, t, Easing.out(Easing.back(2))) * (1 - ez(22.9, 23.4, t)); const q = ez(37.7, 38.4, t, Easing.out(Easing.back(2))) * (1 - ez(41.0, 41.6, t)); return <>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: p > 0 ? 1 : 0}}><Pill k="sub" label="SUBSCRIBE" p={p} t={t} pulse={pulse} /></div>
