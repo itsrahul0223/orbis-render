@@ -16,18 +16,18 @@ const Gauge: React.FC<{f: number}> = ({f}) => {
   const ang = -80 + 160 * ez(0.5, 2.4, f, Easing.inOut(Easing.cubic)) - (f > 5.2 ? 140 * ez(5.2, 6.8, f, Easing.inOut(Easing.cubic)) : 0) + (f > 8 ? 120 * ez(8, 9.4, f, Easing.inOut(Easing.cubic)) : 0);
   const lab = f < 5.2 ? ['Zyada chale', K.amber] : f < 8 ? ['Kam chale', K.teal] : ['Thakaan · wajan · thand', K.teal];
   return <Panel>
-    <svg width={940} height={470}><g transform="translate(0 14)"><path d="M120 400 A350 350 0 0 1 820 400" stroke="rgba(255,255,255,.2)" strokeWidth={34} fill="none" strokeLinecap="round" />
+    <svg width={940} height={470}><g transform="translate(100 -10) scale(0.85)"><path d="M120 400 A350 350 0 0 1 820 400" stroke="rgba(255,255,255,.2)" strokeWidth={34} fill="none" strokeLinecap="round" />
       <path d="M120 400 A350 350 0 0 1 470 50" stroke={K.teal} strokeWidth={34} fill="none" strokeLinecap="round" opacity={0.9} />
       <path d="M470 50 A350 350 0 0 1 820 400" stroke={K.amber} strokeWidth={34} fill="none" strokeLinecap="round" opacity={0.9} />
       <g transform={`translate(470 400) rotate(${ang})`}><rect x={-8} y={-310} width={16} height={310} rx={8} fill="#fff" /></g><circle cx={470} cy={400} r={28} fill="#fff" /></g></svg>
-    <Lbl x={70} y={415} c={lab[1] as string} size={54}>{lab[0]}</Lbl></Panel>;
+    <Lbl x={70} y={395} c={lab[1] as string} size={54}>{lab[0]}</Lbl></Panel>;
 };
 const Tsh: React.FC<{f: number}> = ({f}) => {
   const t = ez(1, 3, f); const h = 80 + 230 * ez(7.5, 10.5, f);
   return <Panel><svg width={940} height={470}>
-    <rect x={150} y={380 - 80 * t} width={170} height={80 * t} rx={18} fill={K.teal} /><text x={235} y={455} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">Thyroid</text>
-    <rect x={620} y={380 - h * ez(2, 3.5, f)} width={170} height={h * ez(2, 3.5, f)} rx={18} fill={K.amber} /><text x={705} y={455} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">TSH</text>
-    <path d="M330 300 L600 300" stroke="#fff" strokeWidth={6} strokeDasharray="14 12" opacity={ez(5, 6, f)} /><text x={465} y={270} textAnchor="middle" fill="#fff" fontSize={32} fontFamily="SG" opacity={ez(5, 6, f)}>message</text></svg>
+    <rect x={150} y={380 - 80 * t} width={170} height={80 * t} rx={18} fill={K.teal} /><text x={235} y={455} textAnchor="middle" fill="#fff" fontSize={40} fontFamily="SG">Thyroid</text>
+    <rect x={620} y={380 - h * ez(2, 3.5, f)} width={170} height={h * ez(2, 3.5, f)} rx={18} fill={K.amber} /><text x={705} y={455} textAnchor="middle" fill="#fff" fontSize={40} fontFamily="SG">TSH</text>
+    <path d="M330 300 L600 300" stroke="#fff" strokeWidth={6} strokeDasharray="14 12" opacity={ez(5, 6, f)} /><text x={465} y={270} textAnchor="middle" fill="#fff" fontSize={38} fontFamily="SG" opacity={ez(5, 6, f)}>message</text></svg>
     <Lbl x={70} y={40} c={K.amber} size={40} o={ez(8, 9, f)}>Thyroid sust, TSH upar</Lbl></Panel>;
 };
 const Dots: React.FC<{f: number}> = ({f}) => <Panel>
@@ -41,8 +41,8 @@ const Scene: React.FC<{s: typeof SC[0]; i: number}> = ({s, i}) => {
   const zoom = 1.04 + f * 0.004;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 20%, #102a52 0%, #0a1a33 40%, #050d1b 85%)'}}>
     <div style={{position: 'absolute', left: 70, right: 70, top: 140, height: 640, borderRadius: 44, overflow: 'hidden', border: '1.5px solid rgba(255,255,255,.2)'}}>
-      <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`thyroid/vid/${s.clip}.mp4`)} muted startFrom={(i * 40) % 100} style={{width: 1000 * 1.78, height: 640 * 1.1, objectFit: 'cover', marginLeft: -(1000 * 1.78 - 940) / 2, transform: `scale(${zoom})`}} /></Loop>
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.1), rgba(5,13,27,.45))'}} /></div>
+      <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`thyroid/vid/${s.clip}.mp4`)} muted startFrom={(i * 40) % 100} style={{filter: 'brightness(1.25) saturate(1.1)', width: 1000 * 1.78, height: 640 * 1.1, objectFit: 'cover', marginLeft: -(1000 * 1.78 - 940) / 2, transform: `scale(${zoom})`}} /></Loop>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,0), rgba(5,13,27,.15))'}} /></div>
     <div style={{position: 'absolute', left: 70, right: 70, top: 810, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 80, lineHeight: 1.05, opacity: p, transform: `translateY(${(1 - p) * 40}px)`, textShadow: '0 4px 24px rgba(0,0,0,.7)'}}>{s.h[0]}<br /><span style={{color: K.amber, fontSize: 66}}>{s.h[1]}</span></div>
     {s.viz === 'gauge' && <Gauge f={f} />}{s.viz === 'tsh' && <Tsh f={f} />}{s.viz === 'dots' && <Dots f={f} />}
     {s.viz === 'hook' && <Panel><Lbl x={70} y={50} c={K.amber} size={150}>TSH 6</Lbl><Lbl x={70} y={250} c="#fff" size={60}>Thoda zyada hai</Lbl><Lbl x={70} y={340} c={K.sky} size={50} o={ez(3, 4, f)}>Kya dawai zaroori hai?</Lbl></Panel>}
@@ -55,7 +55,7 @@ export const ShortA2: React.FC<{audio?: boolean}> = ({audio = true}) => {
     {SC.map((s, i) => <Sequence key={i} from={Math.round(s.a * FPS)} durationInFrames={Math.round((s.b - s.a) * FPS)}><Scene s={s} i={i} /></Sequence>)}
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
     <div style={{position: 'absolute', left: 70, right: 70, top: 1730, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.18)'}}><div style={{width: `${(f / 57.66) * 100}%`, height: 8, borderRadius: 4, background: K.teal}} /></div>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1760, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: '#eaf6ff'}}>Educational content only, not medical advice</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1760, textAlign: 'center', fontFamily: SANS, fontSize: 36, color: '#eaf6ff'}}>Educational content only, not medical advice</div>
     {f > 54.2 && <div style={{position: 'absolute', left: 90, right: 90, top: 1625, textAlign: 'center', padding: '14px 20px', borderRadius: 36, background: K.amber, fontFamily: SANS, fontWeight: 800, fontSize: 52, color: '#0a1424'}}>Poora video: Lumina Medical</div>}
     {audio && <Audio src={staticFile('thyroid/voice.mp3')} endAt={Math.round(57.66 * FPS)} />}
   </AbsoluteFill>;
