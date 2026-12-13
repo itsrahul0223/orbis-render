@@ -131,6 +131,10 @@ export const ShortD: React.FC = () => {
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
         return <>
           <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
+          <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw)}}>
+            {Array.from({length: 3}, (_, k) => { const u = ((t * 1.2 + k / 3) % 1); return <circle key={k} cx={CX} cy={CY - 110} r={150 + u * 430} fill="none" stroke={hw > hp ? '#ffb347' : '#ff4d6d'} strokeWidth={6 * (1 - u) + 1} opacity={(1 - u) * 0.6} />; })}
+            {Array.from({length: 9}, (_, k) => { const an = (k / 9) * 6.2832 + 0.3; const x2 = CX + Math.cos(an) * 520, y2 = CY - 110 + Math.sin(an) * 520; const mx = CX + Math.cos(an + 0.4) * 300, my = CY - 110 + Math.sin(an + 0.4) * 300; const u = (t * 0.6 + k * 0.17) % 1; return <g key={k}><path d={`M${CX} ${CY - 110} Q ${mx} ${my} ${x2} ${y2}`} stroke="#ff4d6d" strokeWidth={3} fill="none" opacity={0.28} /><circle r={7} fill="#ff9aa8" cx={(1 - u) * (1 - u) * CX + 2 * (1 - u) * u * mx + u * u * x2} cy={(1 - u) * (1 - u) * (CY - 110) + 2 * (1 - u) * u * my + u * u * y2} opacity={0.9} /></g>; })}
+          </svg>
           <Heart3D t={t} pulse={pulse} op={hp} />
           <Heart3D t={t} pulse={pulse} warm op={hw} />
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
@@ -175,13 +179,15 @@ export const ShortD: React.FC = () => {
             <line x1={-150} y1={150} x2={150} y2={-150} stroke="#ff4d6d" strokeWidth={22} strokeLinecap="round" />
           </g></svg>; })()}
           <div style={{position: 'absolute', left: CX - 520, top: CY - 540, width: 1040, height: 1040, borderRadius: '50%', opacity: ek * 0.5, background: `conic-gradient(from ${t * 220}deg, rgba(255,40,70,.8), transparent 18%, transparent 50%, rgba(255,40,70,.8) 50%, transparent 68%)`, filter: 'blur(34px)'}} />
-          <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', transform: `translate(${Math.sin(t * 60) * 4 * ek}px, ${Math.cos(t * 53) * 3 * ek}px) scale(${1 + 0.06 * pulse})`, opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
+          <div style={{position: 'absolute', left: CX - 70, top: CY - 560, opacity: en, transform: `scale(${0.8 + 0.2 * en})`}}><Img src={staticFile('shortc/emblem.png')} style={{width: 140, height: 140, objectFit: 'contain', filter: 'drop-shadow(0 0 30px rgba(255,200,120,.7))'}} /></div>
           <div style={{position: 'absolute', left: 120, right: 120, top: CY - 380, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
             {(['sub', 'save', 'share'] as const).map((k, i) => <Orb key={k} k={k} label={k === 'sub' ? 'SUBSCRIBE' : k === 'save' ? 'SAVE' : 'SHARE'} q={ez(49.3 + i * 0.3, 50.0 + i * 0.3, t, Easing.out(Easing.back(2)))} t={t} pulse={pulse} />)}
           </div>
         </>;
       })()}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(40,90,160,.18), rgba(0,0,0,0))', opacity: ez(0, 1, t) * (1 - ez(4.2, 4.8, t)) + ez(23.6, 24.4, t) * (1 - ez(35, 35.8, t)), mixBlendMode: 'screen'}} />
+      <svg width={W} height={H} style={{position: 'absolute', pointerEvents: 'none'}}>{[0, 1, 2].map((L) => <g key={L} style={{filter: `blur(${[0, 3, 9][L]}px)`}} opacity={[0.35, 0.3, 0.28][L]}>{Array.from({length: [30, 14, 7][L]}, (_, k) => { const r2 = rng(L * 100 + k + 9); const sp = [18, 40, 70][L]; const x = (r2() * W + t * sp * (0.4 + r2())) % W; const y = (r2() * H - t * sp * 0.7 * (0.5 + r2()) + H * 3) % H; return <circle key={k} cx={x} cy={y} r={[2, 5, 11][L] * (0.6 + r2())} fill="#ffd9c0" />; })}</g>)}</svg>
       {/* finishing: grain, scene light sweep, bloom vignette */}
       <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.16, pointerEvents: 'none'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 6} /><feColorMatrix type="saturate" values="0" /></filter><rect width={W} height={H} filter="url(#gr)" /></svg>
       {SCN.map((c, i) => { const u = (t - c.a) / 0.55; if (u < 0 || u > 1) return null; return <div key={'ls' + i} style={{position: 'absolute', top: 0, bottom: 0, left: -300 + u * 1700, width: 260, background: 'linear-gradient(100deg, transparent, rgba(255,214,170,.14), transparent)', transform: 'skewX(-14deg)', mixBlendMode: 'screen', filter: 'blur(30px)'}} />; })}
