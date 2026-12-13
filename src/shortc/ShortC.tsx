@@ -32,6 +32,7 @@ const SC: Sc[] = [
   {a: 48.9, b: T3, h1: 'माता-पिता को भेजें', h2: 'सब्सक्राइब · सेव · शेयर', viz: 'end'},
 ];
 
+const IMG = (n: string) => staticFile(`shortc/${n}.png`);
 const HEART = 'M0 -34 C -62 -96 -156 -22 0 108 C 156 -22 62 -96 0 -34 Z';
 const Defs: React.FC = () => <svg width={0} height={0} style={{position: 'absolute'}}><defs>
   <linearGradient id="gHeart" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#ff8fa3" /><stop offset="1" stopColor="#e11d48" /></linearGradient>
@@ -83,19 +84,22 @@ const Viz: React.FC<{s: Sc; f: number}> = ({s, f}) => {
       <Person x={500} y={150} s={2.1} shiver={Math.sin(f * 40) * 3 * th} /><HeartI x={500} y={250} s={0.55} beat={beat} />
       <rect x={860} y={120} width={52} height={520} rx={26} fill="rgba(255,255,255,.18)" /><rect x={866} y={120 + 520 * th * 0.8} width={40} height={520 - 520 * th * 0.8} rx={20} fill={col} /><circle cx={886} cy={680} r={62} fill={col} stroke="#fff" strokeWidth={4} />
       <text x={886} y={800} textAnchor="middle" fill={col} fontSize={86} fontFamily={SG} fontWeight={800}>{Math.round(26 - 22 * th)}°C</text></svg>; }
-  if (s.viz === 'double') { const a = ez(0.2, 1.2, f, Easing.out(Easing.back(1.7))); const b = ez(2, 3, f, Easing.out(Easing.back(2)));
+  if (s.viz === 'double') { const a = ez(0.2, 1.2, f, Easing.out(Easing.back(1.7))); const b = ez(2, 3, f, Easing.out(Easing.back(2))); const hb = 1 + 0.05 * Math.max(0, Math.sin(f * 7));
     return <svg width={1080} height={900} style={VZd}>
-      <HeartI x={250} y={260} s={1.0 * a} beat={beat} />
-      <g transform="translate(830 250)" opacity={a}><ellipse cx={-34} cy={0} rx={96} ry={110} fill="#c4a1ff" stroke="#fff" strokeWidth={5} /><ellipse cx={34} cy={0} rx={96} ry={110} fill="#a78bfa" stroke="#fff" strokeWidth={5} /><path d="M0 -100 V100" stroke="#fff" strokeWidth={5} /><circle cx={50} cy={20} r={20} fill={K.coral} opacity={0.6 + 0.4 * Math.sin(f * 8)} /></g>
-      <text x={540} y={640} textAnchor="middle" fill={K.coral} fontSize={330} fontFamily={SG} fontWeight={800} opacity={b} transform={`translate(0 ${(1 - b) * 40})`}>2x</text></svg>; }
+      <g transform={`translate(270 270) scale(${1.25 * a * hb})`} filter="url(#shadow)"><image href={IMG('heart')} x={-130} y={-141} width={260} height={282} /></g>
+      <g transform={`translate(800 215) scale(${1.1 * a})`} filter="url(#shadow)"><image href={IMG('brain')} x={-210} y={-140} width={420} height={280} /></g>
+      <text x={270} y={640} textAnchor="middle" fill="#fff" fontSize={44} fontFamily={HI} fontWeight={800} opacity={a}>हार्ट अटैक</text><text x={800} y={400} textAnchor="middle" fill="#fff" fontSize={44} fontFamily={HI} fontWeight={800} opacity={a}>स्ट्रोक</text>
+      <text x={800} y={700} textAnchor="middle" fill={K.coral} fontSize={300} fontFamily={SG} fontWeight={800} opacity={b} transform={`translate(0 ${(1 - b) * 40})`} filter="url(#glow)">2x</text></svg>; }
   if (s.viz === 'vessel') { const n = ez(0.8, 4, f, Easing.inOut(Easing.cubic));
     return <svg width={1080} height={900} style={VZd}><Vessel f={f} narrow={n} />{Array.from({length: 5}, (_, i) => <text key={i} x={140 + i * 190} y={150 + (i % 2) * 40} fontSize={62} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f * 3 + i)}>❄</text>)}
       <text x={540} y={800} textAnchor="middle" fill={K.amber} fontSize={60} fontFamily={HI} fontWeight={800}>रास्ता तंग, खून तेज़ दबाव से</text></svg>; }
   if (s.viz === 'bp') { const v = ez(0.3, 3.6, f, Easing.inOut(Easing.cubic));
-    return <svg width={1080} height={900} style={VZd}><Gauge v={v} /><HeartI x={540} y={760} s={0.55 + 0.1 * v} beat={1 + 0.1 * Math.max(0, Math.sin(f * (7 + 6 * v)))} /></svg>; }
-  if (s.viz === 'clot') { const c = ez(0.5, 3.6, f, Easing.inOut(Easing.cubic));
-    return <svg width={1080} height={900} style={VZd}><Vessel f={f} narrow={0.2} clump={c} w0={140} />
-      <circle cx={560} cy={450} r={90 * c} fill="#8c1d31" stroke="#fff" strokeWidth={5} opacity={c} /><text x={560} y={470} textAnchor="middle" fill="#fff" fontSize={60 * c} fontFamily={HI} fontWeight={800} opacity={c}>थक्का</text></svg>; }
+    return <svg width={1080} height={900} style={VZd}><Gauge v={v} /><g transform={`translate(540 790) scale(${0.62 * (1 + 0.1 * Math.max(0, Math.sin(f * (7 + 6 * v))))})`} filter="url(#shadow)"><image href={IMG('heart')} x={-130} y={-141} width={260} height={282} /></g></svg>; }
+  if (s.viz === 'clot') { const c = ez(0.5, 3.6, f, Easing.inOut(Easing.cubic)); const z = 1 + 0.18 * c;
+    return <svg width={1080} height={900} style={VZd}>
+      <g transform={`translate(540 360) scale(${0.62 * z})`} filter="url(#shadow)"><image href={IMG('clot')} x={-390} y={-430} width={780} height={864} /></g>
+      <circle cx={430} cy={470} r={90 + 12 * Math.sin(f * 6)} fill="none" stroke={K.coral} strokeWidth={10} opacity={c} filter="url(#glow)" />
+      <text x={540} y={800} textAnchor="middle" fill={K.coral} fontSize={74} fontFamily={HI} fontWeight={800} opacity={c} filter="url(#glow)">खून चिपचिपा → थक्का</text></svg>; }
   if (s.viz === 'study') { const d = Math.min(4, Math.floor(f * 0.55)); const g = ez(5, 9, f, Easing.inOut(Easing.cubic));
     return <svg width={1080} height={900} style={VZd}>
       {[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${130 + i * 210} 90)`} opacity={i < d ? 1 : 0.25}><rect width={170} height={170} rx={28} fill={i < d ? K.blue : 'rgba(255,255,255,.14)'} stroke="#fff" strokeWidth={3} /><text x={85} y={118} textAnchor="middle" fontSize={96} fill="#fff">❄</text></g>)}
@@ -106,7 +110,7 @@ const Viz: React.FC<{s: Sc; f: number}> = ({s, f}) => {
   if (s.viz === 'warm') { const a = ez(0.3, 1.2, f, Easing.out(Easing.back(1.6))); const b = ez(2.8, 3.6, f);
     return <svg width={1080} height={900} style={VZd}>
       <g transform={`translate(300 360) scale(${1.9 * a})`} filter="url(#shadow)"><path d="M-70 -92 C-70 -150 70 -150 70 -92 L72 -60 L-72 -60Z" fill="url(#gTeal)" stroke="#fff" strokeWidth={5} /><path d="M-80 -90 L-30 -112 H30 L80 -90 L132 10 L94 36 L74 0 V150 H-74 V0 L-94 36 L-132 10 Z" fill="url(#gTeal)" stroke="#fff" strokeWidth={5} strokeLinejoin="round" /><path d="M0 -112 V150" stroke="#fff" strokeWidth={6} /><rect x={-58} y={70} width={42} height={36} rx={8} fill="rgba(0,0,0,.18)" /><rect x={16} y={70} width={42} height={36} rx={8} fill="rgba(0,0,0,.18)" /><path d="M-30 -112 C-20 -60 20 -60 30 -112" fill="rgba(0,0,0,.2)" /></g>
-      <g opacity={b}><path d="M760 140 C700 300 700 440 760 560 C820 440 820 300 760 140Z" fill="rgba(255,255,255,.12)" stroke="#fff" strokeWidth={4} /><HeartI x={780} y={380} s={0.62} beat={beat} /><g transform="translate(700 330)"><path d="M0 0 L30 30 M30 0 L0 30" stroke={K.amber} strokeWidth={12} strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(f * 9)} /></g></g>
+      <g opacity={b}><g transform={`translate(780 330) scale(${0.95 * beat})`} filter="url(#shadow)"><image href={IMG('heart')} x={-130} y={-141} width={260} height={282} /></g><g transform="translate(700 250)"><path d="M0 0 L30 30 M30 0 L0 30" stroke={K.amber} strokeWidth={12} strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(f * 9)} /></g></g>
       <text x={780} y={650} textAnchor="middle" fill={K.amber} fontSize={64} fontFamily={HI} fontWeight={800} opacity={b}>एंजाइना</text></svg>; }
   if (s.viz === 'noex') { const a = ez(0.1, 0.8, f, Easing.out(Easing.back(1.6)));
     return <svg width={1080} height={900} style={VZd} opacity={a}>
@@ -144,7 +148,7 @@ const Scene: React.FC<{s: Sc; i: number}> = ({s, i}) => {
 };
 
 const Cta: React.FC<{f: number; kind: 'sub' | 'share'}> = ({f, kind}) => { const q = ez(0, 0.5, f, Easing.out(Easing.back(2))) * (1 - ez(2.4, 2.8, f)); const press = ez(1.1, 1.3, f) * (1 - ez(1.5, 1.7, f));
-  return <div style={{position: 'absolute', left: '50%', marginLeft: -260, width: 520, top: 1490, opacity: q, transform: `translateY(${(1 - q) * 100}px) scale(${1 - 0.06 * press})`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '20px 30px', borderRadius: 70, background: kind === 'sub' ? '#e11d2e' : K.teal, fontFamily: HI, fontWeight: 800, fontSize: 52, color: kind === 'sub' ? '#fff' : '#0a1424', boxShadow: '0 12px 50px rgba(0,0,0,.55)', border: '3px solid rgba(255,255,255,.7)'}}>{kind === 'sub' ? '▶ सब्सक्राइब' : '↗ शेयर करें'}{press > 0.5 && <span>✓</span>}</div>; };
+  return <div style={{position: 'absolute', left: '50%', marginLeft: -260, width: 520, top: 1580, opacity: q, transform: `translateY(${(1 - q) * 100}px) scale(${1 - 0.06 * press})`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '20px 30px', borderRadius: 70, background: kind === 'sub' ? '#e11d2e' : K.teal, fontFamily: HI, fontWeight: 800, fontSize: 52, color: kind === 'sub' ? '#fff' : '#0a1424', boxShadow: '0 12px 50px rgba(0,0,0,.55)', border: '3px solid rgba(255,255,255,.7)'}}>{kind === 'sub' ? '▶ सब्सक्राइब' : '↗ शेयर करें'}{press > 0.5 && <span>✓</span>}</div>; };
 
 export const ShortC: React.FC<{audio?: boolean}> = ({audio = true}) => {
   const f = useCurrentFrame() / FPS;
@@ -154,7 +158,7 @@ export const ShortC: React.FC<{audio?: boolean}> = ({audio = true}) => {
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22}}>
       <Img src={staticFile('shortc/emblem.png')} style={{height: 118}} />
       <div style={{fontFamily: SG, fontWeight: 700, fontSize: 46, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div></div>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1520, textAlign: 'center', fontFamily: HI, fontWeight: 600, fontSize: 40, color: K.ice, opacity: 0.85}}>स्रोत: BHF · केवल जानकारी, डॉक्टर से सलाह लें</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1520, textAlign: 'center', fontFamily: HI, fontWeight: 600, fontSize: 40, color: K.ice, opacity: 0.85}}>स्रोत: BHF · चित्र: Servier Medical Art (CC BY)</div>
     <div style={{position: 'absolute', left: 60, right: 60, top: 1690, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.2)'}}><div style={{width: `${(f / T3) * 100}%`, height: 8, borderRadius: 4, background: K.teal}} /></div>
     {audio && <Audio src={staticFile('shortc/voice.mp3')} />}
   </AbsoluteFill>;
