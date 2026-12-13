@@ -4,7 +4,7 @@ import {K, FPS, ez, rng, SANS, SERIF, FontLoader2} from '../statins/kit';
 
 export const TD = 55.41;
 export const SDDUR = Math.round(TD * FPS);
-const SCN = [
+export const SCN = [
   {a: 0, b: 4.6, k: 'WINTER ALERT', h: 'Cold strains elderly hearts'},
   {a: 4.6, b: 9.1, k: 'RISK DOUBLES', h: 'Heart attack and stroke'},
   {a: 9.1, b: 13.9, k: 'VESSELS NARROW', h: 'Cold tightens your arteries'},
@@ -21,7 +21,7 @@ const N = 70;
 const cells = (() => { const r = rng(11); return Array.from({length: N}, () => ({a: r() * 6.283, rad: 0.15 + r() * 0.75, z0: r(), sp: 0.16 + r() * 0.1, s: 0.7 + r() * 0.6, wob: r() * 6.28})); })();
 const specks = (() => { const r = rng(5); return Array.from({length: 40}, () => ({x: r() * W, y: r() * 1500, s: 1 + r() * 3, sp: 0.3 + r()})); })();
 
-const Icon: React.FC<{k: 'sub' | 'save' | 'share'; c: string; s?: number}> = ({k, c, s = 52}) => (
+export const Icon: React.FC<{k: 'sub' | 'save' | 'share'; c: string; s?: number}> = ({k, c, s = 52}) => (
   <svg width={s} height={s} viewBox="0 0 48 48" fill="none" stroke={c} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
     {k === 'sub' && <><path d="M14 8 L38 24 L14 40 Z" fill={c} /></>}
     {k === 'save' && <path d="M12 6 H36 V43 L24 34 L12 43 Z" fill={c} fillOpacity={0.25} />}
@@ -29,7 +29,7 @@ const Icon: React.FC<{k: 'sub' | 'save' | 'share'; c: string; s?: number}> = ({k
   </svg>
 );
 const TONE = {sub: ['#ff5c7a', '#c8102e'], save: ['#7DD3FC', '#2f7fd1'], share: ['#ffd27a', '#e08a00']} as const;
-const Pill: React.FC<{k: 'sub' | 'save' | 'share'; label: string; p: number; t: number; pulse: number}> = ({k, label, p, t, pulse}) => {
+export const Pill: React.FC<{k: 'sub' | 'save' | 'share'; label: string; p: number; t: number; pulse: number}> = ({k, label, p, t, pulse}) => {
   const [a, b] = TONE[k]; const dark = k !== 'sub'; const sh = ((t * 0.9) % 1.6) * 520 - 120;
   return <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 20, padding: '20px 44px 20px 30px', borderRadius: 80, overflow: 'hidden', background: `linear-gradient(180deg, ${a} 0%, ${b} 100%)`, boxShadow: `0 0 ${30 + 30 * pulse}px ${b}aa, 0 14px 34px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.2)`, opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.85 + 0.15 * p + 0.02 * pulse})`}}>
     <div style={{width: 74, height: 74, borderRadius: 37, background: 'rgba(255,255,255,.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 2px 6px rgba(255,255,255,.4)'}}><Icon k={k} c={dark ? '#0a1a33' : '#fff'} s={44} /></div>
@@ -37,7 +37,7 @@ const Pill: React.FC<{k: 'sub' | 'save' | 'share'; label: string; p: number; t: 
     <div style={{position: 'absolute', top: 0, bottom: 0, left: sh, width: 90, background: 'linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent)', transform: 'skewX(-18deg)'}} />
   </div>;
 };
-const Orb: React.FC<{k: 'sub' | 'save' | 'share'; label: string; q: number; t: number; pulse: number}> = ({k, label, q, t, pulse}) => {
+export const Orb: React.FC<{k: 'sub' | 'save' | 'share'; label: string; q: number; t: number; pulse: number}> = ({k, label, q, t, pulse}) => {
   const [a, b] = TONE[k]; const dark = k !== 'sub';
   return <div style={{textAlign: 'center', opacity: q, transform: `translateY(${(1 - q) * 30}px) scale(${0.7 + 0.3 * q})`}}>
     <div style={{position: 'relative', width: 150, height: 150, margin: '0 auto'}}>
@@ -47,7 +47,7 @@ const Orb: React.FC<{k: 'sub' | 'save' | 'share'; label: string; q: number; t: n
     <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: 5, color: K.ice}}>{label}</div>
   </div>;
 };
-const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number; t: number}> = ({pulse, warm, op, t}) => {
+export const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number; t: number}> = ({pulse, warm, op, t}) => {
   const sx = 1 + 0.10 * pulse, sy = 1 - 0.05 * pulse;
   const D = 'M200 372 C 52 272 14 176 38 106 C 62 34 156 26 200 98 C 244 26 338 34 362 106 C 386 176 348 272 200 372 Z';
   return <div style={{position: 'absolute', left: CX - 260, top: CY - 300, width: 520, height: 520, opacity: op, transform: `scale(${sx}, ${sy}) rotate(${Math.sin(t * 2.2) * 1.2}deg) translateY(${Math.sin(t * 1.1) * 10}px)`, transformOrigin: '50% 85%', filter: warm ? 'drop-shadow(0 0 80px rgba(255,179,71,.85))' : 'drop-shadow(0 0 70px rgba(255,50,90,.75))'}}>
@@ -75,8 +75,8 @@ const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number; t: number}> 
     </svg>
   </div>;
 };
-export const ShortD: React.FC = () => {
-  const f = useCurrentFrame(); const t = f / FPS;
+export const ShortD: React.FC<{off?: number; bare?: boolean}> = ({off = 0, bare = false}) => {
+  const f = useCurrentFrame() + off; const t = f / FPS;
   const narrow = Math.min(1, ez(9.1, 14.5, t, Easing.inOut(Easing.cubic)) * 0.9 + 0.1 * ez(18, 24, t)) * (1 - 0.6 * ez(35.2, 39, t));
   const R0 = 400; const gate = 1 - 0.55 * narrow; // lumen radius factor at plaque
   const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3); const tw = t + 0.05 * Math.sin(t * 7.54 - 0.6) + 0.35 * ez(2, 6, t) ; const kick = SCN.reduce((m, c) => m + 0.05 * Math.exp(-Math.max(0, t - c.a) * 5) * (t >= c.a ? 1 : 0), 0); const cam = 1 + 0.10 * Math.pow(ez(0, 9, t), 2.2) + 0.012 * pulse + kick;
@@ -186,6 +186,7 @@ export const ShortD: React.FC = () => {
           </div>
         </>;
       })()}
+      {!bare && <>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(40,90,160,.18), rgba(0,0,0,0))', opacity: ez(0, 1, t) * (1 - ez(4.2, 4.8, t)) + ez(23.6, 24.4, t) * (1 - ez(35, 35.8, t)), mixBlendMode: 'screen'}} />
       <svg width={W} height={H} style={{position: 'absolute', pointerEvents: 'none'}}>{[0, 1, 2].map((L) => <g key={L} style={{filter: `blur(${[0, 3, 9][L]}px)`}} opacity={[0.35, 0.3, 0.28][L]}>{Array.from({length: [30, 14, 7][L]}, (_, k) => { const r2 = rng(L * 100 + k + 9); const sp = [18, 40, 70][L]; const x = (r2() * W + t * sp * (0.4 + r2())) % W; const y = (r2() * H - t * sp * 0.7 * (0.5 + r2()) + H * 3) % H; return <circle key={k} cx={x} cy={y} r={[2, 5, 11][L] * (0.6 + r2())} fill="#ffd9c0" />; })}</g>)}</svg>
       {SCN.slice(1).map((c, i) => { const u = (t - c.a + 0.1) / 0.4; if (u < 0 || u > 1) return null; const a = Math.sin(u * Math.PI); return <AbsoluteFill key={'fl' + i} style={{opacity: a * 0.55, background: 'radial-gradient(circle at 50% 43%, rgba(255,230,200,.95) 0%, rgba(255,120,140,.35) 28%, transparent 62%)', transform: `scale(${1 + u * 0.6})`, mixBlendMode: 'screen'}} />; })}
@@ -208,6 +209,7 @@ export const ShortD: React.FC = () => {
         <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: q > 0 ? 1 : 0}}><Pill k="share" label="SHARE" p={q} t={t} pulse={pulse} /></div></>; })()}
       {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1340, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
+      </>}
     </AbsoluteFill>
   );
 };
