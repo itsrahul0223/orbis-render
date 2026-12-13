@@ -1,7 +1,7 @@
 import json,os,sys,urllib.request,urllib.parse
 job=json.load(open('ytupload/job.json'))
 ch=job['channel'].upper()
-ALIAS={'MONEYMACHINE':'SCIENCETODAY'}; rt=os.environ['YT_REFRESH_'+ALIAS.get(ch,ch)]
+ALIAS={'MONEYMACHINE':'SCIENCETODAY','SCIENCETODAY':'PERSONAL'}; rt=os.environ['YT_REFRESH_'+ALIAS.get(ch,ch)]
 d=urllib.parse.urlencode({'client_id':os.environ['YT_OAUTH_CLIENT_ID'],'client_secret':os.environ['YT_OAUTH_CLIENT_SECRET'],'refresh_token':rt,'grant_type':'refresh_token'}).encode()
 tok=json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token',d)))['access_token']
 H={'Authorization':'Bearer '+tok}
