@@ -1,0 +1,15 @@
+name: yt-upload
+on:
+  push:
+    branches: ['ytupload-*']
+    paths: ['ytupload/job.json']
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ytupload/upload.py
+        env:
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_REFRESH_LUMINA: ${{ secrets.YT_REFRESH_LUMINA }}
