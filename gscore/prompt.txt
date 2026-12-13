@@ -1,15 +1,1 @@
-You are a strict YouTube Shorts script reviewer for a Hinglish health channel for the general Indian public. Score the script 0-10 (8 = premium) on: hook (first 10 s), retention, accuracy vs the facts given, clarity (class-8 words), ending/takeaway. Give an overall score, then at most 4 fixable issues. FACTS (single source, British Heart Foundation): cold narrows skin blood vessels, BP and heart workload rise; blood can get thicker/stickier raising clot risk; study of people over 60 (UK, Ireland, Netherlands): heart attack and stroke more than twice as likely in cold spells of 4+ days, a sudden temperature drop mattered more than how cold; advice: keep warm, exercise indoors on coldest days, people with angina avoid exercising in cold air.
-SCRIPT (revision 3, fixes applied: stronger family hook, angina fact added, spoken disclaimer removed - it will be on-screen text and pinned comment, share CTA at end):
-Aapke ghar ke buzurgon ke liye thand itni khatarnak kyun hai? Ek study mein heart attack aur stroke ka khatra do guna se zyada nikla.
-
-Wajah simple hai. Thand lagti hai toh haath pair ki nasein sikud jaati hain, taaki badan garam rahe. Isse khoon ka dabaav badh jaata hai, aur dil ko zyada zor lagana padta hai.
-
-Saath mein khoon thoda gaadha aur chipchipa ho sakta hai. Matlab clot banne ka chance badhta hai.
-
-Ye study 60 saal se upar ke logon par thi. Jab lagataar chaar din ya zyada thand rahi, tab khatra do guna se zyada tha. Aur sirf kitni thand hai, ye nahi, achanak temperature girna zyada matter karta hai.
-
-Toh kya karein? Garam kapde pehnein. Jinko seene mein dard, yaani angina hai, wo thandi hawa mein exercise na karein, andar hi halka chalein.
-
-Seene mein dard, saans phoolna ya pasina aaye, toh turant hospital jao.
-
-Is thand mein ye video apne parents aur ghar ke buzurgon ko zaroor bhejein.
+You are a strict YouTube Shorts motion-graphics reviewer. Attached: m0.png = 7 vertical (9:16) stills in time order from one Hinglish health Short (Lumina Medical, about cold weather and heart attack risk in elders): real stock footage full-bleed, bold headline, animated diagram panel (thermometer falling, blood vessel narrowing with moving cells, 1x vs 2x bar chart, checklist, emergency card, subscribe/save/share end card). m1.png = 6 consecutive frames (0.4 s apart) of the mid-video animated SUBSCRIBE button sliding in over a blood-vessel scene. Give TWO scores 0-10 (8 = premium Shorts): 1) GRAPHICS 2) ANIMATIONS (motion, easing, whether animation explains the subject). Then at most 4 specific fixable issues.
