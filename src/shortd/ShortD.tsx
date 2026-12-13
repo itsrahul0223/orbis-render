@@ -37,8 +37,8 @@ export const ShortD: React.FC = () => {
           <g clipPath="url(#wc)">{rings.map((g) => { const rr = R0 * g.s * (g.z > 0.78 ? 1 : 1); const lum = rr * (g.z < 0.55 ? gate : gate + (1 - gate) * ((g.z - 0.55) / 0.45)); return (
             <g key={g.i} opacity={Math.min(1, g.z * 2.2) * (1 - Math.max(0, (g.z - 0.9) * 10))}>
               <circle cx={CX} cy={CY} r={rr} fill="none" stroke="#ff7a90" strokeWidth={1 + g.s * 1.5} opacity={0.18} />
-              {Array.from({length: 9}, (_, k) => { const a = k * 0.7 + g.i * 0.37; const inset = Math.min(rr - lum, 260) * narrow; const sz0 = (v: number) => v * 0.1; const rd = Math.min(rr, 600) - inset * 0.12 - sz0(inset); const sz = Math.max(0, inset * 0.22 + 4 * narrow) * (0.7 + 0.5 * Math.abs(Math.sin(k * 2.1 + g.i))); return <circle key={k} cx={CX + Math.cos(a) * rd} cy={CY + Math.sin(a) * rd} r={sz} fill="url(#plaque)" opacity={0.95 * narrow} />; })}
-            </g>); })}</g>
+              {(() => { const M = 48; const pts = (rad: (k: number) => number) => Array.from({length: M}, (_, k) => { const an = (k / M) * 6.2832; const r = rad(k); return `${k ? 'L' : 'M'}${(CX + Math.cos(an) * r).toFixed(1)} ${(CY + Math.sin(an) * r).toFixed(1)}`; }).join('') + 'Z'; const inset = Math.min(rr - lum, 150) * narrow; const outer = pts(() => rr * 1.02); const inner = pts((k) => rr - inset * (0.55 + 0.45 * Math.abs(Math.sin(k * 0.35 + g.i * 0.3)))); return <path d={outer + inner} fillRule="evenodd" fill="url(#plaque)" opacity={0.5 * narrow} />; })()}
+          </g>); })}</g>
           <circle cx={CX} cy={CY} r={260} fill="url(#core)" opacity={0.55} />
           {cells.map((c, i) => {
             const z = (c.z0 + t * c.sp) % 1; const s = Math.pow(z, 2.0) * 2.8 + 0.04;
