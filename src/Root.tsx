@@ -11,6 +11,7 @@ import {Proto} from './math/Proto';
 import {Hba1c, DUR as HBA_DUR} from './hba1c/Hba1c';
 import {Statins, DUR as STAT_DUR} from './statins/Statins';
 import {Thyroid, DUR as THY_DUR} from './thyroid/Thyroid';
+import {ShortB, SBDUR} from './shortb/ShortB';
 import {ShortA2, SDUR2} from './thyroid/ShortA2';
 import {ShortA, SDUR} from './thyroid/ShortA';
 import {AntLong} from './ant/AntLong';
@@ -34,6 +35,7 @@ export const Root: React.FC = () => (
     <Composition id="Hba1c" component={Hba1c as any} width={1920} height={1080} fps={30} durationInFrames={HBA_DUR} />
     <Composition id="Statins" component={Statins as any} width={1920} height={1080} fps={30} durationInFrames={STAT_DUR} />
     <Composition id="Thyroid" component={Thyroid as any} width={1920} height={1080} fps={30} durationInFrames={THY_DUR} />
+    <Composition id="ShortB" component={ShortB as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR} />
     <Composition id="ThyroidShortA2" component={ShortA2 as any} width={1080} height={1920} fps={30} durationInFrames={SDUR2} />
     <Composition id="ThyroidShortA" component={ShortA as any} width={1080} height={1920} fps={30} durationInFrames={SDUR} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
