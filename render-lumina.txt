@@ -1,2 +1,1 @@
-# Thyroid line removed for ShortB2 render
-ShortB2 ep/lumina-shortb 1734 600
+ShortD ep/lumina-shortd 1662 600
