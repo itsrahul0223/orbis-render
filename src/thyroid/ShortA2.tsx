@@ -9,43 +9,43 @@ const SC = [
   {a: 24.75, b: 36.77, clip: '6290542', h: ['TSH ek message hai', 'dimaag ka signal'], viz: 'tsh'},
   {a: 36.77, b: 57.66, clip: '6998077', h: ['Thoda TSH', 'bimari nahi'], viz: 'dots'},
 ];
-const Panel: React.FC<{children: React.ReactNode}> = ({children}) => <div style={{position: 'absolute', left: 70, right: 70, top: 1060, height: 540, borderRadius: 44, background: 'rgba(8,18,36,.82)', border: '1.5px solid rgba(255,255,255,.18)', boxShadow: '0 0 90px rgba(45,212,191,.18)', overflow: 'hidden'}}>{children}</div>;
+const Panel: React.FC<{children: React.ReactNode}> = ({children}) => <div style={{position: 'absolute', left: 70, right: 70, top: 1130, height: 470, borderRadius: 44, background: 'rgba(8,18,36,.82)', border: '1.5px solid rgba(255,255,255,.18)', boxShadow: '0 0 90px rgba(45,212,191,.18)', overflow: 'hidden'}}>{children}</div>;
 const Lbl: React.FC<{x: number; y: number; c?: string; size?: number; children: React.ReactNode; o?: number}> = ({x, y, c = '#fff', size = 40, children, o = 1}) => <div style={{position: 'absolute', left: x, top: y, width: 800, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: size, color: c, opacity: o}}>{children}</div>;
 
 const Gauge: React.FC<{f: number}> = ({f}) => {
-  const ang = -80 + 160 * ez(0.5, 2.2, f) - (f > 5.2 ? 140 * ez(5.2, 6.6, f) : 0) + (f > 8 ? 120 * ez(8, 9.2, f) : 0);
+  const ang = -80 + 160 * ez(0.5, 2.4, f, Easing.inOut(Easing.cubic)) - (f > 5.2 ? 140 * ez(5.2, 6.8, f, Easing.inOut(Easing.cubic)) : 0) + (f > 8 ? 120 * ez(8, 9.4, f, Easing.inOut(Easing.cubic)) : 0);
   const lab = f < 5.2 ? ['Zyada chale', K.amber] : f < 8 ? ['Kam chale', K.teal] : ['Thakaan · wajan · thand', K.teal];
   return <Panel>
-    <svg width={940} height={560}><path d="M120 400 A350 350 0 0 1 820 400" stroke="rgba(255,255,255,.2)" strokeWidth={34} fill="none" strokeLinecap="round" />
+    <svg width={940} height={470}><g transform="translate(0 14)"><path d="M120 400 A350 350 0 0 1 820 400" stroke="rgba(255,255,255,.2)" strokeWidth={34} fill="none" strokeLinecap="round" />
       <path d="M120 400 A350 350 0 0 1 470 50" stroke={K.teal} strokeWidth={34} fill="none" strokeLinecap="round" opacity={0.9} />
       <path d="M470 50 A350 350 0 0 1 820 400" stroke={K.amber} strokeWidth={34} fill="none" strokeLinecap="round" opacity={0.9} />
-      <g transform={`translate(470 400) rotate(${ang})`}><rect x={-8} y={-310} width={16} height={310} rx={8} fill="#fff" /></g><circle cx={470} cy={400} r={28} fill="#fff" /></svg>
-    <Lbl x={70} y={450} c={lab[1] as string} size={54}>{lab[0]}</Lbl></Panel>;
+      <g transform={`translate(470 400) rotate(${ang})`}><rect x={-8} y={-310} width={16} height={310} rx={8} fill="#fff" /></g><circle cx={470} cy={400} r={28} fill="#fff" /></g></svg>
+    <Lbl x={70} y={415} c={lab[1] as string} size={54}>{lab[0]}</Lbl></Panel>;
 };
 const Tsh: React.FC<{f: number}> = ({f}) => {
   const t = ez(1, 3, f); const h = 80 + 230 * ez(7.5, 10.5, f);
-  return <Panel><svg width={940} height={560}>
-    <rect x={150} y={420 - 80 * t} width={170} height={80 * t} rx={18} fill={K.teal} /><text x={235} y={470} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">Thyroid</text>
-    <rect x={620} y={420 - h * ez(2, 3.5, f)} width={170} height={h * ez(2, 3.5, f)} rx={18} fill={K.amber} /><text x={705} y={470} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">TSH</text>
+  return <Panel><svg width={940} height={470}>
+    <rect x={150} y={380 - 80 * t} width={170} height={80 * t} rx={18} fill={K.teal} /><text x={235} y={455} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">Thyroid</text>
+    <rect x={620} y={380 - h * ez(2, 3.5, f)} width={170} height={h * ez(2, 3.5, f)} rx={18} fill={K.amber} /><text x={705} y={455} textAnchor="middle" fill="#fff" fontSize={34} fontFamily="SG">TSH</text>
     <path d="M330 300 L600 300" stroke="#fff" strokeWidth={6} strokeDasharray="14 12" opacity={ez(5, 6, f)} /><text x={465} y={270} textAnchor="middle" fill="#fff" fontSize={32} fontFamily="SG" opacity={ez(5, 6, f)}>message</text></svg>
-    <Lbl x={70} y={500} c={K.amber} size={40} o={ez(8, 9, f)}>Thyroid sust, TSH upar</Lbl></Panel>;
+    <Lbl x={70} y={40} c={K.amber} size={40} o={ez(8, 9, f)}>Thyroid sust, TSH upar</Lbl></Panel>;
 };
 const Dots: React.FC<{f: number}> = ({f}) => <Panel>
-  <svg width={940} height={560}>{Array.from({length: 10}, (_, i) => { const p = ez(0.4 + i * 0.12, 0.9 + i * 0.12, f, Easing.out(Easing.back(2))); const hi = i === 0; const on = hi && f > 5; return <g key={i} transform={`translate(${130 + (i % 5) * 170} ${120 + Math.floor(i / 5) * 170}) scale(${p})`}><circle r={55} fill={on ? K.amber : 'rgba(255,255,255,.25)'} /><circle cy={-18} r={16} fill="#050d1b" opacity={.55} /><rect x={-22} y={4} width={44} height={36} rx={18} fill="#050d1b" opacity={.55} /></g>; })}</svg>
-  <Lbl x={70} y={430} c="#fff" size={46} o={ez(3, 4, f)}>10 mein 1 ka TSH halka upar</Lbl>
-  <Lbl x={70} y={490} c={K.teal} size={40} o={ez(10, 11, f)}>Kuch hafton baad dobara test</Lbl></Panel>;
+  <svg width={940} height={470}>{Array.from({length: 10}, (_, i) => { const p = ez(0.4 + i * 0.12, 0.9 + i * 0.12, f, Easing.out(Easing.back(2))); const hi = i === 0; const on = hi && f > 5; return <g key={i} transform={`translate(${130 + (i % 5) * 170} ${90 + Math.floor(i / 5) * 170}) scale(${p})`}><circle r={55} fill={on ? K.amber : 'rgba(255,255,255,.25)'} /><circle cy={-18} r={16} fill="#050d1b" opacity={.55} /><rect x={-22} y={4} width={44} height={36} rx={18} fill="#050d1b" opacity={.55} /></g>; })}</svg>
+  <Lbl x={70} y={340} c="#fff" size={44} o={ez(3, 4, f)}>10 mein 1 ka TSH halka upar</Lbl>
+  <Lbl x={70} y={400} c={K.sky} size={38} o={ez(10, 11, f)}>Kuch hafton baad dobara test</Lbl></Panel>;
 
 const Scene: React.FC<{s: typeof SC[0]; i: number}> = ({s, i}) => {
   const f = useCurrentFrame() / FPS;
   const p = ez(0.05, 0.6, f, Easing.out(Easing.exp));
   const zoom = 1.04 + f * 0.004;
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 20%, #102a52 0%, #0a1a33 40%, #050d1b 85%)'}}>
-    <div style={{position: 'absolute', left: 70, right: 70, top: 150, height: 560, borderRadius: 44, overflow: 'hidden', border: '1.5px solid rgba(255,255,255,.2)'}}>
-      <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`thyroid/vid/${s.clip}.mp4`)} muted startFrom={(i * 40) % 100} style={{width: 1000 * 1.78, height: 560 * 1.1, objectFit: 'cover', marginLeft: -(1000 * 1.78 - 940) / 2, transform: `scale(${zoom})`}} /></Loop>
+    <div style={{position: 'absolute', left: 70, right: 70, top: 140, height: 640, borderRadius: 44, overflow: 'hidden', border: '1.5px solid rgba(255,255,255,.2)'}}>
+      <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`thyroid/vid/${s.clip}.mp4`)} muted startFrom={(i * 40) % 100} style={{width: 1000 * 1.78, height: 640 * 1.1, objectFit: 'cover', marginLeft: -(1000 * 1.78 - 940) / 2, transform: `scale(${zoom})`}} /></Loop>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.1), rgba(5,13,27,.45))'}} /></div>
-    <div style={{position: 'absolute', left: 70, right: 70, top: 745, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 86, lineHeight: 1.05, opacity: p, transform: `translateY(${(1 - p) * 40}px)`, textShadow: '0 4px 24px rgba(0,0,0,.7)'}}>{s.h[0]}<br /><span style={{color: K.amber, fontSize: 70}}>{s.h[1]}</span></div>
+    <div style={{position: 'absolute', left: 70, right: 70, top: 810, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 80, lineHeight: 1.05, opacity: p, transform: `translateY(${(1 - p) * 40}px)`, textShadow: '0 4px 24px rgba(0,0,0,.7)'}}>{s.h[0]}<br /><span style={{color: K.amber, fontSize: 66}}>{s.h[1]}</span></div>
     {s.viz === 'gauge' && <Gauge f={f} />}{s.viz === 'tsh' && <Tsh f={f} />}{s.viz === 'dots' && <Dots f={f} />}
-    {s.viz === 'hook' && <Panel><Lbl x={70} y={80} c={K.amber} size={150}>TSH 6</Lbl><Lbl x={70} y={290} c="#fff" size={60}>Thoda zyada hai</Lbl><Lbl x={70} y={390} c={K.teal} size={50} o={ez(3, 4, f)}>Kya dawai zaroori hai?</Lbl></Panel>}
+    {s.viz === 'hook' && <Panel><Lbl x={70} y={50} c={K.amber} size={150}>TSH 6</Lbl><Lbl x={70} y={250} c="#fff" size={60}>Thoda zyada hai</Lbl><Lbl x={70} y={340} c={K.sky} size={50} o={ez(3, 4, f)}>Kya dawai zaroori hai?</Lbl></Panel>}
   </AbsoluteFill>;
 };
 export const ShortA2: React.FC<{audio?: boolean}> = ({audio = true}) => {
