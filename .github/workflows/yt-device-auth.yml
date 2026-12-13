@@ -1,0 +1,15 @@
+name: yt-device-auth
+on:
+  push:
+    branches: ['ytauth-*']
+    paths: ['ytauth/channel.txt']
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 ytauth/device.py
+        env:
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
