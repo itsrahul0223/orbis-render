@@ -4,6 +4,8 @@ prompt=open(os.path.join(d,'prompt.txt')).read()
 parts=[{"text":prompt}]
 for f in sorted(glob.glob(os.path.join(d,'*.png'))):
     parts.append({"inline_data":{"mime_type":"image/png","data":base64.b64encode(open(f,'rb').read()).decode()}})
+for f in sorted(glob.glob(os.path.join(d,'*.mp4'))):
+    parts.append({"inline_data":{"mime_type":"video/mp4","data":base64.b64encode(open(f,'rb').read()).decode()}})
 body=json.dumps({"contents":[{"parts":parts}]}).encode()
 for name in ['GEMINI_API_KEY','GEMINI_API_KEY_2','GEMINI_API_KEY_3']:
     k=os.environ.get(name)
