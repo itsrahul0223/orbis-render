@@ -1,8 +1,21 @@
 import React from 'react';
-import {AbsoluteFill, Easing, useCurrentFrame, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Easing, useCurrentFrame, Img, staticFile, Audio} from 'remotion';
 import {K, FPS, ez, rng, SANS, SERIF, FontLoader2} from '../statins/kit';
 
-export const SDDUR = 8 * FPS;
+export const TD = 55.41;
+export const SDDUR = Math.round(TD * FPS);
+const SCN = [
+  {a: 0, b: 4.6, k: 'WINTER ALERT', h: 'Cold strains elderly hearts'},
+  {a: 4.6, b: 9.1, k: 'RISK DOUBLES', h: 'Heart attack and stroke'},
+  {a: 9.1, b: 13.9, k: 'VESSELS NARROW', h: 'Cold tightens your arteries'},
+  {a: 13.9, b: 18.6, k: 'PRESSURE RISES', h: 'Your heart works harder'},
+  {a: 18.6, b: 23.6, k: 'CLOT RISK', h: 'Thicker blood can clot'},
+  {a: 23.6, b: 35.2, k: 'STUDY: AGE 60+', h: 'Sudden drops in temperature raise the risk'},
+  {a: 35.2, b: 41.7, k: 'KEEP WARM', h: 'Chest pain can be angina'},
+  {a: 41.7, b: 44.2, k: 'AVOID', h: 'No exercise in cold air'},
+  {a: 44.2, b: 48.9, k: 'GET HELP NOW', h: 'Chest pain. Breathless. Sweating.'},
+  {a: 48.9, b: TD, k: 'SHARE WITH PARENTS', h: 'Subscribe · Save · Share'},
+];
 const W = 1080, H = 1920, CX = 540, CY = 820;
 const N = 70;
 const cells = (() => { const r = rng(11); return Array.from({length: N}, () => ({a: r() * 6.283, rad: 0.15 + r() * 0.75, z0: r(), sp: 0.16 + r() * 0.1, s: 0.7 + r() * 0.6, wob: r() * 6.28})); })();
@@ -10,7 +23,7 @@ const specks = (() => { const r = rng(5); return Array.from({length: 40}, () => 
 
 export const ShortD: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
-  const narrow = ez(2.2, 6, t, Easing.inOut(Easing.cubic)); // plaque growth 0..1
+  const narrow = Math.min(1, ez(9.1, 14.5, t, Easing.inOut(Easing.cubic)) * 0.9 + 0.1 * ez(18, 24, t)) * (1 - 0.6 * ez(35.2, 39, t));
   const R0 = 400; const gate = 1 - 0.55 * narrow; // lumen radius factor at plaque
   const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3); const tw = t + 0.05 * Math.sin(t * 7.54 - 0.6) + 0.35 * ez(2, 6, t) ; const cam = 1 + 0.06 * ez(0, 8, t, Easing.inOut(Easing.sin)) + 0.012 * pulse;
   const sway = Math.sin(t * 0.9) * 10;
@@ -53,23 +66,49 @@ export const ShortD: React.FC = () => {
       <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.35}}><filter id="tex"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="3" /><feColorMatrix values="0 0 0 0 1  0 0 0 0 0.8  0 0 0 0 0.6  0 0 0 1.4 -0.35" /></filter><circle cx={CX} cy={CY} r={620} filter="url(#tex)" /></svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 43%, transparent 38%, rgba(2,4,10,.82) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,7,15,.7) 0%, transparent 18%, transparent 62%, rgba(4,7,15,.92) 82%)'}} />
+      {/* scene overlays */}
+      {(() => {
+        const win = (a: number, b: number) => ez(a, a + 0.6, t) * (1 - ez(b - 0.5, b, t));
+        const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
+        const dim = Math.max(hp, hw, th, ek, en);
+        const beat = 1 + 0.07 * pulse;
+        const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 330 + y).toFixed(1); } return d; };
+        const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
+        return <>
+          <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
+          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hp, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 60px rgba(255,60,90,.7))'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
+          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hw, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 70px rgba(255,179,71,.8)) saturate(1.1)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
+          <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
+          <svg width={W} height={H} style={{position: 'absolute', opacity: th}}>
+            <rect x={CX - 40} y={CY - 380} width={80} height={600} rx={40} fill="#0d1d36" stroke="#7DD3FC" strokeWidth={5} />
+            <circle cx={CX} cy={CY + 280} r={70} fill="#7DD3FC" />
+            <rect x={CX - 18} y={CY - 340 + temp * 420} width={36} height={500 - temp * 420} rx={18} fill="#7DD3FC" />
+            {Array.from({length: 7}, (_, i) => <line key={i} x1={CX + 52} x2={CX + 90} y1={CY - 330 + i * 80} y2={CY - 330 + i * 80} stroke="#8fa8c4" strokeWidth={4} />)}
+            <text x={CX + 130} y={CY - 280 + temp * 420} fontFamily="SG" fontWeight={700} fontSize={40} letterSpacing={6} fill="#7DD3FC">COLD</text>
+          </svg>
+          <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
+          <div style={{position: 'absolute', left: 120, right: 120, top: CY - 220, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
+            {[['▶', 'SUBSCRIBE', '#e11d48', '#fff'], ['★', 'SAVE', '#7DD3FC', '#04070f'], ['↗', 'SHARE', '#ffb347', '#04070f']].map(([ic, lb, bg, fg], i) => { const q = ez(49.4 + i * 0.35, 50.1 + i * 0.35, t, Easing.out(Easing.back(2))); return <div key={i} style={{textAlign: 'center', transform: `scale(${q * (1 + 0.05 * pulse)})`, opacity: q}}><div style={{width: 130, height: 130, borderRadius: 65, background: bg, color: fg, fontSize: 62, lineHeight: '130px', fontFamily: SANS, fontWeight: 700}}>{ic}</div><div style={{marginTop: 18, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4, color: K.ice}}>{lb}</div></div>; })}
+          </div>
+        </>;
+      })()}
       {/* logo every frame */}
       <div style={{position: 'absolute', left: 60, top: 64, display: 'flex', alignItems: 'center', gap: 18}}>
         <Img src={staticFile('shortc/emblem.png')} style={{width: 64, height: 64, objectFit: 'contain'}} />
         <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: K.ice}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
       </div>
-      {/* lower third captions */}
-      {[
-        {a: 0.3, b: 2.6, k: 'INSIDE YOUR ARTERY', h: 'Blood flows freely'},
-        {a: 2.6, b: 5.4, k: 'COLD WEATHER', h: 'Vessels tighten. Space shrinks.'},
-        {a: 5.4, b: 8, k: 'THE RISK', h: 'Pressure up. Clot risk up.'},
-      ].map((c, i) => { const p = ez(c.a, c.a + 0.6, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.4, c.b, t); const o = p * q; return (
-        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: 1300, opacity: o, transform: `translateY(${(1 - p) * 36}px)`}}>
+      {SCN.map((c, i) => { const p = ez(c.a + 0.1, c.a + 0.7, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = i === SCN.length - 1 ? p : p * q; const big = i === SCN.length - 1; return (
+        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 1000 : 1300, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div>
-          <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347'}} />
-          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.8)', letterSpacing: -1.5}}>{c.h}</div>
+          <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
+          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.8)', letterSpacing: -1.5}}>{c.h}</div>
         </div>); })}
-      <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / 8) * 100}%`, background: '#ffb347'}} />
+      {(() => { const p = ez(2.2 + 18.6, 21.2 + 1, t) * (1 - ez(23.2, 23.6, t)); const q = ez(37.7, 38.5, t) * (1 - ez(41.2, 41.7, t)); return <>
+        <div style={{position: 'absolute', left: 80, right: 80, top: 1560, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#fff'}}><span style={{background: '#e11d48', padding: '16px 34px', borderRadius: 60}}>▶ SUBSCRIBE</span></div>
+        <div style={{position: 'absolute', left: 80, right: 80, top: 1560, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#04070f'}}><span style={{background: '#ffb347', padding: '16px 34px', borderRadius: 60}}>↗ SHARE</span></div></>; })()}
+      {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1560, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 26, color: 'rgba(143,168,196,.9)', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
+      <Audio src={staticFile('shortc/voice.mp3')} />
+      <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
     </AbsoluteFill>
   );
 };
