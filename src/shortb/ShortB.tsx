@@ -41,15 +41,16 @@ const Share: React.FC<{f: number}> = ({f}) => <Box h={380}><Txt y={50} c={K.ambe
 
 
 const Cta: React.FC<{f: number; kind: 'sub' | 'share'}> = ({f, kind}) => { const q = ez(0, 0.5, f, Easing.out(Easing.back(2))) * (1 - ez(2.6, 3.0, f)); const press = ez(1.2, 1.4, f) * (1 - ez(1.6, 1.8, f));
-  return <div style={{position: 'absolute', right: 50, top: 520, opacity: q, transform: `translateX(${(1 - q) * 300}px) scale(${1 - 0.06 * press})`, display: 'flex', alignItems: 'center', gap: 16, padding: '18px 28px', borderRadius: 60, background: kind === 'sub' ? '#e11d2e' : K.teal, fontFamily: SANS, fontWeight: 800, fontSize: 44, color: kind === 'sub' ? '#fff' : '#0a1424', boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>{kind === 'sub' ? '▶ SUBSCRIBE' : '↗ SHARE'}{press > 0.5 && <span style={{fontSize: 40}}>✓</span>}</div>; };
+  return <div style={{position: 'absolute', left: '50%', marginLeft: -190, top: 880, opacity: q, transform: `translateY(${(1 - q) * 120}px) scale(${1 - 0.06 * press})`, display: 'flex', alignItems: 'center', gap: 16, padding: '18px 28px', borderRadius: 60, background: kind === 'sub' ? '#e11d2e' : K.teal, fontFamily: SANS, fontWeight: 800, fontSize: 44, color: kind === 'sub' ? '#fff' : '#0a1424', boxShadow: '0 10px 40px rgba(0,0,0,.5)'}}>{kind === 'sub' ? '▶ SUBSCRIBE' : '↗ SHARE'}{press > 0.5 && <span style={{fontSize: 40}}>✓</span>}</div>; };
 const Scene: React.FC<{s: Sc; i: number}> = ({s, i}) => {
   const f = useCurrentFrame() / FPS;
   const w1 = ez(0.05, 0.5, f, Easing.out(Easing.back(2))); const w2 = ez(0.35, 0.8, f, Easing.out(Easing.back(2)));
   return <AbsoluteFill style={{background: K.ink}}>
-    <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`shortb/vid/${s.clip}.mp4`)} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.05 + f * 0.01})`, filter: 'brightness(1.1)'}} /></Loop>
+    <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`shortb/vid/${s.clip}.mp4`)} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.05 + f * 0.01 + 0.08 * (1 - ez(0, 0.35, f))})`, filter: 'brightness(1.1)'}} /></Loop>
+    <AbsoluteFill style={{background: '#fff', opacity: 0.35 * (1 - ez(0, 0.25, f))}} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.8) 0%, rgba(5,13,27,.1) 28%, rgba(5,13,27,.1) 45%, rgba(5,13,27,.85) 100%)'}} />
-    <div style={{position: 'absolute', left: 60, right: 60, top: 190, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 92, lineHeight: 1.05, textShadow: '0 4px 28px rgba(0,0,0,.8)'}}>
-      <div style={{opacity: w1, transform: `translateY(${(1 - w1) * 50}px)`}}>{s.h[0]}</div><div style={{color: K.amber, fontSize: 72, opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`}}>{s.h[1]}</div></div>
+    <div style={{position: 'absolute', left: 60, right: 60, top: 190, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 78, lineHeight: 1.05, textShadow: '0 4px 28px rgba(0,0,0,.8)'}}>
+      <div style={{opacity: w1, transform: `translateY(${(1 - w1) * 50}px)`}}>{s.h[0]}</div><div style={{color: K.amber, fontSize: 62, opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`}}>{s.h[1]}</div></div>
     {s.viz === 'thermo' && <Thermo f={f} />}{s.viz === 'vessel' && <Vessel f={f} />}{s.viz === 'bars' && <Bars f={f} />}{s.viz === 'tips' && <Tips f={f} />}{s.viz === 'sos' && <Sos f={f} />}{s.viz === 'share' && <Share f={f} />}
   {i === 1 && f > 11 && f < 14.2 && <Cta f={f - 11} kind="sub" />}{i === 2 && f > 8 && f < 11.2 && <Cta f={f - 8} kind="share" />}
   </AbsoluteFill>;
@@ -60,8 +61,8 @@ export const ShortB: React.FC<{audio?: boolean}> = ({audio = true}) => {
     <FontLoader2 />
     {SC.map((s, i) => <Sequence key={i} from={Math.round(s.a * FPS)} durationInFrames={Math.round((s.b - s.a) * FPS)}><Scene s={s} i={i} /></Sequence>)}
     <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
-    <div style={{position: 'absolute', left: 60, right: 60, top: 1700, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.2)'}}><div style={{width: `${(f / T) * 100}%`, height: 8, borderRadius: 4, background: K.teal}} /></div>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1730, textAlign: 'center', fontFamily: SANS, fontSize: 34, color: '#eaf6ff'}}>Educational only · Doctor se salah lein</div>
+    <div style={{position: 'absolute', left: 60, right: 60, top: 1690, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.2)'}}><div style={{width: `${(f / T) * 100}%`, height: 8, borderRadius: 4, background: K.teal}} /></div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1625, textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 40, color: '#fff', textShadow: '0 2px 12px rgba(0,0,0,.9)'}}>Educational only · Doctor se salah lein</div>
     {audio && <Audio src={staticFile('shortb/voice.mp3')} />}
   </AbsoluteFill>;
 };
