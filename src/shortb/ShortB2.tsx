@@ -28,7 +28,7 @@ const Vessel: React.FC<{f: number}> = ({f}) => { const w = 170 - 105 * ez(2, 6, 
   return <Box><svg width={960} height={520}>
     <path d={`M40 ${260 - w} Q480 ${260 - w * 0.25} 920 ${260 - w} L920 ${260 + w} Q480 ${260 + w * 0.25} 40 ${260 + w} Z`} fill="rgba(251,113,133,.35)" stroke={K.coral} strokeWidth={6} />
     {Array.from({length: 8}, (_, i) => <circle key={i} cx={(((f * 160 * (1 + bp)) + i * 120) % 880) + 40} cy={260 + Math.sin(i * 2) * w * 0.4} r={20} fill={K.coral} stroke="#fff" strokeWidth={3} />)}</svg>
-  <Txt y={28} c={K.amber} s={44} o={ez(2, 3, f)}>Nasein tang: BP {Math.round(120 + 30 * ez(4, 12, f))}</Txt><Txt y={440} c="#fff" s={44} o={ez(6, 7, f)}>Dil ko zyada zor lagana padta hai</Txt></Box>; };
+  <Txt y={22} c={K.amber} s={44} o={ez(2, 3, f)}>Nasein tang: BP {Math.round(120 + 30 * ez(4, 12, f))}</Txt><Txt y={440} c="#fff" s={44} o={ez(6, 7, f)}>Dil ko zyada zor lagana padta hai</Txt></Box>; };
 const Bars: React.FC<{f: number}> = ({f}) => { const a = ez(3, 5, f, Easing.out(Easing.back(1.6))); const pulse = 1 + 0.05 * Math.sin(f * 7);
   return <Box><div style={{position: 'absolute', left: 0, right: 0, top: 20, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 300, lineHeight: 1, color: K.coral, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 0 60px rgba(251,113,133,.6)', opacity: a, transform: `scale(${(0.5 + 0.5 * a) * pulse})`}}>2x</div>
   <Txt y={330} c="#fff" s={46} o={ez(5, 6, f)}>60+ saal: heart attack, stroke</Txt><Txt y={400} c={K.amber} s={44} o={ez(7, 8, f)}>4+ din thand ke baad</Txt></Box>; };

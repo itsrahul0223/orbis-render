@@ -1,2 +1,2 @@
-Thyroid ep/lumina-thyroid 4023 600
-# thyroid v1 1797075171
+# Thyroid line removed for ShortB2 render
+ShortB2 ep/lumina-shortb 1734 600
