@@ -81,7 +81,7 @@ export const ShortD: React.FC = () => {
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
 
           <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
-            {[[CX - 230, 'NORMAL', 0], [CX + 230, 'COLD', 1]].map(([x, lb, k], i) => { const sh = k ? 1 - 0.55 * ez(10, 12.5, t, Easing.inOut(Easing.cubic)) : 1; return <g key={i}><circle cx={x as number} cy={CY - 20} r={150} fill="none" stroke="#b3203a" strokeWidth={40} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="#e11d48" opacity={0.85} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="none" stroke="#ffb347" strokeWidth={k ? 14 : 0} /><text x={x as number} y={CY + 250} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={50} letterSpacing={6} fill={k ? '#ffb347' : '#c8dcf0'}>{lb as string}</text></g>; })}
+            {[[CX - 230, 'NORMAL', 0], [CX + 230, 'COLD', 1]].map(([x, lb, k], i) => { const sh = k ? 1 - 0.55 * ez(9.5, 11.5, t, Easing.inOut(Easing.cubic)) : 1; return <g key={i}><circle cx={x as number} cy={CY - 20} r={150} fill="none" stroke="#b3203a" strokeWidth={40} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="#e11d48" opacity={0.85} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="none" stroke="#ffb347" strokeWidth={k ? 14 : 0} /><text x={x as number} y={CY + 250} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={50} letterSpacing={6} fill={k ? '#ffb347' : '#c8dcf0'}>{lb as string}</text></g>; })}
             <path d={`M ${CX - 40} ${CY - 20} L ${CX + 40} ${CY - 20}`} stroke="#8fa8c4" strokeWidth={5} markerEnd="" />
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: pr}}>
@@ -92,10 +92,10 @@ export const ShortD: React.FC = () => {
             <text x={CX} y={CY + 300} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ff4d6d">PRESSURE</text>
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: cl}}>
-            {(() => { const g = ez(19, 22, t, Easing.out(Easing.cubic)); const CC = Array.from({length: 34}, (_, k) => { const an = k * 2.399; const r = (22 + 20 * Math.sqrt(k)) * g; return {x: CX + Math.cos(an) * r, y: CY - 20 + Math.sin(an) * r * 0.9, a: k * 47}; }); return <g>
+            {(() => { const g = ez(19, 22, t, Easing.out(Easing.cubic)); const CC = Array.from({length: 34}, (_, k) => { const an = k * 2.399; const r = (30 + 29 * Math.sqrt(k)) * g; return {x: CX + Math.cos(an) * r, y: CY - 20 + Math.sin(an) * r * 0.9, a: k * 47}; }); return <g>
               <circle cx={CX} cy={CY - 20} r={230 * g} fill="url(#core)" opacity={0.5} />
               {CC.filter((_, k) => k % 3 === 0).map((c, k) => { const d = CC[(k * 3 + 5) % CC.length]; return <path key={'s' + k} d={`M${c.x} ${c.y} Q ${(c.x + d.x) / 2 + 40 * Math.sin(k)} ${(c.y + d.y) / 2 + 40 * Math.cos(k)} ${d.x} ${d.y}`} stroke="#ffe8a3" strokeWidth={3} fill="none" opacity={0.7 * g} />; })}
-              {CC.map((c, k) => <g key={k} transform={`rotate(${c.a + t * 12} ${c.x} ${c.y})`}><ellipse cx={c.x} cy={c.y} rx={40} ry={28} fill="url(#cell)" /><ellipse cx={c.x} cy={c.y} rx={20} ry={9} fill="#5a0a1c" opacity={0.55} /><ellipse cx={c.x - 12} cy={c.y - 9} rx={10} ry={4} fill="#fff" opacity={0.35} /></g>)}
+              {CC.map((c, k) => <g key={k} transform={`rotate(${c.a + t * 12} ${c.x} ${c.y})`}><ellipse cx={c.x} cy={c.y} rx={52} ry={36} fill="url(#cell)" /><ellipse cx={c.x} cy={c.y} rx={26} ry={11} fill="#5a0a1c" opacity={0.55} /><ellipse cx={c.x - 12} cy={c.y - 9} rx={10} ry={4} fill="#fff" opacity={0.35} /></g>)}
               <text x={CX} y={CY + 280} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ff4d6d" opacity={g}>CLOT</text></g>; })()}
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: th}}>
