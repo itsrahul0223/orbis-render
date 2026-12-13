@@ -15,7 +15,7 @@ const SC: Sc[] = [
 ];
 const Box: React.FC<{children: React.ReactNode; h?: number}> = ({children, h = 520}) => {
   const f = useCurrentFrame() / FPS; const pe = ez(0.2, 0.75, f, Easing.out(Easing.back(1.5)));
-  return <div style={{position: 'absolute', left: 60, right: 60, top: 1090, height: h, borderRadius: 44, background: 'rgba(8,18,36,.84)', border: '1.5px solid rgba(255,255,255,.2)', opacity: pe, transform: `translateY(${(1 - pe) * 80}px)`, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: 'scale(0.9)', transformOrigin: 'center'}}>{children}</div></div>;
+  return <div style={{position: 'absolute', left: 60, right: 60, top: 1050, height: h, borderRadius: 44, background: 'rgba(8,18,36,.84)', border: '1.5px solid rgba(255,255,255,.2)', opacity: pe, transform: `translateY(${(1 - pe) * 80}px)`, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: 'scale(0.9)', transformOrigin: 'center'}}>{children}</div></div>;
 };
 const Txt: React.FC<{x?: number; y: number; c?: string; s?: number; o?: number; children: React.ReactNode}> = ({y, c = '#fff', s = 48, o = 1, children}) => <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: s, color: c, opacity: o}}>{children}</div>;
 
@@ -26,7 +26,7 @@ const Thermo: React.FC<{f: number}> = ({f}) => { const lvl = 1 - 0.75 * ez(0.5, 
 const Vessel: React.FC<{f: number}> = ({f}) => { const w = 150 - 80 * ez(2, 6, f, Easing.inOut(Easing.cubic)); const bp = ez(4, 12, f);
   return <Box><svg width={960} height={520}>
     <path d={`M40 ${260 - w} Q480 ${260 - w * 0.25} 920 ${260 - w} L920 ${260 + w} Q480 ${260 + w * 0.25} 40 ${260 + w} Z`} fill="rgba(251,113,133,.35)" stroke={K.coral} strokeWidth={6} />
-    {Array.from({length: 8}, (_, i) => <circle key={i} cx={(((f * 160 * (1 + bp)) + i * 120) % 880) + 40} cy={260 + Math.sin(i * 2) * w * 0.4} r={16} fill={K.coral} />)}</svg>
+    {Array.from({length: 8}, (_, i) => <circle key={i} cx={(((f * 160 * (1 + bp)) + i * 120) % 880) + 40} cy={260 + Math.sin(i * 2) * w * 0.4} r={16} fill={K.coral} stroke="#fff" strokeWidth={3} />)}</svg>
   <Txt y={30} c={K.amber} s={42} o={ez(2, 3, f)}>Nasein tang</Txt><Txt y={440} c="#fff" s={44} o={ez(6, 7, f)}>Dil ko zyada zor lagana padta hai</Txt></Box>; };
 const Bars: React.FC<{f: number}> = ({f}) => { const a = ez(5, 7, f, Easing.out(Easing.back(1.4))); const b = ez(6.5, 8.5, f, Easing.out(Easing.back(1.4)));
   return <Box><svg width={960} height={520}>
@@ -47,10 +47,10 @@ const Scene: React.FC<{s: Sc; i: number}> = ({s, i}) => {
   const w1 = ez(0.05, 0.5, f, Easing.out(Easing.back(2))); const w2 = ez(0.35, 0.8, f, Easing.out(Easing.back(2)));
   return <AbsoluteFill style={{background: K.ink}}>
     <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`shortb/vid/${s.clip}.mp4`)} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.05 + f * 0.01 + 0.08 * (1 - ez(0, 0.35, f))})`, filter: 'brightness(1.1)'}} /></Loop>
-    <AbsoluteFill style={{background: '#fff', opacity: 0.12 * (1 - ez(0, 0.25, f))}} />
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.8) 0%, rgba(5,13,27,.1) 28%, rgba(5,13,27,.1) 45%, rgba(5,13,27,.85) 100%)'}} />
+    <AbsoluteFill style={{background: '#fff', opacity: 0.22 * (1 - ez(0, 0.2, f))}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.92) 0%, rgba(5,13,27,.55) 22%, rgba(5,13,27,.1) 36%, rgba(5,13,27,.1) 45%, rgba(5,13,27,.85) 100%)'}} />
     <div style={{position: 'absolute', left: 60, right: 60, top: 230, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 78, lineHeight: 1.05, textShadow: '0 4px 28px rgba(0,0,0,.8)'}}>
-      <div style={{opacity: w1, transform: `translateY(${(1 - w1) * 50}px)`}}>{s.h[0]}</div><div style={{color: K.amber, fontSize: 62, opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`}}>{s.h[1]}</div></div>
+      <div style={{opacity: w1, transform: `translateY(${(1 - w1) * 50}px)`}}>{s.h[0]}</div><div style={{color: K.amber, fontSize: 62, textShadow: '0 3px 20px rgba(0,0,0,1), 0 0 40px rgba(0,0,0,.9)', opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`}}>{s.h[1]}</div></div>
     {s.viz === 'thermo' && <Thermo f={f} />}{s.viz === 'vessel' && <Vessel f={f} />}{s.viz === 'bars' && <Bars f={f} />}{s.viz === 'tips' && <Tips f={f} />}{s.viz === 'sos' && <Sos f={f} />}{s.viz === 'share' && <Share f={f} />}
   {i === 1 && f > 11 && f < 14.2 && <Cta f={f - 11} kind="sub" />}{i === 2 && f > 8 && f < 11.2 && <Cta f={f - 8} kind="share" />}
   </AbsoluteFill>;
