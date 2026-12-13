@@ -105,6 +105,8 @@ const SceneStudy: React.FC<{t: number; l: number}> = ({l}) => {
       <defs><linearGradient id="plaque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff7a90" /><stop offset="1" stopColor="#b3203a" /></linearGradient></defs>
       <polyline points={temp.map((v, i) => `${gx + 85 + i * 160},${gy + v * gh * 0.9 * 1}`).join(' ')} fill="none" stroke="#7DD3FC" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1200} strokeDashoffset={1200 * (1 - tp)} style={{filter: 'drop-shadow(0 0 16px #7DD3FC)'}} />
       {temp.map((v, i) => tp > (i + 0.5) / 5 && <circle key={i} cx={gx + 85 + i * 160} cy={gy + v * gh * 0.9} r={14} fill="#eaf6ff" />)}
+      {ez(5.2, 5.9, l) > 0 && <g opacity={ez(5.2, 5.9, l) * (0.7 + 0.3 * Math.sin(l * 6))}><rect x={gx + 40 + 2 * 160 - 15} y={gy - 10} width={160 * 3 - 10} height={gh + 30} rx={22} fill="rgba(255,77,109,.12)" stroke="#ff4d6d" strokeWidth={4} strokeDasharray="14 10" /><text x={gx + 40 + 3.5 * 160 - 25} y={gy + gh + 105} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={40} letterSpacing={6} fill="#ff7a90">SUDDEN DROP</text></g>}
+      {ez(8.4, 9, l) > 0 && <g opacity={ez(8.4, 9, l)}><path d={`M${gx + 40} ${gy - 62} H${gx + 40 + 4 * 160 + 90}`} stroke="#7DD3FC" strokeWidth={6} /><text x={gx + 600} y={gy - 82} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={36} letterSpacing={5} fill="#7DD3FC">4+ COLD DAYS</text></g>}
       {['1', '2', '3', '4', '5'].map((d, i) => <text key={d} x={gx + 85 + i * 160} y={gy + gh + 50} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={34} fill="#8fa8c4">DAY {d}</text>)}
       <text x={gx} y={gy - 30} fontFamily="SG" fontWeight={700} fontSize={34} letterSpacing={5} fill="#7DD3FC">TEMPERATURE ↓</text>
       <text x={gx + gw} y={gy - 30} textAnchor="end" fontFamily="SG" fontWeight={700} fontSize={34} letterSpacing={5} fill="#ff7a90">RISK ↑</text>
@@ -146,7 +148,7 @@ const SceneSOS: React.FC<{t: number; l: number}> = ({t, l}) => {
         <ellipse cx={210} cy={50} rx={flash ? 260 : 120} ry={flash ? 90 : 40} fill={flash ? '#ff3b5c' : '#3b82f6'} opacity={0.18} />
       </g>
       <g transform="translate(60 330)"><rect width={230} height={420} rx={40} fill="#0b1226" stroke="#8fa8c4" strokeWidth={5} /><rect x={16} y={36} width={198} height={348} rx={22} fill="#101c3d" /><text x={115} y={160} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={64} fill="#ff4d6d">112</text><circle cx={115} cy={270} r={50} fill="#16a34a" /><path d="M95 262 L110 285 L142 252" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" /></g>
-      {items.map(([lb, c, d], i) => { const p = ez(0.8 + i * 0.7, 1.4 + i * 0.7, l, Easing.out(Easing.back(2))); return <g key={lb as string} transform={`translate(${560 + i * 190} 430) scale(${p})`} opacity={p}><circle cx={0} cy={0} r={78} fill="rgba(255,255,255,.07)" stroke={c as string} strokeWidth={5} /><g transform="scale(1.2)"><path d={d as string} fill={c as string} /></g><text x={0} y={140} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={28} letterSpacing={2} fill={c as string}>{lb as string}</text></g>; })}
+      {items.map(([lb, c, d], i) => { const p = ez(0.8 + i * 0.7, 1.4 + i * 0.7, l, Easing.out(Easing.back(2))); return <g key={lb as string} transform={`translate(${520 + i * 175} 430) scale(${p})`} opacity={p}><circle cx={0} cy={0} r={78} fill="rgba(255,255,255,.07)" stroke={c as string} strokeWidth={5} /><g transform="scale(1.2)"><path d={d as string} fill={c as string} /></g><text x={0} y={140} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={28} letterSpacing={2} fill={c as string}>{lb as string}</text></g>; })}
     </svg>
   </AbsoluteFill>;
 };
@@ -155,15 +157,15 @@ export const ShortE: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
   const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3);
   const S = SCN; const fade = (a: number, b: number) => ez(a, a + 0.3, t) * (b - t > 0 ? 1 : 0);
-  const sc = (i: number, node: React.ReactNode) => t >= S[i].a && t < S[i].b ? <AbsoluteFill key={i} style={{opacity: ez(S[i].a, S[i].a + 0.3, t)}}>{node}</AbsoluteFill> : null;
+  const sc = (i: number, node: React.ReactNode) => t >= S[i].a && t < S[i].b ? <AbsoluteFill key={i} style={{opacity: ez(S[i].a, S[i].a + 0.3, t), transform: 'translateY(150px) scale(1.1)', transformOrigin: '50% 30%'}}>{node}</AbsoluteFill> : null;
   const last = S[S.length - 1];
   return <AbsoluteFill style={{background: '#04070f'}}>
     <FontLoader2 />
     {sc(0, <SceneCold t={t} />)}
     {sc(1, <SceneRisk t={t} l={t - S[1].a} pulse={pulse} />)}
-    {t >= S[2].a && t < S[2].b && <AbsoluteFill style={{opacity: ez(S[2].a, S[2].a + 0.3, t)}}><ShortD bare /></AbsoluteFill>}
+    {t >= S[2].a && t < S[2].b && <AbsoluteFill style={{opacity: ez(S[2].a, S[2].a + 0.3, t), transform: 'translateY(150px) scale(1.1)', transformOrigin: '50% 30%'}}><ShortD bare /></AbsoluteFill>}
     {sc(3, <SceneBP t={t} l={t - S[3].a} pulse={pulse} />)}
-    {t >= S[4].a && t < S[4].b && <AbsoluteFill style={{opacity: ez(S[4].a, S[4].a + 0.3, t)}}><ShortD bare /></AbsoluteFill>}
+    {t >= S[4].a && t < S[4].b && <AbsoluteFill style={{opacity: ez(S[4].a, S[4].a + 0.3, t), transform: 'translateY(150px) scale(1.1)', transformOrigin: '50% 30%'}}><ShortD bare /></AbsoluteFill>}
     {sc(5, <SceneStudy t={t} l={t - S[5].a} />)}
     {sc(6, <SceneWarm t={t} l={t - S[6].a} pulse={pulse} />)}
     {sc(7, <SceneNoRun t={t} l={t - S[7].a} />)}
@@ -178,16 +180,16 @@ export const ShortE: React.FC = () => {
     <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.14}}><filter id="gr2"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 6} /><feColorMatrix type="saturate" values="0" /></filter><rect width={W} height={H} filter="url(#gr2)" /></svg>
     {S.slice(1).map((c, i) => { const u = (t - c.a + 0.1) / 0.4; if (u < 0 || u > 1) return null; return <AbsoluteFill key={'fl' + i} style={{opacity: Math.sin(u * Math.PI) * 0.5, background: 'radial-gradient(circle at 50% 45%, rgba(255,230,200,.9) 0%, rgba(255,120,140,.3) 28%, transparent 62%)', transform: `scale(${1 + u * 0.6})`, mixBlendMode: 'screen'}} />; })}
     <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 260, background: 'linear-gradient(180deg, rgba(4,7,15,.8), transparent)'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1060, bottom: 0, background: 'linear-gradient(180deg, transparent, rgba(4,7,15,.92) 38%)'}} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1200, bottom: 0, background: 'linear-gradient(180deg, transparent, rgba(4,7,15,.9) 30%)'}} />
     <div style={{position: 'absolute', left: 60, top: 64, display: 'flex', alignItems: 'center', gap: 18}}><Img src={staticFile('shortc/emblem.png')} style={{width: 64, height: 64, objectFit: 'contain'}} /><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: K.ice}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div></div>
-    {S.slice(0, -1).map((c, i) => { const p = ez(c.a, c.a + 0.5, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = p * q; return <div key={i} style={{position: 'absolute', left: 80, right: 80, top: 1200, opacity: o, transform: `translateY(${(1 - p) * 36}px)`}}>
+    {S.slice(0, -1).map((c, i) => { const p = ez(c.a, c.a + 0.5, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = p * q; return <div key={i} style={{position: 'absolute', left: 80, right: 80, top: 1330, opacity: o, transform: `translateY(${(1 - p) * 36}px)`}}>
       <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div><div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347'}} />
       <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: c.h.length > 22 ? 94 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h.split(' ').map((w, wi) => { const wp = ez(c.a + 0.15 + wi * 0.09, c.a + 0.55 + wi * 0.09, t, Easing.out(Easing.cubic)); return <span key={wi} style={{display: 'inline-block', marginRight: '0.22em', opacity: wp, transform: `translateY(${(1 - wp) * 28}px)`, filter: `blur(${(1 - wp) * 8}px)`}}>{w}</span>; })}</div></div>; })}
     {(() => { const p = ez(20.8, 21.5, t, Easing.out(Easing.back(2))) * (1 - ez(22.9, 23.4, t)); const q = ez(37.7, 38.4, t, Easing.out(Easing.back(2))) * (1 - ez(41.0, 41.6, t)); return <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1480, textAlign: 'center', opacity: p > 0 ? 1 : 0}}><Pill k="sub" label="SUBSCRIBE" p={p} t={t} pulse={pulse} /></div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1480, textAlign: 'center', opacity: q > 0 ? 1 : 0}}><Pill k="share" label="SHARE" p={q} t={t} pulse={pulse} /></div></>; })()}
-    <div style={{position: 'absolute', left: 80, right: 80, top: 1000, opacity: ez(49.5, 50.2, t), textAlign: 'center'}}><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>SHARE WITH PARENTS</div><div style={{marginTop: 18, fontFamily: SERIF, fontStyle: 'italic', fontSize: 112, lineHeight: 1.02, color: K.ice}}>Subscribe · Save · Share</div></div>
-    <div style={{position: 'absolute', left: 80, right: 80, top: 1420, opacity: ez(49.8, 50.5, t), textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000'}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1620, textAlign: 'center', opacity: p > 0 ? 1 : 0}}><Pill k="sub" label="SUBSCRIBE" p={p} t={t} pulse={pulse} /></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1620, textAlign: 'center', opacity: q > 0 ? 1 : 0}}><Pill k="share" label="SHARE" p={q} t={t} pulse={pulse} /></div></>; })()}
+    <div style={{position: 'absolute', left: 80, right: 80, top: 1060, opacity: ez(49.5, 50.2, t), textAlign: 'center'}}><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>SHARE WITH PARENTS</div><div style={{marginTop: 18, fontFamily: SERIF, fontStyle: 'italic', fontSize: 112, lineHeight: 1.02, color: K.ice}}>Subscribe · Save · Share</div></div>
+    <div style={{position: 'absolute', left: 80, right: 80, top: 1500, opacity: ez(49.8, 50.5, t), textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000'}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
   </AbsoluteFill>;
 };
