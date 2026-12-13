@@ -14,6 +14,8 @@ def api(url,body=None,method='GET',extra=None,raw=None):
 me=json.load(api('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true'))
 print('CHANNEL',[i['snippet']['title'] for i in me.get('items',[])])
 if job.get('mode')=='whoami': sys.exit()
+if job.get('mode')=='delete':
+    api('https://www.googleapis.com/youtube/v3/videos?id='+job['video_id'],method='DELETE'); print('DELETED',job['video_id']); sys.exit()
 st={'privacyStatus':'private','selfDeclaredMadeForKids':False,'containsSyntheticMedia':job.get('ai',True)}
 if job.get('publish_at'): st['publishAt']=job['publish_at']
 meta={'snippet':{'title':job['title'],'description':job['description'],'categoryId':job.get('category','27')},'status':st}
