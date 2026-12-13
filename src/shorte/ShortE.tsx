@@ -22,10 +22,10 @@ const Elder: React.FC<{x: number; y: number; t: number; pose: 'walk' | 'stand' |
     <rect x={-52} y={-30} width={104} height={170} rx={38} fill={coat} />
     <rect x={-52} y={-30} width={104} height={64} rx={30} fill="rgba(255,255,255,.14)" />
     <rect x={-6} y={-24} width={12} height={160} fill="rgba(0,0,0,.18)" />
-    <g transform={`rotate(${sw * 0.9} 0 -4)`}><rect x={-10} y={-8} width={26} height={104} rx={13} fill={coat} /><circle cx={3} cy={98} r={13} fill="#e8b999" /></g>
+    <g transform={`rotate(${sw * 0.9} 0 -4)`}><rect x={-10} y={-8} width={26} height={104} rx={13} fill={coat} /><circle cx={3} cy={98} r={15} fill="#e0603a" /></g>
     <rect x={-44} y={-52} width={88} height={30} rx={15} fill="#e0603a" /><rect x={14} y={-40} width={22} height={74} rx={11} fill="#e0603a" transform={`rotate(${Math.sin(t * 3) * 4} 25 -40)`} />
     <circle cx={0} cy={-84} r={40} fill="#e8b999" />
-    <circle cx={14} cy={-88} r={4} fill="#2a2a2a" /><path d="M6 -66 Q16 -60 26 -66" stroke="#9a5b45" strokeWidth={4} fill="none" strokeLinecap="round" />
+    <circle cx={14} cy={-88} r={4} fill="#2a2a2a" /><circle cx={24} cy={-72} r={9} fill="#ff8c7a" opacity={0.45} /><path d="M6 -100 Q15 -106 24 -100" stroke="#5b4636" strokeWidth={4} fill="none" strokeLinecap="round" /><circle cx={2} cy={-150} r={14} fill="#e0603a" /><path d="M6 -66 Q16 -60 26 -66" stroke="#9a5b45" strokeWidth={4} fill="none" strokeLinecap="round" />
     <path d="M-42 -96 Q-40 -150 4 -148 Q46 -148 44 -100 L40 -104 Q0 -120 -38 -102 Z" fill="#3a2f55" />
     <rect x={-40} y={-112} width={80} height={14} rx={7} fill="#cfd8ea" opacity={0.5} />
   </g>;
@@ -42,6 +42,7 @@ const City: React.FC<{t: number; speed: number}> = ({t, speed}) => {
     <circle cx={820} cy={320} r={90} fill="#eaf4ff" opacity={0.9} /><circle cx={820} cy={320} r={150} fill="#eaf4ff" opacity={0.12} />
     {layer(0, 1010, 200, '#16315c', false)}{layer(1, 1060, 220, '#1d3f73', true)}{layer(2, 1100, 160, '#264e8c', true)}
     <rect y={1090} width={W} height={900} fill="url(#gnd)" />
+    {[0, 1, 2].map((k) => { const x = ((k * 420 - t * speed * 2.2) % 1500 + 1500) % 1500 - 200; return <g key={k}><rect x={x} y={760} width={10} height={340} fill="#0e1a33" /><circle cx={x + 5} cy={758} r={22} fill="#ffe3a3" /><path d={`M${x + 5} 780 L${x - 90} 1090 L${x + 100} 1090 Z`} fill="#ffe3a3" opacity={0.16} /></g>; })}
     <rect y={1090} width={W} height={10} fill="#ffffff" opacity={0.7} />
   </svg>;
 };
@@ -121,7 +122,7 @@ const SceneWarm: React.FC<{t: number; l: number; pulse: number}> = ({t, l, pulse
     <circle cx={540} cy={760} r={520} fill="url(#fire)" opacity={0.55 + 0.1 * Math.sin(t * 9)} />
     <rect y={1010} width={W} height={300} fill="#2a140c" /><rect x={90} y={380} width={300} height={380} rx={20} fill="#1a0d08" stroke="#6b3a22" strokeWidth={6} /><path d="M240 700 C200 640 250 600 240 540 C300 590 300 650 280 700 Z" fill="#ffb347" opacity={0.95} transform={`scale(${1 + 0.05 * Math.sin(t * 10)})`} />
     <Elder x={650} y={780} t={t} pose="stand" sc={1.5} coat="#c0603a" glow="#ffb347" />
-    <g transform="translate(655 790)"><circle r={0} /></g>
+    {Array.from({length: 3}, (_, k) => { const u = ((t * 0.8 + k / 3) % 1); return <circle key={k} cx={700 + Math.sin(u * 6 + k) * 10} cy={860 - u * 120} r={8 + u * 14} fill="#fff" opacity={(1 - u) * 0.4} />; })}<rect x={690} y={860} width={44} height={38} rx={8} fill="#f4e6d8" /><rect x={730} y={870} width={14} height={20} rx={7} fill="none" stroke="#f4e6d8" strokeWidth={5} />
   </svg>
   <HeartAt x={650} y={760} sz={170} t={l} pulse={pulse} warm />
   <svg width={W} height={H} style={{position: 'absolute'}}><circle cx={650} cy={760} r={110 + 60 * ((l * 1.3) % 1)} fill="none" stroke="#ff4d6d" strokeWidth={5} opacity={(1 - ((l * 1.3) % 1)) * ez(3, 3.6, l)} /><text x={650} y={600} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={40} letterSpacing={6} fill="#ff7a90" opacity={ez(3, 3.6, l)}>CHEST PAIN</text></svg>
@@ -129,7 +130,7 @@ const SceneWarm: React.FC<{t: number; l: number; pulse: number}> = ({t, l, pulse
 
 const SceneNoRun: React.FC<{t: number; l: number}> = ({t, l}) => <AbsoluteFill>
   <City t={t} speed={110} /><Snow t={t} n={110} />
-  <svg width={W} height={H} style={{position: 'absolute'}}><Elder x={470} y={800} t={t} pose="run" sc={1.5} /><Breath x={640} y={700} t={t * 2} />
+  <svg width={W} height={H} style={{position: 'absolute'}}><Elder x={470} y={800} t={t} pose="run" sc={1.5} /><Breath x={640} y={700} t={t * 2} />{Array.from({length: 8}, (_, k) => { const r2 = rng(k + 40); const y = 560 + r2() * 480; const u = ((t * 1.6 + r2()) % 1); return <line key={k} x1={80 + u * 300} y1={y} x2={200 + u * 300} y2={y} stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.35 * (1 - u)} />; })}
     <g transform={`translate(540 700) scale(${0.6 + 0.4 * ez(0.3, 0.9, l, Easing.out(Easing.back(2)))})`}><circle r={250} fill="rgba(4,7,15,.25)" stroke="#ff4d6d" strokeWidth={26} style={{filter: 'drop-shadow(0 0 22px #ff4d6d)'}} /><line x1={-176} y1={176} x2={176} y2={-176} stroke="#ff4d6d" strokeWidth={26} strokeLinecap="round" /></g></svg>
 </AbsoluteFill>;
 
@@ -139,16 +140,16 @@ const SceneSOS: React.FC<{t: number; l: number}> = ({t, l}) => {
   const items = [['CHEST PAIN', '#ff4d6d', 'M0 -26 C-34 -62 -90 -26 0 44 C90 -26 34 -62 0 -26 Z'], ['BREATHLESS', '#7DD3FC', 'M-30 -40 C-60 -10 -50 40 -10 44 L-10 -30 Z M30 -40 C60 -10 50 40 10 44 L10 -30 Z'], ['SWEATING', '#ffb347', 'M0 -50 C30 -10 36 20 0 44 C-36 20 -30 -10 0 -50 Z']];
   return <AbsoluteFill style={{background: 'linear-gradient(180deg,#0b1020,#1a0b17)'}}>
     <svg width={W} height={H} style={{position: 'absolute'}}>
-      <rect y={1010} width={W} height={300} fill="#161b2b" /><rect y={1150} width={W} height={10} fill="#ffb347" opacity={0.7} strokeDasharray="60 50" />
+      <rect y={1010} width={W} height={300} fill="#161b2b" />{Array.from({length: 8}, (_, k) => <rect key={k} x={((k * 180 - t * 600) % 1440 + 1440) % 1440 - 180} y={1146} width={90} height={12} rx={6} fill="#ffb347" opacity={0.75} />)}
       <g transform={`translate(${car} 880)`}>
-        <circle cx={60} cy={235} r={48} fill="#0a0e1a" /><circle cx={330} cy={235} r={48} fill="#0a0e1a" />
+        <g><circle cx={60} cy={235} r={48} fill="#0a0e1a" /><circle cx={60} cy={235} r={22} fill="#8fa8c4" /><line x1={60} y1={235} x2={60 + 22 * Math.cos(t * 20)} y2={235 + 22 * Math.sin(t * 20)} stroke="#0a0e1a" strokeWidth={5} /></g><g><circle cx={330} cy={235} r={48} fill="#0a0e1a" /><circle cx={330} cy={235} r={22} fill="#8fa8c4" /><line x1={330} y1={235} x2={330 + 22 * Math.cos(t * 20)} y2={235 + 22 * Math.sin(t * 20)} stroke="#0a0e1a" strokeWidth={5} /></g>
         <rect x={0} y={80} width={420} height={150} rx={24} fill="#f4f7fb" /><rect x={290} y={40} width={150} height={190} rx={26} fill="#e8eef7" /><rect x={320} y={70} width={90} height={60} rx={10} fill="#8fc2f3" />
         <rect x={0} y={150} width={420} height={26} fill="#e11d48" /><rect x={190} y={92} width={34} height={90} fill="#e11d48" /><rect x={162} y={120} width={90} height={34} fill="#e11d48" />
         <rect x={150} y={52} width={110} height={26} rx={10} fill={flash ? '#ff3b5c' : '#3b82f6'} style={{filter: 'drop-shadow(0 0 30px currentColor)'}} />
         <ellipse cx={210} cy={50} rx={flash ? 260 : 120} ry={flash ? 90 : 40} fill={flash ? '#ff3b5c' : '#3b82f6'} opacity={0.18} />
       </g>
       <g transform="translate(60 330)"><rect width={230} height={420} rx={40} fill="#0b1226" stroke="#8fa8c4" strokeWidth={5} /><rect x={16} y={36} width={198} height={348} rx={22} fill="#101c3d" /><text x={115} y={160} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={64} fill="#ff4d6d">112</text><circle cx={115} cy={270} r={50} fill="#16a34a" /><path d="M95 262 L110 285 L142 252" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" /></g>
-      {items.map(([lb, c, d], i) => { const p = ez(0.8 + i * 0.7, 1.4 + i * 0.7, l, Easing.out(Easing.back(2))); return <g key={lb as string} transform={`translate(${520 + i * 175} 430) scale(${p})`} opacity={p}><circle cx={0} cy={0} r={78} fill="rgba(255,255,255,.07)" stroke={c as string} strokeWidth={5} /><g transform="scale(1.2)"><path d={d as string} fill={c as string} /></g><text x={0} y={140} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={28} letterSpacing={2} fill={c as string}>{lb as string}</text></g>; })}
+      {items.map(([lb, c, d], i) => { const p = ez(0.8 + i * 0.7, 1.4 + i * 0.7, l, Easing.out(Easing.back(2))); return <g key={lb as string} transform={`translate(${500 + i * 190} 430) scale(${p})`} opacity={p}><circle cx={0} cy={0} r={78} fill="rgba(255,255,255,.07)" stroke={c as string} strokeWidth={5} /><g transform="scale(1.2)"><path d={d as string} fill={c as string} /></g><text x={0} y={140} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={23} letterSpacing={1} fill={c as string}>{lb as string}</text></g>; })}
     </svg>
   </AbsoluteFill>;
 };
@@ -157,7 +158,7 @@ export const ShortE: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
   const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3);
   const S = SCN; const fade = (a: number, b: number) => ez(a, a + 0.3, t) * (b - t > 0 ? 1 : 0);
-  const sc = (i: number, node: React.ReactNode) => t >= S[i].a && t < S[i].b ? <AbsoluteFill key={i} style={{opacity: ez(S[i].a, S[i].a + 0.3, t), transform: 'translateY(150px) scale(1.1)', transformOrigin: '50% 30%'}}>{node}</AbsoluteFill> : null;
+  const sc = (i: number, node: React.ReactNode) => { if (!(t >= S[i].a && t < S[i].b)) return null; const u = (t - S[i].a) / (S[i].b - S[i].a); return <AbsoluteFill key={i} style={{opacity: ez(S[i].a, S[i].a + 0.3, t), transform: `translate(${(0.5 - u) * 40}px, 150px) scale(${1.08 + 0.07 * u})`, transformOrigin: '50% 30%'}}>{node}</AbsoluteFill>; };
   const last = S[S.length - 1];
   return <AbsoluteFill style={{background: '#04070f'}}>
     <FontLoader2 />
