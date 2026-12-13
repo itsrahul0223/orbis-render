@@ -69,8 +69,8 @@ export const ShortD: React.FC = () => {
       {/* scene overlays */}
       {(() => {
         const win = (a: number, b: number) => ez(a, a + 0.6, t) * (1 - ez(b - 0.5, b, t));
-        const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
-        const dim = Math.max(hp, hw, th, ek, en);
+        const vs = win(9.1, 13.9), pr = win(13.9, 18.6), cl = win(18.6, 23.6); const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
+        const dim = Math.max(hp, hw, th, ek, en, vs, pr, cl);
         const beat = 1 + 0.07 * pulse;
         const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 330 + y).toFixed(1); } return d; };
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
@@ -79,6 +79,22 @@ export const ShortD: React.FC = () => {
           <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hp, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 60px rgba(255,60,90,.7))'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
           <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hw, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 70px rgba(255,179,71,.8)) saturate(1.1)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
+
+          <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
+            {[[CX - 230, 'NORMAL', 0], [CX + 230, 'COLD', 1]].map(([x, lb, k], i) => { const sh = k ? 1 - 0.55 * ez(10, 12.5, t, Easing.inOut(Easing.cubic)) : 1; return <g key={i}><circle cx={x as number} cy={CY - 20} r={150} fill="none" stroke="#b3203a" strokeWidth={40} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="#e11d48" opacity={0.85} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="none" stroke="#ffb347" strokeWidth={k ? 14 : 0} /><text x={x as number} y={CY + 250} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={38} letterSpacing={6} fill={k ? '#ffb347' : '#8fa8c4'}>{lb as string}</text></g>; })}
+            <path d={`M ${CX - 40} ${CY - 20} L ${CX + 40} ${CY - 20}`} stroke="#8fa8c4" strokeWidth={5} markerEnd="" />
+          </svg>
+          <svg width={W} height={H} style={{position: 'absolute', opacity: pr}}>
+            <path d={`M ${CX - 300} ${CY + 120} A 300 300 0 0 1 ${CX + 300} ${CY + 120}`} fill="none" stroke="#1a2d4d" strokeWidth={50} strokeLinecap="round" />
+            <path d={`M ${CX - 300} ${CY + 120} A 300 300 0 0 1 ${CX + 300} ${CY + 120}`} fill="none" stroke="url(#plaque)" strokeWidth={50} strokeLinecap="round" strokeDasharray={942} strokeDashoffset={942 * (1 - 0.35 - 0.6 * ez(14.3, 17.5, t, Easing.out(Easing.cubic)))} />
+            <g transform={`rotate(${-80 + 160 * (0.35 + 0.6 * ez(14.3, 17.5, t, Easing.out(Easing.cubic))) + 3 * pulse} ${CX} ${CY + 120})`}><line x1={CX} y1={CY + 120} x2={CX} y2={CY - 150} stroke="#fff" strokeWidth={10} strokeLinecap="round" /></g>
+            <circle cx={CX} cy={CY + 120} r={26} fill="#fff" />
+            <text x={CX - 300} y={CY + 215} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={32} letterSpacing={5} fill="#8fa8c4">LOW</text>
+            <text x={CX + 300} y={CY + 215} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={32} letterSpacing={5} fill="#ff4d6d">HIGH</text>
+          </svg>
+          <svg width={W} height={H} style={{position: 'absolute', opacity: cl}}>
+            {(() => { const g = ez(19, 22, t, Easing.out(Easing.cubic)); const pts = Array.from({length: 80}, (_, k) => { const an = (k / 80) * 6.2832; const r = (90 + 150 * g) * (1 + 0.05 * Math.sin(k * 0.4 + t * 2) + 0.03 * Math.sin(k * 0.3)); return `${k ? 'L' : 'M'}${(CX + Math.cos(an) * r).toFixed(1)} ${(CY - 20 + Math.sin(an) * r).toFixed(1)}`; }).join('') + 'Z'; return <g><path d={pts} fill="#7a0f26" stroke="#ff4d6d" strokeWidth={6} />{Array.from({length: 22}, (_, k) => { const an = k * 2.4; const r = (30 + 140 * ((k * 37) % 10) / 10) * g; return <ellipse key={k} cx={CX + Math.cos(an) * r} cy={CY - 20 + Math.sin(an) * r} rx={26} ry={16} fill="url(#cell)" transform={`rotate(${k * 40} ${CX + Math.cos(an) * r} ${CY - 20 + Math.sin(an) * r})`} />; })}{Array.from({length: 14}, (_, k) => <line key={'f' + k} x1={CX} y1={CY - 20} x2={CX + Math.cos(k * 0.45) * 300 * g} y2={CY - 20 + Math.sin(k * 0.45) * 300 * g} stroke="#ffb347" strokeWidth={2} opacity={0.5} />)}<text x={CX} y={CY + 280} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={44} letterSpacing={8} fill="#ff4d6d" opacity={g}>CLOT</text></g>; })()}
+          </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: th}}>
             <rect x={CX - 40} y={CY - 380} width={80} height={600} rx={40} fill="#0d1d36" stroke="#7DD3FC" strokeWidth={5} />
             <circle cx={CX} cy={CY + 280} r={70} fill="#7DD3FC" />
@@ -87,7 +103,7 @@ export const ShortD: React.FC = () => {
             <text x={CX + 130} y={CY - 280 + temp * 420} fontFamily="SG" fontWeight={700} fontSize={40} letterSpacing={6} fill="#7DD3FC">COLD</text>
           </svg>
           <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
-          <div style={{position: 'absolute', left: 120, right: 120, top: CY - 220, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
+          <div style={{position: 'absolute', left: 120, right: 120, top: CY - 300, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
             {[['▶', 'SUBSCRIBE', '#e11d48', '#fff'], ['★', 'SAVE', '#7DD3FC', '#04070f'], ['↗', 'SHARE', '#ffb347', '#04070f']].map(([ic, lb, bg, fg], i) => { const q = ez(49.4 + i * 0.35, 50.1 + i * 0.35, t, Easing.out(Easing.back(2))); return <div key={i} style={{textAlign: 'center', transform: `scale(${q * (1 + 0.05 * pulse)})`, opacity: q}}><div style={{width: 130, height: 130, borderRadius: 65, background: bg, color: fg, fontSize: 62, lineHeight: '130px', fontFamily: SANS, fontWeight: 700}}>{ic}</div><div style={{marginTop: 18, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4, color: K.ice}}>{lb}</div></div>; })}
           </div>
         </>;
@@ -97,11 +113,11 @@ export const ShortD: React.FC = () => {
         <Img src={staticFile('shortc/emblem.png')} style={{width: 64, height: 64, objectFit: 'contain'}} />
         <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: K.ice}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
       </div>
-      {SCN.map((c, i) => { const p = ez(c.a + 0.1, c.a + 0.7, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = i === SCN.length - 1 ? p : p * q; const big = i === SCN.length - 1; return (
-        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 1000 : 1300, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
+      {SCN.map((c, i) => { const p = ez(c.a, c.a + 0.5, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = i === SCN.length - 1 ? p : p * q; const big = i === SCN.length - 1; return (
+        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 1090 : 1300, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div>
           <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
-          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.8)', letterSpacing: -1.5}}>{c.h}</div>
+          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h}</div>
         </div>); })}
       {(() => { const p = ez(2.2 + 18.6, 21.2 + 1, t) * (1 - ez(23.2, 23.6, t)); const q = ez(37.7, 38.5, t) * (1 - ez(41.2, 41.7, t)); return <>
         <div style={{position: 'absolute', left: 80, right: 80, top: 1560, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#fff'}}><span style={{background: '#e11d48', padding: '16px 34px', borderRadius: 60}}>▶ SUBSCRIBE</span></div>
