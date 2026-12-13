@@ -13,21 +13,23 @@ const Elder: React.FC<{x: number; y: number; t: number; pose: 'walk' | 'stand' |
   const sp = pose === 'run' ? 11 : pose === 'walk' ? 6 : 0; const amp = pose === 'run' ? 42 : pose === 'walk' ? 24 : 0;
   const sw = Math.sin(t * sp) * amp; const bob = pose === 'stand' ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * sp)) * -(pose === 'run' ? 14 : 7);
   const lean = pose === 'run' ? 10 : 0;
+  const cid = 'cg' + coat.replace('#', ''); const blink = (t % 3.2) > 3.08 ? 0.1 : 1; const breathe = 1 + Math.sin(t * 2.2) * 0.012; const tilt = Math.sin(t * 1.3) * 2.5;
   return <g transform={`translate(${x} ${y + bob}) scale(${sc}) rotate(${lean})`}>
+    <defs><linearGradient id={cid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity="0.08" /><stop offset="0.4" stopColor={coat} /><stop offset="1" stopColor="#000" stopOpacity="0.4" /></linearGradient><radialGradient id="skinG" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#f7d2b8" /><stop offset="1" stopColor="#d9a07e" /></radialGradient></defs>
     <ellipse cx={0} cy={250 - bob} rx={90} ry={14} fill="rgba(0,0,0,.35)" />
     {glow && <circle cx={0} cy={60} r={170} fill={glow} opacity={0.25} />}
     <g transform={`rotate(${sw} -14 130)`}><rect x={-30} y={128} width={30} height={118} rx={14} fill="#2b3550" /><rect x={-38} y={236} width={50} height={18} rx={9} fill="#141a2b" /></g>
     <g transform={`rotate(${-sw} 14 130)`}><rect x={2} y={128} width={30} height={118} rx={14} fill="#38446a" /><rect x={-6} y={236} width={50} height={18} rx={9} fill="#141a2b" /></g>
     <g transform={`rotate(${-sw * 0.9} 0 -4)`}><rect x={-16} y={-8} width={26} height={104} rx={13} fill={coat} opacity={0.75} /><circle cx={-3} cy={98} r={13} fill="#e8b999" /></g>
-    <rect x={-52} y={-30} width={104} height={170} rx={38} fill={coat} />
+    <g transform={`scale(1 ${breathe})`}><rect x={-52} y={-30} width={104} height={170} rx={38} fill={coat} /><rect x={-52} y={-30} width={104} height={170} rx={38} fill={`url(#${cid})`} /><path d="M-52 60 Q0 90 52 60" stroke="rgba(0,0,0,.18)" strokeWidth={4} fill="none" /><path d="M-48 -4 Q-52 60 -40 130" stroke="rgba(255,255,255,.25)" strokeWidth={5} fill="none" strokeLinecap="round" /></g>
     <rect x={-52} y={-30} width={104} height={64} rx={30} fill="rgba(255,255,255,.14)" />
     <rect x={-6} y={-24} width={12} height={160} fill="rgba(0,0,0,.18)" />
     <g transform={`rotate(${sw * 0.9} 0 -4)`}><rect x={-10} y={-8} width={26} height={104} rx={13} fill={coat} /><circle cx={3} cy={98} r={15} fill="#e0603a" /></g>
     <rect x={-44} y={-52} width={88} height={30} rx={15} fill="#e0603a" /><rect x={14} y={-40} width={22} height={74} rx={11} fill="#e0603a" transform={`rotate(${Math.sin(t * 3) * 4} 25 -40)`} />
-    <circle cx={0} cy={-84} r={40} fill="#e8b999" />
-    <circle cx={14} cy={-88} r={4} fill="#2a2a2a" /><circle cx={24} cy={-72} r={9} fill="#ff8c7a" opacity={0.45} /><path d="M6 -100 Q15 -106 24 -100" stroke="#5b4636" strokeWidth={4} fill="none" strokeLinecap="round" /><circle cx={2} cy={-150} r={14} fill="#e0603a" /><path d="M6 -66 Q16 -60 26 -66" stroke="#9a5b45" strokeWidth={4} fill="none" strokeLinecap="round" />
+    <g transform={`rotate(${tilt} 0 -50)`}><circle cx={0} cy={-84} r={40} fill="url(#skinG)" />
+    <ellipse cx={14} cy={-88} rx={4.5} ry={4.5 * blink} fill="#2a2a2a" /><circle cx={24} cy={-72} r={9} fill="#ff8c7a" opacity={0.45} /><path d="M6 -100 Q15 -106 24 -100" stroke="#5b4636" strokeWidth={4} fill="none" strokeLinecap="round" /><circle cx={2} cy={-150} r={14} fill="#e0603a" /><path d="M6 -66 Q16 -60 26 -66" stroke="#9a5b45" strokeWidth={4} fill="none" strokeLinecap="round" />
     <path d="M-42 -96 Q-40 -150 4 -148 Q46 -148 44 -100 L40 -104 Q0 -120 -38 -102 Z" fill="#3a2f55" />
-    <rect x={-40} y={-112} width={80} height={14} rx={7} fill="#cfd8ea" opacity={0.5} />
+    <rect x={-40} y={-112} width={80} height={14} rx={7} fill="#cfd8ea" opacity={0.5} /></g>
   </g>;
 };
 const City: React.FC<{t: number; speed: number}> = ({t, speed}) => {
@@ -44,6 +46,8 @@ const City: React.FC<{t: number; speed: number}> = ({t, speed}) => {
     <rect y={1090} width={W} height={900} fill="url(#gnd)" />
     {[0, 1, 2].map((k) => { const x = ((k * 420 - t * speed * 2.2) % 1500 + 1500) % 1500 - 200; return <g key={k}><rect x={x} y={760} width={10} height={340} fill="#0e1a33" /><circle cx={x + 5} cy={758} r={22} fill="#ffe3a3" /><path d={`M${x + 5} 780 L${x - 90} 1090 L${x + 100} 1090 Z`} fill="#ffe3a3" opacity={0.16} /></g>; })}
     <rect y={1090} width={W} height={10} fill="#ffffff" opacity={0.7} />
+    {[0, 1].map((k) => { const x = ((k * 700 - t * speed * 3.2) % 1500 + 1500) % 1500 - 250; return <g key={'tr' + k} stroke="#0a1428" strokeWidth={9} strokeLinecap="round" fill="none" opacity={0.85}><path d={`M${x} 1100 L${x} 860 M${x} 930 L${x - 60} 870 M${x} 900 L${x + 55} 840 M${x} 980 L${x + 50} 930`} /></g>; })}
+    <path d="M0 1180 Q300 1130 560 1170 T1080 1150 L1080 1300 L0 1300 Z" fill="#f4f9ff" opacity={0.9} />
   </svg>;
 };
 const Snow: React.FC<{t: number; n?: number; op?: number}> = ({t, n = 70, op = 0.9}) => <svg width={W} height={H} style={{position: 'absolute', opacity: op}}>{Array.from({length: n}, (_, k) => { const r = rng(k * 17 + 2); const sp = 90 + r() * 200; const y = ((r() * H + t * sp) % (H + 40)) - 20; const x = r() * W + Math.sin(t * 1.4 + k) * 36; return <circle key={k} cx={x} cy={y} r={2 + r() * 5} fill="#fff" opacity={0.4 + r() * 0.6} />; })}</svg>;
