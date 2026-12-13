@@ -21,6 +21,32 @@ const N = 70;
 const cells = (() => { const r = rng(11); return Array.from({length: N}, () => ({a: r() * 6.283, rad: 0.15 + r() * 0.75, z0: r(), sp: 0.16 + r() * 0.1, s: 0.7 + r() * 0.6, wob: r() * 6.28})); })();
 const specks = (() => { const r = rng(5); return Array.from({length: 40}, () => ({x: r() * W, y: r() * 1500, s: 1 + r() * 3, sp: 0.3 + r()})); })();
 
+const Icon: React.FC<{k: 'sub' | 'save' | 'share'; c: string; s?: number}> = ({k, c, s = 52}) => (
+  <svg width={s} height={s} viewBox="0 0 48 48" fill="none" stroke={c} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
+    {k === 'sub' && <><path d="M14 8 L38 24 L14 40 Z" fill={c} /></>}
+    {k === 'save' && <path d="M12 6 H36 V43 L24 34 L12 43 Z" fill={c} fillOpacity={0.25} />}
+    {k === 'share' && <><path d="M26 6 L42 22 L26 38 V28 C14 28 8 33 6 42 C7 28 13 18 26 16 Z" fill={c} fillOpacity={0.25} /></>}
+  </svg>
+);
+const TONE = {sub: ['#ff5c7a', '#c8102e'], save: ['#7DD3FC', '#2f7fd1'], share: ['#ffd27a', '#e08a00']} as const;
+const Pill: React.FC<{k: 'sub' | 'save' | 'share'; label: string; p: number; t: number; pulse: number}> = ({k, label, p, t, pulse}) => {
+  const [a, b] = TONE[k]; const dark = k !== 'sub'; const sh = ((t * 0.9) % 1.6) * 520 - 120;
+  return <div style={{position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 20, padding: '20px 44px 20px 30px', borderRadius: 80, overflow: 'hidden', background: `linear-gradient(180deg, ${a} 0%, ${b} 100%)`, boxShadow: `0 0 ${30 + 30 * pulse}px ${b}aa, 0 14px 34px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.2)`, opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.85 + 0.15 * p + 0.02 * pulse})`}}>
+    <div style={{width: 74, height: 74, borderRadius: 37, background: 'rgba(255,255,255,.22)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'inset 0 2px 6px rgba(255,255,255,.4)'}}><Icon k={k} c={dark ? '#0a1a33' : '#fff'} s={44} /></div>
+    <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 46, letterSpacing: 6, color: dark ? '#0a1a33' : '#fff', textShadow: dark ? 'none' : '0 2px 6px rgba(0,0,0,.35)'}}>{label}</div>
+    <div style={{position: 'absolute', top: 0, bottom: 0, left: sh, width: 90, background: 'linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent)', transform: 'skewX(-18deg)'}} />
+  </div>;
+};
+const Orb: React.FC<{k: 'sub' | 'save' | 'share'; label: string; q: number; t: number; pulse: number}> = ({k, label, q, t, pulse}) => {
+  const [a, b] = TONE[k]; const dark = k !== 'sub';
+  return <div style={{textAlign: 'center', opacity: q, transform: `translateY(${(1 - q) * 30}px) scale(${0.7 + 0.3 * q})`}}>
+    <div style={{position: 'relative', width: 150, height: 150, margin: '0 auto'}}>
+      <div style={{position: 'absolute', inset: -((t * 40) % 30), borderRadius: '50%', border: `3px solid ${a}`, opacity: 0.5 - ((t * 40) % 30) / 60}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: `radial-gradient(circle at 35% 28%, ${a}, ${b})`, boxShadow: `0 0 ${34 + 26 * pulse}px ${b}cc, 0 16px 30px rgba(0,0,0,.6), inset 0 3px 0 rgba(255,255,255,.55)`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Icon k={k} c={dark ? '#0a1a33' : '#fff'} s={70} /></div>
+    </div>
+    <div style={{marginTop: 22, fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: 5, color: K.ice}}>{label}</div>
+  </div>;
+};
 const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number}> = ({pulse, warm, op}) => {
   const sx = 1 + 0.10 * pulse, sy = 1 - 0.05 * pulse;
   const D = 'M200 372 C 52 272 14 176 38 106 C 62 34 156 26 200 98 C 244 26 338 34 362 106 C 386 176 348 272 200 372 Z';
@@ -135,7 +161,7 @@ export const ShortD: React.FC = () => {
           </svg>
           <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
           <div style={{position: 'absolute', left: 120, right: 120, top: CY - 380, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
-            {[['▶', 'SUBSCRIBE', '#e11d48', '#fff'], ['★', 'SAVE', '#7DD3FC', '#04070f'], ['↗', 'SHARE', '#ffb347', '#04070f']].map(([ic, lb, bg, fg], i) => { const q = ez(49.4 + i * 0.35, 50.1 + i * 0.35, t, Easing.out(Easing.back(2))); return <div key={i} style={{textAlign: 'center', transform: `scale(${q * (1 + 0.05 * pulse)})`, opacity: q}}><div style={{width: 130, height: 130, borderRadius: 65, background: bg, color: fg, fontSize: 62, lineHeight: '130px', fontFamily: SANS, fontWeight: 700}}>{ic}</div><div style={{marginTop: 18, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4, color: K.ice}}>{lb}</div></div>; })}
+            {(['sub', 'save', 'share'] as const).map((k, i) => <Orb key={k} k={k} label={k === 'sub' ? 'SUBSCRIBE' : k === 'save' ? 'SAVE' : 'SHARE'} q={ez(49.3 + i * 0.3, 50.0 + i * 0.3, t, Easing.out(Easing.back(2)))} t={t} pulse={pulse} />)}
           </div>
         </>;
       })()}
@@ -150,9 +176,9 @@ export const ShortD: React.FC = () => {
           <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
           <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h}</div>
         </div>); })}
-      {(() => { const p = ez(2.2 + 18.6, 21.2 + 1, t) * (1 - ez(23.2, 23.6, t)); const q = ez(37.7, 38.5, t) * (1 - ez(41.2, 41.7, t)); return <>
-        <div style={{position: 'absolute', left: 80, right: 80, top: 1380, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#fff'}}><span style={{background: '#e11d48', padding: '16px 34px', borderRadius: 60}}>▶ SUBSCRIBE</span></div>
-        <div style={{position: 'absolute', left: 80, right: 80, top: 1380, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#04070f'}}><span style={{background: '#ffb347', padding: '16px 34px', borderRadius: 60}}>↗ SHARE</span></div></>; })()}
+      {(() => { const p = ez(20.8, 21.5, t, Easing.out(Easing.back(2))) * (1 - ez(22.9, 23.4, t)); const q = ez(37.7, 38.4, t, Easing.out(Easing.back(2))) * (1 - ez(41.0, 41.6, t)); return <>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: p > 0 ? 1 : 0}}><Pill k="sub" label="SUBSCRIBE" p={p} t={t} pulse={pulse} /></div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: q > 0 ? 1 : 0}}><Pill k="share" label="SHARE" p={q} t={t} pulse={pulse} /></div></>; })()}
       {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1340, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
       <Audio src={staticFile('shortc/voice.mp3')} />
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
