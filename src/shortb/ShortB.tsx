@@ -19,15 +19,16 @@ const Box: React.FC<{children: React.ReactNode; h?: number}> = ({children, h = 5
 };
 const Txt: React.FC<{x?: number; y: number; c?: string; s?: number; o?: number; children: React.ReactNode}> = ({y, c = '#fff', s = 48, o = 1, children}) => <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: s, color: c, opacity: o}}>{children}</div>;
 
-const Thermo: React.FC<{f: number}> = ({f}) => { const lvl = 1 - 0.75 * ez(0.5, 4.5, f, Easing.inOut(Easing.cubic)); return <Box>
-  <svg width={960} height={520}><rect x={440} y={50} width={80} height={330} rx={40} fill="rgba(255,255,255,.2)" /><rect x={448} y={50 + 330 * (1 - lvl)} width={64} height={330 * lvl} rx={32} fill={lvl > 0.5 ? K.amber : K.sky} /><circle cx={480} cy={410} r={60} fill={lvl > 0.5 ? K.amber : K.sky} />
-    <path d={`M200 ${120} L330 ${240}`} stroke={K.sky} strokeWidth={14} strokeLinecap="round" opacity={ez(3, 4, f)} /></svg>
-  <Txt y={440} c={K.sky} s={44} o={ez(4, 5, f)}>Achanak thand = zyada khatra</Txt></Box>; };
-const Vessel: React.FC<{f: number}> = ({f}) => { const w = 150 - 80 * ez(2, 6, f, Easing.inOut(Easing.cubic)); const bp = ez(4, 12, f);
+const Thermo: React.FC<{f: number}> = ({f}) => { const k = ez(0.5, 4.5, f, Easing.inOut(Easing.cubic)); const lvl = 1 - 0.75 * k; const deg = Math.round(28 - 22 * k); const col = lvl > 0.5 ? K.amber : K.sky; return <Box>
+  <svg width={960} height={520}><rect x={340} y={30} width={70} height={270} rx={35} fill="rgba(255,255,255,.2)" /><rect x={347} y={30 + 270 * (1 - lvl)} width={56} height={270 * lvl} rx={28} fill={col} /><circle cx={375} cy={335} r={52} fill={col} />
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={425} y={60 + i * 65} width={i % 2 ? 24 : 40} height={5} rx={2} fill="rgba(255,255,255,.4)" />)}
+    <text x={500} y={330} fill={col} fontSize={150} fontFamily="SG" fontWeight={800}>{deg}°</text></svg>
+  <Txt y={425} c={K.sky} s={42} o={ez(4, 5, f)}>Achanak thand = zyada khatra</Txt></Box>; };
+const Vessel: React.FC<{f: number}> = ({f}) => { const w = 170 - 105 * ez(2, 6, f, Easing.inOut(Easing.cubic)); const bp = ez(4, 12, f);
   return <Box><svg width={960} height={520}>
     <path d={`M40 ${260 - w} Q480 ${260 - w * 0.25} 920 ${260 - w} L920 ${260 + w} Q480 ${260 + w * 0.25} 40 ${260 + w} Z`} fill="rgba(251,113,133,.35)" stroke={K.coral} strokeWidth={6} />
-    {Array.from({length: 8}, (_, i) => <circle key={i} cx={(((f * 160 * (1 + bp)) + i * 120) % 880) + 40} cy={260 + Math.sin(i * 2) * w * 0.4} r={16} fill={K.coral} stroke="#fff" strokeWidth={3} />)}</svg>
-  <Txt y={30} c={K.amber} s={42} o={ez(2, 3, f)}>Nasein tang</Txt><Txt y={440} c="#fff" s={44} o={ez(6, 7, f)}>Dil ko zyada zor lagana padta hai</Txt></Box>; };
+    {Array.from({length: 8}, (_, i) => <circle key={i} cx={(((f * 160 * (1 + bp)) + i * 120) % 880) + 40} cy={260 + Math.sin(i * 2) * w * 0.4} r={20} fill={K.coral} stroke="#fff" strokeWidth={3} />)}</svg>
+  <Txt y={28} c={K.amber} s={44} o={ez(2, 3, f)}>Nasein tang: BP {Math.round(120 + 30 * ez(4, 12, f))}</Txt><Txt y={440} c="#fff" s={44} o={ez(6, 7, f)}>Dil ko zyada zor lagana padta hai</Txt></Box>; };
 const Bars: React.FC<{f: number}> = ({f}) => { const a = ez(5, 7, f, Easing.out(Easing.back(1.4))); const b = ez(6.5, 8.5, f, Easing.out(Easing.back(1.4)));
   return <Box><svg width={960} height={520}>
     <rect x={220} y={400 - 150 * a} width={190} height={150 * a} rx={18} fill={K.teal} /><rect x={550} y={400 - 300 * b} width={190} height={300 * b} rx={18} fill={K.coral} />
