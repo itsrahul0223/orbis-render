@@ -15,7 +15,7 @@ const SC: Sc[] = [
 ];
 const Box: React.FC<{children: React.ReactNode; h?: number}> = ({children, h = 520}) => {
   const f = useCurrentFrame() / FPS; const pe = ez(0.2, 0.75, f, Easing.out(Easing.back(1.5)));
-  return <div style={{position: 'absolute', left: 60, right: 60, top: 1090, height: h, borderRadius: 44, background: 'rgba(8,18,36,.84)', border: '1.5px solid rgba(255,255,255,.2)', opacity: pe, transform: `translateY(${(1 - pe) * 80}px)`, overflow: 'hidden'}}>{children}</div>;
+  return <div style={{position: 'absolute', left: 60, right: 60, top: 1090, height: h, borderRadius: 44, background: 'rgba(8,18,36,.84)', border: '1.5px solid rgba(255,255,255,.2)', opacity: pe, transform: `translateY(${(1 - pe) * 80}px)`, overflow: 'hidden'}}><div style={{position: 'absolute', inset: 0, transform: 'scale(0.9)', transformOrigin: 'center'}}>{children}</div></div>;
 };
 const Txt: React.FC<{x?: number; y: number; c?: string; s?: number; o?: number; children: React.ReactNode}> = ({y, c = '#fff', s = 48, o = 1, children}) => <div style={{position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: s, color: c, opacity: o}}>{children}</div>;
 
@@ -36,7 +36,7 @@ const Bars: React.FC<{f: number}> = ({f}) => { const a = ez(5, 7, f, Easing.out(
 const Tips: React.FC<{f: number}> = ({f}) => <Box>{['Garam kapde pehnein', 'Thandi hawa mein exercise nahi', 'Angina hai? Andar halka chalein'].map((t, i) => { const q = ez(0.5 + i * 1.8, 1 + i * 1.8, f, Easing.out(Easing.back(1.6))); return <div key={i} style={{position: 'absolute', left: 50, right: 50, top: 50 + i * 150, padding: '26px 34px', borderRadius: 30, background: 'rgba(255,255,255,.1)', opacity: q, transform: `translateX(${(1 - q) * 120}px)`, fontFamily: SANS, fontWeight: 700, fontSize: 46, color: '#fff'}}><span style={{color: K.teal}}>✓ </span>{t}</div>; })}</Box>;
 const Sos: React.FC<{f: number}> = ({f}) => <Box h={440}>{['Seene mein dard', 'Saans phoolna', 'Pasina'].map((t, i) => { const q = ez(0.3 + i * 0.9, 0.7 + i * 0.9, f); return <Txt key={i} y={30 + i * 90} c={K.coral} s={56} o={q}>{t}</Txt>; })}
   <div style={{position: 'absolute', left: 80, right: 80, top: 310, padding: '22px', borderRadius: 30, background: K.coral, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 56, color: '#0a1424', transform: `scale(${1 + 0.04 * Math.sin(f * 8)})`, opacity: ez(2.2, 2.7, f)}}>TURANT HOSPITAL</div></Box>;
-const Share: React.FC<{f: number}> = ({f}) => <Box h={380}><Txt y={50} c={K.amber} s={60} o={ez(0.3, 0.8, f)}>Share karein</Txt><Txt y={150} c="#fff" s={48} o={ez(0.8, 1.3, f)}>Parents · Buzurg · Family</Txt>
+const Share: React.FC<{f: number}> = ({f}) => <Box h={380}><Txt y={50} c={K.amber} s={60} o={ez(0.3, 0.8, f)}>Share karein</Txt>
   <div style={{position: 'absolute', left: 120, right: 120, top: 250, padding: '18px', borderRadius: 40, background: K.teal, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 46, color: '#0a1424', opacity: ez(1.3, 1.8, f)}}>SUBSCRIBE · SAVE · SHARE</div></Box>;
 
 
@@ -47,9 +47,9 @@ const Scene: React.FC<{s: Sc; i: number}> = ({s, i}) => {
   const w1 = ez(0.05, 0.5, f, Easing.out(Easing.back(2))); const w2 = ez(0.35, 0.8, f, Easing.out(Easing.back(2)));
   return <AbsoluteFill style={{background: K.ink}}>
     <Loop durationInFrames={360}><OffthreadVideo src={staticFile(`shortb/vid/${s.clip}.mp4`)} muted style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.05 + f * 0.01 + 0.08 * (1 - ez(0, 0.35, f))})`, filter: 'brightness(1.1)'}} /></Loop>
-    <AbsoluteFill style={{background: '#fff', opacity: 0.35 * (1 - ez(0, 0.25, f))}} />
+    <AbsoluteFill style={{background: '#fff', opacity: 0.12 * (1 - ez(0, 0.25, f))}} />
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,13,27,.8) 0%, rgba(5,13,27,.1) 28%, rgba(5,13,27,.1) 45%, rgba(5,13,27,.85) 100%)'}} />
-    <div style={{position: 'absolute', left: 60, right: 60, top: 190, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 78, lineHeight: 1.05, textShadow: '0 4px 28px rgba(0,0,0,.8)'}}>
+    <div style={{position: 'absolute', left: 60, right: 60, top: 230, textAlign: 'center', fontFamily: SANS, fontWeight: 800, color: '#fff', fontSize: 78, lineHeight: 1.05, textShadow: '0 4px 28px rgba(0,0,0,.8)'}}>
       <div style={{opacity: w1, transform: `translateY(${(1 - w1) * 50}px)`}}>{s.h[0]}</div><div style={{color: K.amber, fontSize: 62, opacity: w2, transform: `translateY(${(1 - w2) * 50}px)`}}>{s.h[1]}</div></div>
     {s.viz === 'thermo' && <Thermo f={f} />}{s.viz === 'vessel' && <Vessel f={f} />}{s.viz === 'bars' && <Bars f={f} />}{s.viz === 'tips' && <Tips f={f} />}{s.viz === 'sos' && <Sos f={f} />}{s.viz === 'share' && <Share f={f} />}
   {i === 1 && f > 11 && f < 14.2 && <Cta f={f - 11} kind="sub" />}{i === 2 && f > 8 && f < 11.2 && <Cta f={f - 8} kind="share" />}
@@ -60,7 +60,7 @@ export const ShortB: React.FC<{audio?: boolean}> = ({audio = true}) => {
   return <AbsoluteFill style={{background: K.ink}}>
     <FontLoader2 />
     {SC.map((s, i) => <Sequence key={i} from={Math.round(s.a * FPS)} durationInFrames={Math.round((s.b - s.a) * FPS)}><Scene s={s} i={i} /></Sequence>)}
-    <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 38, letterSpacing: 10, color: K.teal}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
     <div style={{position: 'absolute', left: 60, right: 60, top: 1690, height: 8, borderRadius: 4, background: 'rgba(255,255,255,.2)'}}><div style={{width: `${(f / T) * 100}%`, height: 8, borderRadius: 4, background: K.teal}} /></div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 1625, textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 40, color: '#fff', textShadow: '0 2px 12px rgba(0,0,0,.9)'}}>Educational only · Doctor se salah lein</div>
     {audio && <Audio src={staticFile('shortb/voice.mp3')} />}
