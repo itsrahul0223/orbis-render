@@ -127,7 +127,7 @@ export const ShortD: React.FC = () => {
         const vs = win(9.1, 13.9), pr = win(13.9, 18.6), cl = win(18.6, 23.6); const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
         const dim = Math.max(hp, hw, th, ek, en, vs, pr, cl, win(41.7, 44.2));
         const beat = 1 + 0.07 * pulse;
-        const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 235 + y).toFixed(1); } return d; };
+        const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 170 + y).toFixed(1); } return d; };
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
         return <>
           <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
@@ -200,13 +200,12 @@ export const ShortD: React.FC = () => {
         <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 960 : 1130, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div>
           <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
-          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h.split(' ').map((w, wi) => { const wp = ez(c.a + 0.15 + wi * 0.09, c.a + 0.55 + wi * 0.09, t, Easing.out(Easing.cubic)); return <span key={wi} style={{display: 'inline-block', marginRight: '0.28em', opacity: wp, transform: `translateY(${(1 - wp) * 28}px)`, filter: `blur(${(1 - wp) * 8}px)`}}>{w}</span>; })}</div>
+          <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 112 : (c.h.length > 22 ? 94 : 104), lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h.split(' ').map((w, wi) => { const wp = ez(c.a + 0.15 + wi * 0.09, c.a + 0.55 + wi * 0.09, t, Easing.out(Easing.cubic)); return <span key={wi} style={{display: 'inline-block', marginRight: '0.22em', opacity: wp, transform: `translateY(${(1 - wp) * 28}px)`, filter: `blur(${(1 - wp) * 8}px)`}}>{w}</span>; })}</div>
         </div>); })}
       {(() => { const p = ez(20.8, 21.5, t, Easing.out(Easing.back(2))) * (1 - ez(22.9, 23.4, t)); const q = ez(37.7, 38.4, t, Easing.out(Easing.back(2))) * (1 - ez(41.0, 41.6, t)); return <>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: p > 0 ? 1 : 0}}><Pill k="sub" label="SUBSCRIBE" p={p} t={t} pulse={pulse} /></div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1370, textAlign: 'center', opacity: q > 0 ? 1 : 0}}><Pill k="share" label="SHARE" p={q} t={t} pulse={pulse} /></div></>; })()}
       {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1340, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
-      <Audio src={staticFile('shortc/voice.mp3')} />
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
     </AbsoluteFill>
   );
