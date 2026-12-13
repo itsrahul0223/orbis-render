@@ -12,7 +12,7 @@ export const ShortD: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
   const narrow = ez(2.2, 6, t, Easing.inOut(Easing.cubic)); // plaque growth 0..1
   const R0 = 400; const gate = 1 - 0.55 * narrow; // lumen radius factor at plaque
-  const cam = 1 + 0.06 * ez(0, 8, t, Easing.inOut(Easing.sin));
+  const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3); const tw = t + 0.05 * Math.sin(t * 7.54 - 0.6) + 0.35 * ez(2, 6, t) ; const cam = 1 + 0.06 * ez(0, 8, t, Easing.inOut(Easing.sin)) + 0.012 * pulse;
   const sway = Math.sin(t * 0.9) * 10;
   // depth rings
   const rings = Array.from({length: 16}, (_, i) => {
@@ -39,9 +39,9 @@ export const ShortD: React.FC = () => {
               <circle cx={CX} cy={CY} r={rr} fill="none" stroke="#ff7a90" strokeWidth={1 + g.s * 1.5} opacity={0.18} />
               {(() => { const M = 120; const pts = (rad: (k: number) => number) => Array.from({length: M}, (_, k) => { const an = (k / M) * 6.2832; const r = rad(k); return `${k ? 'L' : 'M'}${(CX + Math.cos(an) * r).toFixed(1)} ${(CY + Math.sin(an) * r).toFixed(1)}`; }).join('') + 'Z'; const inset = Math.min(rr - lum, 150) * narrow; const outer = pts(() => rr * 1.02); const inner = pts((k) => rr - inset * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(k * 0.105 + g.i * 0.8) * Math.cos(k * 0.052 + g.i * 0.3)))); return <path d={outer + inner} fillRule="evenodd" fill="url(#plaque)" opacity={0.5 * narrow} />; })()}
           </g>); })}</g>
-          <circle cx={CX} cy={CY} r={260} fill="url(#core)" opacity={0.55} />
+          <circle cx={CX} cy={CY} r={260 + 30 * pulse} fill="url(#core)" opacity={0.45 + 0.3 * pulse} />
           {cells.map((c, i) => {
-            const z = (c.z0 + t * c.sp) % 1; const s = Math.pow(z, 2.0) * 2.8 + 0.04;
+            const z = (c.z0 + tw * c.sp) % 1; const s = Math.pow(z, 2.0) * 2.8 + 0.04;
             const maxR = R0 * gate * 0.9;
             const rad = c.rad * Math.min(R0 * s * 0.85, maxR * Math.max(0.2, s / 1.2) + 40);
             const x = CX + Math.cos(c.a + t * 0.2) * rad; const y = CY + Math.sin(c.a + t * 0.2) * rad * 0.9;
