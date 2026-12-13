@@ -21,6 +21,34 @@ const N = 70;
 const cells = (() => { const r = rng(11); return Array.from({length: N}, () => ({a: r() * 6.283, rad: 0.15 + r() * 0.75, z0: r(), sp: 0.16 + r() * 0.1, s: 0.7 + r() * 0.6, wob: r() * 6.28})); })();
 const specks = (() => { const r = rng(5); return Array.from({length: 40}, () => ({x: r() * W, y: r() * 1500, s: 1 + r() * 3, sp: 0.3 + r()})); })();
 
+const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number}> = ({pulse, warm, op}) => {
+  const sx = 1 + 0.10 * pulse, sy = 1 - 0.05 * pulse;
+  const D = 'M200 372 C 52 272 14 176 38 106 C 62 34 156 26 200 98 C 244 26 338 34 362 106 C 386 176 348 272 200 372 Z';
+  return <div style={{position: 'absolute', left: CX - 260, top: CY - 300, width: 520, height: 520, opacity: op, transform: `scale(${sx}, ${sy})`, transformOrigin: '50% 85%', filter: warm ? 'drop-shadow(0 0 80px rgba(255,179,71,.85))' : 'drop-shadow(0 0 70px rgba(255,50,90,.75))'}}>
+    <svg viewBox="0 0 400 400" width={520} height={520}>
+      <defs>
+        <radialGradient id="hB" cx="38%" cy="28%" r="85%"><stop offset="0" stopColor="#ff9fb0" /><stop offset="0.32" stopColor="#e11d48" /><stop offset="0.75" stopColor="#7f0f27" /><stop offset="1" stopColor="#2a0410" /></radialGradient>
+        <radialGradient id="hS" cx="30%" cy="22%" r="30%"><stop offset="0" stopColor="#fff" stopOpacity=".75" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+        <linearGradient id="hA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7a0f26" /><stop offset="0.45" stopColor="#ff6b81" /><stop offset="1" stopColor="#6b0a20" /></linearGradient>
+        <linearGradient id="hV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#12306b" /><stop offset="0.5" stopColor="#60a5fa" /><stop offset="1" stopColor="#12306b" /></linearGradient>
+        <clipPath id="hC"><path d={D} /></clipPath>
+      </defs>
+      <rect x="168" y="14" width="46" height="104" rx="22" fill="url(#hA)" />
+      <rect x="222" y="30" width="38" height="84" rx="18" fill="url(#hV)" />
+      <rect x="126" y="34" width="34" height="84" rx="16" fill="url(#hV)" />
+      <path d={D} fill="url(#hB)" />
+      <g clipPath="url(#hC)">
+        <path d="M200 100 C 190 190 205 270 200 372" stroke="#3a0612" strokeWidth="9" fill="none" opacity=".55" />
+        <path d="M120 120 C 70 170 90 250 150 300" stroke={warm ? '#ffb347' : '#ff9a3c'} strokeWidth="5" fill="none" strokeLinecap="round" opacity=".85" />
+        <path d="M280 118 C 330 170 316 250 252 304" stroke={warm ? '#ffb347' : '#ff9a3c'} strokeWidth="5" fill="none" strokeLinecap="round" opacity=".85" />
+        <path d="M100 150 C 130 190 120 240 160 270" stroke="#ffd18a" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".7" />
+        <ellipse cx="140" cy="100" rx="70" ry="44" fill="url(#hS)" />
+        <path d={D} fill="none" stroke="#ff9fb0" strokeWidth="3" opacity={0.35 + 0.4 * pulse} />
+        <ellipse cx="200" cy="380" rx="170" ry="70" fill="#1a0208" opacity=".45" />
+      </g>
+    </svg>
+  </div>;
+};
 export const ShortD: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
   const narrow = Math.min(1, ez(9.1, 14.5, t, Easing.inOut(Easing.cubic)) * 0.9 + 0.1 * ez(18, 24, t)) * (1 - 0.6 * ez(35.2, 39, t));
@@ -76,8 +104,8 @@ export const ShortD: React.FC = () => {
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
         return <>
           <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
-          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hp, transform: `scale(${1 + 0.09 * pulse}, ${1 - 0.04 * pulse + 0.03 * pulse * pulse}) rotate(${-1.5 * pulse}deg)`, transformOrigin: '50% 80%', filter: 'drop-shadow(0 0 60px rgba(255,60,90,.7)) drop-shadow(0 30px 40px rgba(0,0,0,.7)) contrast(1.12) saturate(1.2)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
-          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hw, transform: `scale(${1 + 0.09 * pulse}, ${1 - 0.04 * pulse + 0.03 * pulse * pulse})`, transformOrigin: '50% 80%', filter: 'drop-shadow(0 0 70px rgba(255,179,71,.8)) saturate(1.1)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
+          <Heart3D pulse={pulse} op={hp} />
+          <Heart3D pulse={pulse} warm op={hw} />
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
 
           <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
