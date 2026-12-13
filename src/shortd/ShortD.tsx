@@ -25,7 +25,7 @@ export const ShortD: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
   const narrow = Math.min(1, ez(9.1, 14.5, t, Easing.inOut(Easing.cubic)) * 0.9 + 0.1 * ez(18, 24, t)) * (1 - 0.6 * ez(35.2, 39, t));
   const R0 = 400; const gate = 1 - 0.55 * narrow; // lumen radius factor at plaque
-  const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3); const tw = t + 0.05 * Math.sin(t * 7.54 - 0.6) + 0.35 * ez(2, 6, t) ; const cam = 1 + 0.06 * ez(0, 8, t, Easing.inOut(Easing.sin)) + 0.012 * pulse;
+  const pulse = Math.pow(0.5 + 0.5 * Math.sin(t * 7.54), 3); const tw = t + 0.05 * Math.sin(t * 7.54 - 0.6) + 0.35 * ez(2, 6, t) ; const kick = SCN.reduce((m, c) => m + 0.05 * Math.exp(-Math.max(0, t - c.a) * 5) * (t >= c.a ? 1 : 0), 0); const cam = 1 + 0.10 * Math.pow(ez(0, 9, t), 2.2) + 0.012 * pulse + kick;
   const sway = Math.sin(t * 0.9) * 10;
   // depth rings
   const rings = Array.from({length: 16}, (_, i) => {
@@ -59,7 +59,7 @@ export const ShortD: React.FC = () => {
             const rad = c.rad * Math.min(R0 * s * 0.85, maxR * Math.max(0.2, s / 1.2) + 40);
             const x = CX + Math.cos(c.a + t * 0.2) * rad; const y = CY + Math.sin(c.a + t * 0.2) * rad * 0.9;
             const sz = 34 * s * c.s; const o = Math.min(1, z * 3) * (1 - Math.max(0, (z - 0.92) * 12));
-            return <g key={i} opacity={o}><ellipse cx={x} cy={y} rx={sz * 1.5} ry={sz * 0.55} fill="#ff5470" opacity={0.25} filter="url(#blur6)" /><g transform={`rotate(${(c.wob * 57 + t * 25 * (i % 2 ? 1 : -1)) % 360} ${x} ${y})`} filter={z < 0.35 ? 'url(#blur2)' : undefined}><ellipse cx={x} cy={y} rx={sz} ry={sz * (0.55 + 0.3 * Math.abs(Math.sin(t * 1.3 + c.wob)))} fill="url(#cell)" /><ellipse cx={x} cy={y} rx={sz * 0.5} ry={sz * 0.22} fill="#5a0a1c" opacity={0.55} /><ellipse cx={x - sz * 0.3} cy={y - sz * 0.25} rx={sz * 0.25} ry={sz * 0.1} fill="#fff" opacity={0.35} /></g></g>; })}
+            return <g key={i} opacity={o}>{z > 0.55 && <line x1={x} y1={y} x2={x - (x - CX) * 0.16 * s * Math.min(1, c.sp * 5)} y2={y - (y - CY) * 0.16 * s * Math.min(1, c.sp * 5)} stroke="#ff5470" strokeWidth={sz * 1.1} strokeLinecap="round" opacity={0.28} filter="url(#blur2)" />}<ellipse cx={x} cy={y} rx={sz * 1.5} ry={sz * 0.55} fill="#ff5470" opacity={0.25} filter="url(#blur6)" /><g transform={`rotate(${(c.wob * 57 + t * 25 * (i % 2 ? 1 : -1)) % 360} ${x} ${y})`} filter={z < 0.35 ? 'url(#blur2)' : undefined}><ellipse cx={x} cy={y} rx={sz} ry={sz * (0.55 + 0.3 * Math.abs(Math.sin(t * 1.3 + c.wob)))} fill="url(#cell)" /><ellipse cx={x} cy={y} rx={sz * 0.5} ry={sz * 0.22} fill="#5a0a1c" opacity={0.55} /><ellipse cx={x - sz * 0.3} cy={y - sz * 0.25} rx={sz * 0.25} ry={sz * 0.1} fill="#fff" opacity={0.35} /></g></g>; })}
           {specks.map((p, i) => <circle key={i} cx={p.x} cy={(p.y + t * 60 * p.sp) % 1500 + 150} r={p.s} fill="#ffd0d8" opacity={0.18} />)}
         </svg>
       </AbsoluteFill>
@@ -72,12 +72,12 @@ export const ShortD: React.FC = () => {
         const vs = win(9.1, 13.9), pr = win(13.9, 18.6), cl = win(18.6, 23.6); const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
         const dim = Math.max(hp, hw, th, ek, en, vs, pr, cl);
         const beat = 1 + 0.07 * pulse;
-        const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 330 + y).toFixed(1); } return d; };
+        const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 235 + y).toFixed(1); } return d; };
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
         return <>
           <AbsoluteFill style={{background: '#04070f', opacity: (ek > 0.1 ? 0.85 : 0.72) * dim}} />
-          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hp, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 60px rgba(255,60,90,.7)) drop-shadow(0 30px 40px rgba(0,0,0,.7)) contrast(1.12) saturate(1.2)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
-          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hw, transform: `scale(${beat})`, filter: 'drop-shadow(0 0 70px rgba(255,179,71,.8)) saturate(1.1)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
+          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hp, transform: `scale(${1 + 0.09 * pulse}, ${1 - 0.04 * pulse + 0.03 * pulse * pulse}) rotate(${-1.5 * pulse}deg)`, transformOrigin: '50% 80%', filter: 'drop-shadow(0 0 60px rgba(255,60,90,.7)) drop-shadow(0 30px 40px rgba(0,0,0,.7)) contrast(1.12) saturate(1.2)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
+          <div style={{position: 'absolute', left: CX - 230, top: CY - 260, width: 460, height: 460, opacity: hw, transform: `scale(${1 + 0.09 * pulse}, ${1 - 0.04 * pulse + 0.03 * pulse * pulse})`, transformOrigin: '50% 80%', filter: 'drop-shadow(0 0 70px rgba(255,179,71,.8)) saturate(1.1)'}}><Img src={staticFile('shortc/heart.png')} style={{width: '100%', height: '100%', objectFit: 'contain'}} /></div>
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
 
           <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
@@ -85,15 +85,18 @@ export const ShortD: React.FC = () => {
             <path d={`M ${CX - 40} ${CY - 20} L ${CX + 40} ${CY - 20}`} stroke="#8fa8c4" strokeWidth={5} markerEnd="" />
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: pr}}>
-            <path d={`M ${CX - 300} ${CY + 120} A 300 300 0 0 1 ${CX + 300} ${CY + 120}`} fill="none" stroke="#1a2d4d" strokeWidth={50} strokeLinecap="round" />
-            <path d={`M ${CX - 300} ${CY + 120} A 300 300 0 0 1 ${CX + 300} ${CY + 120}`} fill="none" stroke="url(#plaque)" strokeWidth={50} strokeLinecap="round" strokeDasharray={942} strokeDashoffset={942 * (1 - 0.35 - 0.6 * ez(14.3, 17.5, t, Easing.out(Easing.cubic)))} />
-            <g transform={`rotate(${-80 + 160 * (0.35 + 0.6 * ez(14.3, 17.5, t, Easing.out(Easing.cubic))) + 3 * pulse} ${CX} ${CY + 120})`}><line x1={CX} y1={CY + 120} x2={CX} y2={CY - 150} stroke="#fff" strokeWidth={10} strokeLinecap="round" /></g>
-            <circle cx={CX} cy={CY + 120} r={26} fill="#fff" />
-            <text x={CX - 300} y={CY + 215} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={44} letterSpacing={5} fill="#c8dcf0">LOW</text>
-            <text x={CX + 300} y={CY + 215} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={44} letterSpacing={5} fill="#ff4d6d">HIGH</text>
+            <defs><radialGradient id="shock" cx="50%" cy="50%" r="50%"><stop offset="0.78" stopColor="#ff4d6d" stopOpacity="0" /><stop offset="0.95" stopColor="#ff4d6d" stopOpacity="0.9" /><stop offset="1" stopColor="#ffb347" stopOpacity="0" /></radialGradient></defs>
+            {Array.from({length: 5}, (_, k) => { const u = ((t * 1.2 + k / 5) % 1); const rr = 40 + u * 520; return <circle key={k} cx={CX} cy={CY - 20} r={rr} fill="url(#shock)" opacity={(1 - u) * 0.95} transform={`rotate(0)`} />; })}
+            <circle cx={CX} cy={CY - 20} r={70 + 14 * pulse} fill="#e11d48" opacity={0.95} />
+            <text x={CX} y={CY - 4} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={56} fill="#fff">↑</text>
+            <text x={CX} y={CY + 300} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ff4d6d">PRESSURE</text>
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: cl}}>
-            {(() => { const g = ez(19, 22, t, Easing.out(Easing.cubic)); const pts = Array.from({length: 80}, (_, k) => { const an = (k / 80) * 6.2832; const r = (90 + 150 * g) * (1 + 0.05 * Math.sin(k * 0.4 + t * 2) + 0.03 * Math.sin(k * 0.3)); return `${k ? 'L' : 'M'}${(CX + Math.cos(an) * r).toFixed(1)} ${(CY - 20 + Math.sin(an) * r).toFixed(1)}`; }).join('') + 'Z'; return <g><path d={pts} fill="#7a0f26" stroke="#ff4d6d" strokeWidth={6} />{Array.from({length: 22}, (_, k) => { const an = k * 2.4; const r = (30 + 140 * ((k * 37) % 10) / 10) * g; return <ellipse key={k} cx={CX + Math.cos(an) * r} cy={CY - 20 + Math.sin(an) * r} rx={26} ry={16} fill="url(#cell)" transform={`rotate(${k * 40} ${CX + Math.cos(an) * r} ${CY - 20 + Math.sin(an) * r})`} />; })}{Array.from({length: 14}, (_, k) => <line key={'f' + k} x1={CX} y1={CY - 20} x2={CX + Math.cos(k * 0.45) * 300 * g} y2={CY - 20 + Math.sin(k * 0.45) * 300 * g} stroke="#ffb347" strokeWidth={2} opacity={0.5} />)}<text x={CX} y={CY + 280} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={44} letterSpacing={8} fill="#ff4d6d" opacity={g}>CLOT</text></g>; })()}
+            {(() => { const g = ez(19, 22, t, Easing.out(Easing.cubic)); const CC = Array.from({length: 34}, (_, k) => { const an = k * 2.399; const r = (22 + 20 * Math.sqrt(k)) * g; return {x: CX + Math.cos(an) * r, y: CY - 20 + Math.sin(an) * r * 0.9, a: k * 47}; }); return <g>
+              <circle cx={CX} cy={CY - 20} r={230 * g} fill="url(#core)" opacity={0.5} />
+              {CC.filter((_, k) => k % 3 === 0).map((c, k) => { const d = CC[(k * 3 + 5) % CC.length]; return <path key={'s' + k} d={`M${c.x} ${c.y} Q ${(c.x + d.x) / 2 + 40 * Math.sin(k)} ${(c.y + d.y) / 2 + 40 * Math.cos(k)} ${d.x} ${d.y}`} stroke="#ffe8a3" strokeWidth={3} fill="none" opacity={0.7 * g} />; })}
+              {CC.map((c, k) => <g key={k} transform={`rotate(${c.a + t * 12} ${c.x} ${c.y})`}><ellipse cx={c.x} cy={c.y} rx={40} ry={28} fill="url(#cell)" /><ellipse cx={c.x} cy={c.y} rx={20} ry={9} fill="#5a0a1c" opacity={0.55} /><ellipse cx={c.x - 12} cy={c.y - 9} rx={10} ry={4} fill="#fff" opacity={0.35} /></g>)}
+              <text x={CX} y={CY + 280} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ff4d6d" opacity={g}>CLOT</text></g>; })()}
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: th}}>
             <rect x={CX - 40} y={CY - 380} width={80} height={600} rx={40} fill="#0d1d36" stroke="#7DD3FC" strokeWidth={5} />
@@ -103,7 +106,7 @@ export const ShortD: React.FC = () => {
             <text x={CX + 130} y={CY - 280 + temp * 420} fontFamily="SG" fontWeight={700} fontSize={52} letterSpacing={6} fill="#7DD3FC">COLD</text>
           </svg>
           <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
-          <div style={{position: 'absolute', left: 120, right: 120, top: CY - 300, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
+          <div style={{position: 'absolute', left: 120, right: 120, top: CY - 380, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
             {[['▶', 'SUBSCRIBE', '#e11d48', '#fff'], ['★', 'SAVE', '#7DD3FC', '#04070f'], ['↗', 'SHARE', '#ffb347', '#04070f']].map(([ic, lb, bg, fg], i) => { const q = ez(49.4 + i * 0.35, 50.1 + i * 0.35, t, Easing.out(Easing.back(2))); return <div key={i} style={{textAlign: 'center', transform: `scale(${q * (1 + 0.05 * pulse)})`, opacity: q}}><div style={{width: 130, height: 130, borderRadius: 65, background: bg, color: fg, fontSize: 62, lineHeight: '130px', fontFamily: SANS, fontWeight: 700}}>{ic}</div><div style={{marginTop: 18, fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: 4, color: K.ice}}>{lb}</div></div>; })}
           </div>
         </>;
@@ -114,15 +117,15 @@ export const ShortD: React.FC = () => {
         <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 8, color: K.ice}}>LUMINA <span style={{color: K.dim, fontWeight: 500}}>MEDICAL</span></div>
       </div>
       {SCN.map((c, i) => { const p = ez(c.a, c.a + 0.5, t, Easing.out(Easing.exp)); const q = 1 - ez(c.b - 0.35, c.b - 0.05, t); const o = i === SCN.length - 1 ? p : p * q; const big = i === SCN.length - 1; return (
-        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 1050 : 1230, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
+        <div key={i} style={{position: 'absolute', left: 80, right: 80, top: big ? 960 : 1130, opacity: o, transform: `translateY(${(1 - p) * 36}px)`, textAlign: big ? 'center' : 'left'}}>
           <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: 7, color: '#ffb347'}}>{c.k}</div>
           <div style={{marginTop: 14, width: 120 * p, height: 3, background: '#ffb347', marginLeft: big ? 'auto' : 0, marginRight: big ? 'auto' : 0}} />
           <div style={{marginTop: 22, fontFamily: SERIF, fontStyle: 'italic', fontSize: big ? 120 : 104, lineHeight: 1.02, color: K.ice, textShadow: '0 6px 40px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.9)', WebkitTextStroke: '1.2px rgba(234,246,255,.9)', letterSpacing: -1}}>{c.h}</div>
         </div>); })}
       {(() => { const p = ez(2.2 + 18.6, 21.2 + 1, t) * (1 - ez(23.2, 23.6, t)); const q = ez(37.7, 38.5, t) * (1 - ez(41.2, 41.7, t)); return <>
-        <div style={{position: 'absolute', left: 80, right: 80, top: 1450, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#fff'}}><span style={{background: '#e11d48', padding: '16px 34px', borderRadius: 60}}>▶ SUBSCRIBE</span></div>
-        <div style={{position: 'absolute', left: 80, right: 80, top: 1450, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#04070f'}}><span style={{background: '#ffb347', padding: '16px 34px', borderRadius: 60}}>↗ SHARE</span></div></>; })()}
-      {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1420, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
+        <div style={{position: 'absolute', left: 80, right: 80, top: 1380, opacity: p, transform: `scale(${0.9 + 0.1 * p})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#fff'}}><span style={{background: '#e11d48', padding: '16px 34px', borderRadius: 60}}>▶ SUBSCRIBE</span></div>
+        <div style={{position: 'absolute', left: 80, right: 80, top: 1380, opacity: q, transform: `scale(${0.9 + 0.1 * q})`, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 6, color: '#04070f'}}><span style={{background: '#ffb347', padding: '16px 34px', borderRadius: 60}}>↗ SHARE</span></div></>; })()}
+      {(() => { const r = ez(48.9, 49.8, t); return <div style={{position: 'absolute', left: 80, right: 80, top: 1340, opacity: r, textAlign: 'center', fontFamily: SANS, fontSize: 30, color: 'rgba(200,220,240,.95)', textShadow: '0 2px 8px #000', letterSpacing: 1}}>Source: British Heart Foundation · Illustrations: Servier Medical Art (CC BY 4.0) · Educational only</div>; })()}
       <Audio src={staticFile('shortc/voice.mp3')} />
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(t / TD) * 100}%`, background: '#ffb347'}} />
     </AbsoluteFill>
