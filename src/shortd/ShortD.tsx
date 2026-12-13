@@ -70,7 +70,7 @@ const Heart3D: React.FC<{pulse: number; warm?: boolean; op: number}> = ({pulse, 
         <path d="M100 150 C 130 190 120 240 160 270" stroke="#ffd18a" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".7" />
         <ellipse cx="140" cy="100" rx="70" ry="44" fill="url(#hS)" />
         <path d={D} fill="none" stroke="#ff9fb0" strokeWidth="3" opacity={0.35 + 0.4 * pulse} />
-        <ellipse cx="200" cy="380" rx="170" ry="70" fill="#1a0208" opacity=".45" />
+        
       </g>
     </svg>
   </div>;
@@ -97,8 +97,8 @@ export const ShortD: React.FC = () => {
             <radialGradient id="cell" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#ff9aa8" /><stop offset="0.6" stopColor="#e11d48" /><stop offset="1" stopColor="#7f0f27" /></radialGradient>
             <radialGradient id="plaque" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffe8a3" /><stop offset="0.6" stopColor="#e0a93b" /><stop offset="1" stopColor="#7a5410" /></radialGradient>
             <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff2d0" stopOpacity=".9" /><stop offset="1" stopColor="#ff4d6d" stopOpacity="0" /></radialGradient>
-            <filter id="blur6"><feGaussianBlur stdDeviation="6" /></filter>
-            <filter id="blur2"><feGaussianBlur stdDeviation="2" /></filter>
+            <filter id="blur6" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="2300"><feGaussianBlur stdDeviation="6" /></filter>
+            <filter id="blur2" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="2300"><feGaussianBlur stdDeviation="2" /></filter>
           </defs>
           <clipPath id="wc"><circle cx={CX} cy={CY} r={620} /></clipPath><circle cx={CX} cy={CY} r={620} fill="url(#wall)" />
           <g clipPath="url(#wc)">{rings.map((g) => { const rr = R0 * g.s * (g.z > 0.78 ? 1 : 1); const lum = rr * (g.z < 0.55 ? gate : gate + (1 - gate) * ((g.z - 0.55) / 0.45)); return (
@@ -120,11 +120,12 @@ export const ShortD: React.FC = () => {
       <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.35}}><filter id="tex"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="4" seed="3" /><feColorMatrix values="0 0 0 0 1  0 0 0 0 0.8  0 0 0 0 0.6  0 0 0 1.4 -0.35" /></filter><circle cx={CX} cy={CY} r={620} filter="url(#tex)" /></svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 43%, transparent 38%, rgba(2,4,10,.82) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,7,15,.7) 0%, transparent 18%, transparent 62%, rgba(4,7,15,.92) 82%)'}} />
+      <svg width={W} height={H} style={{position: 'absolute', opacity: ez(0.2, 1, t) * (1 - ez(4, 4.6, t))}}>{Array.from({length: 26}, (_, k) => { const r2 = rng(k * 7 + 1); const y = ((r2() * 1400 + t * (70 + r2() * 90)) % 1400) + 120; const x = r2() * W + Math.sin(t + k) * 30; return <circle key={k} cx={x} cy={y} r={2 + r2() * 4} fill="#eaf6ff" opacity={0.5} />; })}</svg>
       {/* scene overlays */}
       {(() => {
         const win = (a: number, b: number) => ez(a, a + 0.6, t) * (1 - ez(b - 0.5, b, t));
         const vs = win(9.1, 13.9), pr = win(13.9, 18.6), cl = win(18.6, 23.6); const hp = win(4.6, 9.1) , hw = win(35.2, 41.7), th = win(23.6, 35.2), ek = win(44.2, 48.9), en = ez(48.9, 49.7, t);
-        const dim = Math.max(hp, hw, th, ek, en, vs, pr, cl);
+        const dim = Math.max(hp, hw, th, ek, en, vs, pr, cl, win(41.7, 44.2));
         const beat = 1 + 0.07 * pulse;
         const ecg = (x0: number, w: number, ph: number) => { let d = ''; for (let i = 0; i <= 120; i++) { const x = x0 + (i / 120) * w; const u = ((i / 120) * 3 + ph) % 1; let y = 0; if (u > 0.40 && u < 0.46) y = -(u - 0.40) / 0.06 * 40; else if (u >= 0.46 && u < 0.50) y = -40 + (u - 0.46) / 0.04 * 150; else if (u >= 0.50 && u < 0.54) y = 110 - (u - 0.50) / 0.04 * 110; else if (u > 0.62 && u < 0.72) y = -Math.sin((u - 0.62) / 0.1 * Math.PI) * 24; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (CY + 235 + y).toFixed(1); } return d; };
         const temp = ez(24, 33, t, Easing.inOut(Easing.cubic));
@@ -164,6 +165,15 @@ export const ShortD: React.FC = () => {
               <text y={265} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={46} letterSpacing={8} fill="#7DD3FC">TEMPERATURE DROP</text>
             </g>
           </svg>
+          {(() => { const b1 = ez(25.2, 25.9, t, Easing.out(Easing.back(2))); const b2 = ez(29.5, 30.2, t, Easing.out(Easing.back(2))); const o = th * 1; return <div style={{position: 'absolute', left: 0, right: 0, top: 360, opacity: o}}>
+            <div style={{position: 'absolute', left: 90, opacity: b1, transform: `scale(${0.7 + 0.3 * b1})`, padding: '16px 34px', borderRadius: 60, background: 'linear-gradient(180deg,#a5d8ff,#3b82f6)', boxShadow: '0 0 36px rgba(96,165,250,.8), inset 0 2px 0 rgba(255,255,255,.6)', fontFamily: SANS, fontWeight: 700, fontSize: 44, letterSpacing: 5, color: '#06203f'}}>AGE 60+</div>
+            <div style={{position: 'absolute', right: 90, top: 0, display: 'flex', gap: 14, opacity: b2}}>{[0, 1, 2, 3].map((d) => { const q = ez(29.5 + d * 0.35, 30.2 + d * 0.35, t, Easing.out(Easing.back(2))); return <div key={d} style={{width: 74, height: 90, borderRadius: 16, background: 'linear-gradient(180deg,#eaf6ff,#9cc9f5)', boxShadow: '0 8px 20px rgba(0,0,0,.5)', textAlign: 'center', fontFamily: SANS, fontWeight: 700, color: '#0a1a33', transform: `scale(${q})`}}><div style={{fontSize: 18, background: '#3b82f6', color: '#fff', borderRadius: '16px 16px 0 0', padding: '4px 0', letterSpacing: 2}}>DAY</div><div style={{fontSize: 44, marginTop: 4}}>{d + 1}</div></div>; })}<div style={{alignSelf: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 44, color: '#7DD3FC'}}>+</div></div>
+          </div>; })()}
+          {(() => { const x = win(41.7, 44.2); const pop = ez(41.9, 42.6, t, Easing.out(Easing.back(2))); return <svg width={W} height={H} style={{position: 'absolute', opacity: x}}><g transform={`translate(${CX} ${CY - 40}) scale(${0.6 + 0.4 * pop})`}>
+            <circle r={210} fill="rgba(125,211,252,.10)" stroke="#ff4d6d" strokeWidth={22} style={{filter: 'drop-shadow(0 0 20px #ff4d6d)'}} />
+            <g stroke="#eaf6ff" strokeWidth={16} strokeLinecap="round" fill="none"><circle cx={30} cy={-120} r={22} fill="#eaf6ff" /><path d="M20 -85 L-10 -20 L-60 10 M-10 -20 L30 20 L10 100 M20 -80 L80 -40 M20 -75 L-40 -60" /></g>
+            <line x1={-150} y1={150} x2={150} y2={-150} stroke="#ff4d6d" strokeWidth={22} strokeLinecap="round" />
+          </g></svg>; })()}
           <div style={{position: 'absolute', left: CX - 520, top: CY - 540, width: 1040, height: 1040, borderRadius: '50%', opacity: ek * 0.5, background: `conic-gradient(from ${t * 220}deg, rgba(255,40,70,.8), transparent 18%, transparent 50%, rgba(255,40,70,.8) 50%, transparent 68%)`, filter: 'blur(34px)'}} />
           <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
           <div style={{position: 'absolute', left: 120, right: 120, top: CY - 380, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
@@ -171,6 +181,9 @@ export const ShortD: React.FC = () => {
           </div>
         </>;
       })()}
+      {/* finishing: grain, scene light sweep, bloom vignette */}
+      <svg width={W} height={H} style={{position: 'absolute', mixBlendMode: 'overlay', opacity: 0.16, pointerEvents: 'none'}}><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 6} /><feColorMatrix type="saturate" values="0" /></filter><rect width={W} height={H} filter="url(#gr)" /></svg>
+      {SCN.map((c, i) => { const u = (t - c.a) / 0.55; if (u < 0 || u > 1) return null; return <div key={'ls' + i} style={{position: 'absolute', top: 0, bottom: 0, left: -300 + u * 1700, width: 260, background: 'linear-gradient(100deg, transparent, rgba(255,214,170,.28), transparent)', transform: 'skewX(-14deg)', mixBlendMode: 'screen'}} />; })}
       {/* logo every frame */}
       <div style={{position: 'absolute', left: 60, top: 64, display: 'flex', alignItems: 'center', gap: 18}}>
         <Img src={staticFile('shortc/emblem.png')} style={{width: 64, height: 64, objectFit: 'contain'}} />
