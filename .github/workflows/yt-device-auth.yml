@@ -2,7 +2,7 @@ name: yt-device-auth
 on:
   push:
     branches: ['ytauth-*']
-    paths: ['ytauth/channel.txt']
+    paths: ['ytauth/mode.txt', 'ytauth/device_code.txt']
 jobs:
   auth:
     runs-on: ubuntu-latest
