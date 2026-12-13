@@ -1,1 +1,1 @@
-ShortD ep/lumina-shortd 1662 600
+ShortE ep/lumina-shorte 1662 600
