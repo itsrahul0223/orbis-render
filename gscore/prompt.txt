@@ -1,1 +1,13 @@
-You are a strict YouTube Shorts motion-graphics reviewer. Attached: m0.png = 4 vertical (9:16) full-detail stills from one Hinglish medical explainer Short (Lumina Medical), each from a different scene: real stock clip window on top, bold headline, animated diagram panel below (stat card, speedometer gauge, hormone bar chart, 10-person grid). m1.png = 6 consecutive frames (0.4 s apart) of a scene entrance: headline words pop in one by one, diagram panel slides up with spring, gauge needle overshoots and settles. Give TWO scores 0-10 (8 = premium Shorts): 1) GRAPHICS (typography, panels, colour, layout, legibility on a phone). 2) ANIMATIONS (motion quality, easing, whether the animation explains the subject). Then at most 4 specific fixable issues.
+You are a strict YouTube Shorts script reviewer for a Hinglish health channel for the general Indian public. Score the script 0-10 (8 = premium) on: hook (first 10 s), retention, accuracy vs the facts given, clarity (class-8 words), ending/takeaway. Give an overall score, then at most 4 fixable issues. FACTS (single source, British Heart Foundation): cold narrows skin blood vessels, BP and heart workload rise; blood can get thicker/stickier raising clot risk; study of people over 60 (UK, Ireland, Netherlands): heart attack and stroke more than twice as likely in cold spells of 4+ days, a sudden temperature drop mattered more than how cold; advice: keep warm, exercise indoors on coldest days, people with angina avoid exercising in cold air.
+SCRIPT:
+Thand mein heart attack ka khatra badh jaata hai. Kyun? Sirf ek wajah se nahi.
+
+Jab thand lagti hai, haath pair ki nasein sikud jaati hain, taaki badan garam rahe. Isse khoon ka dabaav badh jaata hai, aur dil ko zyada zor lagana padta hai.
+
+Saath mein khoon thoda gaadha aur chipchipa ho sakta hai. Matlab clot banne ka chance badhta hai.
+
+Ek study mein 60 saal se upar ke logon mein, lagataar chaar din ya zyada ki thand mein, heart attack aur stroke ka khatra do guna se zyada tha. Aur sirf kitni thand hai, ye nahi, achanak temperature girna zyada matter karta hai.
+
+Toh kya karein? Garam kapde pehnein. Sabse thandi subah ya raat mein zor ki walk se bachein, andar hi halka chalein. Seene mein dard, saans phoolna ya pasina aaye, toh der mat karo, turant hospital jao.
+
+Ye jaankari bas samajhne ke liye hai, doctor ki salah ki jagah nahi.
