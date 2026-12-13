@@ -135,8 +135,11 @@ export const ShortD: React.FC = () => {
           <svg width={W} height={H} style={{position: 'absolute', opacity: Math.max(hp, hw, ek)}}><path d={ecg(80, 920, (t * 0.5) % 1)} stroke={ek > 0.1 ? '#ff4d6d' : '#7DD3FC'} strokeWidth={6} fill="none" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 12px currentColor)'}} /></svg>
 
           <svg width={W} height={H} style={{position: 'absolute', opacity: vs}}>
-            {[[CX - 230, 'NORMAL', 0], [CX + 230, 'COLD', 1]].map(([x, lb, k], i) => { const sh = k ? 1 - 0.55 * ez(9.5, 11.5, t, Easing.inOut(Easing.cubic)) : 1; return <g key={i}><circle cx={x as number} cy={CY - 20} r={150} fill="none" stroke="#b3203a" strokeWidth={40} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="#e11d48" opacity={0.85} /><circle cx={x as number} cy={CY - 20} r={150 * sh} fill="none" stroke="#ffb347" strokeWidth={k ? 14 : 0} /><text x={x as number} y={CY + 250} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={50} letterSpacing={6} fill={k ? '#ffb347' : '#c8dcf0'}>{lb as string}</text></g>; })}
-            <path d={`M ${CX - 40} ${CY - 20} L ${CX + 40} ${CY - 20}`} stroke="#8fa8c4" strokeWidth={5} markerEnd="" />
+            {(() => { const u = ez(9.4, 12.6, t, Easing.inOut(Easing.cubic)); const rr = 330 - 150 * u; return <g>
+              <circle cx={CX} cy={CY - 20} r={330} fill="none" stroke="#8fa8c4" strokeWidth={3} strokeDasharray="10 14" opacity={0.55} />
+              <circle cx={CX} cy={CY - 20} r={rr} fill="none" stroke="#ffb347" strokeWidth={10} style={{filter: 'drop-shadow(0 0 16px #ffb347)'}} />
+              {[0, 90, 180, 270].map((d) => { const an = d * Math.PI / 180; const x1 = CX + Math.cos(an) * (rr + 90), y1 = CY - 20 + Math.sin(an) * (rr + 90), x2 = CX + Math.cos(an) * (rr + 14), y2 = CY - 20 + Math.sin(an) * (rr + 14); return <g key={d}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ffb347" strokeWidth={8} strokeLinecap="round" /><circle cx={x2} cy={y2} r={9} fill="#ffb347" /></g>; })}
+              <text x={CX} y={CY - 400} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ffb347">{u < 0.5 ? 'NORMAL' : 'NARROWED'}</text></g>; })()}
           </svg>
           <svg width={W} height={H} style={{position: 'absolute', opacity: pr}}>
             <defs><radialGradient id="shock" cx="50%" cy="50%" r="50%"><stop offset="0.78" stopColor="#ff4d6d" stopOpacity="0" /><stop offset="0.95" stopColor="#ff4d6d" stopOpacity="0.9" /><stop offset="1" stopColor="#ffb347" stopOpacity="0" /></radialGradient></defs>
@@ -152,13 +155,16 @@ export const ShortD: React.FC = () => {
               {CC.map((c, k) => <g key={k} transform={`rotate(${c.a + t * 12} ${c.x} ${c.y})`}><ellipse cx={c.x} cy={c.y} rx={52} ry={36} fill="url(#cell)" /><ellipse cx={c.x} cy={c.y} rx={26} ry={11} fill="#5a0a1c" opacity={0.55} /><ellipse cx={c.x - 12} cy={c.y - 9} rx={10} ry={4} fill="#fff" opacity={0.35} /></g>)}
               <text x={CX} y={CY + 280} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={54} letterSpacing={8} fill="#ff4d6d" opacity={g}>CLOT</text></g>; })()}
           </svg>
+          <AbsoluteFill style={{opacity: th * 0.55, background: 'radial-gradient(ellipse at 50% 40%, rgba(125,211,252,.0) 20%, rgba(80,160,255,.55) 100%)', mixBlendMode: 'screen'}} />
           <svg width={W} height={H} style={{position: 'absolute', opacity: th}}>
-            <rect x={CX - 40} y={CY - 380} width={80} height={600} rx={40} fill="#0d1d36" stroke="#7DD3FC" strokeWidth={5} />
-            <circle cx={CX} cy={CY + 280} r={70} fill="#7DD3FC" />
-            <rect x={CX - 18} y={CY - 340 + temp * 420} width={36} height={500 - temp * 420} rx={18} fill="#7DD3FC" />
-            {Array.from({length: 7}, (_, i) => <line key={i} x1={CX + 52} x2={CX + 90} y1={CY - 330 + i * 80} y2={CY - 330 + i * 80} stroke="#8fa8c4" strokeWidth={4} />)}
-            <text x={CX + 130} y={CY - 280 + temp * 420} fontFamily="SG" fontWeight={700} fontSize={52} letterSpacing={6} fill="#7DD3FC">COLD</text>
+            {Array.from({length: 70}, (_, k) => { const r2 = rng(k * 13 + 3); const x0 = r2() * W, sp = 60 + r2() * 160, rad = 3 + r2() * 7, sw = r2() * 6; const y = ((r2() * 1500 + (t - 23.6) * sp) % 1500) + 100; const x = x0 + Math.sin(t * 1.3 + sw) * 40; return <g key={k} opacity={0.35 + 0.55 * r2()}><circle cx={x} cy={y} r={rad} fill="#eaf6ff" />{rad > 7 && [0, 60, 120].map((d) => <line key={d} x1={x - rad * 2} y1={y} x2={x + rad * 2} y2={y} stroke="#eaf6ff" strokeWidth={2} transform={`rotate(${d + t * 20} ${x} ${y})`} />)}</g>; })}
+            <g transform={`translate(${CX} ${CY - 20})`}>
+              <circle r={170} fill="rgba(125,211,252,.12)" stroke="#7DD3FC" strokeWidth={4} />
+              <path d={`M 0 -120 L 0 ${60 + 40 * Math.sin(t * 3)} M -26 ${30 + 40 * Math.sin(t * 3)} L 0 ${70 + 40 * Math.sin(t * 3)} L 26 ${30 + 40 * Math.sin(t * 3)}`} stroke="#7DD3FC" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" fill="none" style={{filter: 'drop-shadow(0 0 14px #7DD3FC)'}} />
+              <text y={265} textAnchor="middle" fontFamily="SG" fontWeight={700} fontSize={46} letterSpacing={8} fill="#7DD3FC">TEMPERATURE DROP</text>
+            </g>
           </svg>
+          <div style={{position: 'absolute', left: CX - 520, top: CY - 540, width: 1040, height: 1040, borderRadius: '50%', opacity: ek * 0.5, background: `conic-gradient(from ${t * 220}deg, rgba(255,40,70,.8), transparent 18%, transparent 50%, rgba(255,40,70,.8) 50%, transparent 68%)`, filter: 'blur(34px)'}} />
           <div style={{position: 'absolute', left: 0, right: 0, top: CY - 80, textAlign: 'center', opacity: ek * (0.85 + 0.15 * pulse), fontFamily: SANS, fontWeight: 700, fontSize: 150, color: '#ff4d6d', letterSpacing: 10, textShadow: '0 0 50px rgba(255,77,109,.8)'}}>SOS</div>
           <div style={{position: 'absolute', left: 120, right: 120, top: CY - 380, height: 440, borderRadius: 40, background: 'rgba(10,26,51,.82)', border: '2px solid rgba(255,179,71,.5)', opacity: en, display: 'flex', alignItems: 'center', justifyContent: 'space-around', padding: '0 30px'}}>
             {(['sub', 'save', 'share'] as const).map((k, i) => <Orb key={k} k={k} label={k === 'sub' ? 'SUBSCRIBE' : k === 'save' ? 'SAVE' : 'SHARE'} q={ez(49.3 + i * 0.3, 50.0 + i * 0.3, t, Easing.out(Easing.back(2)))} t={t} pulse={pulse} />)}
