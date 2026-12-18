@@ -1,0 +1,884 @@
+[
+{
+"p": 0,
+"t0": 0.0,
+"t1": 2.52,
+"text": "Is there a weapon above your head right now?"
+},
+{
+"p": 0,
+"t0": 3.08,
+"t1": 8.82,
+"text": "Last October, China is reported to have fired from space at a missile flying up from the ground."
+},
+{
+"p": 0,
+"t0": 9.4,
+"t1": 11.5,
+"text": "Nobody outside knows if it hit."
+},
+{
+"p": 0,
+"t0": 11.92,
+"t1": 15.8,
+"text": "But America answered in public: we test weapons in space too."
+},
+{
+"p": 0,
+"t0": 16.5,
+"t1": 20.06,
+"text": "A new race has started, and India is standing at its edge."
+},
+{
+"p": 0,
+"t0": 20.66,
+"t1": 26.48,
+"text": "By the end of this video you will know what really happened, what is only rumour, and what India should do."
+},
+{
+"p": 1,
+"t0": 26.48,
+"t1": 27.34,
+"text": "Chapter one."
+},
+{
+"p": 1,
+"t0": 28.06,
+"t1": 29.78,
+"text": "The test nobody was meant to see."
+},
+{
+"p": 2,
+"t0": 29.78,
+"t1": 34.26,
+"text": "In late October, says a Reuters report, China did something new."
+},
+{
+"p": 2,
+"t0": 34.72,
+"t1": 41.26,
+"text": "A satellite called Shiyan-33, about the size of an SUV, fired a projectile at a missile launched from Earth."
+},
+{
+"p": 2,
+"t0": 41.78,
+"t1": 43.66,
+"text": "Reuters had three anonymous sources."
+},
+{
+"p": 2,
+"t0": 44.2,
+"t1": 45.64,
+"text": "China has not confirmed it."
+},
+{
+"p": 2,
+"t0": 46.14,
+"t1": 51.08,
+"text": "Chinese state media called the satellite's work \"scientific experiments about the space environment.\""
+},
+{
+"p": 3,
+"t0": 51.74,
+"t1": 52.86,
+"text": "Now the important part."
+},
+{
+"p": 3,
+"t0": 53.36,
+"t1": 55.58,
+"text": "Reuters could not find out whether the shot hit."
+},
+{
+"p": 3,
+"t0": 55.58,
+"t1": 60.88,
+"text": "So the honest summary is this: a test probably happened, and its result is unknown."
+},
+{
+"p": 3,
+"t0": 61.34,
+"t1": 66.4,
+"text": "Keep that sentence in mind, because many videos will tell you China destroyed a missile from space."
+},
+{
+"p": 3,
+"t0": 66.4,
+"t1": 67.72,
+"text": "That has not been proven."
+},
+{
+"p": 4,
+"t0": 68.3,
+"t1": 68.62,
+"text": "Chapter two."
+},
+{
+"p": 4,
+"t0": 69.26,
+"t1": 71.18,
+"text": "Why space matters more than you think."
+},
+{
+"p": 5,
+"t0": 71.18,
+"t1": 74.1,
+"text": "Before we go deeper, ask a simple question."
+},
+{
+"p": 5,
+"t0": 74.6,
+"t1": 77.42,
+"text": "What would happen to your day if every satellite went quiet?"
+},
+{
+"p": 5,
+"t0": 78.0,
+"t1": 79.18,
+"text": "Your phone map would freeze."
+},
+{
+"p": 5,
+"t0": 79.62,
+"t1": 81.36,
+"text": "Cash machines and card payments would slow."
+},
+{
+"p": 5,
+"t0": 81.82,
+"t1": 82.94,
+"text": "Weather warnings would stop."
+},
+{
+"p": 5,
+"t0": 83.28,
+"t1": 84.72,
+"text": "Farmers would lose rain forecasts."
+},
+{
+"p": 5,
+"t0": 84.72,
+"t1": 91.02,
+"text": "And a modern army would go half blind, because its missiles, drones and ships all use satellites to find their way."
+},
+{
+"p": 6,
+"t0": 91.5,
+"t1": 95.14,
+"text": "That is why countries see satellites as the soft spot of a modern nation."
+},
+{
+"p": 6,
+"t0": 95.58,
+"t1": 97.92,
+"text": "Hit them, and you do not need to cross a single border."
+},
+{
+"p": 6,
+"t0": 98.46,
+"t1": 100.98,
+"text": "Now you can see why a weapon in orbit worries everyone."
+},
+{
+"p": 7,
+"t0": 101.66,
+"t1": 101.94,
+"text": "Chapter three."
+},
+{
+"p": 7,
+"t0": 102.6,
+"t1": 104.32,
+"text": "Why this is different from anything before."
+},
+{
+"p": 8,
+"t0": 104.32,
+"t1": 108.82,
+"text": "For decades, the only way to attack something in space was to launch a rocket from the ground."
+},
+{
+"p": 8,
+"t0": 109.2,
+"t1": 110.66,
+"text": "China did it in 2007."
+},
+{
+"p": 8,
+"t0": 111.14,
+"t1": 112.5,
+"text": "America did it in 2008."
+},
+{
+"p": 8,
+"t0": 112.5,
+"t1": 114.24,
+"text": "Russia did it in 2021."
+},
+{
+"p": 8,
+"t0": 114.24,
+"t1": 117.38,
+"text": "And India did it in 2019, in Mission Shakti."
+},
+{
+"p": 8,
+"t0": 117.76,
+"t1": 119.9,
+"text": "Four countries can destroy a satellite from the ground."
+},
+{
+"p": 9,
+"t0": 120.3,
+"t1": 122.44,
+"text": "But a weapon that sits in orbit is a different animal."
+},
+{
+"p": 9,
+"t0": 122.78,
+"t1": 123.7,
+"text": "It is already up there."
+},
+{
+"p": 9,
+"t0": 123.92,
+"t1": 124.8,
+"text": "It does not need a launch."
+},
+{
+"p": 9,
+"t0": 125.1,
+"t1": 126.38,
+"text": "It can wait for years, then move."
+},
+{
+"p": 9,
+"t0": 126.74,
+"t1": 130.0,
+"text": "That is why one test from a satellite worries planners more than ten from the ground."
+},
+{
+"p": 10,
+"t0": 130.52,
+"t1": 130.78,
+"text": "Chapter four."
+},
+{
+"p": 10,
+"t0": 131.38,
+"t1": 132.84,
+"text": "America's answer, and the price tag."
+},
+{
+"p": 11,
+"t0": 133.48,
+"t1": 139.3,
+"text": "President Trump announced Golden Dome, a shield with sensors and interceptors in space."
+},
+{
+"p": 11,
+"t0": 139.3,
+"t1": 144.26,
+"text": "The first promise: 175 billion dollars, in about three years."
+},
+{
+"p": 11,
+"t0": 144.8,
+"t1": 148.8,
+"text": "Within a year the official figure had risen to 185 billion."
+},
+{
+"p": 12,
+"t0": 149.68,
+"t1": 156.44,
+"text": "Then America's budget office priced a version of it: about 1.2 trillion dollars over twenty years."
+},
+{
+"p": 12,
+"t0": 157.02,
+"t1": 160.28,
+"text": "That is more than double its own estimate from a year before."
+},
+{
+"p": 12,
+"t0": 160.94,
+"t1": 167.94,
+"text": "The biggest part is the space layer, nearly eight thousand satellites, built to stop just ten missiles fired together."
+},
+{
+"p": 13,
+"t0": 168.68,
+"t1": 169.7,
+"text": "Why so many?"
+},
+{
+"p": 13,
+"t0": 170.14,
+"t1": 174.26,
+"text": "A missile is easiest to hit in its first minutes, while the engine burns."
+},
+{
+"p": 13,
+"t0": 175.0,
+"t1": 178.84,
+"text": "Satellites move fast, so at any moment only a few are overhead."
+},
+{
+"p": 13,
+"t0": 179.3,
+"t1": 181.8,
+"text": "To always have one in range, you need thousands."
+},
+{
+"p": 13,
+"t0": 182.52,
+"t1": 186.74,
+"text": "The Space Force now aims for a first interceptor test in 2028."
+},
+{
+"p": 13,
+"t0": 187.1,
+"t1": 192.5,
+"text": "And Trump's reaction to the Chinese test was simple: we test weapons in space, we are leading."
+},
+{
+"p": 14,
+"t0": 193.24,
+"t1": 193.7,
+"text": "Chapter five."
+},
+{
+"p": 14,
+"t0": 194.56,
+"t1": 195.6,
+"text": "The limit of the shield."
+},
+{
+"p": 15,
+"t0": 195.6,
+"t1": 196.72,
+"text": "But wait."
+},
+{
+"p": 15,
+"t0": 197.08,
+"t1": 199.02,
+"text": "Is a shield in space really the answer?"
+},
+{
+"p": 16,
+"t0": 199.7,
+"t1": 201.46,
+"text": "Here is what the sales pitch skips."
+},
+{
+"p": 16,
+"t0": 201.94,
+"t1": 208.92,
+"text": "The same office says Golden Dome could handle a small attacker, but a big power like China or Russia could overwhelm it."
+},
+{
+"p": 16,
+"t0": 209.36,
+"t1": 214.92,
+"text": "\"Engage\" is not the same as \"defeat.\" Scientists warn that real warheads can hide among decoys."
+},
+{
+"p": 16,
+"t0": 215.46,
+"t1": 221.1,
+"text": "MIT physicists say a full attack by Russia or China would need hundreds of thousands of satellites."
+},
+{
+"p": 16,
+"t0": 221.6,
+"t1": 224.86,
+"text": "And a shield may push rivals to build more missiles to beat it."
+},
+{
+"p": 16,
+"t0": 224.86,
+"t1": 226.06,
+"text": "That is the race."
+},
+{
+"p": 17,
+"t0": 226.74,
+"t1": 227.18,
+"text": "Chapter six."
+},
+{
+"p": 17,
+"t0": 227.78,
+"t1": 229.66,
+"text": "The scariest weapon is not a shield."
+},
+{
+"p": 17,
+"t0": 230.04,
+"t1": 231.28,
+"text": "It is a bomb in orbit."
+},
+{
+"p": 18,
+"t0": 231.84,
+"t1": 239.32,
+"text": "Last October the American Defense Intelligence Agency made a claim: Russia is developing a satellite meant to carry a nuclear weapon."
+},
+{
+"p": 18,
+"t0": 239.78,
+"t1": 245.84,
+"text": "Russia was accused before, over a satellite called Cosmos 2553 in a strange, empty orbit."
+},
+{
+"p": 18,
+"t0": 246.24,
+"t1": 249.02,
+"text": "Moscow said it was testing radiation on electronics."
+},
+{
+"p": 19,
+"t0": 249.66,
+"t1": 250.6,
+"text": "Treat this carefully."
+},
+{
+"p": 19,
+"t0": 251.1,
+"t1": 253.98,
+"text": "It is an American intelligence claim, not proven in public."
+},
+{
+"p": 19,
+"t0": 253.98,
+"t1": 255.98,
+"text": "Some websites give a launch date."
+},
+{
+"p": 19,
+"t0": 256.34,
+"t1": 257.72,
+"text": "That date is only press talk."
+},
+{
+"p": 19,
+"t0": 258.1,
+"t1": 262.3,
+"text": "What we do know is that the Outer Space Treaty already bans nuclear weapons in orbit."
+},
+{
+"p": 19,
+"t0": 262.68,
+"t1": 263.62,
+"text": "Russia signed it."
+},
+{
+"p": 20,
+"t0": 264.18,
+"t1": 264.4,
+"text": "Chapter seven."
+},
+{
+"p": 20,
+"t0": 265.18,
+"t1": 267.18,
+"text": "Why a nuclear blast in space is different."
+},
+{
+"p": 21,
+"t0": 267.18,
+"t1": 269.74,
+"text": "Here is the part that history already tested."
+},
+{
+"p": 22,
+"t0": 270.22,
+"t1": 272.62,
+"text": "In 1962, America tested it for real."
+},
+{
+"p": 22,
+"t0": 273.02,
+"t1": 276.56,
+"text": "A rocket carried a huge nuclear bomb 400 kilometres above the Pacific."
+},
+{
+"p": 22,
+"t0": 277.06,
+"t1": 278.6,
+"text": "The test was called Starfish Prime."
+},
+{
+"p": 22,
+"t0": 278.96,
+"t1": 280.2,
+"text": "Nothing on the ground was hurt."
+},
+{
+"p": 22,
+"t0": 280.2,
+"t1": 286.28,
+"text": "But in Hawaii, far away, about 300 streetlights went dark, alarms rang, and a phone link between islands failed."
+},
+{
+"p": 23,
+"t0": 286.98,
+"t1": 288.86,
+"text": "Up in orbit it was worse."
+},
+{
+"p": 23,
+"t0": 289.38,
+"t1": 293.14,
+"text": "The blast filled the radiation belts around Earth with fast electrons."
+},
+{
+"p": 23,
+"t0": 293.84,
+"t1": 296.06,
+"text": "Within days, three satellites were disabled."
+},
+{
+"p": 23,
+"t0": 296.72,
+"t1": 302.16,
+"text": "Over the next months, six more failed, including Telstar, one of the first communication satellites."
+},
+{
+"p": 23,
+"t0": 302.96,
+"t1": 304.56,
+"text": "Some radiation stayed for years."
+},
+{
+"p": 24,
+"t0": 305.3,
+"t1": 308.18,
+"text": "In 1962 there were only a few satellites."
+},
+{
+"p": 24,
+"t0": 308.18,
+"t1": 309.82,
+"text": "Today there are thousands."
+},
+{
+"p": 24,
+"t0": 310.38,
+"t1": 314.92,
+"text": "They carry phone signals, bank payments, weather forecasts, the map in your pocket."
+},
+{
+"p": 24,
+"t0": 315.56,
+"t1": 317.2,
+"text": "One blast could disable thousands."
+},
+{
+"p": 24,
+"t0": 317.72,
+"t1": 323.94,
+"text": "That is why the world signed a test ban treaty in 1963, and the Outer Space Treaty in 1967."
+},
+{
+"p": 25,
+"t0": 324.92,
+"t1": 325.2,
+"text": "Chapter eight."
+},
+{
+"p": 25,
+"t0": 325.86,
+"t1": 328.04,
+"text": "Debris, the weapon that never goes away."
+},
+{
+"p": 26,
+"t0": 328.04,
+"t1": 331.46,
+"text": "There is another danger, even without a nuclear bomb."
+},
+{
+"p": 26,
+"t0": 331.92,
+"t1": 337.12,
+"text": "When India destroyed a satellite in 2019, it did it low, so the pieces fell back."
+},
+{
+"p": 26,
+"t0": 337.12,
+"t1": 339.36,
+"text": "NASA tracked about fifty pieces."
+},
+{
+"p": 26,
+"t0": 339.8,
+"t1": 341.92,
+"text": "The last one burned up in 2022."
+},
+{
+"p": 26,
+"t0": 342.64,
+"t1": 343.96,
+"text": "That was a careful test."
+},
+{
+"p": 26,
+"t0": 344.42,
+"t1": 349.74,
+"text": "A test at a higher orbit would leave pieces for decades, and every piece moves faster than a bullet."
+},
+{
+"p": 27,
+"t0": 350.24,
+"t1": 354.48,
+"text": "So even a \"successful\" space weapon test can hurt every country's satellites."
+},
+{
+"p": 27,
+"t0": 354.82,
+"t1": 355.62,
+"text": "Including ours."
+},
+{
+"p": 28,
+"t0": 356.22,
+"t1": 356.46,
+"text": "Chapter nine."
+},
+{
+"p": 28,
+"t0": 357.12,
+"t1": 358.2,
+"text": "Myth versus fact."
+},
+{
+"p": 29,
+"t0": 358.2,
+"t1": 361.96,
+"text": "Myth: China has already destroyed a missile from space."
+},
+{
+"p": 29,
+"t0": 362.32,
+"t1": 365.24,
+"text": "Fact: a test is reported, but the result is unknown."
+},
+{
+"p": 30,
+"t0": 365.24,
+"t1": 368.52,
+"text": "Myth: Russia has put a nuclear bomb in orbit."
+},
+{
+"p": 30,
+"t0": 368.92,
+"t1": 371.54,
+"text": "Fact: America claims Russia is working on one."
+},
+{
+"p": 30,
+"t0": 371.9,
+"t1": 373.12,
+"text": "Nothing is proven in public."
+},
+{
+"p": 31,
+"t0": 373.72,
+"t1": 376.82,
+"text": "Myth: Golden Dome will make America safe from every missile."
+},
+{
+"p": 31,
+"t0": 377.32,
+"t1": 381.22,
+"text": "Fact: even its own budget office says a big power could overwhelm it."
+},
+{
+"p": 32,
+"t0": 381.74,
+"t1": 383.22,
+"text": "Myth: India is far behind."
+},
+{
+"p": 32,
+"t0": 383.68,
+"t1": 388.8,
+"text": "Fact: India hit a satellite in 2019, and has a long record of low-cost space work."
+},
+{
+"p": 32,
+"t0": 389.04,
+"t1": 391.2,
+"text": "But it has not shown a weapon that sits in orbit."
+},
+{
+"p": 33,
+"t0": 391.2,
+"t1": 392.04,
+"text": "Chapter ten."
+},
+{
+"p": 33,
+"t0": 392.7,
+"t1": 393.38,
+"text": "India's dilemma."
+},
+{
+"p": 34,
+"t0": 393.38,
+"t1": 395.7,
+"text": "And now the question that matters to us."
+},
+{
+"p": 35,
+"t0": 396.44,
+"t1": 398.68,
+"text": "So should India build its own space weapons?"
+},
+{
+"p": 36,
+"t0": 399.24,
+"t1": 402.04,
+"text": "Reason to say yes: India's neighbour China is testing."
+},
+{
+"p": 36,
+"t0": 402.4,
+"t1": 405.0,
+"text": "India showed in 2019 that it can hit a satellite."
+},
+{
+"p": 36,
+"t0": 405.0,
+"t1": 410.78,
+"text": "And India has announced Mission Sudarshan Chakra, a layered national shield, with a target of 2035."
+},
+{
+"p": 37,
+"t0": 411.4,
+"t1": 416.08,
+"text": "Reason to say no: a space interceptor fleet is a trillion-dollar bet, as America is learning."
+},
+{
+"p": 37,
+"t0": 416.52,
+"t1": 417.6,
+"text": "India's money is limited."
+},
+{
+"p": 37,
+"t0": 417.6,
+"t1": 425.78,
+"text": "And if India puts weapons in orbit, it opens the way for more debris and more tests, in the same sky where India's own satellites guide farmers, fishermen and soldiers."
+},
+{
+"p": 38,
+"t0": 426.44,
+"t1": 428.02,
+"text": "My view is this."
+},
+{
+"p": 38,
+"t0": 428.58,
+"t1": 431.14,
+"text": "India should not copy the American fleet."
+},
+{
+"p": 38,
+"t0": 431.68,
+"t1": 440.68,
+"text": "First build the eyes: better early warning satellites, better radars, and tough, spare satellites that can be replaced fast."
+},
+{
+"p": 38,
+"t0": 441.28,
+"t1": 444.16,
+"text": "Then build shooters on the ground, in layers."
+},
+{
+"p": 38,
+"t0": 444.16,
+"t1": 456.08,
+"text": "And at the United Nations, India should push hard for a ban on nuclear weapons and debris-making tests in orbit, because India has the most to lose from a broken sky."
+},
+{
+"p": 39,
+"t0": 456.58,
+"t1": 456.9,
+"text": "Chapter eleven."
+},
+{
+"p": 39,
+"t0": 457.78,
+"t1": 459.04,
+"text": "What to watch next."
+},
+{
+"p": 40,
+"t0": 459.48,
+"t1": 460.08,
+"text": "Three things."
+},
+{
+"p": 40,
+"t0": 460.54,
+"t1": 466.22,
+"text": "First, any official word from China about Shiyan-33, and whether the test hit."
+},
+{
+"p": 40,
+"t0": 466.7,
+"t1": 471.3,
+"text": "Second, whether Russia really launches that satellite, and what America does."
+},
+{
+"p": 40,
+"t0": 471.3,
+"t1": 478.12,
+"text": "Third, the American space interceptor test planned for 2028, and whether the price keeps rising."
+},
+{
+"p": 41,
+"t0": 478.5,
+"t1": 480.3,
+"text": "Until then, a simple rule."
+},
+{
+"p": 41,
+"t0": 480.74,
+"t1": 484.22,
+"text": "When you hear a claim about space weapons, ask three questions."
+},
+{
+"p": 41,
+"t0": 484.68,
+"t1": 487.38,
+"text": "Was it measured, announced, or only imagined?"
+},
+{
+"p": 41,
+"t0": 487.86,
+"t1": 488.56,
+"text": "Who said it?"
+},
+{
+"p": 41,
+"t0": 488.56,
+"t1": 490.46,
+"text": "And who gains if you believe it?"
+},
+{
+"p": 42,
+"t0": 490.9,
+"t1": 498.5,
+"text": "If this helped you see the space race clearly, subscribe to Orbis Report for the next one, where we follow the engine of the next big story."
+},
+{
+"p": 42,
+"t0": 498.5,
+"t1": 502.54,
+"text": "And share this video with one person who still thinks space is peaceful."
+}
+]
