@@ -18,7 +18,7 @@ def call(txt,lang):
             try:
                 r=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=body,headers={'Content-Type':'application/json','x-goog-api-key':k})
                 o=json.load(urllib.request.urlopen(r,timeout=300))
-                d=o['candidates'][0]['content']['parts'][0]['inline_data']['data']
+                d=o['candidates'][0]['content']['parts'][0].get('inlineData',{}).get('data') or o['candidates'][0]['content']['parts'][0]['inline_data']['data']
                 print('OK',name,model,len(txt)); return base64.b64decode(d)
             except urllib.error.HTTPError as e: print(name,model,'HTTP',e.code)
             except Exception as e: print(name,model,'ERR',type(e).__name__)
