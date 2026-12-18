@@ -5,7 +5,7 @@ import {FontLoader2} from '../hba1c/kit';
 const IS = 'IS', SG = 'SG';
 
 export const PL_FPS = 30;
-export const PL_DUR = 230.3;
+export const PL_DUR = 266.84;
 export const PL_FRAMES = Math.round(PL_DUR * PL_FPS);
 const PINK = '#ff6f9c', YEL = '#ffd36e';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -16,48 +16,53 @@ type Ov = 'none' | 'hook' | 'title' | 'dots' | 'agenda' | 'teaser' | 'balance' |
 type Shot = {a: number; b: number; src: string; ss: number; ov: Ov; t?: string; t2?: string; cap: string; sub?: boolean; qr?: boolean};
 const DUR: Record<string, number> = {L1: 8, L2: 8, L3: 8, L4: 8, L5: 8, L6: 8, L7: 8, L8: 8, R7277929: 20, R9808507: 20, R6753381: 20, R4352136: 10.3, R5998352: 10.7, R6010957: 16, R7088503: 15.5, R7496070: 10.9, R853771: 11.8, R7580017: 16.4, R30899855: 10.4};
 export const SHOTS: Shot[] = [
-  {a: 0, b: 5.1, src: 'L1', ss: 0, ov: 'hook', t: 'PERIOD', t2: 'LATE?', cap: 'Period do hafte late ho gaya. Aapne socha, tension hai, theek ho jayega.'},
-  {a: 5.1, b: 10.2, src: 'L2', ss: 0, ov: 'title', t: 'Stress...', t2: 'or PCOS?', cap: 'Lekin agar ye har mahine hota hai, toh ye PCOS ho sakta hai.'},
-  {a: 10.2, b: 16.5, src: 'L8', ss: 0, ov: 'dots', cap: 'Har nau mein se ek ladki ko, aur zyadatar ko pata hi nahi chalta.'},
-  {a: 16.5, b: 24.3, src: 'R9808507', ss: 14, ov: 'agenda', cap: 'Is video mein: PCOS kya hai, 3 nishaan, jaanch, aur ab kya karein.'},
-  {a: 24.3, b: 29, src: 'R9808507', ss: 2, ov: 'teaser', t: 'One common', t2: 'mistake...', cap: 'Akhir tak rukiye: ek galti hai jo zyadatar log jaanch mein karte hain.'},
-  {a: 29, b: 36.3, src: 'L3', ss: 0, ov: 'title', t: 'PCOS =', t2: 'Polycystic Ovary Syndrome', cap: 'Pehle samjhein, PCOS hai kya? Polycystic Ovary Syndrome.'},
-  {a: 36.3, b: 42.7, src: 'L3', ss: 1.5, ov: 'balance', cap: 'Naam daraavna hai, par baat simple hai. Hormones ka balance bigad jaata hai.'},
-  {a: 42.7, b: 49.5, src: 'L3', ss: 0.5, ov: 'egg', cap: 'Ovary har mahine anda theek se chhod nahi paati, toh period late ya band ho jaata hai.'},
-  {a: 49.5, b: 55.7, src: 'L8', ss: 2, ov: 'count', t: '~11%', t2: 'of women in India (study)', cap: 'Bharat ke study mein lagbhag 11% mahilaon mein PCOS paya gaya.'},
-  {a: 55.7, b: 61, src: 'R9808507', ss: 10, ov: 'none', sub: true, cap: 'Ye bimari zyada tar jawaan ladkiyon aur mahilaon mein dikhti hai.'},
-  {a: 61, b: 66, src: 'L1', ss: 2, ov: 'sign', t: '1', t2: 'Irregular periods', cap: 'Ab teen nishaan. Pehla: periods irregular hona.'},
-  {a: 66, b: 69.6, src: 'L2', ss: 4, ov: 'gap', cap: 'Do periods ke beech 35 din se zyada ka gap,'},
-  {a: 69.6, b: 73.6, src: 'L2', ss: 1, ov: 'chips', t: 'Fewer than 8 periods', t2: 'in a year', cap: 'ya saal mein 8 se kam periods, ye ek sanket hai.'},
-  {a: 73.6, b: 78.9, src: 'R6753381', ss: 2, ov: 'big', t: 'No pattern', cap: 'Kabhi do mahine, kabhi teen mahine, koi pattern nahi.'},
-  {a: 78.9, b: 86.7, src: 'L4', ss: 0, ov: 'sign', t: '2', t2: 'Male-hormone effect', cap: 'Doosra: chehre aur badan par mardana hormone ka asar.'},
-  {a: 86.7, b: 89.9, src: 'L4', ss: 3, ov: 'chips', t: 'Extra hair', t2: 'Acne', cap: 'Chehre, thodi, pet ya chhati par zyada baal, aur bahut pimples.'},
-  {a: 89.9, b: 94.7, src: 'L4', ss: 5, ov: 'big', t: 'Not just beauty', cap: 'Parlour mein theek karwate rehte hain, aur asli wajah chhoot jaati hai.'},
-  {a: 94.7, b: 101.3, src: 'X', ss: 0, ov: 'sign', t: '3', t2: 'Ultrasound', cap: 'Teesra: ultrasound mein ovary mein bahut saare chhote follicle.'},
-  {a: 101.3, b: 108, src: 'X', ss: 2, ov: 'count', t: '20+', t2: 'follicles in one ovary', qr: true, cap: 'Guideline: ek ovary mein 20 ya usse zyada follicle ho sakte hain.'},
-  {a: 108, b: 112.1, src: 'X', ss: 4, ov: 'mistake', t: 'Ultrasound alone', t2: 'does not prove PCOS', cap: 'Aur yahi hai wo galti: sirf ultrasound ya sirf ek report se PCOS tay nahi hota.'},
-  {a: 112.1, b: 116.5, src: 'R4352136', ss: 1, ov: 'none', cap: 'Kam umar ki kishoriyon mein ultrasound ki zaroorat aksar nahi padti.'},
-  {a: 116.5, b: 121.7, src: 'R5998352', ss: 1, ov: 'big', t: 'How do doctors decide?', cap: 'Doctor kaise tay karte hain?'},
-  {a: 121.7, b: 127.5, src: 'R4352136', ss: 4, ov: 'check', cap: 'Do nishaan milein, aur thyroid ya prolactin jaisi doosri wajah rule out ho.'},
-  {a: 127.5, b: 133.3, src: 'R6010957', ss: 2, ov: 'big', t: "Don't self-diagnose", cap: 'Khud se label mat lagayiye. Blood test aur doctor ki salah kaafi hoti hai.'},
-  {a: 133.3, b: 137.3, src: 'L5', ss: 0, ov: 'mistake', t: 'One AMH report', t2: 'is not a diagnosis', cap: 'Sirf ek AMH report dekh kar bhi PCOS tay nahi hota.'},
-  {a: 137.3, b: 145.4, src: 'R7580017', ss: 2, ov: 'sugar', sub: true, cap: 'PCOS sirf periods ka masla nahi. Insulin ka asar badhta hai, yaani sugar ka khatra.'},
-  {a: 145.4, b: 150.4, src: 'R30899855', ss: 1, ov: 'big', t: 'Check blood sugar', cap: 'Isliye guideline kehti hai: blood sugar ki jaanch zaroor karwayein.'},
-  {a: 150.4, b: 157.5, src: 'L5', ss: 0, ov: 'big', t: 'Follow up with your doctor', cap: 'Lambe samay tak period na aane se bachedani ki parat moti ho sakti hai.'},
-  {a: 157.5, b: 163.8, src: 'L1', ss: 1, ov: 'big', t: 'Mood matters too', cap: 'PCOS mein ghabrahat, udaasi aur mood ki pareshani zyada dekhi jaati hai.'},
-  {a: 163.8, b: 167, src: 'R5998352', ss: 5, ov: 'none', cap: 'Doctor ise bhi poochte hain, toh khul kar bataiye.'},
-  {a: 167, b: 174.1, src: 'R853771', ss: 1, ov: 'big', t: 'Step 1: lifestyle, not a pill', cap: 'Ab kya karein? Pehla kadam dawa nahi, lifestyle. Roz thoda chalna.'},
-  {a: 174.1, b: 176.7, src: 'R7496070', ss: 1, ov: 'big', t: 'Less sugar and maida', cap: 'Meetha aur maida kam,'},
-  {a: 176.7, b: 180.1, src: 'R6753381', ss: 8, ov: 'big', t: 'Full sleep', cap: 'poori neend,'},
-  {a: 180.1, b: 184.7, src: 'L6', ss: 0, ov: 'big', t: 'Slow, steady weight loss', cap: 'aur wazan zyada ho toh dheere dheere kam karna.'},
-  {a: 184.7, b: 191.5, src: 'R6010957', ss: 7, ov: 'big', t: 'Medicine = doctor decides', cap: 'Zaroorat ho toh doctor dawa dete hain, jaise metformin.'},
-  {a: 191.5, b: 198.5, src: 'L5', ss: 0, ov: 'none', cap: 'Par ye aapke doctor ka faisla hai. Khud se koi dawa na lein.'},
-  {a: 198.5, b: 203.5, src: 'L6', ss: 3, ov: 'big', t: 'Pregnancy is possible', cap: 'Kya PCOS ke saath maa ban sakte hain? Haan, bahut si mahilayein ban paati hain.'},
-  {a: 203.5, b: 205.5, src: 'L1', ss: 3, ov: 'none', cap: 'Dar kar nahi, samajh kar chalein.'},
-  {a: 205.5, b: 210.5, src: 'L1', ss: 5, ov: 'recap', cap: 'Yaad rakhiye: irregular periods, zyada baal ya pimples, ultrasound mein follicle.'},
-  {a: 210.5, b: 214.5, src: 'L5', ss: 3, ov: 'big', t: 'Two signs? See a doctor', cap: 'Do nishaan hon, toh doctor ko dikhayein, aur sugar ki jaanch bhi karwayein.'},
-  {a: 214.5, b: 222.4, src: 'L7', ss: 0, ov: 'end', cap: 'Apni behen ya dost ko bhejein. Lumina Medical ko subscribe karein.'},
-  {a: 222.4, b: 230.3, src: 'L8', ss: 0, ov: 'end2', cap: 'Video save karein, aur description ka WhatsApp channel follow karein.'},
+  {a: 0, b: 6.0, src: 'L1', ss: 0, ov: 'hook', t: 'PERIOD', t2: 'LATE?', cap: 'Period do hafte late ho gaya. Aapne socha, tension hai, theek ho jayega.'},
+  {a: 6.0, b: 13.2, src: 'L2', ss: 0, ov: 'title', t: 'Stress...', t2: 'or PCOS?', cap: 'Lekin agar ye har mahine hota hai, toh ye PCOS ho sakta hai.'},
+  {a: 13.2, b: 20.1, src: 'L8', ss: 0, ov: 'dots', cap: 'Har nau mein se ek ladki ko, aur zyadatar ko pata hi nahi chalta.'},
+  {a: 20.1, b: 29.5, src: 'R9808507', ss: 14, ov: 'agenda', cap: 'Is video mein: PCOS kya hai, 3 nishaan, jaanch, aur ab kya karein.'},
+  {a: 29.5, b: 34.86, src: 'R9808507', ss: 2, ov: 'teaser', t: 'One common', t2: 'mistake...', cap: 'Akhir tak rukiye: ek galti hai jo zyadatar log jaanch mein karte hain.'},
+  {a: 34.86, b: 42.74, src: 'L3', ss: 0, ov: 'title', t: 'PCOS =', t2: 'Polycystic Ovary Syndrome', cap: 'Pehle samjhein, PCOS hai kya? Polycystic Ovary Syndrome.'},
+  {a: 42.74, b: 48.74, src: 'L3', ss: 1.5, ov: 'balance', cap: 'Naam daraavna hai, par baat simple hai. Hormones ka balance bigad jaata hai.'},
+  {a: 48.74, b: 57.26, src: 'L3', ss: 0.5, ov: 'egg', cap: 'Ovary har mahine anda theek se chhod nahi paati, toh period late ya band ho jaata hai.'},
+  {a: 57.26, b: 65.29, src: 'L8', ss: 2, ov: 'count', t: '~11%', t2: 'of women in India (study)', cap: 'Bharat ke study mein lagbhag 11% mahilaon mein PCOS paya gaya.'},
+  {a: 65.29, b: 69.86, src: 'R9808507', ss: 10, ov: 'none', sub: true, cap: 'Ye bimari zyada tar jawaan ladkiyon aur mahilaon mein dikhti hai.'},
+  {a: 69.86, b: 76.9, src: 'L1', ss: 2, ov: 'sign', t: '1', t2: 'Irregular periods', cap: 'Ab teen nishaan. Pehla: periods irregular hona.'},
+  {a: 76.9, b: 81.17, src: 'L2', ss: 4, ov: 'gap', cap: 'Do periods ke beech 35 din se zyada ka gap,'},
+  {a: 81.17, b: 85.5, src: 'L2', ss: 1, ov: 'chips', t: 'Fewer than 8 periods', t2: 'in a year', cap: 'ya saal mein 8 se kam periods, ye ek sanket hai.'},
+  {a: 85.5, b: 90.08, src: 'R6753381', ss: 2, ov: 'big', t: 'No pattern', cap: 'Kabhi do mahine, kabhi teen mahine, koi pattern nahi.'},
+  {a: 90.08, b: 94.73, src: 'L4', ss: 0, ov: 'sign', t: '2', t2: 'Male-hormone effect', cap: 'Doosra: chehre aur badan par mardana hormone ka asar.'},
+  {a: 94.73, b: 100.6, src: 'L4', ss: 3, ov: 'chips', t: 'Extra hair', t2: 'Acne', cap: 'Chehre, thodi, pet ya chhati par zyada baal, aur bahut pimples.'},
+  {a: 100.6, b: 106.14, src: 'L4', ss: 5, ov: 'big', t: 'Not just beauty', cap: 'Parlour mein theek karwate rehte hain, aur asli wajah chhoot jaati hai.'},
+  {a: 106.14, b: 114.1, src: 'X', ss: 0, ov: 'sign', t: '3', t2: 'Ultrasound', cap: 'Teesra: ultrasound mein ovary mein bahut saare chhote follicle.'},
+  {a: 114.1, b: 122.73, src: 'X', ss: 2, ov: 'count', t: '20+', t2: 'follicles in one ovary', qr: true, cap: 'Guideline: ek ovary mein 20 ya usse zyada follicle ho sakte hain.'},
+  {a: 122.73, b: 130.12, src: 'X', ss: 4, ov: 'mistake', t: 'Ultrasound alone', t2: 'does not prove PCOS', cap: 'Aur yahi hai wo galti: sirf ultrasound ya sirf ek report se PCOS tay nahi hota.'},
+  {a: 130.12, b: 135.27, src: 'R4352136', ss: 1, ov: 'none', cap: 'Kam umar ki kishoriyon mein ultrasound ki zaroorat aksar nahi padti.'},
+  {a: 135.27, b: 137.6, src: 'R5998352', ss: 1, ov: 'big', t: 'How do doctors decide?', cap: 'Doctor kaise tay karte hain?'},
+  {a: 137.6, b: 143.6, src: 'R4352136', ss: 4, ov: 'check', cap: 'Do nishaan milein, aur thyroid ya prolactin jaisi doosri wajah rule out ho.'},
+  {a: 143.6, b: 149.79, src: 'R4352136', ss: 8, ov: 'big', t: 'Rule out other causes', cap: ''},
+  {a: 149.79, b: 153.8, src: 'R6010957', ss: 2, ov: 'big', t: "Don't self-diagnose", cap: 'Khud se label mat lagayiye. Blood test aur doctor ki salah kaafi hoti hai.'},
+  {a: 153.8, b: 159.04, src: 'L5', ss: 0, ov: 'mistake', t: 'One AMH report', t2: 'is not a diagnosis', cap: 'Sirf ek AMH report dekh kar bhi PCOS tay nahi hota.'},
+  {a: 159.04, b: 164.76, src: 'R7580017', ss: 2, ov: 'sugar', sub: true, cap: 'PCOS sirf periods ka masla nahi. Insulin ka asar badhta hai, yaani sugar ka khatra.'},
+  {a: 164.76, b: 168.84, src: 'R7580017', ss: 8, ov: 'big', t: 'Not only periods', cap: ''},
+  {a: 168.84, b: 175.23, src: 'R30899855', ss: 1, ov: 'big', t: 'Check blood sugar', cap: 'Isliye guideline kehti hai: blood sugar ki jaanch zaroor karwayein.'},
+  {a: 175.23, b: 180.42, src: 'L5', ss: 0, ov: 'big', t: 'Follow up with your doctor', cap: 'Lambe samay tak period na aane se bachedani ki parat moti ho sakti hai.'},
+  {a: 180.42, b: 185.03, src: 'L5', ss: 4, ov: 'big', t: 'Long gaps = lining risk', cap: ''},
+  {a: 185.03, b: 191.07, src: 'L1', ss: 1, ov: 'big', t: 'Mood matters too', cap: 'PCOS mein ghabrahat, udaasi aur mood ki pareshani zyada dekhi jaati hai.'},
+  {a: 191.07, b: 196.52, src: 'R5998352', ss: 5, ov: 'none', cap: 'Doctor ise bhi poochte hain, toh khul kar bataiye.'},
+  {a: 196.52, b: 203.55, src: 'R853771', ss: 1, ov: 'big', t: 'Step 1: lifestyle, not a pill', cap: 'Ab kya karein? Pehla kadam dawa nahi, lifestyle. Roz thoda chalna.'},
+  {a: 203.55, b: 205.42, src: 'R7496070', ss: 1, ov: 'big', t: 'Less sugar and maida', cap: 'Meetha aur maida kam,'},
+  {a: 205.42, b: 206.61, src: 'R6753381', ss: 8, ov: 'big', t: 'Full sleep', cap: 'poori neend,'},
+  {a: 206.61, b: 210.59, src: 'L6', ss: 0, ov: 'big', t: 'Slow, steady weight loss', cap: 'aur wazan zyada ho toh dheere dheere kam karna.'},
+  {a: 210.59, b: 215.25, src: 'R853771', ss: 6, ov: 'big', t: 'Often enough on its own', cap: ''},
+  {a: 215.25, b: 220.19, src: 'R6010957', ss: 7, ov: 'big', t: 'Medicine = doctor decides', cap: 'Zaroorat ho toh doctor dawa dete hain, jaise metformin.'},
+  {a: 220.19, b: 224.07, src: 'L5', ss: 0, ov: 'none', cap: 'Par ye aapke doctor ka faisla hai. Khud se koi dawa na lein.'},
+  {a: 224.07, b: 229.39, src: 'L6', ss: 3, ov: 'big', t: 'Pregnancy is possible', cap: 'Kya PCOS ke saath maa ban sakte hain? Haan, bahut si mahilayein ban paati hain.'},
+  {a: 229.39, b: 234.38, src: 'L6', ss: 5, ov: 'big', t: 'Doctors can help', cap: ''},
+  {a: 234.38, b: 237.2, src: 'L1', ss: 3, ov: 'none', cap: 'Dar kar nahi, samajh kar chalein.'},
+  {a: 237.2, b: 244.36, src: 'L1', ss: 5, ov: 'recap', cap: 'Yaad rakhiye: irregular periods, zyada baal ya pimples, ultrasound mein follicle.'},
+  {a: 244.36, b: 249.75, src: 'L5', ss: 3, ov: 'big', t: 'Two signs? See a doctor', cap: 'Do nishaan hon, toh doctor ko dikhayein, aur sugar ki jaanch bhi karwayein.'},
+  {a: 249.75, b: 256.59, src: 'L7', ss: 0, ov: 'end', cap: 'Apni behen ya dost ko bhejein. Lumina Medical ko subscribe karein.'},
+  {a: 256.59, b: 266.84, src: 'L8', ss: 0, ov: 'end2', cap: 'Video save karein, aur description ka WhatsApp channel follow karein.'},
 ];
 
 const Glass: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
@@ -99,7 +104,7 @@ const Count: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => {
   );
 };
 const Agenda: React.FC<{f: number}> = ({f}) => (
-  <Glass style={{position: 'absolute', left: 90, top: 190, padding: '34px 46px', width: 700}}>
+  <Glass style={{position: 'absolute', left: 90, top: 170, padding: '34px 46px', width: 700, zoom: 1.3}}>
     <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 5, color: GOLD2, marginBottom: 14}}>IN THIS VIDEO</div>
     {['What is PCOS', 'The 3 signs', 'How doctors confirm it', 'What to do now'].map((s, i) => {
       const a = sp(f, 10 + i * 18);
@@ -110,7 +115,7 @@ const Agenda: React.FC<{f: number}> = ({f}) => (
 const Balance: React.FC<{f: number}> = ({f}) => {
   const a = sp(f); const tilt = f < 40 ? 0 : Math.sin((f - 40) / 6) * 12 * Math.min(1, (f - 40) / 20);
   return (
-    <Glass style={{position: 'absolute', left: 90, top: 240, padding: '30px 50px', width: 560, textAlign: 'center', opacity: a}}>
+    <Glass style={{position: 'absolute', left: 90, top: 200, padding: '30px 50px', width: 560, zoom: 1.35, textAlign: 'center', opacity: a}}>
       <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 5, color: GOLD2}}>PCOS MEANS</div>
       <div style={{...txt, fontSize: 72, WebkitTextStroke: '0', textShadow: 'none'}}>hormone imbalance</div>
       <svg width="460" height="150" viewBox="0 0 460 150" style={{marginTop: 8}}>
@@ -124,7 +129,7 @@ const Egg: React.FC<{f: number}> = ({f}) => {
   const a = sp(f); const x = interpolate(f, [30, 150], [0, 330], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const stuck = f > 110;
   return (
-    <Glass style={{position: 'absolute', left: 90, top: 250, padding: '26px 40px', width: 640, opacity: a}}>
+    <Glass style={{position: 'absolute', left: 90, top: 220, padding: '26px 40px', width: 640, zoom: 1.25, opacity: a}}>
       <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 5, color: GOLD2}}>EVERY MONTH</div>
       <svg width="560" height="150" viewBox="0 0 560 150">
         <circle cx="90" cy="75" r="62" fill="rgba(255,111,156,.25)" stroke={PINK} strokeWidth="5" />
@@ -206,13 +211,13 @@ const Recap: React.FC<{f: number}> = ({f}) => (
 );
 const Pill: React.FC<{label: string; icon: string; f: number; d: number; hot?: boolean}> = ({label, icon, f, d, hot}) => {
   const a = sp(f, d, {damping: 11, stiffness: 150, mass: 0.7});
-  return <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, padding: '18px 34px', borderRadius: 60, fontFamily: IS, fontWeight: 400, fontSize: 46, color: hot ? '#fff' : '#17181d', background: hot ? `linear-gradient(160deg, #ff4b5c, #c3202f)` : `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, boxShadow: '0 14px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)', transform: `scale(${a}) translateY(${(1 - a) * 40}px)`, opacity: a}}><span>{icon}</span>{label}</div>;
+  return <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, padding: '18px 34px', borderRadius: 60, fontFamily: SG, fontWeight: 700, fontSize: 46, color: hot ? '#fff' : '#17181d', background: hot ? `linear-gradient(160deg, #ff4b5c, #c3202f)` : `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, boxShadow: '0 14px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)', transform: `scale(${a}) translateY(${(1 - a) * 40}px)`, opacity: a}}><span>{icon}</span>{label}</div>;
 };
 const QrAd: React.FC<{f: number}> = ({f}) => {
   const a = sp(f, 0, {damping: 13, stiffness: 110, mass: 0.9});
   return (
     <div style={{position: 'absolute', right: 50, top: 110, opacity: a, transform: `translateX(${(1 - a) * 260}px)`}}>
-      <Glass style={{padding: 14, display: 'flex', alignItems: 'center', gap: 18, borderRadius: 26}}>
+      <Glass style={{padding: 14, display: 'flex', alignItems: 'center', gap: 18, borderRadius: 26, zoom: 1.5}}>
         <Img src={staticFile('pcos/qr.png')} style={{width: 150, height: 150, borderRadius: 12}} />
         <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, color: INK, lineHeight: 1.2}}><span style={{color: '#7be3a0'}}>Follow Lumina Care</span><br />on WhatsApp<br />cheap-medicine tips</div>
       </Glass>
