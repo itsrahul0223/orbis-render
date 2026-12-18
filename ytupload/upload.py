@@ -8,7 +8,7 @@ if json.load(open('ytupload/job.json')).get('mode')=='listall':
             g=lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+t})))
             c=g('https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true')['items'][0]
             pl=c['contentDetails']['relatedPlaylists']['uploads']
-            ids=[i['contentDetails']['videoId'] for i in g('https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=12&playlistId='+pl)['items']]
+            ids=[i['contentDetails']['videoId'] for i in g('https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId='+pl)['items']]
             print('CH',nm,c['snippet']['title'])
             for v in g('https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id='+','.join(ids))['items']:
                 print('  V',v['id'],v['status']['privacyStatus'],v['status'].get('publishAt','-'),v['snippet']['publishedAt'][:10],v['contentDetails']['duration'],v['snippet']['title'][:60])
