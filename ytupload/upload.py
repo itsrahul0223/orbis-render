@@ -1,3 +1,4 @@
+import json,os,sys,urllib.request,urllib.parse
 if json.load(open('ytupload/job.json')).get('mode')=='listall':
     import os,json,urllib.request,urllib.parse
     for nm,sec in [('LUMINA','LUMINA'),('ORBIS','ORBIS'),('FUNNYSIDEUP','FUNNYSIDEUP'),('SCIENCETODAY(personal)','PERSONAL'),('MONEYMACHINE','SCIENCETODAY')]:
