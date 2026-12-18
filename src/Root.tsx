@@ -15,6 +15,7 @@ import {ShortB, SBDUR} from './shortb/ShortB';
 import {ShortB2, SBDUR2} from './shortb/ShortB2';
 import {ShortC, SCDUR} from './shortc/ShortC';
 import {ShortD, SDDUR} from './shortd/ShortD';
+import {Ep07v2, durV2} from './ep07/Ep07v2';
 import {ShortE, SEDUR} from './shorte/ShortE';
 import {Ep07, durEn as EP7EN, durHi as EP7HI} from './ep07/Ep07';
 import {ShortA2, SDUR2} from './thyroid/ShortA2';
@@ -45,6 +46,7 @@ export const Root: React.FC = () => (
     <Composition id="ShortB" component={ShortB as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR} />
     <Composition id="ShortC" component={ShortC as any} width={1080} height={1920} fps={30} durationInFrames={SCDUR} />
     <Composition id="ShortD" component={ShortD as any} width={1080} height={1920} fps={30} durationInFrames={SDDUR} />
+    <Composition id="Ep07V2" component={Ep07v2 as any} width={1920} height={1080} fps={30} durationInFrames={durV2} />
     <Composition id="ShortE" component={ShortE as any} width={1080} height={1920} fps={30} durationInFrames={SEDUR} />
     <Composition id="ShortB2" component={ShortB2 as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR2} />
     <Composition id="ThyroidShortA2" component={ShortA2 as any} width={1080} height={1920} fps={30} durationInFrames={SDUR2} />
