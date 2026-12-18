@@ -1,6 +1,6 @@
 {
 "duration": 57.2,
-"coverage": 0.363,
+"coverage": 0.509,
 "words": [
 {
 "w": "Period",
@@ -673,17 +673,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 23.757,
-"end": 24.088,
-"matched": false
+"start": 29.98,
+"end": 29.98,
+"matched": true
 },
 {
 "w": "ya",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 24.125,
-"end": 24.456,
+"start": 29.98,
+"end": 29.98,
 "matched": false
 },
 {
@@ -691,8 +691,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 24.493,
-"end": 24.825,
+"start": 29.98,
+"end": 29.98,
 "matched": false
 },
 {
@@ -700,8 +700,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 24.862,
-"end": 25.193,
+"start": 29.98,
+"end": 29.98,
 "matched": false
 },
 {
@@ -709,17 +709,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 25.23,
-"end": 25.561,
-"matched": false
+"start": 29.98,
+"end": 30.54,
+"matched": true
 },
 {
 "w": "baal,",
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 25.598,
-"end": 25.929,
+"start": 30.541,
+"end": 30.546,
 "matched": false
 },
 {
@@ -727,8 +727,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 25.966,
-"end": 26.298,
+"start": 30.547,
+"end": 30.552,
 "matched": false
 },
 {
@@ -736,8 +736,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 26.334,
-"end": 26.666,
+"start": 30.553,
+"end": 30.558,
 "matched": false
 },
 {
@@ -745,8 +745,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 26.703,
-"end": 27.034,
+"start": 30.559,
+"end": 30.565,
 "matched": false
 },
 {
@@ -754,8 +754,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 27.071,
-"end": 27.402,
+"start": 30.565,
+"end": 30.571,
 "matched": false
 },
 {
@@ -763,8 +763,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 27.439,
-"end": 27.771,
+"start": 30.571,
+"end": 30.577,
 "matched": false
 },
 {
@@ -772,8 +772,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 27.807,
-"end": 28.139,
+"start": 30.578,
+"end": 30.583,
 "matched": false
 },
 {
@@ -781,8 +781,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 28.176,
-"end": 28.507,
+"start": 30.584,
+"end": 30.589,
 "matched": false
 },
 {
@@ -790,8 +790,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 28.544,
-"end": 28.875,
+"start": 30.59,
+"end": 30.595,
 "matched": false
 },
 {
@@ -799,8 +799,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 28.912,
-"end": 29.244,
+"start": 30.596,
+"end": 30.602,
 "matched": false
 },
 {
@@ -808,8 +808,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 29.28,
-"end": 29.612,
+"start": 30.602,
+"end": 30.608,
 "matched": false
 },
 {
@@ -817,26 +817,26 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 29.98,
-"end": 29.98,
-"matched": true
+"start": 30.608,
+"end": 30.614,
+"matched": false
 },
 {
 "w": "follicle",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 30.07,
-"end": 30.876,
-"matched": false
+"start": 30.62,
+"end": 31.28,
+"matched": true
 },
 {
 "w": "dikhein.",
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 30.966,
-"end": 31.772,
+"start": 31.289,
+"end": 31.372,
 "matched": false
 },
 {
@@ -844,8 +844,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 31.862,
-"end": 32.668,
+"start": 31.381,
+"end": 31.464,
 "matched": false
 },
 {
@@ -853,8 +853,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 32.758,
-"end": 33.565,
+"start": 31.473,
+"end": 31.556,
 "matched": false
 },
 {
@@ -862,8 +862,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 33.654,
-"end": 34.461,
+"start": 31.565,
+"end": 31.648,
 "matched": false
 },
 {
@@ -871,17 +871,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 34.55,
-"end": 35.357,
-"matched": false
+"start": 31.74,
+"end": 32.38,
+"matched": true
 },
 {
 "w": "doctor",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 35.447,
-"end": 36.253,
+"start": 32.38,
+"end": 32.38,
 "matched": false
 },
 {
@@ -889,8 +889,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 36.343,
-"end": 37.149,
+"start": 32.38,
+"end": 32.38,
 "matched": false
 },
 {
@@ -898,8 +898,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 37.239,
-"end": 38.045,
+"start": 32.38,
+"end": 32.38,
 "matched": false
 },
 {
@@ -907,8 +907,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 38.135,
-"end": 38.942,
+"start": 32.38,
+"end": 32.38,
 "matched": false
 },
 {
@@ -916,17 +916,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 39.031,
-"end": 39.838,
-"matched": false
+"start": 32.38,
+"end": 32.52,
+"matched": true
 },
 {
 "w": "bata",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 39.927,
-"end": 40.734,
+"start": 32.61,
+"end": 33.42,
 "matched": false
 },
 {
@@ -934,8 +934,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 40.823,
-"end": 41.63,
+"start": 33.51,
+"end": 34.32,
 "matched": false
 },
 {
@@ -943,17 +943,17 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 41.72,
-"end": 42.526,
-"matched": false
+"start": 35.22,
+"end": 35.64,
+"matched": true
 },
 {
 "w": "Khud",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 42.616,
-"end": 43.422,
+"start": 35.64,
+"end": 35.64,
 "matched": false
 },
 {
@@ -961,17 +961,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 43.512,
-"end": 44.318,
-"matched": false
+"start": 35.64,
+"end": 35.82,
+"matched": true
 },
 {
 "w": "P",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 44.408,
-"end": 45.215,
+"start": 35.878,
+"end": 36.405,
 "matched": false
 },
 {
@@ -979,8 +979,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 45.304,
-"end": 46.111,
+"start": 36.464,
+"end": 36.99,
 "matched": false
 },
 {
@@ -988,8 +988,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 46.2,
-"end": 47.007,
+"start": 37.048,
+"end": 37.575,
 "matched": false
 },
 {
@@ -997,17 +997,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 47.097,
-"end": 47.903,
-"matched": false
+"start": 38.16,
+"end": 38.44,
+"matched": true
 },
 {
 "w": "mat",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 47.993,
-"end": 48.799,
+"start": 38.44,
+"end": 38.44,
 "matched": false
 },
 {
@@ -1015,8 +1015,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 48.889,
-"end": 49.695,
+"start": 38.44,
+"end": 38.44,
 "matched": false
 },
 {
@@ -1024,17 +1024,17 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 49.785,
-"end": 50.592,
-"matched": false
+"start": 38.44,
+"end": 38.56,
+"matched": true
 },
 {
 "w": "P",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 50.681,
-"end": 51.488,
+"start": 38.572,
+"end": 38.68,
 "matched": false
 },
 {
@@ -1042,8 +1042,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 51.577,
-"end": 52.384,
+"start": 38.692,
+"end": 38.8,
 "matched": false
 },
 {
@@ -1051,8 +1051,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 53.28,
-"end": 54.68,
+"start": 38.92,
+"end": 38.92,
 "matched": true
 },
 {
@@ -1060,8 +1060,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 38.92,
+"end": 38.92,
 "matched": false
 },
 {
@@ -1069,8 +1069,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 38.92,
+"end": 38.92,
 "matched": false
 },
 {
@@ -1078,17 +1078,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
-"matched": false
+"start": 38.92,
+"end": 38.92,
+"matched": true
 },
 {
 "w": "ka",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 38.942,
+"end": 39.136,
 "matched": false
 },
 {
@@ -1096,8 +1096,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 39.158,
+"end": 39.352,
 "matched": false
 },
 {
@@ -1105,8 +1105,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 39.374,
+"end": 39.568,
 "matched": false
 },
 {
@@ -1114,8 +1114,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 54.68,
-"end": 54.68,
+"start": 39.59,
+"end": 39.784,
 "matched": false
 },
 {
@@ -1123,17 +1123,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
-"matched": false
+"start": 40.0,
+"end": 40.42,
+"matched": true
 },
 {
 "w": "sugar",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 40.425,
+"end": 40.47,
 "matched": false
 },
 {
@@ -1141,17 +1141,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
-"matched": false
+"start": 40.52,
+"end": 40.72,
+"matched": true
 },
 {
 "w": "khatra",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 40.72,
+"end": 40.72,
 "matched": false
 },
 {
@@ -1159,8 +1159,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 40.72,
+"end": 40.72,
 "matched": false
 },
 {
@@ -1168,8 +1168,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 54.68,
-"end": 54.68,
+"start": 40.72,
+"end": 40.72,
 "matched": false
 },
 {
@@ -1177,17 +1177,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 54.68,
-"end": 56.08,
-"matched": true
+"start": 40.72,
+"end": 40.72,
+"matched": false
 },
 {
 "w": "jaanch",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.083,
-"end": 56.107,
+"start": 40.72,
+"end": 40.72,
 "matched": false
 },
 {
@@ -1195,8 +1195,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.11,
-"end": 56.135,
+"start": 40.72,
+"end": 40.72,
 "matched": false
 },
 {
@@ -1204,17 +1204,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.137,
-"end": 56.162,
-"matched": false
+"start": 40.72,
+"end": 41.0,
+"matched": true
 },
 {
 "w": "sugar",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.165,
-"end": 56.189,
+"start": 41.088,
+"end": 41.88,
 "matched": false
 },
 {
@@ -1222,26 +1222,26 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.192,
-"end": 56.217,
-"matched": false
+"start": 42.76,
+"end": 42.76,
+"matched": true
 },
 {
 "w": "karwayein.",
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 56.219,
-"end": 56.244,
-"matched": false
+"start": 44.72,
+"end": 44.76,
+"matched": true
 },
 {
 "w": "Pehla",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.247,
-"end": 56.271,
+"start": 44.784,
+"end": 45.0,
 "matched": false
 },
 {
@@ -1249,8 +1249,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.274,
-"end": 56.299,
+"start": 45.024,
+"end": 45.24,
 "matched": false
 },
 {
@@ -1258,8 +1258,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.301,
-"end": 56.326,
+"start": 45.264,
+"end": 45.48,
 "matched": false
 },
 {
@@ -1267,8 +1267,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 56.329,
-"end": 56.353,
+"start": 45.504,
+"end": 45.72,
 "matched": false
 },
 {
@@ -1276,26 +1276,26 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.356,
-"end": 56.38,
-"matched": false
+"start": 45.96,
+"end": 46.36,
+"matched": true
 },
 {
 "w": "chalna,",
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 56.383,
-"end": 56.408,
-"matched": false
+"start": 46.36,
+"end": 46.96,
+"matched": true
 },
 {
 "w": "kam",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.411,
-"end": 56.435,
+"start": 46.98,
+"end": 47.16,
 "matched": false
 },
 {
@@ -1303,17 +1303,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.438,
-"end": 56.462,
-"matched": false
+"start": 47.36,
+"end": 47.62,
+"matched": true
 },
 {
 "w": "aur",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.465,
-"end": 56.49,
+"start": 47.669,
+"end": 48.11,
 "matched": false
 },
 {
@@ -1321,17 +1321,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.492,
-"end": 56.517,
-"matched": false
+"start": 48.6,
+"end": 49.16,
+"matched": true
 },
 {
 "w": "neend",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.52,
-"end": 56.544,
+"start": 49.168,
+"end": 49.24,
 "matched": false
 },
 {
@@ -1339,8 +1339,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 56.547,
-"end": 56.572,
+"start": 49.248,
+"end": 49.32,
 "matched": false
 },
 {
@@ -1348,26 +1348,26 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.574,
-"end": 56.599,
-"matched": false
+"start": 49.4,
+"end": 49.86,
+"matched": true
 },
 {
 "w": "irregular",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.602,
-"end": 56.626,
-"matched": false
+"start": 49.86,
+"end": 50.24,
+"matched": true
 },
 {
 "w": "hain?",
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 56.629,
-"end": 56.654,
+"start": 50.269,
+"end": 50.53,
 "matched": false
 },
 {
@@ -1375,17 +1375,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.656,
-"end": 56.681,
-"matched": false
+"start": 50.82,
+"end": 51.2,
+"matched": true
 },
 {
 "w": "se",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.684,
-"end": 56.708,
+"start": 51.2,
+"end": 51.2,
 "matched": false
 },
 {
@@ -1393,8 +1393,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.711,
-"end": 56.736,
+"start": 51.2,
+"end": 51.2,
 "matched": false
 },
 {
@@ -1402,17 +1402,17 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 56.738,
-"end": 56.763,
-"matched": false
+"start": 51.2,
+"end": 51.42,
+"matched": true
 },
 {
 "w": "Ye",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.766,
-"end": 56.79,
+"start": 51.538,
+"end": 52.6,
 "matched": false
 },
 {
@@ -1420,17 +1420,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.793,
-"end": 56.818,
-"matched": false
+"start": 53.78,
+"end": 53.78,
+"matched": true
 },
 {
 "w": "apni",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.82,
-"end": 56.845,
+"start": 53.788,
+"end": 53.86,
 "matched": false
 },
 {
@@ -1438,8 +1438,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.848,
-"end": 56.872,
+"start": 53.868,
+"end": 53.94,
 "matched": false
 },
 {
@@ -1447,8 +1447,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.875,
-"end": 56.9,
+"start": 53.948,
+"end": 54.02,
 "matched": false
 },
 {
@@ -1456,8 +1456,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 56.902,
-"end": 56.927,
+"start": 54.028,
+"end": 54.1,
 "matched": false
 },
 {
@@ -1465,17 +1465,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.93,
-"end": 56.954,
-"matched": false
+"start": 54.18,
+"end": 54.52,
+"matched": true
 },
 {
 "w": "ko",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.957,
-"end": 56.981,
+"start": 54.532,
+"end": 54.64,
 "matched": false
 },
 {
@@ -1483,17 +1483,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 56.984,
-"end": 57.009,
-"matched": false
+"start": 54.76,
+"end": 55.16,
+"matched": true
 },
 {
 "w": "karein,",
 "ch": 0,
 "clause_end": true,
 "sent_end": false,
-"start": 57.012,
-"end": 57.036,
+"start": 55.175,
+"end": 55.31,
 "matched": false
 },
 {
@@ -1501,8 +1501,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 57.039,
-"end": 57.063,
+"start": 55.325,
+"end": 55.46,
 "matched": false
 },
 {
@@ -1510,8 +1510,8 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 57.066,
-"end": 57.091,
+"start": 55.475,
+"end": 55.61,
 "matched": false
 },
 {
@@ -1519,17 +1519,17 @@
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 57.093,
-"end": 57.118,
-"matched": false
+"start": 55.76,
+"end": 56.5,
+"matched": true
 },
 {
 "w": "kar",
 "ch": 0,
 "clause_end": false,
 "sent_end": false,
-"start": 57.121,
-"end": 57.145,
+"start": 56.523,
+"end": 56.733,
 "matched": false
 },
 {
@@ -1537,8 +1537,8 @@
 "ch": 0,
 "clause_end": true,
 "sent_end": true,
-"start": 57.148,
-"end": 57.173,
+"start": 56.757,
+"end": 56.967,
 "matched": false
 }
 ],
@@ -1623,127 +1623,127 @@
 {
 "ch": 0,
 "text": "chehre ya pet par zyada baal,",
-"start": 23.757,
-"end": 25.929,
+"start": 29.98,
+"end": 30.546,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "aur bahut pimples.",
-"start": 25.966,
-"end": 27.034,
+"start": 30.547,
+"end": 30.565,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Teesra,",
-"start": 27.071,
-"end": 27.402,
+"start": 30.565,
+"end": 30.571,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "ultrasound mein ovary mein bahut saare chhote follicle dikhein.",
-"start": 27.439,
-"end": 31.772,
+"start": 30.571,
+"end": 31.372,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Do nishaan hon,",
-"start": 31.862,
-"end": 34.461,
+"start": 31.381,
+"end": 31.648,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "toh doctor P C O S bata sakte hain.",
-"start": 34.55,
-"end": 42.526,
+"start": 31.74,
+"end": 35.64,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Khud se P C O S mat maan lena.",
-"start": 42.616,
-"end": 50.592,
+"start": 35.64,
+"end": 38.56,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "P C O S sirf periods ka masla nahi hai.",
-"start": 50.681,
-"end": 54.68,
+"start": 38.572,
+"end": 39.784,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Isse sugar ka khatra badhta hai,",
-"start": 54.68,
-"end": 54.68,
+"start": 40.0,
+"end": 40.72,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "toh jaanch ke time sugar test karwayein.",
-"start": 54.68,
-"end": 56.244,
+"start": 40.72,
+"end": 44.76,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Pehla kadam dawa nahi,",
-"start": 56.247,
-"end": 56.353,
+"start": 44.784,
+"end": 45.72,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "roz chalna,",
-"start": 56.356,
-"end": 56.408,
+"start": 45.96,
+"end": 46.96,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "kam meetha aur poori neend hai.",
-"start": 56.411,
-"end": 56.572,
+"start": 46.98,
+"end": 49.32,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Periods irregular hain?",
-"start": 56.574,
-"end": 56.654,
+"start": 49.4,
+"end": 50.53,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Doctor se baat karein.",
-"start": 56.656,
-"end": 56.763,
+"start": 50.82,
+"end": 51.42,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Ye video apni behen ko bhejein.",
-"start": 56.766,
-"end": 56.927,
+"start": 51.538,
+"end": 54.1,
 "sent_end": true
 },
 {
 "ch": 0,
 "text": "Channel ko subscribe karein,",
-"start": 56.93,
-"end": 57.036,
+"start": 54.18,
+"end": 55.31,
 "sent_end": false
 },
 {
 "ch": 0,
 "text": "aur video save kar lein.",
-"start": 57.039,
-"end": 57.173,
+"start": 55.325,
+"end": 56.967,
 "sent_end": true
 }
 ]
