@@ -68,11 +68,11 @@ const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const t = f / Math.max(1, len);
   const e = Easing.inOut(Easing.cubic)(t);
   const [z0, z1] = s.zoom ?? [1, 1.1];
-  const z = z0 + (z1 - z0) * e;
+  const z = Math.max(1.13, z0 + (z1 - z0) * e);
   const [px, py] = s.pan ?? [0, 0];
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#0b0c0f'}}>
-      <AbsoluteFill style={{transform: `scale(${z}) translate(${px * e}px, ${py * e}px)`, transformOrigin: '50% 45%'}}>
+      <AbsoluteFill style={{transform: `translateY(95px) scale(${z}) translate(${px * e}px, ${py * e}px)`, transformOrigin: '50% 45%'}}>
         <OffthreadVideo src={staticFile(`pcos/c${s.clip}.mp4`)} startFrom={Math.round(s.ss * PCOS_FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -210,7 +210,7 @@ const Sugar: React.FC<{f: number; big?: boolean}> = ({f, big}) => {
   const a = sp(f);
   const v = Math.round(interpolate(f, [8, 50], [60, 98], {...clamp, easing: Easing.out(Easing.quad)}));
   return (
-    <div style={{position: 'absolute', right: 70, top: 250, opacity: a, transform: `translateY(${(1 - a) * -50}px)`}}>
+    <div style={{position: 'absolute', right: 70, top: 590, opacity: a, transform: `translateY(${(1 - a) * -50}px)`}}>
       <Glass style={{padding: '30px 44px', textAlign: 'center'}}>
         <svg width="90" height="120" viewBox="0 0 90 120"><path d="M45 6 C45 6 10 52 10 78 a35 35 0 0 0 70 0 C80 52 45 6 45 6Z" fill={RED} /><ellipse cx="32" cy="76" rx="8" ry="14" fill="rgba(255,255,255,.35)" /></svg>
         <div style={{fontFamily: CD, fontWeight: 700, fontSize: big ? 130 : 110, color: INK, lineHeight: 1}}>{v}</div>
@@ -236,7 +236,7 @@ const Pill: React.FC<{label: string; icon: 'bell' | 'share' | 'save'; f: number;
 const QrAd: React.FC<{f: number}> = ({f}) => {
   const a = sp(f, 0, {damping: 13, stiffness: 110, mass: 0.9});
   return (
-    <div style={{position: 'absolute', left: 40, top: 1060, opacity: a, transform: `translateX(${(1 - a) * -240}px)`}}>
+    <div style={{position: 'absolute', left: 40, top: 940, opacity: a, transform: `translateX(${(1 - a) * -240}px)`}}>
       <Glass style={{padding: 14, display: 'flex', alignItems: 'center', gap: 16, borderRadius: 26}}>
         <Img src={staticFile('pcos/qr.png')} style={{width: 150, height: 150, borderRadius: 14}} />
         <div style={{fontFamily: SW, fontWeight: 600, fontSize: 25, color: INK, lineHeight: 1.25, width: 190}}>
@@ -341,7 +341,7 @@ const Frame: React.FC = () => {
   return (
     <>
       <Bokeh />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,12,15,.82) 0%, rgba(11,12,15,.55) 16%, rgba(11,12,15,0) 34%, rgba(11,12,15,0) 62%, rgba(11,12,15,.8) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,12,15,.88) 0%, rgba(11,12,15,.7) 17%, rgba(11,12,15,.25) 30%, rgba(11,12,15,0) 38%, rgba(11,12,15,0) 56%, rgba(11,12,15,.55) 66%, rgba(11,12,15,.85) 100%)'}} />
       <AbsoluteFill style={{boxShadow: 'inset 0 0 260px rgba(0,0,0,.55)'}} />
       <Img src={staticFile('pcos/grain.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.07, mixBlendMode: 'overlay', transform: `translate(${(f * 37) % 60 - 30}px, ${(f * 53) % 60 - 30}px) scale(1.1)`}} />
       <Img src={staticFile('emblem.png')} style={{position: 'absolute', left: 60, top: 120, width: 66, height: 93, filter: 'drop-shadow(0 4px 14px rgba(0,0,0,.6))'}} />
