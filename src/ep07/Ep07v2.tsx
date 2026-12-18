@@ -76,13 +76,13 @@ export const Ep07v2: React.FC = () => (
     {W(59, 60, <B.Ch5A />)}
     {W(61, 61, <Gen k="The sales pitch skips" t="" icon="eye" c={C.amber} seed={23} side="r" />)}
     {W(62, 62, <B.Ch5B />)}
-    {W(63, 63, <B.Ch5C />)}
+    {W(63, 63, <FC src="decoys" k="Decoys" t="Real warheads can hide among fakes" center />)}
     {W(64, 64, <Num k="MIT PHYSICISTS" from={0} to={300000} post="+" sub="satellites needed against Russia or China" c={C.red} tone="red" icon="sat" />)}
     {W(65, 66, <B.Ch5D />)}
     {/* CH6 */}
     {W(69, 69, <Gen k="The scariest weapon" t="Not a shield. A bomb in orbit." icon="bomb" c={C.red} tone="red" seed={24} />)}
     {W(70, 70, <Gen k="US Defense Intelligence Agency" t="Russia is developing a nuclear-armed satellite" icon="doc" c={C.amber} seed={25} side="r" />)}
-    {W(71, 71, <Gen k="Before" t="Cosmos 2553, in a strange empty orbit" icon="sat" c={C.cyan} seed={26} />)}
+    {W(71, 71, <FC src="darksat" k="Before" t="Cosmos 2553, in a strange empty orbit" center />)}
     {W(72, 72, <Gen k="Moscow said" t="Testing radiation on electronics" icon="radar" c={C.dim} seed={27} side="r" />)}
     {W(73, 74, <Quote src="TREAT THIS CAREFULLY" q="An American intelligence claim, not proven in public" c={C.amber} stamp="Unverified" />)}
     {W(75, 76, <Gen k="Launch dates online" t="Only press talk" icon="cal" c={C.dim} seed={28} />)}
@@ -115,18 +115,19 @@ export const Ep07v2: React.FC = () => (
     {W(116, 116, <Gen k="Myth" t="India is far behind" icon="cross" c={C.red} tone="red" seed={56} />)}
     {W(117, 118, <Gen k="Fact" t="India hit a satellite in 2019" sub="But it has not shown a weapon that sits in orbit." icon="check" c={C.green} seed={57} side="r" />)}
     {/* CH10 */}
-    {W(121, 121, <Gen k="The question that matters to us" t="" icon="q" c={C.cyan} seed={37} side="r" />)}
-    {W(122, 122, <Gen k="India's dilemma" t="Should India build its own space weapons?" icon="radar" c={C.amber} seed={38} />)}
-    {W(123, 123, <Gen k="Reason for yes" t="China, India's neighbour, is testing" icon="eye" c={C.green} seed={60} side="r" />)}
+    {W(121, 122, <FC src="control" k="The question that matters to us" t="Should India build its own space weapons?" center />)}
+    {W(123, 123, <FC src="himalaya" k="Reason for yes" t="China, India's neighbour, is testing" side="r" center />)}
     {W(124, 124, <Gen k="Reason for yes" t="India showed in 2019 it can hit a satellite" icon="missile" c={C.green} seed={61} />)}
     {W(125, 125, <FC src="launch" k="Mission Sudarshan Chakra" t="A layered national shield" sub="Target: 2035" side="r" />)}
     {W(126, 126, <Num k="REASON FOR NO" from={0} to={1} pre="$" post=" trillion" dec={0} sub="A space interceptor fleet is a trillion-dollar bet" c={C.red} tone="red" icon="dollar" />)}
     {W(127, 127, <Gen k="Reason for no" t="India's money is limited" icon="card" c={C.red} tone="red" seed={62} side="r" />)}
     {W(128, 128, <D.Ch8B />)}
     {W(129, 130, <Gen k="My view" t="Do not copy the American fleet" icon="cross" c={C.red} tone="red" seed={40} />)}
-    {W(131, 131, <Gen k="Step one" t="Build the eyes" sub="Early-warning satellites, better radars, tough spare satellites" icon="radar" c={C.cyan} seed={63} side="r" />)}
+    <Scn a={T(131)} b={T(131) + 5} fade={0.25}><FC src="pawradar" k="Step one" t="Build the eyes" sub="Early-warning satellites, better radars" side="r" center /></Scn>
+    <Scn a={T(131) + 5} b={End(131)} fade={0.25}><FC src="radar" k="Step one" t="Tough, spare satellites" sub="So one hit cannot blind us" center /></Scn>
     {W(132, 132, <Gen k="Step two" t="Shooters on the ground, in layers" icon="missile" c={C.amber} tone="amber" seed={64} />)}
-    {W(133, 133, <Gen k="Step three" t="At the UN, push for a ban" sub="Nuclear weapons and debris-making tests in orbit" icon="globe" c={C.green} seed={65} side="r" />)}
+    <Scn a={T(133)} b={T(133) + 6.2} fade={0.25}><FC src="hall" k="Step three" t="At the UN, push for a ban" side="r" center /></Scn>
+    <Scn a={T(133) + 6.2} b={End(133)} fade={0.25}><Gen k="Step three" t="A ban on nuclear weapons and debris-making tests in orbit" icon="globe" c={C.green} seed={65} side="r" /></Scn>
     {/* CH11 */}
     {W(136, 137, <Gen k="Signal one" t="Any official word from China on Shiyan-33" icon="eye" c={C.cyan} seed={66} />)}
     {W(138, 138, <Gen k="Signal two" t="Whether Russia really launches that satellite" icon="sat" c={C.amber} tone="amber" seed={67} side="r" />)}
