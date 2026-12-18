@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -y -qq && sudo apt-get install -y -qq ffmpeg
       - name: fetch rendered video
         env:
           GH_TOKEN: ${{ github.token }}
