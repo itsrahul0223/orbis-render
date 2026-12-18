@@ -58,7 +58,7 @@ const SceneHook: React.FC = () => (<AbsoluteFill><Clip file="c2_jump.mp4" from={
 const SceneEat: React.FC = () => { const fr = useCurrentFrame(); const a = pop(fr, f(1.6));
   return (<AbsoluteFill><Clip file="c4_eat.mp4" from={0} />
     <Tag text="CALM CAT" x={290} y={300} delay={4} rot={-4} />
-    <div style={{position: 'absolute', left: 560, top: 640, transform: `scale(${a}) rotate(${Math.sin(fr / 6) * 6}deg)`, fontFamily: F, fontWeight: 800, fontSize: 62, color: G, textShadow: '0 6px 0 #000a'}}>CUCUMBER</div></AbsoluteFill>); };
+    <div style={{position: 'absolute', left: 640, top: 930, transform: `scale(${a}) rotate(${Math.sin(fr / 6) * 6}deg)`, fontFamily: F, fontWeight: 800, fontSize: 62, color: G, textShadow: '0 6px 0 #000a'}}>CUCUMBER &#8595;</div></AbsoluteFill>); };
 const SceneJump: React.FC = () => { const fr = useCurrentFrame();
   return (<AbsoluteFill><Clip file="c2_jump.mp4" from={0} shake={4} push={0.1} />
     {Array.from({length: 12}).map((_, i) => <div key={i} style={{position: 'absolute', left: 50 + i * 85, top: ((fr * 46 + i * 190) % 1500), width: 5, height: 150, background: '#fff', opacity: 0.22, borderRadius: 4}} />)}
@@ -114,9 +114,9 @@ const Captions: React.FC = () => {
   let gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.25);
   if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
-  return (<div style={{position: 'absolute', left: 40, right: 40, top: 1290, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 90, lineHeight: 1.1, color: '#fff', textShadow: '0 8px 0 #000a, 0 0 30px #0008', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 40, right: 40, top: 1290, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 26, rowGap: 4, fontFamily: F, fontWeight: 800, fontSize: 90, lineHeight: 1.1, color: '#fff', textShadow: '0 8px 0 #000a, 0 0 30px #0008', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - Math.round(W[i].s * FSU_FPS), fps: FSU_FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1; const vis = W[i].s <= t + 0.02;
-      return <span key={i} style={{color: on ? Y : '#fff', display: 'inline-block', margin: '0 14px', opacity: vis ? 1 : 0.0, transform: `scale(${on ? 1 + 0.18 * Math.min(1, sp) : 1}) translateY(${on ? (1 - Math.min(1, sp)) * 14 : 0}px)`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>);
+      return <span key={i} style={{color: on ? Y : '#fff', display: 'inline-block', margin: '0', opacity: vis ? 1 : 0.0, transform: `scale(${on ? 1 + 0.18 * Math.min(1, sp) : 1}) translateY(${on ? (1 - Math.min(1, sp)) * 14 : 0}px)`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>);
 };
 const MidSub: React.FC = () => { const fr = useCurrentFrame(); const s = pop(fr, 2); const press = fr > 40 && fr < 50;
   return <div style={{position: 'absolute', right: 36, top: 62, transform: `scale(${s * (press ? 0.9 : 1)})`, background: '#FF0033', color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 40, padding: '12px 34px', borderRadius: 60, boxShadow: '0 7px 0 #8a001c'}}>▶ SUBSCRIBE</div>; };
@@ -137,3 +137,11 @@ export const Fsu01: React.FC = () => {
     <Logo /><Captions /><Progress />
   </AbsoluteFill>);
 };
+
+export const FsuThumb: React.FC = () => (<AbsoluteFill style={{background: INK}}>
+  <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '50% 40%'}}><OffthreadVideo src={clip('c2_jump.mp4')} startFrom={f(5.0)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} /></AbsoluteFill>
+  <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(18,6,43,0.75) 0%, rgba(18,6,43,0) 30%, rgba(18,6,43,0) 55%, rgba(18,6,43,0.9) 100%)'}} />
+  <Tag text="WHY CATS" x={540} y={260} size={120} rot={-3} delay={-30} />
+  <Tag text="FEAR CUCUMBERS" x={540} y={430} size={96} rot={2} color={P} delay={-30} />
+  <Tag text="FUNNY: 9/10" x={540} y={1650} size={100} rot={-2} color={G} delay={-30} />
+  <Logo /></AbsoluteFill>);
