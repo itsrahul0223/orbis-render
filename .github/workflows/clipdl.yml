@@ -1,0 +1,36 @@
+name: clipdl
+on:
+  push:
+    branches: ['clipdl-*']
+    paths: ['clipdl/jobs.txt']
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -U yt-dlp && sudo apt-get install -y ffmpeg >/dev/null
+      - name: probe
+        run: |
+          mkdir -p clipdl/out
+          # list most-viewed funny animal TikToks from hashtag/search pages
+          yt-dlp --flat-playlist -J "https://www.tiktok.com/tag/funnyanimals" --playlist-end 15 > clipdl/out/tag.json 2>> clipdl/out/log.txt || echo "TAGFAIL" >> clipdl/out/log.txt
+          python3 - <<'PY' >> clipdl/out/log.txt 2>&1
+          import json
+          try:
+            d=json.load(open('clipdl/out/tag.json'))
+            for e in d.get('entries',[])[:15]: print(e.get('url'),e.get('title'),e.get('view_count'))
+          except Exception as x: print('parse fail',x)
+          PY
+          n=0
+          while IFS='|' read -r target start end; do
+            [ -z "$target" ] && continue; n=$((n+1))
+            yt-dlp --download-sections "*$start-$end" --force-keyframes-at-cuts --print "after_move:$n|%(id)s|%(title)s|%(uploader)s|%(view_count)s|%(webpage_url)s" -o "clipdl/out/c$n.%(ext)s" "$target" >> clipdl/out/meta.txt 2>> clipdl/out/log.txt || echo "FAIL $target" >> clipdl/out/log.txt
+          done < clipdl/jobs.txt
+          ls -la clipdl/out
+      - name: commit
+        run: |
+          git config user.name bot; git config user.email bot@x
+          git add -f clipdl/out; git commit -m "clips" || true
+          git push origin HEAD:${GITHUB_REF_NAME}
