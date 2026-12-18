@@ -1,1 +1,1 @@
-PcosShort ep/lumina-pcos 1722 600
+PcosLong ep/lumina-pcos-long 6910 600
