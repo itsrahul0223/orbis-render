@@ -1,0 +1,21 @@
+name: tts
+on:
+  push:
+    branches: ['tts-*']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/tts/tts.py en hi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          for l in en hi; do ffmpeg -loglevel error -y -i tts/$l.wav -b:a 128k tts/voice_$l.mp3; done
+          git config user.name bot; git config user.email bot@x
+          git add tts/*.mp3; git commit -qm "tts out" ; git push
