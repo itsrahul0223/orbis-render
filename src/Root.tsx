@@ -16,6 +16,7 @@ import {ShortB2, SBDUR2} from './shortb/ShortB2';
 import {ShortC, SCDUR} from './shortc/ShortC';
 import {ShortD, SDDUR} from './shortd/ShortD';
 import {ShortE, SEDUR} from './shorte/ShortE';
+import {Ep07, durEn as EP7EN, durHi as EP7HI} from './ep07/Ep07';
 import {ShortA2, SDUR2} from './thyroid/ShortA2';
 import {ShortA, SDUR} from './thyroid/ShortA';
 import {AntLong} from './ant/AntLong';
@@ -36,6 +37,8 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 export const Root: React.FC = () => (
   <>
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
+    <Composition id="Ep07En" component={Ep07 as any} width={1920} height={1080} fps={30} durationInFrames={EP7EN} defaultProps={{lang: 'en'}} />
+    <Composition id="Ep07Hi" component={Ep07 as any} width={1920} height={1080} fps={30} durationInFrames={EP7HI} defaultProps={{lang: 'hi'}} />
     <Composition id="Hba1c" component={Hba1c as any} width={1920} height={1080} fps={30} durationInFrames={HBA_DUR} />
     <Composition id="Statins" component={Statins as any} width={1920} height={1080} fps={30} durationInFrames={STAT_DUR} />
     <Composition id="Thyroid" component={Thyroid as any} width={1920} height={1080} fps={30} durationInFrames={THY_DUR} />
