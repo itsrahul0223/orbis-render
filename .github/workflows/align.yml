@@ -1,0 +1,16 @@
+name: align
+on:
+  push:
+    branches: ['align-*']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install faster-whisper
+      - run: python3 tools/align/align.py
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git add tts/words_*.json; git commit -qm "words"; git push
