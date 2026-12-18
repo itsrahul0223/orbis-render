@@ -1,1 +1,15 @@
-{"channel":"moneymachine","mode":"whoami"}
+{
+ "channel": "moneymachine",
+ "expect": "MONEY MACHINE",
+ "parts": [
+  "ytupload/gold.part00",
+  "ytupload/gold.part01",
+  "ytupload/gold.part02"
+ ],
+ "title": "Gold Hit $5,000. Then It Fell. Who Was Buying?",
+ "description": "Gold went above $5,000 an ounce for the first time, touched about $5,595, then fell about 10%. Who was buying, who stopped, and what could happen next? A plain-English breakdown with sources.\n\n0:00 The hook\n0:24 The year gold broke its own record\n1:18 The biggest buyers you never see\n2:16 The crowd that follows\n2:53 The crack in the story\n4:00 The last time this happened\n5:02 What could break it\n6:16 What this means for a normal saver\n\nGet weekly cheap-medicine and health updates: Lumina Care WhatsApp channel https://whatsapp.com/channel/0029Vb9PHDi7IUYOCbDnuX0P (and try the Lumina Care app).\n\nSources: World Gold Council (central bank demand), Reuters and Bloomberg market reports, bank research quoted in the video. Price paths between reported prices are illustrative.\nVoice and visuals: AI-generated narration and AI-generated clips (Google Flow), graphics by Money Machine.\nNot financial advice. For education only. Investing involves risk.",
+ "publish_at": "2026-12-19T15:00:00Z",
+ "thumb": "ytupload/thumb.jpg",
+ "ai": true,
+ "category": "25"
+}

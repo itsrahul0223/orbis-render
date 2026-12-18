@@ -14,13 +14,15 @@ def api(url,body=None,method='GET',extra=None,raw=None):
 me=json.load(api('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true'))
 print('CHANNEL',[i['snippet']['title'] for i in me.get('items',[])])
 if job.get('mode')=='whoami': sys.exit()
+if job.get('expect'):
+    assert any(job['expect'].lower() in i['snippet']['title'].lower() for i in me['items']),'WRONG CHANNEL'
 st={'privacyStatus':'private','selfDeclaredMadeForKids':False,'containsSyntheticMedia':job.get('ai',True)}
 if job.get('publish_at'): st['publishAt']=job['publish_at']
 meta={'snippet':{'title':job['title'],'description':job['description'],'categoryId':job.get('category','27')},'status':st}
-f=open(job['file'],'rb').read()
+f=b''.join(open(p,'rb').read() for p in job['parts']) if job.get('parts') else open(job['file'],'rb').read()
 r=api('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',meta,'POST',{'X-Upload-Content-Type':'video/mp4'})
 up=r.headers['Location']
 v=json.load(api(up,method='PUT',extra={'Content-Type':'video/mp4'},raw=f))
 print('VIDEO',v['id'])
 if job.get('thumb'):
-    api('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId='+v['id'],method='POST',extra={'Content-Type':'image/png'},raw=open(job['thumb'],'rb').read()); print('THUMB ok')
+    api('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId='+v['id'],method='POST',extra={'Content-Type':'image/jpeg'},raw=open(job['thumb'],'rb').read()); print('THUMB ok')
