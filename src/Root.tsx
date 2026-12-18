@@ -17,6 +17,7 @@ import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
+import {St03, ST03_FRAMES} from './st03/Video';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -25,6 +26,7 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 export const Root: React.FC = () => (
   <>
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
+    <Composition id="St03" component={St03} width={1920} height={1080} fps={30} durationInFrames={ST03_FRAMES} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
     <Composition id="RbAurora" component={RbTest as any} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{kind: 'aurora'}} />
     <Composition id="RbGalaxy" component={RbTest as any} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{kind: 'galaxy'}} />
