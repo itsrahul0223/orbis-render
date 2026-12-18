@@ -1,0 +1,23 @@
+name: lumina-pcos-align
+on:
+  push:
+    branches: ['lumina-pcos-short']
+    paths: ['ep/lumina-pcos/voice.mp3', 'ep/lumina-pcos/script.md']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+      - run: pip install faster-whisper
+      - run: python3 tools/lumina/align_words.py ep/lumina-pcos/voice.mp3 ep/lumina-pcos/script.md ep/lumina-pcos/words.json
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-pcos/words.json
+          git commit -qm "pcos words [skip ci]" || echo nothing
+          git pull --rebase origin lumina-pcos-short || true
+          git push origin HEAD:lumina-pcos-short
