@@ -1,5 +1,6 @@
+import {Ep07Thumb} from './ep07/Thumb';
 import React from 'react';
-import {Composition, AbsoluteFill} from 'remotion';
+import {Composition, Still, AbsoluteFill} from 'remotion';
 import {RbTest, RbClip} from './rb/RbTest';
 import {GtaSample} from './rb/Gta';
 import {GtaThumb} from './rb/GtaThumb';
@@ -46,6 +47,7 @@ export const Root: React.FC = () => (
     <Composition id="ShortB" component={ShortB as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR} />
     <Composition id="ShortC" component={ShortC as any} width={1080} height={1920} fps={30} durationInFrames={SCDUR} />
     <Composition id="ShortD" component={ShortD as any} width={1080} height={1920} fps={30} durationInFrames={SDDUR} />
+    <Still id="Ep07Thumb" component={Ep07Thumb as any} width={1280} height={720} />
     <Composition id="Ep07V2" component={Ep07v2 as any} width={1920} height={1080} fps={30} durationInFrames={durV2} />
     <Composition id="ShortE" component={ShortE as any} width={1080} height={1920} fps={30} durationInFrames={SEDUR} />
     <Composition id="ShortB2" component={ShortB2 as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR2} />
