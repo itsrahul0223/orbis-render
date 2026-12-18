@@ -25,7 +25,7 @@ def call(txt,lang):
     raise SystemExit('all keys failed')
 for lang in sys.argv[1:]:
     pcm=b''
-    for i,c in enumerate(chunks(open(f'tts/{lang}.txt',encoding='utf-8').read())):
+    for i,c in enumerate(chunks(open(f'tts/{lang}.txt',encoding='utf-8').read(),2400 if lang=='en' else 1700)):
         pcm+=call(c,lang)+b'\0'*int(24000*2*0.35); time.sleep(8)
     w=wave.open(f'tts/{lang}.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm); w.close()
     print('WROTE',lang,len(pcm)/48000,'s')
