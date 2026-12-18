@@ -24,6 +24,13 @@ export const SCENES: Sc[] = [
   ...D.SCENES_C,
 ];
 
+const ZoomWrap: React.FC<{dur: number; dir: number; children: React.ReactNode}> = ({dur, dir, children}) => {
+  const f = useCurrentFrame();
+  const p = Math.min(1, f / Math.max(1, dur * FPS));
+  const sc = dir ? 1.0 + 0.07 * p : 1.07 - 0.07 * p;
+  return <AbsoluteFill style={{transform: `scale(${sc}) translateX(${(dir ? -1 : 1) * p * 14}px)`, transformOrigin: '50% 50%'}}>{children}</AbsoluteFill>;
+};
+
 export const St03: React.FC = () => {
   const f = useCurrentFrame();
   const abs = f / FPS;
@@ -33,7 +40,7 @@ export const St03: React.FC = () => {
       <Audio src={staticFile('st03/voice.mp3')} />
       {SCENES.map((sc, i) => (
         <Sequence key={i} from={Math.round(sc.from * FPS)} durationInFrames={Math.max(1, Math.round((sc.to - sc.from) * FPS))} layout="none">
-          <AbsoluteFill><sc.C a={sc.from} b={sc.to} {...(sc.p || {})} /></AbsoluteFill>
+          <ZoomWrap dur={sc.to - sc.from} dir={i % 2}><sc.C a={sc.from} b={sc.to} {...(sc.p || {})} /></ZoomWrap>
         </Sequence>
       ))}
       <Vignette />
