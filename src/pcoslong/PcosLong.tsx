@@ -1,6 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, spring, interpolate, useCurrentFrame, Easing} from 'remotion';
-import {FontLoader, GOLD, GOLD2, INK, DIM, TEAL, RED, CD, SW} from '../lumina/kit';
+import {FontLoader, GOLD, GOLD2, INK, DIM, TEAL, RED} from '../lumina/kit';
+import {FontLoader2} from '../hba1c/kit';
+const IS = 'IS', SG = 'SG';
 
 export const PL_FPS = 30;
 export const PL_DUR = 230.3;
@@ -59,9 +61,9 @@ export const SHOTS: Shot[] = [
 ];
 
 const Glass: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
-  <div style={{background: 'linear-gradient(160deg, rgba(34,36,44,.82), rgba(14,15,20,.88))', border: '1.5px solid rgba(243,220,146,.35)', borderRadius: 28, boxShadow: '0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)', backdropFilter: 'blur(10px)', ...style}}>{children}</div>
+  <div style={{background: 'linear-gradient(160deg, rgba(34,36,44,.82), rgba(14,15,20,.88))', border: '1.5px solid rgba(255,255,255,.16)', borderRadius: 28, boxShadow: '0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)', ...style}}>{children}</div>
 );
-const txt: React.CSSProperties = {fontFamily: CD, fontWeight: 700, color: INK, textShadow: '0 4px 0 rgba(0,0,0,.5), 0 8px 40px rgba(0,0,0,.85)', WebkitTextStroke: '4px rgba(11,12,15,.85)', paintOrder: 'stroke fill' as any};
+const txt: React.CSSProperties = {fontFamily: IS, fontWeight: 400, color: INK, textShadow: '0 4px 0 rgba(0,0,0,.5), 0 8px 40px rgba(0,0,0,.85)', };
 
 const Title: React.FC<{f: number; t?: string; t2?: string; size?: number}> = ({f, t, t2, size = 110}) => (
   <div style={{position: 'absolute', left: 90, top: 250, width: 560, lineHeight: 1.02}}>
@@ -84,24 +86,24 @@ const Dots: React.FC<{f: number; label?: string}> = ({f, label}) => (
       })}
     </div>
     <div style={{...txt, fontSize: 130, marginTop: 14}}><span style={{color: YEL}}>{Math.min(1, Math.round(interpolate(f, [10, 30], [0, 1], clamp)))}</span> in {Math.round(interpolate(f, [4, 26], [0, 9], clamp))}</div>
-    <div style={{fontFamily: SW, fontWeight: 600, fontSize: 34, color: INK, textShadow: '0 3px 16px #000'}}>{label ?? 'women in India (study estimate)'}</div>
+    <div style={{fontFamily: SG, fontWeight: 600, fontSize: 34, color: INK, textShadow: '0 3px 16px #000'}}>{label ?? 'women in India (study estimate)'}</div>
   </div>
 );
 const Count: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => {
   const a = sp(f, 2);
   return (
     <div style={{position: 'absolute', left: 90, top: 240, opacity: a, transform: `scale(${0.9 + 0.1 * a})`, transformOrigin: 'left top'}}>
-      <div style={{fontFamily: CD, fontWeight: 700, fontSize: 230, lineHeight: 0.95, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 16px 36px rgba(0,0,0,.6))'}}>{t}</div>
+      <div style={{fontFamily: IS, fontWeight: 400, fontSize: 230, lineHeight: 0.95, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 16px 36px rgba(0,0,0,.6))'}}>{t}</div>
       <div style={{...txt, fontSize: 56}}>{t2}</div>
     </div>
   );
 };
 const Agenda: React.FC<{f: number}> = ({f}) => (
   <Glass style={{position: 'absolute', left: 90, top: 190, padding: '34px 46px', width: 700}}>
-    <div style={{fontFamily: CD, fontSize: 30, letterSpacing: 5, color: GOLD2, marginBottom: 14}}>IN THIS VIDEO</div>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 5, color: GOLD2, marginBottom: 14}}>IN THIS VIDEO</div>
     {['What is PCOS', 'The 3 signs', 'How doctors confirm it', 'What to do now'].map((s, i) => {
       const a = sp(f, 10 + i * 18);
-      return <div key={i} style={{fontFamily: SW, fontWeight: 600, fontSize: 46, color: INK, margin: '12px 0', opacity: a, transform: `translateX(${(1 - a) * -60}px)`}}><span style={{color: GOLD2, fontFamily: CD}}>{i + 1}</span>  {s}</div>;
+      return <div key={i} style={{fontFamily: SG, fontWeight: 600, fontSize: 46, color: INK, margin: '12px 0', opacity: a, transform: `translateX(${(1 - a) * -60}px)`}}><span style={{color: GOLD2, fontFamily: IS}}>{i + 1}</span>  {s}</div>;
     })}
   </Glass>
 );
@@ -109,7 +111,7 @@ const Balance: React.FC<{f: number}> = ({f}) => {
   const a = sp(f); const tilt = f < 40 ? 0 : Math.sin((f - 40) / 6) * 12 * Math.min(1, (f - 40) / 20);
   return (
     <Glass style={{position: 'absolute', left: 90, top: 240, padding: '30px 50px', width: 560, textAlign: 'center', opacity: a}}>
-      <div style={{fontFamily: CD, fontSize: 28, letterSpacing: 5, color: GOLD2}}>PCOS MEANS</div>
+      <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 5, color: GOLD2}}>PCOS MEANS</div>
       <div style={{...txt, fontSize: 72, WebkitTextStroke: '0', textShadow: 'none'}}>hormone imbalance</div>
       <svg width="460" height="150" viewBox="0 0 460 150" style={{marginTop: 8}}>
         <g transform={`rotate(${tilt} 230 60)`}><line x1="50" y1="60" x2="410" y2="60" stroke={GOLD} strokeWidth="9" strokeLinecap="round" /><circle cx="70" cy="40" r="26" fill={PINK} /><circle cx="390" cy="40" r="26" fill={TEAL} /></g>
@@ -123,13 +125,13 @@ const Egg: React.FC<{f: number}> = ({f}) => {
   const stuck = f > 110;
   return (
     <Glass style={{position: 'absolute', left: 90, top: 250, padding: '26px 40px', width: 640, opacity: a}}>
-      <div style={{fontFamily: CD, fontSize: 28, letterSpacing: 5, color: GOLD2}}>EVERY MONTH</div>
+      <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 5, color: GOLD2}}>EVERY MONTH</div>
       <svg width="560" height="150" viewBox="0 0 560 150">
         <circle cx="90" cy="75" r="62" fill="rgba(255,111,156,.25)" stroke={PINK} strokeWidth="5" />
         <circle cx={90 + x} cy="75" r="26" fill={YEL} stroke="#fff" strokeWidth="4" opacity={stuck ? 0.4 : 1} />
         {stuck && <text x="420" y="92" fill={RED} fontSize="62" fontFamily="sans-serif" fontWeight="700">✕</text>}
       </svg>
-      <div style={{fontFamily: SW, fontWeight: 600, fontSize: 40, color: INK}}>{stuck ? 'Egg not released → period delayed' : 'Ovary releases an egg'}</div>
+      <div style={{fontFamily: SG, fontWeight: 600, fontSize: 40, color: INK}}>{stuck ? 'Egg not released → period delayed' : 'Ovary releases an egg'}</div>
     </Glass>
   );
 };
@@ -138,8 +140,8 @@ const Sign: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => {
   return (
     <div style={{position: 'absolute', left: 90, top: 200}}>
       <div style={{display: 'inline-flex', alignItems: 'center', gap: 22, opacity: a, transform: `translateY(${(1 - a) * -40}px)`}}>
-        <div style={{width: 120, height: 120, borderRadius: '50%', background: `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, color: '#14151a', fontFamily: CD, fontWeight: 700, fontSize: 84, display: 'grid', placeItems: 'center', boxShadow: '0 12px 40px rgba(0,0,0,.5)'}}>{t}</div>
-        <div style={{fontFamily: CD, fontSize: 30, letterSpacing: 6, color: GOLD2}}>SIGN {t}</div>
+        <div style={{width: 120, height: 120, borderRadius: '50%', background: `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, color: '#14151a', fontFamily: IS, fontWeight: 400, fontSize: 84, display: 'grid', placeItems: 'center', boxShadow: '0 12px 40px rgba(0,0,0,.5)'}}>{t}</div>
+        <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: GOLD2}}>SIGN {t}</div>
       </div>
       <div style={{...txt, fontSize: 92, marginTop: 20, width: 700, opacity: sp(f, 8)}}>{t2}</div>
     </div>
@@ -149,7 +151,7 @@ const Gap: React.FC<{f: number}> = ({f}) => {
   const n = Math.round(interpolate(f, [4, 70], [0, 35], {...clamp, easing: Easing.out(Easing.cubic)}));
   return (
     <div style={{position: 'absolute', left: 90, top: 220}}>
-      <div style={{fontFamily: CD, fontWeight: 700, fontSize: 250, lineHeight: 0.95, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 16px 36px rgba(0,0,0,.6))'}}>{n}<span style={{fontSize: 90}}> days+</span></div>
+      <div style={{fontFamily: IS, fontWeight: 400, fontSize: 250, lineHeight: 0.95, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 16px 36px rgba(0,0,0,.6))'}}>{n}<span style={{fontSize: 90}}> days+</span></div>
       <div style={{...txt, fontSize: 52}}>between two periods</div>
     </div>
   );
@@ -158,7 +160,7 @@ const Chips: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => (
   <div style={{position: 'absolute', left: 90, top: 260, display: 'flex', flexDirection: 'column', gap: 22}}>
     {[t, t2].filter(Boolean).map((s, i) => {
       const a = sp(f, 4 + i * 10);
-      return <Glass key={i} style={{padding: '22px 40px', borderRadius: 60, opacity: a, transform: `translateX(${(1 - a) * -120}px)`, fontFamily: CD, fontWeight: 700, fontSize: 64, color: INK, width: 'fit-content'}}><span style={{color: YEL}}>● </span>{s}</Glass>;
+      return <Glass key={i} style={{padding: '22px 40px', borderRadius: 60, opacity: a, transform: `translateX(${(1 - a) * -120}px)`, fontFamily: IS, fontWeight: 400, fontSize: 64, color: INK, width: 'fit-content'}}><span style={{color: YEL}}>● </span>{s}</Glass>;
     })}
   </div>
 );
@@ -166,7 +168,7 @@ const Mistake: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => 
   const a = sp(f, 0, {damping: 10, stiffness: 160, mass: 0.7});
   return (
     <div style={{position: 'absolute', left: 90, top: 210, transform: `scale(${0.85 + 0.15 * a})`, transformOrigin: 'left top', opacity: a}}>
-      <div style={{display: 'inline-block', background: RED, color: '#fff', fontFamily: CD, fontWeight: 700, fontSize: 34, letterSpacing: 6, padding: '8px 22px', borderRadius: 12}}>THE MISTAKE</div>
+      <div style={{display: 'inline-block', background: RED, color: '#fff', fontFamily: IS, fontWeight: 400, fontSize: 34, letterSpacing: 6, padding: '8px 22px', borderRadius: 12}}>THE MISTAKE</div>
       <div style={{...txt, fontSize: 96, marginTop: 20, width: 680}}>{t}</div>
       <div style={{...txt, fontSize: 64, color: GOLD2}}>{t2}</div>
     </div>
@@ -178,9 +180,9 @@ const Check: React.FC<{f: number}> = ({f}) => (
       const a = sp(f, 6 + i * 20); const tick = sp(f, 20 + i * 20);
       return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, margin: '16px 0', opacity: a}}>
         <div style={{width: 54, height: 54, borderRadius: 14, border: `4px solid ${GOLD2}`, background: on ? `rgba(243,220,146,${0.25 * tick})` : 'transparent', display: 'grid', placeItems: 'center', fontSize: 40, color: on === 2 ? TEAL : GOLD2}}>{on ? <span style={{opacity: tick}}>✓</span> : ''}</div>
-        <div style={{fontFamily: SW, fontWeight: 600, fontSize: 44, color: INK}}>{s}</div></div>;
+        <div style={{fontFamily: SG, fontWeight: 600, fontSize: 44, color: INK}}>{s}</div></div>;
     })}
-    <div style={{fontFamily: CD, fontSize: 40, color: YEL, marginTop: 8, opacity: sp(f, 90)}}>2 of 3 signs + other causes ruled out</div>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 40, color: YEL, marginTop: 8, opacity: sp(f, 90)}}>2 of 3 signs + other causes ruled out</div>
   </Glass>
 );
 const Sugar: React.FC<{f: number}> = ({f}) => {
@@ -188,23 +190,23 @@ const Sugar: React.FC<{f: number}> = ({f}) => {
   return (
     <Glass style={{position: 'absolute', left: 90, top: 230, padding: '30px 60px', textAlign: 'center', opacity: a, transform: `translateY(${(1 - a) * -50}px)`}}>
       <svg width="90" height="120" viewBox="0 0 90 120"><path d="M45 6 C45 6 10 52 10 78 a35 35 0 0 0 70 0 C80 52 45 6 45 6Z" fill={RED} /></svg>
-      <div style={{fontFamily: CD, fontWeight: 700, fontSize: 130, color: INK}}>{v}</div>
-      <div style={{fontFamily: SW, fontWeight: 600, fontSize: 30, letterSpacing: 3, color: GOLD2}}>MG/DL · SUGAR TEST</div>
+      <div style={{fontFamily: IS, fontWeight: 400, fontSize: 130, color: INK}}>{v}</div>
+      <div style={{fontFamily: SG, fontWeight: 600, fontSize: 30, letterSpacing: 3, color: GOLD2}}>MG/DL · SUGAR TEST</div>
     </Glass>
   );
 };
 const Recap: React.FC<{f: number}> = ({f}) => (
   <div style={{position: 'absolute', left: 90, top: 220, display: 'flex', flexDirection: 'column', gap: 22}}>
-    <div style={{fontFamily: CD, fontSize: 30, letterSpacing: 6, color: GOLD2}}>REMEMBER</div>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: GOLD2}}>REMEMBER</div>
     {['Irregular periods', 'Extra hair or acne', 'Many follicles'].map((s, i) => {
       const a = sp(f, 6 + i * 28);
-      return <Glass key={i} style={{padding: '18px 38px', borderRadius: 60, opacity: a, transform: `scale(${0.8 + 0.2 * a})`, transformOrigin: 'left', fontFamily: CD, fontWeight: 700, fontSize: 58, color: INK, width: 'fit-content'}}><span style={{color: YEL}}>{i + 1}  </span>{s}</Glass>;
+      return <Glass key={i} style={{padding: '18px 38px', borderRadius: 60, opacity: a, transform: `scale(${0.8 + 0.2 * a})`, transformOrigin: 'left', fontFamily: IS, fontWeight: 400, fontSize: 58, color: INK, width: 'fit-content'}}><span style={{color: YEL}}>{i + 1}  </span>{s}</Glass>;
     })}
   </div>
 );
 const Pill: React.FC<{label: string; icon: string; f: number; d: number; hot?: boolean}> = ({label, icon, f, d, hot}) => {
   const a = sp(f, d, {damping: 11, stiffness: 150, mass: 0.7});
-  return <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, padding: '18px 34px', borderRadius: 60, fontFamily: CD, fontWeight: 700, fontSize: 46, color: hot ? '#fff' : '#17181d', background: hot ? `linear-gradient(160deg, #ff4b5c, #c3202f)` : `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, boxShadow: '0 14px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)', transform: `scale(${a}) translateY(${(1 - a) * 40}px)`, opacity: a}}><span>{icon}</span>{label}</div>;
+  return <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, padding: '18px 34px', borderRadius: 60, fontFamily: IS, fontWeight: 400, fontSize: 46, color: hot ? '#fff' : '#17181d', background: hot ? `linear-gradient(160deg, #ff4b5c, #c3202f)` : `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, boxShadow: '0 14px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)', transform: `scale(${a}) translateY(${(1 - a) * 40}px)`, opacity: a}}><span>{icon}</span>{label}</div>;
 };
 const QrAd: React.FC<{f: number}> = ({f}) => {
   const a = sp(f, 0, {damping: 13, stiffness: 110, mass: 0.9});
@@ -212,7 +214,7 @@ const QrAd: React.FC<{f: number}> = ({f}) => {
     <div style={{position: 'absolute', right: 50, top: 110, opacity: a, transform: `translateX(${(1 - a) * 260}px)`}}>
       <Glass style={{padding: 14, display: 'flex', alignItems: 'center', gap: 18, borderRadius: 26}}>
         <Img src={staticFile('pcos/qr.png')} style={{width: 150, height: 150, borderRadius: 12}} />
-        <div style={{fontFamily: SW, fontWeight: 700, fontSize: 30, color: INK, lineHeight: 1.2}}><span style={{color: '#7be3a0'}}>Follow Lumina Care</span><br />on WhatsApp<br />cheap-medicine tips</div>
+        <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, color: INK, lineHeight: 1.2}}><span style={{color: '#7be3a0'}}>Follow Lumina Care</span><br />on WhatsApp<br />cheap-medicine tips</div>
       </Glass>
     </div>
   );
@@ -223,7 +225,7 @@ const End: React.FC<{f: number; two?: boolean}> = ({f, two}) => (
     <div style={{position: 'absolute', left: 90, top: 520, display: 'flex', gap: 22, flexWrap: 'nowrap', width: 1100}}>
       <Pill label="Subscribe" icon="🔔" f={f} d={14} hot /><Pill label="Save" icon="🔖" f={f} d={24} /><Pill label="Share" icon="↗" f={f} d={34} />
     </div>
-    {two && <div style={{position: 'absolute', right: 70, top: 420, opacity: sp(f, 10)}}><Glass style={{padding: 22}}><Img src={staticFile('pcos/qr.png')} style={{width: 290, height: 290, borderRadius: 14}} /><div style={{fontFamily: SW, fontWeight: 700, fontSize: 34, color: INK, textAlign: 'center', marginTop: 10}}>Scan to follow</div></Glass></div>}
+    {two && <div style={{position: 'absolute', right: 70, top: 420, opacity: sp(f, 10)}}><Glass style={{padding: 22}}><Img src={staticFile('pcos/qr.png')} style={{width: 290, height: 290, borderRadius: 14}} /><div style={{fontFamily: SG, fontWeight: 700, fontSize: 34, color: INK, textAlign: 'center', marginTop: 10}}>Scan to follow</div></Glass></div>}
   </>
 );
 
@@ -305,7 +307,7 @@ const ShotView: React.FC<{s: Shot; len: number}> = ({s, len}) => {
 const Caption: React.FC<{s: Shot; f: number}> = ({s, f}) => {
   const k = sp(f, 4, {damping: 13, stiffness: 200, mass: 0.6});
   return <div style={{position: 'absolute', left: 140, right: 140, bottom: 84, textAlign: 'center', transform: `translateY(${(1 - k) * 20}px)`, opacity: Math.min(1, k * 1.6)}}>
-    <span style={{display: 'inline-block', fontFamily: CD, fontWeight: 700, fontSize: 54, lineHeight: 1.18, color: INK, textShadow: '0 4px 0 rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.85)', WebkitTextStroke: '3px rgba(11,12,15,.8)', paintOrder: 'stroke fill' as any}}>{s.cap}</span></div>;
+    <span style={{display: 'inline-block', fontFamily: IS, fontWeight: 400, fontSize: 54, lineHeight: 1.18, color: INK, textShadow: '0 4px 0 rgba(0,0,0,.55), 0 8px 34px rgba(0,0,0,.85)', }}>{s.cap}</span></div>;
 };
 
 const Frame: React.FC<{s?: Shot}> = ({s}) => {
@@ -315,10 +317,10 @@ const Frame: React.FC<{s?: Shot}> = ({s}) => {
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,12,15,.6) 0%, rgba(11,12,15,0) 18%, rgba(11,12,15,0) 62%, rgba(11,12,15,.85) 100%)'}} />
       <AbsoluteFill style={{boxShadow: 'inset 0 0 240px rgba(0,0,0,.5)'}} />
       <Img src={staticFile('emblem.png')} style={{position: 'absolute', left: 60, top: 34, width: 54, height: 76, filter: 'drop-shadow(0 4px 14px rgba(0,0,0,.6))'}} />
-      <div style={{position: 'absolute', left: 128, top: 58, fontFamily: CD, fontWeight: 600, fontSize: 28, letterSpacing: 6, color: GOLD2, textShadow: '0 3px 14px rgba(0,0,0,.7)'}}>LUMINA MEDICAL</div>
+      <div style={{position: 'absolute', left: 128, top: 58, fontFamily: IS, fontWeight: 400, fontSize: 28, letterSpacing: 6, color: GOLD2, textShadow: '0 3px 14px rgba(0,0,0,.7)'}}>LUMINA MEDICAL</div>
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(f / PL_FRAMES) * 100}%`, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
-      <div style={{position: 'absolute', left: 40, bottom: 22, fontFamily: SW, fontWeight: 500, fontSize: 22, color: 'rgba(246,241,228,.8)'}}>Educational only, not medical advice</div>
-      <div style={{position: 'absolute', right: 40, bottom: 22, fontFamily: SW, fontWeight: 600, fontSize: 22, color: GOLD2}}>{s ? (s.src[0] === 'L' ? 'AI-generated visuals' : s.src === 'X' ? 'Animation' : 'Stock footage: Pexels') : ''}</div>
+      <div style={{position: 'absolute', left: 40, bottom: 22, fontFamily: SG, fontWeight: 500, fontSize: 22, color: 'rgba(246,241,228,.8)'}}>Educational only, not medical advice</div>
+      <div style={{position: 'absolute', right: 40, bottom: 22, fontFamily: SG, fontWeight: 600, fontSize: 22, color: GOLD2}}>{s ? (s.src[0] === 'L' ? 'AI-generated visuals' : s.src === 'X' ? 'Animation' : 'Stock footage: Pexels') : ''}</div>
     </>
   );
 };
@@ -328,13 +330,12 @@ export const PcosLong: React.FC = () => {
   const cur = SHOTS.find((s) => f >= Math.round(s.a * PL_FPS) && f < Math.round(s.b * PL_FPS)) ?? SHOTS[SHOTS.length - 1];
   return (
     <AbsoluteFill style={{background: '#0b0c0f'}}>
-      <FontLoader />
+      <FontLoader /><FontLoader2 />
       {SHOTS.map((s, i) => {
         const from = Math.round(s.a * PL_FPS); const len = Math.round((s.b - s.a) * PL_FPS) + 6;
         return <Sequence key={i} from={from} durationInFrames={len} layout="none"><ShotView s={s} len={len} /></Sequence>;
       })}
       <Frame s={cur} />
-      <Caption s={cur} f={f - Math.round(cur.a * PL_FPS)} />
     </AbsoluteFill>
   );
 };
