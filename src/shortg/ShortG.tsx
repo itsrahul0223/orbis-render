@@ -16,7 +16,9 @@ const SC = [
   {a: 36.9, b: 40.3, k: 'DURING PAIN', h: 'Do not change medicine yourself'},
   {a: 40.3, b: TG, k: '', h: ''},
 ];
-const Shell: React.FC<{c1: string; c2: string; children: React.ReactNode}> = ({c1, c2, children}) => <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${c1}, ${c2} 80%)`}}><AbsoluteFill style={{transform: 'translateY(100px) scale(0.84)', transformOrigin: '50% 0'}}>{children}</AbsoluteFill></AbsoluteFill>;
+const Amb: React.FC = () => { const f = useCurrentFrame(); const r = rng(3); return <svg width={W} height={H} style={{position: 'absolute'}}>{Array.from({length: 46}, (_, i) => { const x = r() * W, y0 = r() * H, sp = 0.4 + r() * 1.2, z = 2 + r() * 5; const y = ((y0 - f * sp * 1.6) % H + H) % H; return <circle key={i} cx={x + Math.sin(f / 40 + i) * 14} cy={y} r={z} fill="#cfe2ff" opacity={0.12 + 0.2 * r()} />; })}</svg>; };
+const Sweep: React.FC = () => { const f = useCurrentFrame(); const x = ((f * 9) % 2600) - 700; return <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${x / 26 - 8}%, rgba(255,255,255,.07) ${x / 26}%, transparent ${x / 26 + 8}%)`}} />; };
+const Shell: React.FC<{c1: string; c2: string; children: React.ReactNode}> = ({c1, c2, children}) => <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${c1}, ${c2} 80%)`}}><Amb /><AbsoluteFill style={{transform: 'translateY(60px) scale(0.9)', transformOrigin: '50% 0'}}>{children}</AbsoluteFill><Sweep /></AbsoluteFill>;
 
 const Foot: React.FC<{t: number}> = ({t}) => {
   const p = 0.6 + 0.4 * Math.sin(t * 7);
