@@ -1,0 +1,28 @@
+name: align-st03
+on:
+  push:
+    branches: ['align-st03']
+permissions:
+  contents: write
+jobs:
+  a:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q faster-whisper
+      - run: |
+          python - <<'PY'
+          import json
+          from faster_whisper import WhisperModel
+          m=WhisperModel("small",device="cpu",compute_type="int8")
+          segs,_=m.transcribe("al/voice_en.mp3",word_timestamps=True,language="en")
+          w=[{"w":x.word.strip(),"s":round(x.start,2),"e":round(x.end,2)} for s in segs for x in s.words]
+          json.dump(w,open("al/words.json","w"))
+          print(len(w))
+          PY
+      - run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f al/words.json && git commit -qm "words [skip ci]" && git push origin HEAD
