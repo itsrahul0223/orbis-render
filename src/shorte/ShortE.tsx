@@ -9,7 +9,7 @@ const win = (t: number, a: number, b: number, fi = 0.35, fo = 0.01) => ez(a, a +
 
 const HeartAt: React.FC<{x: number; y: number; sz: number; t: number; pulse: number; warm?: boolean; op?: number}> = ({x, y, sz, t, pulse, warm, op = 1}) => { const k = sz / 520; return <div style={{position: 'absolute', left: 0, top: 0, width: 0, height: 0, transformOrigin: '0 0', transform: `translate(${x - 540 * k}px, ${y - 780 * k}px) scale(${k})`}}><Heart3D t={t} pulse={pulse} warm={warm} op={op} /></div>; };
 // ---------- characters / props ----------
-const Elder: React.FC<{x: number; y: number; t: number; pose: 'walk' | 'stand' | 'run'; sc?: number; coat?: string; glow?: string}> = ({x, y, t, pose, sc = 1, coat = '#5b7fb8', glow}) => {
+export const Elder: React.FC<{x: number; y: number; t: number; pose: 'walk' | 'stand' | 'run'; sc?: number; coat?: string; glow?: string}> = ({x, y, t, pose, sc = 1, coat = '#5b7fb8', glow}) => {
   const sp = pose === 'run' ? 11 : pose === 'walk' ? 6 : 0; const amp = pose === 'run' ? 42 : pose === 'walk' ? 24 : 0;
   const sw = Math.sin(t * sp) * amp; const bob = pose === 'stand' ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * sp)) * -(pose === 'run' ? 14 : 7);
   const lean = pose === 'run' ? 10 : 0;
@@ -32,7 +32,7 @@ const Elder: React.FC<{x: number; y: number; t: number; pose: 'walk' | 'stand' |
     <rect x={-40} y={-112} width={80} height={14} rx={7} fill="#cfd8ea" opacity={0.5} /></g>
   </g>;
 };
-const City: React.FC<{t: number; speed: number}> = ({t, speed}) => {
+export const City: React.FC<{t: number; speed: number}> = ({t, speed}) => {
   const layer = (k: number, base: number, hMin: number, col: string, win2: boolean) => {
     const r = rng(k * 31 + 5); const items: React.ReactNode[] = []; let x = -((t * speed * (k + 1) * 0.35) % 1400);
     while (x < W + 200) { const w = 110 + r() * 150, h = hMin + r() * 260; items.push(<g key={x}><rect x={x} y={base - h} width={w} height={h + 300} fill={col} />{win2 && Array.from({length: 14}, (_, i) => r() > 0.55 ? <rect key={i} x={x + 16 + (i % 4) * 30} y={base - h + 24 + Math.floor(i / 4) * 44} width={14} height={22} rx={3} fill="#ffcf7a" opacity={0.85} /> : null)}</g>); x += w + 14 + r() * 30; }
