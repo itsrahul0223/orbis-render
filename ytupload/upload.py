@@ -1,4 +1,19 @@
 import json,os,sys,urllib.request,urllib.parse
+if json.load(open('ytupload/job.json')).get('mode')=='listfull':
+    d=urllib.parse.urlencode({'client_id':os.environ['YT_OAUTH_CLIENT_ID'],'client_secret':os.environ['YT_OAUTH_CLIENT_SECRET'],'refresh_token':os.environ['YT_REFRESH_LUMINA'],'grant_type':'refresh_token'}).encode()
+    t=json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token',d)))['access_token']
+    g=lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+t})))
+    c=g('https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true')['items'][0]
+    print('CH',c['snippet']['title'])
+    pl=c['contentDetails']['relatedPlaylists']['uploads']; tok=''; n=0
+    while True:
+        r=g('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,status&maxResults=50&playlistId='+pl+(('&pageToken='+tok) if tok else ''))
+        for i in r['items']:
+            n+=1; print('V',i['snippet']['resourceId']['videoId'],i['status'].get('privacyStatus'),i['snippet']['publishedAt'][:10],i['snippet']['title'][:90])
+        tok=r.get('nextPageToken','')
+        if not tok: break
+    print('TOTAL',n); sys.exit()
+import json,os,sys,urllib.request,urllib.parse
 if json.load(open('ytupload/job.json')).get('mode')=='listall':
     import os,json,urllib.request,urllib.parse
     for nm,sec in [('LUMINA','LUMINA'),('ORBIS','ORBIS'),('FUNNYSIDEUP','FUNNYSIDEUP'),('SCIENCETODAY(personal)','PERSONAL'),('MONEYMACHINE','SCIENCETODAY')]:
