@@ -1,1 +1,1 @@
-Ep07En ep/orb-07-spacewar 15119 600
+ShortG ep/lumina-shortg 1380 600
