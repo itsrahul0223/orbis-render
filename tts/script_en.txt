@@ -1,44 +1,7 @@
-Every rocket you have ever seen takes off with a free gift. A gift you cannot see, cannot touch, and never pay for. It is worth more than four hundred metres every second. And India picked a thin island on the Bay of Bengal, just to collect it.
-Today: why does ISRO launch from Sriharikota, and why does every rocket turn east?
+Here is the real budget. Reaching orbit needs more than the seven point eight kilometres a second we talked about. Gravity keeps pulling the rocket back during the climb. Air keeps pushing against it. Engineers call these the losses, and together they add roughly one and a half kilometres a second. So the real bill is closer to nine and a half kilometres a second.
 
-Getting to space is not about going up. It is about going sideways, really fast. To stay in orbit near Earth, a satellite must move at about seven point eight kilometres every second. That is twenty-eight thousand kilometres an hour. Going up is easy. Going sideways at that speed is the hard part, and it burns almost all the fuel.
-So engineers ask one question: where can we get some of that speed for free?
+Now see where the free gift fits. Four hundred and fifty metres a second is not a tiny tip on the bill. It is a real slice of the whole budget, and it comes without a single drop of fuel.
 
-Stand still on Earth, and you are not still. Earth spins once every day. At the equator, the ground is moving at about sixteen hundred and sixty seven kilometres an hour. You, sitting in your chair, are moving that fast. You just do not feel it, because everything around you moves with you.
-Now a rocket on the pad is moving at that speed too. When it flies east, the same way Earth spins, it keeps that speed and adds its own. Free speed. Fly west, and you pay for it.
+Think of a cricket ground. A bowler running in from the boundary releases the ball faster than one standing still at the crease. Earth is the run-up. A rocket on the pad is already running before the countdown reaches zero.
 
-But this free speed is not the same everywhere. Earth is a ball. Near the poles, the ground travels in a tiny circle. Near the equator, a huge one. Same one day, so a bigger circle means faster ground.
-There is a simple rule. Take the equator speed, and shrink it a little for every degree you move away from the equator. The further north, the smaller the circle, and the smaller the gift.
-Cape Canaveral in Florida, at twenty-eight and a half degrees north, gets about fourteen hundred and seventy two kilometres an hour. Baikonur, in Kazakhstan, much further north, about eleven hundred and seventy four. Near the poles, almost nothing.
-
-Now India. Sriharikota sits at thirteen point seven degrees north. Do the maths: about four hundred and fifty two metres a second. That is sixteen hundred and twenty seven kilometres an hour, from the ground itself. Almost the full equator bonus.
-Compare that with the seven point eight kilometres a second a satellite needs. The gift is about six percent of the job. Six percent sounds small. But in rocketry, every extra kilogram of fuel needs more fuel to lift it. So a small speed gain turns into a big saving of fuel, and a bigger satellite on top.
-
-Speed is only half the reason. Look at the map. Sriharikota is a long, thin barrier island, between a lake and the Bay of Bengal, on India's east coast. East of it is only open sea.
-That matters, because rockets drop their burnt-out stages, and sometimes things go wrong. If you launch east over water, nothing falls on a city. India's east coast gives you both: nearness to the equator, and an empty ocean in front.
-
-But India has one more problem. Some satellites must go over the poles, north to south, to scan the whole Earth. From Sriharikota, flying straight south would cross Sri Lanka.
-So the rocket does a trick called a dogleg. It flies east first, then bends its path to slide past the island. That bend costs fuel, and fuel is payload. For a big rocket, that cost is small. For a small rocket, it hurts.
-
-Why does a small speed gain matter so much? Because of a cruel rule of rocketry. A rocket must carry its fuel, and then burn fuel to lift that fuel. So every extra bit of speed you need makes the rocket much heavier, not a little heavier. The reverse is also true. Take away a few hundred metres a second from the job, and you free up weight for the one thing you actually care about: the satellite.
-Think of a runner on a moving walkway at an airport. The walkway does not run the race for you. But you reach the end sooner, with energy to spare.
-
-This is also why almost every launch you see goes east. Look at a map of any launch path from India, Florida or French Guiana. They all lean east. A rocket flying west would fight Earth's spin, and would need far more fuel for the same orbit. A few special cases exist, like satellites that must go the other way for a special reason, but they pay for it.
-
-So why not build at the exact equator? Some do come close, but the equator has no country-sized gaps of cheap, safe, empty land and sea, with roads, power, ports and people to run it. A launch site is a small city. Sriharikota already sat on a quiet coast with open water, and thirteen degrees is close enough to keep almost all of the gift.
-There is another reason. Many satellites for TV and weather must hover over the equator, in what is called a geostationary orbit. A launch site near the equator is the shortest road to get there, with the least fuel spent turning the orbit.
-
-And remember the stages. A rocket drops its first stage, then its second, and they fall back. Range safety teams draw a long corridor on the sea, and ships and aircraft are told to stay out of it. An island with sea on one side is a gift to them.
-
-Let us make this real. From Sriharikota, an eastward rocket starts with about four hundred and fifty two metres a second of help. A westward rocket starts with that much working against it. The gap between the two is about nine hundred metres a second. That is the difference between a head start and a handicap. In a business where a few hundred metres a second decides whether a satellite reaches orbit, nobody throws that away.
-
-Here is a way to picture it. Imagine a merry-go-round in a park. Stand near the middle, and you barely move. Stand at the edge, and you whoosh around. Now throw a ball from the edge, in the same direction the ride spins. The ball leaves with the speed of the ride, plus your throw. Throw it backwards, and the ride's speed is taken away. Earth is a giant merry-go-round, and the equator is its edge.
-
-Quick check. Which is better for a launch: a place near the equator, or near a pole? And which direction? If you said near the equator, and east, you already understand the heart of this video.
-
-That is why ISRO is building a second launch site at Kulasekarapattinam, at the southern tip of Tamil Nadu. From there, small rockets like the SSLV can fly straight south over the sea, with no dogleg.
-
-Other countries do the same. Europe launches from Kourou, on the coast of South America, only five degrees from the equator. Not an accident. A rocket company will pay to build in a jungle to get that speed.
-
-So the next time you see an Indian rocket rise from Sriharikota, remember: Earth is already helping. It lends the rocket a push, an empty sea gives it safety, and a smart bend avoids a neighbour.
-If you enjoyed this, subscribe to Science Today, share it with one friend who loves space, and save it for later. See you in the next one.
+And the gift never switches off. It does not depend on weather, on money, or on technology. It is there on every launch day, for every rocket, for free. That is why one of the first questions a space agency asks about a launch site is its latitude.
