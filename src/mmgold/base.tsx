@@ -12,7 +12,7 @@ try { Object.assign(HAVE, require('./have.json')); } catch (e) {}
 export const ClipBG: React.FC<{file: string; t: number; d: number; dim?: number; side?: 'left' | 'bottom' | 'none'; start?: number; hue?: number}> = ({file, t, d, dim = 0.35, side = 'left', start = 0, hue = 0}) => {
   const f = useCurrentFrame(); const p = Math.min(1, t / Math.max(d, 1));
   const body = HAVE[file] ? (
-    <AbsoluteFill style={{transform: `scale(${1.04 + 0.07 * p}) translate(${(p - 0.5) * -26}px, ${(p - 0.5) * -10}px)`}}>
+    <AbsoluteFill style={{transform: `scale(${1.18 + 0.06 * p}) translate(${(p - 0.5) * -26}px, ${(p - 0.5) * -10}px)`}}>
       <OffthreadVideo src={staticFile(`mmgold/${file}`)} startFrom={Math.round(start * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: `contrast(1.08) saturate(1.12) hue-rotate(${hue}deg)`}} />
     </AbsoluteFill>
   ) : (

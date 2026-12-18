@@ -15,7 +15,7 @@ const Axis: React.FC<{labels: [number, string][]; xr: Pt; w: number; x: number; 
     {labels.map(([v, l], i) => <div key={i} style={{position: 'absolute', left: ((v - xr[0]) / (xr[1] - xr[0])) * w, transform: 'translateX(-50%)', fontFamily: MN, fontSize: 27, color: ICE, whiteSpace: 'nowrap'}}>{l}</div>)}
   </div>
 );
-const Illus: React.FC<{t: number}> = ({t}) => <div style={{position: 'absolute', left: CHX, top: CHY + CHH + 56, fontFamily: BD, fontSize: 25, color: 'rgba(255,255,255,.6)', opacity: ease(0.3, 1, t)}}>Path between reported prices is illustrative</div>;
+const Illus: React.FC<{t: number}> = ({t}) => <div style={{position: 'absolute', left: CHX, top: CHY + CHH + 18, fontFamily: BD, fontSize: 25, color: 'rgba(255,255,255,.6)', opacity: ease(0.3, 1, t)}}>Path between reported prices is illustrative</div>;
 
 export const Hook: React.FC<SP> = ({t, d, c}) => (
   <AbsoluteFill>

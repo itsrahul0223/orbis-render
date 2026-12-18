@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, delayRender, continueRender, spring, useVideoConfig} from 'remotion';
+import {OffthreadVideo, AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, delayRender, continueRender, spring, useVideoConfig} from 'remotion';
 import words from './words.json';
 
 export const FPS = 30;
@@ -56,11 +56,28 @@ export const Dust: React.FC<{n?: number; opacity?: number}> = ({n = 46, opacity 
     </AbsoluteFill>
   );
 };
+export const BeatCtx = React.createContext(0);
+const BG_CLIPS = ['c1', 'c9', 'c8', 'c2', 'c5', 'c7', 'c6'];
+const HAVEBG: Record<string, boolean> = (() => { try { return require('./have.json'); } catch (e) { return {}; } })();
+const Backdrop: React.FC = () => {
+  const a = React.useContext(BeatCtx);
+  const f = useCurrentFrame();
+  const idx = Math.floor(a / 9) % BG_CLIPS.length;
+  const file = BG_CLIPS[idx] + '.mp4';
+  if (!HAVEBG[file]) return null;
+  const start = Math.floor((a * 7) % 5) * FPS;
+  return (
+    <AbsoluteFill style={{opacity: 0.34, filter: 'blur(9px) saturate(1.1)', transform: `scale(${1.25 + f * 0.0003})`}}>
+      <OffthreadVideo src={staticFile(`mmgold/${file}`)} startFrom={start} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    </AbsoluteFill>
+  );
+};
 export const Stage: React.FC<{children?: React.ReactNode; tone?: 'navy' | 'warm' | 'red'}> = ({children, tone = 'navy'}) => {
   const f = useCurrentFrame();
   const glow = tone === 'warm' ? 'rgba(242,193,78,0.16)' : tone === 'red' ? 'rgba(255,59,48,0.14)' : 'rgba(80,120,200,0.14)';
   return (
     <AbsoluteFill style={{background: `radial-gradient(ellipse at ${38 + 8 * Math.sin(f / 150)}% ${30 + 6 * Math.cos(f / 170)}%, ${NAVY2} 0%, ${NAVY} 60%, #05080e 100%)`}}>
+      <Backdrop />
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 70% 80%, ${glow}, transparent 60%)`}} />
       <AbsoluteFill style={{opacity: 0.07, backgroundImage: 'linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)', backgroundSize: '96px 96px', transform: `translateY(${(f * 0.2) % 96}px)`}} />
       <Dust />

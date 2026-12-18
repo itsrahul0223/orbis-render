@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {Fonts, FPS, wt, Finish} from './theme';
+import {Fonts, FPS, wt, Finish, BeatCtx} from './theme';
 import {Brand} from './theme';
 import {SP} from './base';
 import {BEATS, TOTAL_S} from './beats';
@@ -20,7 +20,7 @@ export const Gold: React.FC = () => (
     <Fonts />
     {BEATS.map((b, i) => {
       const from = Math.round(b.a * FPS), dur = Math.round(b.b * FPS) - from + 1;
-      return <Sequence key={i} from={from} durationInFrames={dur} layout="none"><AbsoluteFill><Scene k={b.k} a={b.a} d={b.b - b.a} o={b.o || {}} /></AbsoluteFill></Sequence>;
+      return <Sequence key={i} from={from} durationInFrames={dur} layout="none"><AbsoluteFill><BeatCtx.Provider value={b.a}><Scene k={b.k} a={b.a} d={b.b - b.a} o={b.o || {}} /></BeatCtx.Provider></AbsoluteFill></Sequence>;
     })}
     <Overlays />
     <Finish />

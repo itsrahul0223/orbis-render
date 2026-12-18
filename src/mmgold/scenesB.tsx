@@ -145,7 +145,7 @@ export const Keystroke: React.FC<SP> = ({t, d, c}) => {
   const k = c('keystroke'); const press = ease(k, k + 0.12, t) - ease(k + 0.25, k + 0.45, t);
   return (
     <AbsoluteFill>
-      <ClipBG file="c3.mp4" t={t} d={d} dim={0.45} side="none" />
+      <ClipBG file="c1.mp4" t={t} d={d} dim={0.45} side="none" />
       <div style={{position: 'absolute', left: 560, top: 470, width: 800, height: 220, borderRadius: 32, background: 'linear-gradient(180deg,#26324a,#141c2e)', border: '2px solid rgba(255,255,255,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 ${24 - 16 * press}px 0 #0b1019, 0 40px 80px rgba(0,0,0,.6)`, transform: `translateY(${press * 16}px)`, fontFamily: MN, fontWeight: 700, fontSize: 84, color: WHITE, opacity: ease(0.1, 0.5, t)}}>ENTER ↵</div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 740, textAlign: 'center', fontFamily: HG, fontWeight: 800, fontSize: 70, color: GOLD, opacity: ease(k + 0.3, k + 0.8, t), textShadow: '0 4px 30px #000'}}>Gold cannot be frozen with a keystroke</div>
     </AbsoluteFill>
