@@ -1,0 +1,22 @@
+name: lumina-pcoslong-align
+on:
+  push:
+    branches: ['lumina-pcoslong']
+    paths: ['ep/lumina-pcos-long/voice_raw.mp3', 'tools/lumina/seg_hi.py']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - run: python3 tools/lumina/seg_hi.py ep/lumina-pcos-long/voice_raw.mp3 ep/lumina-pcos-long/seg_hi.json
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-pcos-long/seg_hi.json
+          git commit -qm "pcoslong seg [skip ci]" || echo nothing
+          git pull --rebase origin lumina-pcoslong || true
+          git push origin HEAD:lumina-pcoslong
