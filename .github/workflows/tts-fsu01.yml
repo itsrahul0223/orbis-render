@@ -1,0 +1,23 @@
+name: tts-fsu01
+on:
+  push:
+    branches: ['tts-fsu01*']
+    paths: ['tts/fsu01/script_en.txt','tts/fsu01/voice.py']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+        run: python3 tts/fsu01/voice.py
+      - run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f tts/fsu01/out && git commit -qm "fsu01 voice out" && git push origin HEAD
