@@ -49,7 +49,7 @@ if job.get('mode')=='delete':
     api('https://www.googleapis.com/youtube/v3/videos?id='+job['video_id'],method='DELETE'); print('DELETED',job['video_id']); sys.exit()
 st={'privacyStatus':'private','selfDeclaredMadeForKids':False,'containsSyntheticMedia':job.get('ai',True)}
 if job.get('publish_at'): st['publishAt']=job['publish_at']
-meta={'snippet':{'title':job['title'],'description':job['description'],'categoryId':job.get('category','27')},'status':st}
+meta={'snippet':{'title':job['title'],'description':job['description'],'categoryId':job.get('category','27'),**({'tags':job['tags']} if job.get('tags') else {})},'status':st}
 f=open(job['file'],'rb').read()
 r=api('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',meta,'POST',{'X-Upload-Content-Type':'video/mp4'})
 up=r.headers['Location']

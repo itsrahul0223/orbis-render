@@ -3,11 +3,20 @@ on:
   push:
     branches: ['ytupload-*']
     paths: ['ytupload/job.json']
+permissions:
+  contents: read
+  actions: read
 jobs:
   up:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: fetch rendered video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(python3 -c "import json;print(json.load(open('ytupload/job.json')).get('run_id',''))")
+          if [ -n "$RID" ]; then gh run download "$RID" -D dl; find dl -name '*.mp4' -exec cp {} ytupload/video.mp4 \; ; ls -la ytupload; fi
       - run: python3 ytupload/upload.py
         env:
           YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
