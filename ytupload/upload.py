@@ -1,3 +1,18 @@
+if json.load(open('ytupload/job.json')).get('mode')=='listall':
+    import os,json,urllib.request,urllib.parse
+    for nm,sec in [('LUMINA','LUMINA'),('ORBIS','ORBIS'),('FUNNYSIDEUP','FUNNYSIDEUP'),('SCIENCETODAY(personal)','PERSONAL'),('MONEYMACHINE','SCIENCETODAY')]:
+        try:
+            d=urllib.parse.urlencode({'client_id':os.environ['YT_OAUTH_CLIENT_ID'],'client_secret':os.environ['YT_OAUTH_CLIENT_SECRET'],'refresh_token':os.environ['YT_REFRESH_'+sec],'grant_type':'refresh_token'}).encode()
+            t=json.load(urllib.request.urlopen(urllib.request.Request('https://oauth2.googleapis.com/token',d)))['access_token']
+            g=lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'Authorization':'Bearer '+t})))
+            c=g('https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true')['items'][0]
+            pl=c['contentDetails']['relatedPlaylists']['uploads']
+            ids=[i['contentDetails']['videoId'] for i in g('https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=12&playlistId='+pl)['items']]
+            print('CH',nm,c['snippet']['title'])
+            for v in g('https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id='+','.join(ids))['items']:
+                print('  V',v['id'],v['status']['privacyStatus'],v['status'].get('publishAt','-'),v['snippet']['publishedAt'][:10],v['contentDetails']['duration'],v['snippet']['title'][:60])
+        except Exception as e: print('CH',nm,'ERR',repr(e)[:150])
+    sys.exit()
 import json,os,sys,urllib.request,urllib.parse
 job=json.load(open('ytupload/job.json'))
 ch=job['channel'].upper()
