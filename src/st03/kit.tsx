@@ -164,7 +164,8 @@ export const BarRow: React.FC<{x: number; y: number; w: number; label: string; v
   );
 };
 
-export const Label: React.FC<{x: number; y: number; text: string; at: number; abs: number; size?: number; color?: string; weight?: number; align?: 'left' | 'center' | 'right'; font?: string}> = ({x, y, text, at, abs, size = 44, color = C.ice, weight = 600, align = 'left', font = BODY}) => {
+export const Label: React.FC<{x: number; y: number; text: string; at: number; abs: number; size?: number; color?: string; weight?: number; align?: 'left' | 'center' | 'right'; font?: string}> = ({x: x0, y, text, at, abs, size = 44, color = C.ice, weight = 600, align = 'left', font = BODY}) => {
+  const x = align === 'center' && x0 === 0 ? 960 : x0;
   const p = ez(at, at + 0.45, abs);
   return <div style={{position: 'absolute', left: align === 'center' ? x - 700 : align === 'right' ? x - 1400 : x, width: align === 'left' ? undefined : 1400, textAlign: align, top: y + (1 - p) * 24, opacity: p, fontFamily: font, fontWeight: weight, fontSize: size, color, textShadow: '0 3px 22px rgba(0,0,0,0.65)', lineHeight: 1.15}}>{text}</div>;
 };
