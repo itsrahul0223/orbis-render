@@ -35,12 +35,12 @@ export const Ep07v2: React.FC = () => (
     {W(4, 4, <Gen k="A new race" t="India is standing at its edge" icon="radar" c={C.red} tone="red" seed={4} />)}
     {W(5, 5, <A.HookC />)}
     {/* CH1 */}
-    {W(8, 8, <Gen k="Reuters report" t="In late October, China did something new" icon="doc" seed={5} side="r" />)}
+    {W(8, 8, <RP src="reuters_head.png" k="Reuters exclusive · 4 Dec 2026" t="In late October, China did something new" credit="Reuters (headline capture)" frame ar={2.76} tilt={0} />)}
     {W(9, 9, <A.Ch1A />, 0.5)}
     {W(10, 10, <Gen k="Reuters had" t="Three anonymous sources" icon="eye" c={C.amber} seed={6} />)}
     {W(11, 11, <Gen k="Beijing" t="China has not confirmed it" icon="cross" c={C.red} tone="red" seed={7} side="r" />)}
     {W(12, 12, <Quote src="CHINESE STATE MEDIA" q={'\u201CScientific experiments about the space environment\u201D'} c={C.amber} />)}
-    {W(13, 14, <Gen k="The important part" t="Reuters could not find out if it hit" icon="q" c={C.amber} seed={8} />)}
+    {W(13, 14, <RP src="reuters_head.png" k="The important part" t="Reuters could not find out if it hit" credit="Reuters (headline capture)" frame ar={2.76} tilt={0} />)}
     {W(15, 15, <A.Ch1B />)}
     {W(16, 17, <Gen k="Be careful" t="Many videos say China destroyed a missile" sub="That has not been proven." icon="cross" c={C.red} tone="red" stamp="Not proven" seed={9} />)}
     {/* CH2 */}

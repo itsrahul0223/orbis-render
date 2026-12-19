@@ -8,12 +8,12 @@ export const RP: React.FC<{src: string; k?: string; t?: string; sub?: string; cr
   const z = 1 + zoom * Math.min(1, s / 8);
   const pin = interpolate(s, [0, 0.7], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.exp)});
   const url = staticFile(`ep07/real/${src}`);
-  const h = 640, w = Math.min(1200, Math.round(h * ar));
+  const wide = ar > 1.8; const w = wide ? 1400 : Math.min(1200, Math.round(640 * ar)); const h = wide ? Math.round(w / ar) : 640;
   return (
     <AbsoluteFill style={{background: '#050b1a'}}>
       {frame ? <>
         <Img src={url} style={{position: 'absolute', inset: -60, width: 2040, height: 1200, objectFit: 'cover', filter: 'blur(38px) brightness(.42) saturate(1.2)'}} />
-        <div style={{position: 'absolute', left: 960 - w / 2 + (side === 'r' ? -140 : 140), top: 120 + (1 - pin) * 40, width: w, height: h, padding: 14, background: '#e9e4d8', boxShadow: '0 40px 120px rgba(0,0,0,.75)', transform: `rotate(${tilt * pin}deg) scale(${z})`, opacity: pin}}>
+        <div style={{position: 'absolute', left: 960 - w / 2 + (wide ? 0 : side === 'r' ? -140 : 140), top: (wide ? 190 : 120) + (1 - pin) * 40, width: w, height: h, padding: 14, background: '#e9e4d8', boxShadow: '0 40px 120px rgba(0,0,0,.75)', transform: `rotate(${tilt * pin}deg) scale(${z})`, opacity: pin}}>
           <Img src={url} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.05) saturate(.95)'}} />
         </div>
       </> : <AbsoluteFill style={{overflow: 'hidden'}}><Img src={url} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${z})`, filter: 'contrast(1.06) saturate(.95) brightness(.88)'}} /></AbsoluteFill>}
