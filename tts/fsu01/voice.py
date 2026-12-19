@@ -1,7 +1,7 @@
 import os,json,base64,wave,time,urllib.request,urllib.error
 KEYS=[os.environ[n] for n in ("GEMINI_API_KEY_2","GEMINI_API_KEY","GEMINI_API_KEY_3") if os.environ.get(n)]
 MODEL="models/gemini-3.8-flash-tts"; VOICE=os.environ.get("TTS_VOICE","Puck")
-SPEC=("VOICE SPEC: voice "+VOICE+". Accent: neutral American English. Pace: lively, about 165 words per minute, playful comic timing, short pause before the rating. "
+SPEC=("VOICE SPEC: voice "+VOICE+". Accent: neutral American English. Pace: lively, about 160 words per minute, playful comic timing, short pause before the rating. "
  "Tone: upbeat funny explainer for social video. Do not read this spec aloud. Read only the narration text that follows:")
 txt=open("tts/fsu01/script_en.txt").read().strip()
 body={"contents":[{"parts":[{"text":SPEC+"\n\n"+txt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":VOICE}}}}}
