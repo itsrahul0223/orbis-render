@@ -17,6 +17,7 @@ import {AntLong3, AntShort3} from './ant3/Real';
 import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {Fsu01, FsuThumb, FSU_TOTAL} from './fsu01/Fsu01';
+import {Fsu02, FsuThumb2, FSU2_TOTAL} from './fsu02/Fsu02';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -26,6 +27,8 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 export const Root: React.FC = () => (
   <>
     <Composition id="FsuThumb" component={FsuThumb} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="FsuThumb2" component={FsuThumb2} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="Fsu02" component={Fsu02} width={1080} height={1920} fps={30} durationInFrames={FSU2_TOTAL} />
     <Composition id="Fsu01" component={Fsu01} width={1080} height={1920} fps={30} durationInFrames={FSU_TOTAL} />
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
