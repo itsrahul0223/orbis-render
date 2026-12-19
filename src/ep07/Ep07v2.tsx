@@ -8,6 +8,7 @@ import * as D from './scenes3';
 import * as E from './scenes4';
 import {Gen, YearHit, Shot, Quote, Num} from './heroes';
 import {FC} from './flow';
+import {RP} from './real';
 import tEn from './timing_en.json';
 import sEn from './sentences_en.json';
 
@@ -54,9 +55,9 @@ export const Ep07v2: React.FC = () => (
     {/* CH3 */}
     {W(32, 32, <FC src="launcher" k="For decades" t="Attack from the ground only" center />)}
     {W(33, 33, <YearHit y="2007" who="CHINA" c={C.red} />)}
-    {W(34, 34, <YearHit y="2008" who="AMERICA" c={C.blue} />)}
+    {W(34, 34, <RP src="usa193.jpg" k="2008 · America" t="A US missile destroys its own satellite" credit="US Navy / public domain" frame ar={1.31} />)}
     {W(35, 35, <YearHit y="2021" who="RUSSIA" c={C.amber} />)}
-    {W(36, 36, <YearHit y="2019" who="INDIA · MISSION SHAKTI" c={C.green} />)}
+    {W(36, 36, <RP src="shakti.jpg" k="2019 · India · Mission Shakti" t="Interceptor leaves Abdul Kalam Island" credit="DRDO / Govt of India (GODL)" pos="50% 35%" />)}
     {W(37, 37, <Gen big="4" t="countries can destroy a satellite from the ground" icon="globe" c={C.cyan} seed={18} side="r" />)}
     {W(38, 41, <B.Ch3B />)}
     {W(42, 42, <Gen k="Planners worry" t="One test from orbit beats ten from the ground" icon="sat" c={C.red} tone="red" seed={19} />)}
@@ -88,19 +89,19 @@ export const Ep07v2: React.FC = () => (
     {W(75, 76, <Gen k="Launch dates online" t="Only press talk" icon="cal" c={C.dim} seed={28} />)}
     {W(77, 78, <Gen k="What we do know" t="The Outer Space Treaty bans nuclear weapons in orbit" sub="Russia signed it." icon="shield" c={C.green} seed={29} side="r" />)}
     {/* CH7 */}
-    {W(81, 81, <Gen k="History already tested it" t="1962" icon="clock" c={C.amber} tone="amber" seed={30} />)}
+    {W(81, 81, <RP src="starfish1.jpg" k="History already tested it" t="1962 · Starfish Prime" credit="US Air Force / public domain" frame ar={0.98} />)}
     {W(82, 83, <FC src="flash" k="1962" t="A bomb 400 km above the Pacific" side="r" />)}
     {W(84, 85, <Num k="STARFISH PRIME · 1962" from={0} to={1.4} post=" Mt" dec={1} sub="400 km above the Pacific. Nothing on the ground was hurt." c={C.amber} tone="amber" icon="bomb" />)}
     {W(86, 86, <FC src="blackout_a" k="Hawaii" t="About 300 streetlights went dark" />)}
     {W(87, 88, <FC src="goingdark" k="Up in orbit" t="Fast electrons filled the radiation belts" side="r" />)}
     {W(89, 89, <D.Ch7C />)}
     {W(90, 90, <D.Ch7C />, 3.5)}
-    {W(91, 91, <Gen k="Telstar and others" t="Radiation stayed for years" icon="clock" c={C.red} tone="red" seed={32} />)}
+    {W(91, 91, <RP src="telstar.jpg" k="Telstar and others" t="Radiation stayed for years" credit="Public domain" frame ar={0.87} side="r" />)}
     {W(92, 93, <D.Ch7D />)}
     {W(94, 95, <FC src="blackout_b" k="They carry" t="Phones, payments, weather, maps" sub="One blast could disable thousands." />)}
     {W(96, 96, <Gen k="So the world signed" t="Test ban 1963 · Outer Space Treaty 1967" icon="doc" c={C.green} seed={34} />)}
     {/* CH8 */}
-    {W(99, 99, <Gen k="Another danger" t="Debris" icon="debris" c={C.amber} tone="amber" seed={35} side="r" />)}
+    {W(99, 99, <RP src="johnston.jpg" k="Another danger" t="Failed launches scatter debris" credit="US Government / public domain" frame ar={1.48} side="r" />)}
     {W(100, 101, <FC src="strike" k="India, 2019" t="Low orbit: the pieces fell back" sub="NASA tracked about fifty." side="r" />)}
     {W(102, 103, <FC src="debris" k="A careful test" t="The last piece burned up in 2022" />)}
     {W(104, 104, <D.Ch8B />)}
@@ -117,7 +118,7 @@ export const Ep07v2: React.FC = () => (
     {/* CH10 */}
     {W(121, 122, <FC src="control" k="The question that matters to us" t="Should India build its own space weapons?" center />)}
     {W(123, 123, <FC src="himalaya" k="Reason for yes" t="China, India's neighbour, is testing" side="r" center />)}
-    {W(124, 124, <Gen k="Reason for yes" t="India showed in 2019 it can hit a satellite" icon="missile" c={C.green} seed={61} />)}
+    {W(124, 124, <RP src="shakti.jpg" k="Reason for yes" t="India showed in 2019 it can hit a satellite" credit="DRDO / Govt of India (GODL)" pos="50% 60%" side="r" />)}
     {W(125, 125, <FC src="launch" k="Mission Sudarshan Chakra" t="A layered national shield" sub="Target: 2035" side="r" />)}
     {W(126, 126, <Num k="REASON FOR NO" from={0} to={1} pre="$" post=" trillion" dec={0} sub="A space interceptor fleet is a trillion-dollar bet" c={C.red} tone="red" icon="dollar" />)}
     {W(127, 127, <Gen k="Reason for no" t="India's money is limited" icon="card" c={C.red} tone="red" seed={62} side="r" />)}
@@ -125,7 +126,7 @@ export const Ep07v2: React.FC = () => (
     {W(129, 130, <Gen k="My view" t="Do not copy the American fleet" icon="cross" c={C.red} tone="red" seed={40} />)}
     <Scn a={T(131)} b={T(131) + 5} fade={0.25}><FC src="pawradar" k="Step one" t="Build the eyes" sub="Early-warning satellites, better radars" side="r" center /></Scn>
     <Scn a={T(131) + 5} b={End(131)} fade={0.25}><FC src="radar" k="Step one" t="Tough, spare satellites" sub="So one hit cannot blind us" center /></Scn>
-    {W(132, 132, <Gen k="Step two" t="Shooters on the ground, in layers" icon="missile" c={C.amber} tone="amber" seed={64} />)}
+    {W(132, 132, <RP src="sm3night.jpg" k="Step two" t="Shooters on the ground, in layers" credit="US Navy / public domain" pos="50% 45%" />)}
     <Scn a={T(133)} b={T(133) + 6.2} fade={0.25}><FC src="hall" k="Step three" t="At the UN, push for a ban" side="r" center /></Scn>
     <Scn a={T(133) + 6.2} b={End(133)} fade={0.25}><Gen k="Step three" t="A ban on nuclear weapons and debris-making tests in orbit" icon="globe" c={C.green} seed={65} side="r" /></Scn>
     {/* CH11 */}
