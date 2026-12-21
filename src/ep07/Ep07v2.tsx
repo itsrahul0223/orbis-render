@@ -112,7 +112,7 @@ export const Ep07v2: React.FC = () => (
     {W(111, 111, <Gen k="Myth" t="Russia has put a nuclear bomb in orbit" icon="cross" c={C.red} tone="red" seed={52} />)}
     {W(112, 113, <Gen k="Fact" t="America claims Russia is working on one" sub="Nothing is proven in public." icon="check" c={C.green} seed={53} side="r" />)}
     {W(114, 114, <Gen k="Myth" t="Golden Dome makes America safe from every missile" icon="cross" c={C.red} tone="red" seed={54} />)}
-    {W(115, 115, <Gen k="Fact" t="Its own budget office says a big power could overwhelm it" icon="check" c={C.green} seed={55} side="r" />)}
+    {W(115, 115, <RP src="cbo_cover.png" k="Fact" t="Its own budget office says a big power could overwhelm it" credit="Congressional Budget Office (public document)" frame ar={1.31} tilt={0.8} side="r" />)}
     {W(116, 116, <Gen k="Myth" t="India is far behind" icon="cross" c={C.red} tone="red" seed={56} />)}
     {W(117, 118, <Gen k="Fact" t="India hit a satellite in 2019" sub="But it has not shown a weapon that sits in orbit." icon="check" c={C.green} seed={57} side="r" />)}
     {/* CH10 */}
@@ -120,7 +120,7 @@ export const Ep07v2: React.FC = () => (
     {W(123, 123, <FC src="himalaya" k="Reason for yes" t="China, India's neighbour, is testing" side="r" center />)}
     {W(124, 124, <RP src="shakti.jpg" k="Reason for yes" t="India showed in 2019 it can hit a satellite" credit="DRDO / Govt of India (GODL)" pos="50% 60%" side="r" />)}
     {W(125, 125, <FC src="launch" k="Mission Sudarshan Chakra" t="A layered national shield" sub="Target: 2035" side="r" />)}
-    {W(126, 126, <Num k="REASON FOR NO" from={0} to={1} pre="$" post=" trillion" dec={0} sub="A space interceptor fleet is a trillion-dollar bet" c={C.red} tone="red" icon="dollar" />)}
+    {W(126, 126, <RP src="cbo_text.png" k="CBO report · May 2026" t="A space interceptor fleet is a trillion-dollar bet" credit="Congressional Budget Office (public document)" frame ar={1.11} tilt={0.8} side="r" />)}
     {W(127, 127, <Gen k="Reason for no" t="India's money is limited" icon="card" c={C.red} tone="red" seed={62} side="r" />)}
     {W(128, 128, <D.Ch8B />)}
     {W(129, 130, <Gen k="My view" t="Do not copy the American fleet" icon="cross" c={C.red} tone="red" seed={40} />)}
