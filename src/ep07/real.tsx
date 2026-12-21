@@ -1,4 +1,5 @@
 import React from 'react';
+import {SANS} from '../lib';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {Title, FPS, C} from './kit7';
 
@@ -20,7 +21,7 @@ export const RP: React.FC<{src: string; k?: string; t?: string; sub?: string; cr
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,8,.55) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(5,11,26,.85) 0%, rgba(5,11,26,0) 40%)'}} />
       {t && <Title k={k} t={t} sub={sub} x={side === 'l' ? 120 : 640} y={780} w={1150} size={68} t0={0.3} />}
-      <div style={{position: 'absolute', right: 70, bottom: 40, fontFamily: 'Inter, Arial, sans-serif', fontSize: 22, letterSpacing: 2, color: 'rgba(220,232,255,.75)', opacity: pin}}>PHOTO: {credit}</div>
+      <div style={{position: 'absolute', right: 70, bottom: 40, fontFamily: SANS, fontSize: 22, letterSpacing: 2, color: 'rgba(220,232,255,.75)', opacity: pin}}>PHOTO: {credit}</div>
     </AbsoluteFill>
   );
 };

@@ -9,6 +9,7 @@ import * as E from './scenes4';
 import {Gen, YearHit, Shot, Quote, Num} from './heroes';
 import {FC} from './flow';
 import {RP} from './real';
+import {MF} from './myth';
 import tEn from './timing_en.json';
 import sEn from './sentences_en.json';
 
@@ -107,14 +108,14 @@ export const Ep07v2: React.FC = () => (
     {W(104, 104, <D.Ch8B />)}
     {W(105, 106, <Gen k="Even a successful test" t="Hurts every country's satellites. Including ours." icon="globe" c={C.red} tone="red" seed={36} />)}
     {/* CH9 */}
-    {W(109, 109, <Gen k="Myth" t="China has already destroyed a missile from space" icon="cross" c={C.red} tone="red" seed={50} />)}
-    {W(110, 110, <Gen k="Fact" t="A test is reported. The result is unknown." icon="check" c={C.green} seed={51} side="r" />)}
-    {W(111, 111, <Gen k="Myth" t="Russia has put a nuclear bomb in orbit" icon="cross" c={C.red} tone="red" seed={52} />)}
-    {W(112, 113, <Gen k="Fact" t="America claims Russia is working on one" sub="Nothing is proven in public." icon="check" c={C.green} seed={53} side="r" />)}
-    {W(114, 114, <Gen k="Myth" t="Golden Dome makes America safe from every missile" icon="cross" c={C.red} tone="red" seed={54} />)}
+    {W(109, 109, <MF kind="myth" text="China has already destroyed a missile from space" bg="blackout_a" />)}
+    {W(110, 110, <MF kind="fact" text="A test is reported. The result is unknown." bg="strike" />)}
+    {W(111, 111, <MF kind="myth" text="Russia has put a nuclear bomb in orbit" bg="darksat" />)}
+    {W(112, 113, <MF kind="fact" text="America claims Russia is working on one" sub="Nothing is proven in public." bg="sat_gold" />)}
+    {W(114, 114, <MF kind="myth" text="Golden Dome makes America safe from every missile" bg="launch" />)}
     {W(115, 115, <RP src="cbo_cover.png" k="Fact" t="Its own budget office says a big power could overwhelm it" credit="Congressional Budget Office (public document)" frame ar={1.31} tilt={0.8} side="r" />)}
-    {W(116, 116, <Gen k="Myth" t="India is far behind" icon="cross" c={C.red} tone="red" seed={56} />)}
-    {W(117, 118, <Gen k="Fact" t="India hit a satellite in 2019" sub="But it has not shown a weapon that sits in orbit." icon="check" c={C.green} seed={57} side="r" />)}
+    {W(116, 116, <MF kind="myth" text="India is far behind" bg="himalaya" />)}
+    {W(117, 118, <MF kind="fact" text="India hit a satellite in 2019" sub="But it has not shown a weapon that sits in orbit." bg="launcher" />)}
     {/* CH10 */}
     {W(121, 122, <FC src="control" k="The question that matters to us" t="Should India build its own space weapons?" center />)}
     {W(123, 123, <FC src="himalaya" k="Reason for yes" t="China, India's neighbour, is testing" side="r" center />)}
