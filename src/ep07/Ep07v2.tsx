@@ -82,7 +82,7 @@ export const Ep07v2: React.FC = () => (
     {W(65, 66, <B.Ch5D />)}
     {/* CH6 */}
     {W(69, 69, <Gen k="The scariest weapon" t="Not a shield. A bomb in orbit." icon="bomb" c={C.red} tone="red" seed={24} />)}
-    {W(70, 70, <Gen k="US Defense Intelligence Agency" t="Russia is developing a nuclear-armed satellite" icon="doc" c={C.amber} seed={25} side="r" />)}
+    {W(70, 70, <RP src="dia_cover.png" k="US Defense Intelligence Agency · 2026" t="Russia is developing a nuclear-armed satellite" credit="US Defense Intelligence Agency (public report)" frame ar={1.18} tilt={-0.8} side="r" />)}
     {W(71, 71, <FC src="darksat" k="Before" t="Cosmos 2553, in a strange empty orbit" center />)}
     {W(72, 72, <Gen k="Moscow said" t="Testing radiation on electronics" icon="radar" c={C.dim} seed={27} side="r" />)}
     {W(73, 74, <Quote src="TREAT THIS CAREFULLY" q="An American intelligence claim, not proven in public" c={C.amber} stamp="Unverified" />)}
