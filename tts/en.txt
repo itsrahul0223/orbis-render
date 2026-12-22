@@ -1,56 +1,67 @@
-This week, millions of Christmas presents start travelling backwards. You get your money back. The present may never see a shelf again.
-In twenty twenty five, shoppers in America were expected to send back almost eight hundred and fifty billion dollars of stuff. That is not a rounding error. That is about one in every six dollars spent.
-So where does it all go? Who pays for the journey? And the stranger question: who makes money from your wrong size?
-The figure comes from the National Retail Federation and Happy Returns. Their estimate: fifteen point eight percent of all sales come back.
-Online it is worse. About nineteen out of every hundred dollars.
-And for the holidays, retailers expect seventeen percent to be returned.
-Picture a shop that sells one hundred toys, and seventeen walk back in through the door. Now picture that shop in January, with every one of those toys opened, taped, scratched, or missing a cable.
-The store does not want them back. But it can hardly say no, because an easy return is part of why you dared to buy.
-That is the trap. The easier a shop makes returns, the more comfortable you are buying. And the more you buy without trying, the more comes back. Easy returns help sell things, and then easy returns eat into the profit from selling them.
-And here is what nobody tells you at the checkout. The moment a gift comes back, it can stop being worth what you paid for it.
-Let us follow one. These numbers are made up, only to show the logic.
-You get a fifty dollar pair of headphones. You already own a pair. You return them.
-First, someone has to move the box. That costs shipping.
-Second, a person has to open it and judge it. Is it new? Is the seal broken? Does it work? That costs labour.
-Third, it has to be repacked, restocked, and priced again. And while it waits, the season ends. A December product in February is a discount product.
-Add it up in our example: eight dollars to ship, six to inspect, four to repack. Eighteen dollars of cost on a fifty dollar item, before you lose a cent on the discount.
-If the headphones must now sell at thirty five, the store has lost most of what it hoped to earn.
-So the store asks a cold question. Is it cheaper to take this back, or to get rid of it?
-That question opens several doors.
-Door one: back on the shelf. This is the good ending, for items that come back clean and sealed.
-Door two: the open box discount. The same item, sold cheaper, with a label that admits it.
-Door three: back to the maker, if the contract allows.
-Door four: sold in bulk to strangers. This is where it gets interesting.
-Door five: thrown away, because moving it costs more than it is worth.
-And there is a sixth door that sounds like a mistake. Sometimes a shop refunds you and says, keep it. It may look like kindness. It is arithmetic. If collecting a cheap item costs more than the item can earn, the cheapest warehouse is your house.
-But door four is a whole industry. Somewhere, a stranger can buy your returned gift by the pallet. And one of the companies selling those pallets is on the stock market.
-Meet Liquidity Services, an American company that sells surplus and returned goods through online auctions.
-In the year to September twenty twenty five, about one point five seven billion dollars of goods moved through its marketplaces. Its revenue was about four hundred and seventy seven million dollars, and it made about twenty eight million in profit.
-It counts about six million registered buyers.
-Who buys a pallet of returns? Small resellers. Discount shop owners. Market traders. People who sell from a garage.
-A pallet is a gamble. The buyer pays for a mixed box, often without testing what is inside. Win, and you sell ten items for far more than you paid. Lose, and you own forty broken chargers.
-The company plays this two ways. Sometimes it buys the goods and resells them. Often it just sells them for someone else and takes a cut. Taking a cut is the quiet engine: no need to own the broken charger.
-Its retail arm alone moved about four hundred and eighteen million dollars of goods.
-Notice who is not taking the big risk. The company that runs the auction earns when goods change hands, whether the buyer wins or loses.
-Now look at the calendar. Returns do not arrive spread evenly across the year. The holiday wave lands together, just as the season for full price ends. The store has to handle the most goods at the very moment many of them are worth the least.
-But before any pallet, your return can pass through a toll booth. And a delivery giant decided it wanted to own one.
-Happy Returns built a simple idea. Do not pack and mail your return yourself. Start it online, walk into a drop-off point, and hand it over. No box. No label.
-And when items are gathered before they travel, nobody is paying to ship one lonely parcel at a time.
-PayPal owned the company. In twenty twenty three, UPS agreed to buy it. At the time, the company served more than eight hundred merchants, and UPS said box free returns would reach more than twelve thousand places in the United States.
-Think about why a delivery giant wants your unwanted gift. UPS earns by moving parcels. Delivering to you is one trip. A return is a second trip, going the other way, often on routes that already exist.
-The gift that failed is still a parcel.
-Now the part retailers hate. Some returns are not honest.
-The same report estimates that nine percent of returns are fraud. An empty box. A different item. A worn jacket sent back as new.
-Every honest shopper helps pay for that, through higher prices or stricter rules.
-That is why you are seeing shorter return windows, restocking fees, and fees for sending things back by mail. The free return was never free. It was baked into the price.
-And there is a cost you do not see on the receipt. Trucks drive twice. Packaging is used twice. And some of what comes back is never sold to anyone.
-So how do you not lose money in this machine?
-One. Before you buy a gift, read the return window. Some shops extend it for the holidays, some do not.
-Two. Keep the seal closed if you are unsure. A sealed item has the best chance of going back on the shelf, and of getting you a full refund.
-Three. Ask for a gift receipt. It can save the person you love an awkward question.
-Four. If you shop open box or return pallets, treat it as a risk, not a treasure hunt. Never spend money you need.
-This is an explanation, not financial advice. A company that runs auctions is not automatically a good stock.
-Remember the headphones. You saw a refund. The system saw a truck, an inspector, a discount, an auction, and a fee.
-The most expensive part of a gift can be the journey back.
-If this changed how you see the returns desk, follow Money Machine and share it with someone holding a gift receipt.
+Last year, Starbucks counted more than two hundred million dollars from coffee that nobody ordered.
+No cup. No barista. Not one bean.
+It came from gift card money that people loaded, and that the company no longer expects anyone to spend.
+And this week, millions of people just unwrapped a card exactly like that. Maybe you are one of them. So who really gets your gift?
+Start with the size of the habit. The National Retail Federation expected Americans to spend about twenty nine billion dollars on gift cards this holiday season.
+More than four in ten shoppers planned to buy at least one.
+It is the easiest present in the world. No size. No colour. No wrong choice.
+But look at what actually happens at the till. You hand over fifty dollars. The shop hands you a piece of plastic. The shop has your money, and you have a promise.
+Here is the strange part. On the shop's books, that money is not income yet. It is a debt. And some debts are never collected.
+Follow one card. These numbers are made up, only to show the logic.
+You get a fifty dollar coffee card. You buy a few drinks. Forty six dollars gone.
+Four dollars remain. Not enough for your usual order. So the card goes into a drawer.
+To get that four dollars, you would have to spend more of your own money. Or remember it exists.
+Now picture millions of drawers.
+There are only three endings for that card. You spend it all. You spend more than it holds, which the shop loves. Or some of it just stays there.
+Accountants have a word for the third ending. Breakage.
+Breakage is the part of the prepaid money that a company does not expect customers to ever use.
+It sounds like broken plates. It is really forgotten money.
+A company cannot simply grab it on day one. It has to study how people behaved in the past: how fast cards are used, and how much tends to be left behind.
+Then, as other cards get used, it moves a slice of the forgotten money into revenue.
+No product leaves the shelf. But the sales line goes up.
+So how big can a drawer full of leftovers get? One company has to tell us, every single year.
+In its annual report for the year to September twenty twenty five, Starbucks recorded about two hundred and twenty two million dollars of breakage.
+The year before, about two hundred and eight million. The year before that, about two hundred and fifteen million.
+So this is not a lucky year. It comes back again and again.
+And here is the number behind it. At the end of that year, Starbucks was holding about one point seven five billion dollars in card balances and reward points that customers had not used yet.
+That is money paid in advance. The company has it now. The coffee comes later, or never.
+To be fair, most of it does get spent. Starbucks says most card money is used within a year. And in the United States its cards do not expire and have no fees.
+The breakage is a small slice. But a small slice of a very large pile is still a very large number.
+And the forgotten part is not even the best part of the deal.
+Think about what happens between the day you load money and the day you drink the coffee.
+The company holds cash it has not earned yet. It pays you no interest.
+A bank that holds your money pays you something, or at least follows strict banking rules. A gift card is not a bank account.
+You are lending to a shop, in advance, for free.
+And the loan comes with a lock. That money can only be spent in one place. You cannot take it to a rival next door.
+So the card does three jobs at once. It brings the cash early. It keeps you coming back. And if you forget, part of it stays.
+Now watch what a card does to a shopper.
+A thirty dollar item with a twenty five dollar card. You pay the extra five without thinking, because the card feels like free money.
+A card with a little left over pulls you back for one more visit. And on that visit, you rarely spend the exact amount.
+The card is not only a gift. It is an invitation with your name on it.
+Stand behind the counter for a minute, and look at the same card from the other side.
+A normal sale is simple. The customer pays, takes the item, and leaves. Money in, goods out, done.
+A gift card sale is different. Money in, nothing out. No stock leaves the room. No one has to cook, pack, or post anything.
+The bill comes later, when someone turns up to spend it. And even then, the shop pays its own cost of the goods, not the number printed on the card.
+Meanwhile the card does some free advertising. It sits in a wallet with a logo on it. It reminds you, again and again, where your money is waiting.
+And the person who receives it may never have visited before. The giver just delivered a new customer to the door, and paid in advance for the first visit.
+That is why the cards stand in bright racks right beside the till. They are not a side product. They are one of the best things a shop can sell.
+There is one risk, though, that almost nobody thinks about. What if the shop disappears first?
+Remember what the card is. It is a promise from one company.
+If that company goes bankrupt, the promise can be in trouble. In many cases, card holders are treated like other people the company owes money to, and they can wait at the back of a long line.
+Some failing shops keep accepting their cards for a short while. Some stop. You cannot count on it.
+So a card is never quite as safe as cash. Cash in your pocket does not depend on anyone staying in business.
+If you hear that a shop is in trouble, spend that card first.
+Now, how do you keep your money?
+In the United States, federal law says most gift cards cannot expire for at least five years.
+Fees for not using a card are only allowed after twelve months of no activity, and the rules must be disclosed.
+Some states go further. Rules differ, so check yours, and check your own country if you live elsewhere.
+Four simple moves.
+One. Open the drawer. Find every card you own.
+Two. Write the balance on each one.
+Three. Spend the small ones first. At the till, ask to pay part with the card and the rest another way.
+Four. Before you buy a card for someone, ask if they would actually go to that shop.
+This is an explanation, not financial advice. A company that earns breakage is not automatically a good stock.
+You thought you gave a friend fifty dollars. You gave a shop fifty dollars today, and gave your friend a promise.
+The company is paid either way.
+If there is a card in your drawer right now, follow Money Machine and send this to the person who gave it to you.
 Next week: another company, another hidden profit engine.
