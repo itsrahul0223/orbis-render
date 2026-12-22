@@ -102,7 +102,7 @@ export const Smell: React.FC<SP> = ({a}) => {
 /** 12 SUNRISES: orbit with sun rays, 16 per day counter */
 export const Sunrises: React.FC<SP> = ({a}) => {
   const t = useLocal(), abs = a + t;
-  const n = Math.min(16, Math.floor(ez(tw('sixteen', a - 2), tw('sixteen', a - 2) + 5, abs) * 16));
+  const n = Math.min(16, Math.floor(ez(tw('^16$', a - 2), tw('^16$', a - 2) + 5, abs) * 16));
   const ang = t * 1.6;
   return (
     <AbsoluteFill>

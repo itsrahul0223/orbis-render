@@ -69,7 +69,7 @@ export const Plan: React.FC<SP> = ({a, b}) => {
     <AbsoluteFill>
       <Bg t={abs} hue={10} />
       <Sec abs={abs} at={a} title="THE PLAN" sub="8 days. Not 286." />
-      <BarRow x={110} y={420} w={760} label="Planned trip" value={8} max={286} at={tw('eight', a)} abs={abs} color={C.teal} unit=" days" />
+      <BarRow x={110} y={420} w={760} label="Planned trip" value={8} max={286} at={tw('^8$', a)} abs={abs} color={C.teal} unit=" days" />
       <BarRow x={110} y={580} w={760} label="Actual stay" value={286} max={286} at={tw('^286$|286', a, 0)} abs={abs} color={C.amber} unit=" days" dur={2.2} />
       <Chip x={500} y={800} text="Starliner came home empty" at={tw('empty', a)} abs={abs} color={C.red} size={38} />
       <svg width={W} height={H} style={{position: 'absolute'}}>
@@ -143,7 +143,7 @@ export const Fluid: React.FC<SP> = ({a}) => {
       <Label x={110} y={560} text="In orbit: fluid drifts up" at={tw('orbit', a)} abs={abs} size={46} color={C.teal} />
       <Chip x={1130} y={190} text="Puffy face" at={tw('puffs', a)} abs={abs} color={C.amber} />
       <Chip x={1130} y={960} text="Bird legs" at={tw('thin', a)} abs={abs} color={C.amber} />
-      <Chip x={470} y={760} text="About 2 litres move up" at={tw('litres', a)} abs={abs} color={C.blue} size={40} />
+      <Chip x={470} y={760} text="About 2 litres move up" at={tw('liters', a)} abs={abs} color={C.blue} size={40} />
     </AbsoluteFill>
   );
 };
@@ -151,7 +151,7 @@ export const Fluid: React.FC<SP> = ({a}) => {
 /** 5 BONES: cross-section loses density 1%/month over 9 months */
 export const Bones: React.FC<SP> = ({a}) => {
   const t = useLocal(), abs = a + t;
-  const m = ez(tw('percent', a - 4), tw('percent', a - 4) + 6, abs) * 9;
+  const m = ez(tw('density', a), tw('density', a) + 6, abs) * 9;
   const holes = React.useMemo(() => Array.from({length: 120}, (_, i) => ({x: 40 + ((i * 97) % 340), y: 40 + ((i * 59) % 340), r: 6 + (i % 5) * 2, k: (i % 40) / 40})), []);
   return (
     <AbsoluteFill>
