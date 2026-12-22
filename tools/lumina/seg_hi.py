@@ -1,6 +1,6 @@
 import sys, json
 from faster_whisper import WhisperModel
-m = WhisperModel("small", device="cpu", compute_type="int8")
+m = WhisperModel("medium", device="cpu", compute_type="int8")
 seg, _ = m.transcribe(sys.argv[1], language="hi", word_timestamps=True)
 out = []
 for s in seg:
