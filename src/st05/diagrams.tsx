@@ -274,3 +274,173 @@ export const Card: React.FC<{t: number; img: string; top: string; big: string; s
     </div>
   </AbsoluteFill>
 );
+
+const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} style={{position: 'absolute'}}>{children}</svg>;
+const Thermo: React.FC<{x: number; v: number; col: string}> = ({x, v, col}) => (
+  <g transform="translate(0 -80)"><rect x={x} y={250} width={70} height={520} rx={35} fill="#0f1c38" stroke={C.ice} strokeWidth={4} /><rect x={x + 18} y={740 - 460 * v} width={34} height={460 * v} rx={17} fill={col} /><circle cx={x + 35} cy={790} r={62} fill={col} stroke={C.ice} strokeWidth={4} /></g>
+);
+
+/** Delhi skyline with drifting fog and falling temperature */
+export const Fog: React.FC<{t: number; wind?: boolean}> = ({t, wind = false}) => (
+  <AbsoluteFill><Bg t={t} hue={-12} />
+    <Svg>
+      <circle cx={1500} cy={300} r={90} fill="#ffe2a8" opacity={0.55} />
+      {wind && <path d="M0 620 L260 300 L420 470 L640 190 L900 520 L1080 380 L1300 640 Z" fill="#54698c" />}
+      {Array.from({length: 18}, (_, i) => { const h = 150 + ((i * 97) % 230); return <g key={i}><rect x={i * 110} y={900 - h} width={96} height={h} fill={i % 2 ? '#14213d' : '#1b2a4a'} /><rect x={i * 110 + 20} y={900 - h + 24} width={18} height={22} fill="#ffc861" opacity={0.7} /></g>; })}
+      <rect x={0} y={900} width={W} height={180} fill="#0b1326" />
+      {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={((i * 360 + t * (30 + i * 9)) % 2500) - 300} cy={620 + (i % 3) * 110} rx={430} ry={70} fill="#cfd9ea" opacity={0.16} />)}
+      {wind && Array.from({length: 6}, (_, i) => <path key={i} d={`M ${180 + i * 40} ${240 + i * 90} q 300 60 600 20 t 600 80`} fill="none" stroke="#bfe3ff" strokeWidth={7} strokeDasharray="90 70" strokeDashoffset={-t * 260} opacity={0.75} />)}
+    </Svg>
+    <Label x={180} y={80} t={t} at={0.2} size={76}>{wind ? 'Cold wind from the Himalaya' : 'North India, late December'}</Label>
+    <Label x={180} y={180} t={t} at={wind ? 2 : 1} size={60} color={C.amber}>{wind ? 'It does not help, but it is not the cause' : 'Blankets out. Fog everywhere.'}</Label>
+  </AbsoluteFill>
+);
+
+/** Earth slides to its closest distance */
+export const Closer: React.FC<{t: number}> = ({t}) => {
+  const k = ez(0.3, 4, t);
+  return (
+    <AbsoluteFill><Bg t={t} />
+      <Svg><Sun cx={260} cy={540} r={150} t={t} /><line x1={440} y1={540} x2={1760} y2={540} stroke={C.line} strokeWidth={4} strokeDasharray="14 14" />
+        <Earth cx={1650 - 420 * k} cy={540} r={110} spin={t * 0.3} />
+        {[['May', 1520], ['Today in June', 1650], ['3 January', 1230]].map(([n, x], i) => i !== 1 && <g key={n} opacity={ez(0.5 + i, 1 + i, t)}><circle cx={x as number} cy={540} r={12} fill={i ? C.amber : C.blue} /><text x={x as number} y={740} textAnchor="middle" fontSize={52} fill={i ? C.amber : C.blue} fontFamily={HEAD}>{n}</text></g>)}
+      </Svg>
+      <Label x={520} y={120} t={t} at={0.3} size={90} color={C.amber}>Closest of the whole year</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Balance: React.FC<{t: number}> = ({t}) => {
+  const a = 14 * ez(1.2, 3, t); const r = (a * Math.PI) / 180; const L = 520;
+  const lx = 960 - L * Math.cos(r), ly = 430 - L * Math.sin(r), rx = 960 + L * Math.cos(r), ry = 430 + L * Math.sin(r);
+  return (
+    <AbsoluteFill><Bg t={t} hue={14} />
+      <Svg><g transform="translate(0 -90)"><path d="M960 430 L880 860 L1040 860 Z" fill="#54698c" /><line x1={lx} y1={ly} x2={rx} y2={ry} stroke={C.ice} strokeWidth={16} />
+        {[[lx, ly, '7% closer sun', C.blue, 70], [rx, ry, 'Something else', C.amber, 140]].map(([x, y, n, c, s], i) => <g key={i}><line x1={x as number} y1={y as number} x2={x as number} y2={(y as number) + 120} stroke={C.ice} strokeWidth={4} /><circle cx={x as number} cy={(y as number) + 120 + (s as number)} r={s as number} fill={c as string} /><text x={x as number} y={(y as number) + 130 + 2 * (s as number) + 60} textAnchor="middle" fontSize={52} fill={C.ice} fontFamily={HEAD}>{n}</text></g>)}</g>
+      </Svg>
+      <Label x={600} y={90} t={t} at={0.2} size={80}>What outweighs it?</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Bucket: React.FC<{t: number}> = ({t}) => {
+  const k = ez(0.3, 2.5, t), sp = ez(3, 4.5, t);
+  return (
+    <AbsoluteFill><Bg t={t} />
+      <Svg>
+        <clipPath id="bk"><path d="M500 300 L1040 300 L960 860 L580 860 Z" /></clipPath>
+        <rect x={480} y={860 - 480 * k} width={600} height={480 * k} fill={C.amber} opacity={0.85} clipPath="url(#bk)" />
+        <path d="M500 300 L580 860 L960 860 L1040 300" fill="none" stroke={C.ice} strokeWidth={12} />
+        <g transform={`translate(${1400 - 420 * sp} ${300}) rotate(${-40 * sp})`}><ellipse cx={0} cy={0} rx={70} ry={34} fill={C.blue} /><rect x={60} y={-10} width={240} height={20} rx={10} fill="#cfd6e4" /></g>
+      </Svg>
+      <Label x={560} y={220} t={t} at={0.8} size={48}>Tilt: the bucket</Label>
+      <Label x={1250} y={420} t={t} at={3} size={54} color={C.blue}>7%: a teaspoon</Label>
+      <Label x={520} y={90} t={t} at={0.2} size={76}>June gives almost 2x January</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Seasons: React.FC<{t: number; all?: boolean}> = ({t, all = false}) => {
+  const k = ez(0.4, 2.5, t);
+  const rows: [string, number, string][] = all ? [['India', 0.9, C.red], ['Australia', 0.9, C.red], ['Brazil', 0.9, C.red]] : [['India', 0.25, C.blue], ['Australia', 0.85, C.red], ['Brazil', 0.8, C.red]];
+  return (
+    <AbsoluteFill><Bg t={t} hue={10} />
+      <Svg>{rows.map(([n, v, c], i) => <g key={n}><Thermo x={420 + i * 500} v={v * k} col={c} /><text x={455 + i * 500} y={860} textAnchor="middle" fontSize={56} fill={C.ice} fontFamily={HEAD}>{n}</text></g>)}
+        {all && <path d="M300 200 L1620 880 M1620 200 L300 880" stroke={C.red} strokeWidth={22} opacity={ez(3, 3.4, t)} />}</Svg>
+      <Label x={440} y={90} t={t} at={0.2} size={76}>{all ? 'If distance ruled: all hot at once' : 'Same day in January'}</Label>
+    </AbsoluteFill>
+  );
+};
+
+/** sea cross-section soaking up sunlight */
+export const Ocean: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} hue={-8} />
+    <Svg>
+      <Sun cx={1600} cy={180} r={90} t={t} />
+      <path d={`M0 520 ${Array.from({length: 13}, (_, i) => `Q ${i * 160 + 80} ${520 + Math.sin(t * 2 + i) * 34} ${i * 160 + 160} 520`).join(' ')} L1920 1080 L0 1080 Z`} fill="#0f4c8a" />
+      {Array.from({length: 7}, (_, i) => <line key={i} x1={1300 - i * 170} y1={220} x2={1050 - i * 170} y2={520 + 420 * ez(1, 4, t)} stroke={C.amber} strokeWidth={8} strokeDasharray="60 50" strokeDashoffset={-t * 180} opacity={0.6} />)}
+    </Svg>
+    <Label x={180} y={100} t={t} at={0.3} size={80}>The ocean soaks up the heat</Label>
+    <Label x={620} y={820} t={t} at={2} size={60} color={C.amber}>and hides it deep</Label>
+  </AbsoluteFill>
+);
+
+export const Planet: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} />
+    <Svg><Thermo x={520} v={0.62 * ez(0.4, 2, t)} col={C.blue} /><Thermo x={1330} v={0.8 * ez(1.2, 3, t)} col={C.red} /><Earth cx={960} cy={540} r={220} spin={t * 0.4} /></Svg>
+    <Label x={300} y={90} t={t} at={0.2} size={70}>Whole planet: a bit warmer in July</Label>
+    <Label x={440} y={820} t={t} at={0.8} size={54} color={C.blue}>January</Label>
+    <Label x={1290} y={820} t={t} at={1.4} size={54} color={C.red}>July</Label>
+  </AbsoluteFill>
+);
+
+/** Kepler: equal times sweep equal areas */
+export const Kepler: React.FC<{t: number}> = ({t}) => {
+  const a = 640, b = 370, cx = 960, cy = 580, fx = cx - 420;
+  const sweep = (p0: number, p1: number) => `M ${fx} ${cy} ` + Array.from({length: 20}, (_, i) => { const p = p0 + ((p1 - p0) * i) / 19; return `L ${cx + a * Math.cos(p)} ${cy + b * Math.sin(p)}`; }).join(' ') + ' Z';
+  const k = ez(0.6, 3, t), m = ez(2.5, 5, t);
+  return (
+    <AbsoluteFill><Bg t={t} />
+      <Svg><ellipse cx={cx} cy={cy} rx={a} ry={b} fill="none" stroke={C.teal} strokeWidth={4} />
+        <path d={sweep(Math.PI - 0.75 * k, Math.PI + 0.75 * k)} fill={C.amber} opacity={0.6} />
+        <path d={sweep(-0.28 * m, 0.28 * m)} fill={C.blue} opacity={0.6} />
+        <Sun cx={fx} cy={cy} r={70} t={t} /></Svg>
+      <Label x={180} y={70} t={t} at={0.2} size={66}>Johannes Kepler, about 400 years ago</Label>
+      <Label x={180} y={170} t={t} at={3} size={52} color={C.amber}>Equal time, equal area: faster when close</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Speed: React.FC<{t: number}> = ({t}) => {
+  const v = 29.3 + 1.0 * ez(0.5, 3, t); const ang = Math.PI + ((v - 28.5) / 2.5) * Math.PI;
+  return (
+    <AbsoluteFill><Bg t={t} />
+      <Svg><path d="M460 760 A 500 500 0 0 1 1460 760" fill="none" stroke={C.line} strokeWidth={50} />
+        <path d="M460 760 A 500 500 0 0 1 1460 760" fill="none" stroke={C.amber} strokeWidth={50} strokeDasharray={1571} strokeDashoffset={1571 * (1 - (v - 28.5) / 2.5)} />
+        <line x1={960} y1={760} x2={960 + 420 * Math.cos(ang)} y2={760 + 420 * Math.sin(ang)} stroke={C.ice} strokeWidth={14} strokeLinecap="round" /><circle cx={960} cy={760} r={30} fill={C.ice} /></Svg>
+      <Label x={760} y={800} t={t} at={0.2} size={110} color={C.amber}>{v.toFixed(1)} km/s</Label>
+      <Label x={520} y={90} t={t} at={0.3} size={70}>Earth's speed in early January</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Calendar: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} hue={18} />
+    {[['Spring + summer', 186, C.amber], ['Autumn + winter', 179, C.blue]].map(([n, d, c], i) => (
+      <React.Fragment key={i}>
+        <Label x={180} y={260 + i * 290} t={t} at={0.3 + i} size={54}>{n}</Label>
+        <div style={{position: 'absolute', left: 180, top: 340 + i * 290, display: 'flex', gap: 3}}>{Array.from({length: Math.round((d as number) / 4)}, (_, k) => <div key={k} style={{width: 30, height: 110, borderRadius: 6, background: c as string, opacity: ez(0.4 + i + k * 0.03, 0.6 + i + k * 0.03, t)}} />)}</div>
+        <Label x={1710} y={360 + i * 290} t={t} at={1.8 + i} size={60} color={c as string}>{d}</Label>
+      </React.Fragment>
+    ))}
+    <Label x={430} y={90} t={t} at={0.1} size={76}>Your summer is a week longer</Label>
+  </AbsoluteFill>
+);
+
+/** monsoon greening a desert */
+export const Monsoon: React.FC<{t: number}> = ({t}) => {
+  const g = ez(1.5, 6, t);
+  return (
+    <AbsoluteFill><Bg t={t} hue={-4} />
+      <Svg>
+        <path d="M0 800 Q480 690 960 790 T1920 770 L1920 1080 L0 1080 Z" fill="#c9974f" />
+        <path d="M0 800 Q480 690 960 790 T1920 770 L1920 1080 L0 1080 Z" fill="#3f9b57" opacity={g} />
+        <path d="M200 1080 Q600 900 1000 960 T1920 860" fill="none" stroke="#5AA9FF" strokeWidth={60 * g} />
+        {Array.from({length: 4}, (_, i) => { const x = ((i * 480 + t * 70) % 2200) - 150; return <g key={i}><ellipse cx={x} cy={300} rx={190} ry={70} fill="#8FA3C4" /><ellipse cx={x + 70} cy={260} rx={110} ry={70} fill="#a9bad6" />{Array.from({length: 9}, (_, k) => <line key={k} x1={x - 150 + k * 36} y1={380 + ((t * 500 + k * 90) % 320)} x2={x - 162 + k * 36} y2={420 + ((t * 500 + k * 90) % 320)} stroke="#bfe3ff" strokeWidth={5} opacity={g} />)}</g>; })}
+        {Array.from({length: 14}, (_, i) => <circle key={i} cx={90 + i * 135} cy={840 + (i % 3) * 60} r={30 * ez(3 + i * 0.1, 4 + i * 0.1, t)} fill="#1f7a42" />)}
+      </Svg>
+      <Label x={180} y={90} t={t} at={0.3} size={70}>Stronger monsoon, greener land</Label>
+      <Label x={180} y={180} t={t} at={2} size={46} color={C.amber}>Scientists link this to the orbit (illustration)</Label>
+    </AbsoluteFill>
+  );
+};
+
+export const Shrink: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} hue={-6} />
+    <Svg><rect x={0} y={780} width={W} height={300} fill="#3b2a22" />
+      {[['3 January', 560, C.blue], ['Late March', 340, C.teal], ['June', 60, C.amber]].map(([n, L, c], i) => { const x = 180 + i * 620; const l = (L as number) * ez(0.4 + i, 1.6 + i, t); return <g key={i}><rect x={x + 40} y={600} width={26} height={180} fill="#cfd6e4" /><rect x={x + 53} y={784} width={Math.min(l, 520)} height={24} rx={12} fill="#000" /><circle cx={x + 53 + Math.min(l, 520)} cy={796} r={18} fill={c as string} /><text x={x} y={880} fontSize={56} fill={c as string} fontFamily={HEAD}>{n}</text></g>; })}
+    </Svg>
+    <Label x={480} y={120} t={t} at={0.2} size={76}>Watch your shadow shrink</Label>
+    <Label x={520} y={230} t={t} at={3} size={52} color={C.amber}>You are measuring the tilt</Label>
+  </AbsoluteFill>
+);
