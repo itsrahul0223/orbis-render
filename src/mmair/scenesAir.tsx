@@ -312,8 +312,8 @@ export const C3b: React.FC<SP> = ({t, d}) => (
 export const C3c: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <Head text="Two things make this brilliant" t={t} at={0.2} y={140} size={68} />
-    <Panel x={150} y={380} w={780} h={460} t={t - 1.2} glow="rgba(52,199,123,.4)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 30, color: GREEN, letterSpacing: '0.2em'}}>ONE</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE, lineHeight: 1.05, marginTop: 18}}>Paid <span style={{color: GREEN}}>before</span> it delivers anything</div></Panel>
-    <Panel x={990} y={380} w={780} h={460} t={t - 5.4} glow="rgba(242,193,78,.45)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 30, color: GOLD, letterSpacing: '0.2em'}}>TWO</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE, lineHeight: 1.05, marginTop: 18}}>The airline sets <span style={{color: GOLD}}>how many miles</span> a seat costs</div></Panel>
+    <Panel x={150} y={380} w={780} h={460} t={t - 1.2} glow="rgba(52,199,123,.4)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 30, color: GREEN, letterSpacing: '0.2em'}}>ONE</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE, lineHeight: 1.05, marginTop: 18}}>Paid <span style={{color: GREEN}}>before</span> it delivers anything</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 2.2, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="dollar" size={170} color={GREEN} /></div></Panel>
+    <Panel x={990} y={380} w={780} h={460} t={t - 5.4} glow="rgba(242,193,78,.45)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 30, color: GOLD, letterSpacing: '0.2em'}}>TWO</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE, lineHeight: 1.05, marginTop: 18}}>The airline sets <span style={{color: GOLD}}>how many miles</span> a seat costs</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 6.4, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="key" size={170} color={GOLD} /></div></Panel>
   </Stage>
 );
 export const C3d: React.FC<SP> = ({t, d}) => (
@@ -381,8 +381,8 @@ export const C4f: React.FC<SP> = ({t, d}) => (
 export const C4g: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Chip x={130} y={150} t={t - 0.2} text="AN EARLIER EPISODE" color={ICE} size={38} />
-    <Panel x={150} y={270} w={780} h={520} t={t - 0.7} glow="rgba(52,199,123,.4)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 60, color: GREEN}}>STARBUCKS</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 56, color: WHITE, marginTop: 24, lineHeight: 1.3}}>holds your prepaid money like a bank</div></Panel>
-    <Panel x={990} y={270} w={780} h={520} t={t - 4.4} glow="rgba(242,193,78,.5)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 60, color: GOLD}}>AIRLINES</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 56, color: WHITE, marginTop: 24, lineHeight: 1.3}}>sell your <span style={{color: GOLD}}>future spending</span> to a bank, and take the cash today</div></Panel>
+    <Panel x={150} y={270} w={780} h={520} t={t - 0.7} glow="rgba(52,199,123,.4)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 60, color: GREEN}}>STARBUCKS</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 56, color: WHITE, marginTop: 24, lineHeight: 1.3}}>holds your prepaid money like a bank</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 1.7, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="coin" size={170} color={GREEN} /></div></Panel>
+    <Panel x={990} y={270} w={780} h={520} t={t - 4.4} glow="rgba(242,193,78,.5)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 60, color: GOLD}}>AIRLINES</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 56, color: WHITE, marginTop: 24, lineHeight: 1.3}}>sell your <span style={{color: GOLD}}>future spending</span> to a bank, and take the cash today</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 5.4, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="bank" size={170} color={GOLD} /></div></Panel>
   </Stage>
 );
 export const Rehook2: React.FC<SP> = ({t, d}) => (
@@ -432,8 +432,8 @@ export const C5c: React.FC<SP> = ({t, d}) => (
 );
 export const C5d: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
-    <Panel x={140} y={260} w={800} h={560} t={t - 0.3} glow="rgba(106,166,255,.4)"><div style={{display: 'flex', alignItems: 'center', gap: 24}}><Plane size={100} color={AIRBLUE} rot={90} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 56, color: AIRBLUE}}>MOVES THINGS</div></div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 52, color: WHITE, marginTop: 36, lineHeight: 1.35}}>exposed to fuel and weather</div></Panel>
-    <Panel x={980} y={260} w={800} h={560} t={t - 5.4} glow="rgba(242,193,78,.5)"><div style={{display: 'flex', alignItems: 'center', gap: 24}}><Icon k="coin" size={100} color={GOLD} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 56, color: GOLD}}>COLLECTS FEES ON HABITS</div></div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 52, color: WHITE, marginTop: 36, lineHeight: 1.35}}>exposed to how often you spend</div></Panel>
+    <Panel x={140} y={260} w={800} h={560} t={t - 0.3} glow="rgba(106,166,255,.4)"><div style={{display: 'flex', alignItems: 'center', gap: 24}}><Plane size={100} color={AIRBLUE} rot={90} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 56, color: AIRBLUE}}>MOVES THINGS</div></div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 52, color: WHITE, marginTop: 36, lineHeight: 1.35}}>exposed to fuel and weather</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 1.3, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="fuel" size={170} color={AIRBLUE} /></div></Panel>
+    <Panel x={980} y={260} w={800} h={560} t={t - 5.4} glow="rgba(242,193,78,.5)"><div style={{display: 'flex', alignItems: 'center', gap: 24}}><Icon k="coin" size={100} color={GOLD} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 56, color: GOLD}}>COLLECTS FEES ON HABITS</div></div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 52, color: WHITE, marginTop: 36, lineHeight: 1.35}}>exposed to how often you spend</div><div style={{position: 'absolute', right: 34, bottom: 26, transform: `translateY(${Math.sin(t * 2) * 8}px) scale(${pop(t - 6.4, 9)}) rotate(${Math.sin(t * 1.3) * 5}deg)`, opacity: 0.95}}><Icon k="cart" size={170} color={GOLD} /></div></Panel>
   </Stage>
 );
 
@@ -512,6 +512,7 @@ export const C6g: React.FC<SP> = ({t, d}) => (
 // CHAPTER 7
 export const C7a: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
+    <Card x={1240} y={560} t={t - 1.4} tilt={9} w={520} label="YOUR CARD" />
     <Kinetic t={t} x={130} y={290} size={118} maxW={1500} words={[{w: 'You', at: 0.2}, {w: 'do', at: 0.4}, {w: 'not', at: 0.55}, {w: 'need', at: 0.7}, {w: 'to', at: 0.85}, {w: 'quit', at: 1.0}, {w: 'your', at: 1.2}, {w: 'card.', at: 1.4, color: GOLD}, {w: 'You', at: 2.4}, {w: 'need', at: 2.6}, {w: 'to', at: 2.75}, {w: 'know', at: 2.9}, {w: 'the', at: 3.05}, {w: 'game.', at: 3.2, color: RED, serif: true}]} />
   </Stage>
 );
@@ -555,6 +556,7 @@ export const FollowShare: React.FC<SP> = ({t}) => {
 };
 export const NextWeek: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
+    {['bank', 'cart', 'lock'].map((k, i) => <Panel key={k} x={260 + i * 500} y={600} w={400} h={300} t={t - 3.0 - i * 0.35} glow="rgba(242,193,78,.4)"><div style={{textAlign: 'center'}}><Icon k={k as any} size={160} color={[AIRBLUE, GREEN, GOLD][i]} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE}}>?</div></div></Panel>)}
     <Chip x={130} y={160} t={t - 0.2} text="NEXT WEEK" color={GOLD} size={42} />
     <Kinetic t={t} x={130} y={300} size={110} maxW={1600} words={[{w: 'Another', at: 0.4}, {w: 'company.', at: 0.8}, {w: 'Another', at: 1.8}, {w: 'hidden', at: 2.1, color: RED}, {w: 'profit', at: 2.4, color: GOLD}, {w: 'engine.', at: 2.7, serif: true, color: GOLD}]} />
   </Stage>
