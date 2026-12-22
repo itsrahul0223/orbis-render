@@ -56,7 +56,7 @@ const Pill: React.FC<{text: string; x: number; y: number; c?: string; fg?: strin
 const Hook: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS;
   const n = Math.round(interpolate(t, [0, 0.9], [120, 333], {extrapolateRight: 'clamp'}));
   const sh = t > 1.3 && t < 1.55 ? Math.sin(fr * 3) * 9 : 0;
-  return (<AbsoluteFill><Bg c="#5a1b8f" /><Clip file="cat.mp4" start={0} end={T_HOOK} y={520} h={820} shots={[{t: 0, from: 0.1, z: 1.1, x: 250}, {t: 1.9, from: 0.6, z: 1.55, x: 250}, {t: at('heres', 0, 3.7) - 0.1, from: 2.55, z: 1.25, x: 30}]} />
+  return (<AbsoluteFill><Bg c="#5a1b8f" /><Clip file="cat.mp4" start={0} end={T_HOOK} y={520} h={820} shots={[{t: 0, from: 0.1, z: 1.1, x: 250}, {t: 1.9, from: 0.3, z: 1.55, x: 250, rate: 0.6}, {t: at('heres', 0, 3.7) - 0.1, from: 2.55, z: 1.25, x: 30}]} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: F, fontWeight: 800, color: Y, fontSize: 210, lineHeight: 1, textShadow: '0 14px 0 #000a', transform: `translateX(${sh}px)`}}>{n}M</div>
     <Pill text="PEOPLE WATCHED THIS" x={540} y={430} c={P} fg="#fff" size={62} d={f(0.6)} />
   </AbsoluteFill>); };
@@ -76,7 +76,7 @@ const Confetti: React.FC = () => { const fr = useCurrentFrame(); return <Absolut
 const CatScene: React.FC = () => { const a = T_HOOK, b = T_NOW; const m = at('mails', a, a + 5), j = at('joke', a, b - 2);
   return (<AbsoluteFill><Bg c="#2b5aa8" /><Clip file="cat.mp4" start={a} end={b} y={290} h={900} shots={[
       {t: a, from: 0.2, z: 1.15, x: 220}, {t: at('pays', a, a + 1) - 0.1, from: 2.6, z: 1.15, x: 30}, {t: at('bill', a, a + 1.4) - 0.1, from: 3.5, z: 1.05, x: 0},
-      {t: at('mails', a, a + 2) - 0.1, from: 4.7, z: 1.1, x: 40}, {t: at('gray', a, a + 3.2) - 0.1, from: 5.6, z: 1.7, x: 40}, {t: j - 0.1, from: 2.6, z: 1.6, x: 30}]} />
+      {t: at('mails', a, a + 2) - 0.1, from: 4.7, z: 1.1, x: 40}, {t: at('gray', a, a + 3.2) - 0.1, from: 5.0, z: 1.7, x: 40, rate: 0.6}, {t: j - 0.1, from: 2.6, z: 1.6, x: 30, rate: 0.3}]} />
     <Pill text="A CAT. DOING YOUR MONDAY." x={540} y={215} size={50} d={f(at('gray', a, a + 4) - a)} />
     <Sequence from={0}><Todo start={a} /></Sequence>
     <Sequence from={f(at('bill', a, a + 1.4) - a)} durationInFrames={f(0.75)}><Pill text="$1 MILLIONZ?!" x={540} y={1120} c="#FF0033" fg="#fff" size={84} rot={-6} /></Sequence>
@@ -94,7 +94,7 @@ const Stealth: React.FC<{start: number}> = ({start}) => { const fr = useCurrentF
 const DogScene: React.FC = () => { const a = T_NOW, b = T_TWO; const fl = at('belly', a, a + 4), k = at('knows', a, a + 6);
   return (<AbsoluteFill><Bg c="#a8402b" /><Clip file="dog.mp4" start={a} end={b} y={290} h={900} shots={[
       {t: a, from: 0.85, z: 1.15, x: 0, rate: 0.2}, {t: at('heist', a, a + 2) - 0.1, from: 5.0, z: 1.0, x: 150, rate: 0.5},
-      {t: at('bandage', a, a + 2.5) - 0.1, from: 0.85, z: 1.7, x: 20, rate: 0.15}, {t: fl - 0.1, from: 0.6, z: 1.15, x: 0, rate: 0.4},
+      {t: at('bandage', a, a + 2.5) - 0.1, from: 0.85, z: 1.7, x: 20, rate: 0.15}, {t: fl - 0.1, from: 0.9, z: 1.15, x: 0, rate: 0.25},
       {t: at('creeping', a, a + 4.5) - 0.1, from: 3.45, z: 1.15, x: 40, rate: 0.2}, {t: k - 0.1, from: 3.6, z: 1.55, x: 40, rate: 0.12},
       {t: at('thats', k, k + 1.3) - 0.1, from: 5.4, z: 1.0, x: 120, rate: 0.5}]} />
     <Pill text="LAUNDRY HEIST" x={540} y={215} size={82} c={P} fg="#fff" d={f(at('heist', a, a + 2) - a)} />
