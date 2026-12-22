@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
-import {GOLD, GOLD2, GOLD3, RED, GREEN, ICE, WHITE, NAVY, NAVY2, HG, BD, MN, IS, EO, EIO, ease, TN, clampO, FPS, rnd} from './theme';
+import {GOLD, GOLD2, GOLD3, RED, GREEN, ICE, WHITE, NAVY, NAVY2, HG, BD, MN, IS, EO, EIO, ease, TN, clampO, FPS, rnd, pop} from './theme';
 
 // ---------- gold ingot (oblique 3-face, lit) ----------
 export const Ingot: React.FC<{x: number; y: number; w?: number; shine?: number; id: string; op?: number}> = ({x, y, w = 150, shine = -1, id, op = 1}) => {
@@ -36,7 +36,7 @@ export const IngotStack: React.FC<{cx: number; base: number; rows: number; w?: n
 
 // ---------- glass panel ----------
 export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: number; children?: React.ReactNode; glow?: string; pad?: number}> = ({x, y, w, h, t = 1, children, glow = 'rgba(242,193,78,.25)', pad = 28}) => {
-  const p = ease(0, 0.5, t);
+  const p = pop(t);
   const fl = Math.sin(t * 1.1 + x * 0.01) * 6;
   const side = x + w / 2 < 960 ? 1 : -1;
   const ry = (1 - p) * -55 * side + side * (7 + Math.sin(t * 0.7 + x) * 4), rx = (1 - p) * 14 + Math.cos(t * 0.6 + y) * 2.5;
@@ -44,7 +44,7 @@ export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: nu
   const ghost = t < 0.5 ? <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 26, border: '2.5px dashed rgba(242,193,78,.34)', background: 'rgba(8,14,24,.28)', boxSizing: 'border-box', opacity: 1 - ease(0, 0.5, t)}} /> : null;
   return (
     <>{ghost}
-    <div style={{position: 'absolute', left: x, transform: `perspective(1500px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${0.88 + 0.12 * p})`, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: p, borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `${side * -14}px 16px 0 -2px rgba(6,10,18,.85), 0 46px 90px rgba(0,0,0,.6), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div></>
+    <div style={{position: 'absolute', left: x, transform: `perspective(1500px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${0.88 + 0.12 * p})`, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: Math.min(1, p * 1.6), borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `${side * -14}px 16px 0 -2px rgba(6,10,18,.85), 0 46px 90px rgba(0,0,0,.6), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div></>
   );
 };
 
@@ -135,9 +135,9 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
 
 // ---------- big stat ----------
 export const BigStat: React.FC<{x: number; y: number; value: React.ReactNode; unit?: string; label: string; t: number; color?: string; size?: number; align?: 'left' | 'center'; w?: number}> = ({x, y, value, unit, label, t, color = GOLD, size = 190, align = 'left', w = 900}) => {
-  const p = ease(0, 0.6, t);
+  const p = pop(t, 14);
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: align, opacity: p, transform: `translateY(${(1 - p) * 30}px)`}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: align, opacity: Math.min(1, p * 1.6), transformOrigin: 'left center', transform: `translateY(${(1 - p) * 70}px) scale(${0.9 + 0.1 * p})`}}>
       <div style={{fontFamily: HG, fontWeight: 800, fontSize: size, lineHeight: 0.95, color, letterSpacing: -4, textShadow: `0 0 60px ${color}66`, ...TN}}>{value}{unit && <span style={{fontSize: size * 0.34, marginLeft: 14, color: WHITE, letterSpacing: 0}}>{unit}</span>}</div>
       <div style={{fontFamily: BD, fontWeight: 700, fontSize: 50, color: WHITE, marginTop: 14, opacity: 0.95, maxWidth: w}}>{label}</div>
     </div>
@@ -146,8 +146,8 @@ export const BigStat: React.FC<{x: number; y: number; value: React.ReactNode; un
 
 // chip pill
 export const Chip: React.FC<{x: number; y: number; text: string; t: number; color?: string; size?: number; icon?: React.ReactNode}> = ({x, y, text, t, color = GOLD, size = 30, icon}) => {
-  const p = ease(0, 0.45, t);
-  return <div style={{position: 'absolute', left: x, top: y, opacity: p, transform: `translateY(${(1 - p) * 20 + Math.sin(t * 1.6 + x) * 3}px) scale(${0.85 + 0.15 * p + Math.sin(Math.PI * p) * 0.08})`, padding: '12px 26px', borderRadius: 999, background: 'rgba(8,14,24,.88)', border: `1.5px solid ${color}`, color, fontFamily: MN, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', boxShadow: `0 0 30px ${color}44`, display: 'flex', alignItems: 'center', gap: 12}}>{icon}{text}</div>;
+  const p = pop(t, 11);
+  return <div style={{position: 'absolute', left: x, top: y, opacity: Math.min(1, p * 1.6), transform: `translateY(${(1 - p) * 44 + Math.sin(t * 1.6 + x) * 3}px) scale(${0.7 + 0.3 * p})`, padding: '12px 26px', borderRadius: 999, background: 'rgba(8,14,24,.88)', border: `1.5px solid ${color}`, color, fontFamily: MN, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', boxShadow: `0 0 30px ${color}44`, display: 'flex', alignItems: 'center', gap: 12}}>{icon}{text}</div>;
 };
 
 // kinetic heading: words reveal on cue times (scene-local seconds)

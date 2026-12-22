@@ -56,6 +56,9 @@ export const Dust: React.FC<{n?: number; opacity?: number}> = ({n = 46, opacity 
     </AbsoluteFill>
   );
 };
+import {spring as _spring} from 'remotion';
+// weighted entrance: overshoots and settles
+export const pop = (t: number, damping = 13) => (t <= 0 ? 0 : _spring({frame: t * 30, fps: 30, config: {damping, stiffness: 120, mass: 0.8}}));
 export const BeatCtx = React.createContext(0);
 export const SegCtx = React.createContext(0);
 const BG_CLIPS = ['a1','b1','a2','b3','a3','b7','a4','b4','a5','b2','a6','b5','a7','b8'];
