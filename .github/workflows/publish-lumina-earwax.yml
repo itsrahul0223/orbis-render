@@ -1,0 +1,27 @@
+name: Publish Lumina Earwax Short
+on:
+  push:
+    branches: [render-lumina-earwax-20261222]
+    paths: [".github/workflows/publish-lumina-earwax.yml"]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lumina-earwax-short
+          path: rendered
+          run-id: 51029810593
+          github-token: ${{ github.token }}
+      - run: python3 src/earwax/render_guard.py src/earwax/gates.json
+      - name: Schedule the checked Short on Lumina
+        env:
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_REFRESH_LUMINA: ${{ secrets.YT_REFRESH_LUMINA }}
+        run: python3 src/earwax/publish.py
