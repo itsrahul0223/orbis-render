@@ -13,15 +13,17 @@ jobs:
         with: {fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: sudo apt-get update -y -q && sudo apt-get install -y -q ffmpeg
+      - run: command -v ffmpeg || (sudo timeout 240 apt-get update -q; sudo timeout 240 apt-get install -y -q ffmpeg)
+        timeout-minutes: 10
       - name: voice (Gemini Charon, en + hi)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LANGS: en
+          CHUNK: "1800"
         timeout-minutes: 120
         run: python tts/voice_st.py
       - name: trim + join
-        run: pip install -q faster-whisper && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
+        run: pip install -q faster-whisper && export LANGS=en && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
       - name: commit outputs (also after a quota stop, so finished parts are kept)
         if: always()
         run: |
