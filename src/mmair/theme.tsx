@@ -57,8 +57,8 @@ export const Dust: React.FC<{n?: number; opacity?: number}> = ({n = 46, opacity 
   );
 };
 export const BeatCtx = React.createContext(0);
-const BG_CLIPS = ['a1','a2','a3','a4','a5','a6','a7'];
-const HAVEBG: Record<string, boolean> = {'a1.mp4':true,'a2.mp4':true,'a3.mp4':true,'a4.mp4':true,'a5.mp4':true,'a6.mp4':true,'a7.mp4':true};
+const BG_CLIPS = ['a1','b1','a2','b3','a3','b7','a4','b4','a5','b2','a6','b5','a7','b8'];
+const HAVEBG: Record<string, boolean> = {'a1.mp4':true,'a2.mp4':true,'a3.mp4':true,'a4.mp4':true,'a5.mp4':true,'a6.mp4':true,'a7.mp4':true,'b1.mp4':true,'b2.mp4':true,'b3.mp4':true,'b4.mp4':true,'b5.mp4':true,'b7.mp4':true,'b8.mp4':true};
 const Backdrop: React.FC = () => {
   const a = React.useContext(BeatCtx);
   const f = useCurrentFrame();

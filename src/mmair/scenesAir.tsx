@@ -112,7 +112,7 @@ export const Hook3: React.FC<SP> = ({t, d}) => (
 // CHAPTER 1
 export const C1a: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
-    <Clip file="a4" t={t} d={d} start={3} side="bottom" dim={0.25} />
+    <Clip file="b4" t={t} d={d} side="bottom" dim={0.2} />
     <Chip x={130} y={150} t={t - 0.2} text="JUNE 2020" color={GOLD} size={44} />
     <Head text="Flights grounded. Planes parked." t={t} at={0.5} y={800} size={74} />
   </Stage>
@@ -165,8 +165,8 @@ export const C2a: React.FC<SP> = ({t}) => {
 export const C2b: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Head text="A hard business" sub="costs that keep rising · thin margins" t={t} at={0.2} y={160} size={80} />
-    {[['Fuel', 'fed'], ['Crews', 'crowd'], ['Airports', 'bank']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={470} w={520} title={n as string} sub="cost goes up" icon={ic} color={[RED, GOLD, AIRBLUE][i]} t={t - 0.9 - i * 1.4} />)}
-    <Chip x={560} y={960} t={t - 5.9} text="ONE BAD YEAR ERASES MANY GOOD ONES" color={RED} size={40} />
+    {[['Fuel', 'fed'], ['Crews', 'crowd'], ['Airports', 'bank']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={440} w={520} h={400} title={n as string} sub="cost goes up" icon={ic} color={[RED, GOLD, AIRBLUE][i]} t={t - 0.9 - i * 1.4} />)}
+    <Chip x={460} y={868} t={t - 5.9} text="ONE BAD YEAR ERASES MANY GOOD ONES" color={RED} size={40} />
   </Stage>
 );
 export const C2c: React.FC<SP> = ({t, d}) => (
@@ -230,14 +230,16 @@ export const Ill1: React.FC<SP> = ({t}) => (
     <Card x={1300} y={560} t={t - 1.4} tilt={-9} w={440} />
   </Stage>
 );
-export const Ill2: React.FC<SP> = ({t}) => (
+export const Ill2: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b1" t={t} d={d} side="left" dim={0.45} />
     <BigStat x={130} y={230} value="$1,000" unit="/ month" label="groceries · fuel · bills" t={t - 0.2} size={190} color={GOLD} w={1300} />
     {[['Groceries', 'dollar'], ['Fuel', 'fed'], ['Bills', 'key']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={600} w={520} h={230} title={n as string} icon={ic} color={[GREEN, RED, AIRBLUE][i]} t={t - 1.2 - i * 0.7} />)}
   </Stage>
 );
-export const Ill3: React.FC<SP> = ({t}) => (
+export const Ill3: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b2" t={t} d={d} side="none" dim={0.55} />
     <Head text="The bank pays the airline a little over 1¢ per mile" t={t} at={0.2} y={190} size={64} />
     <Node x={170} y={470} w={480} title="BANK" sub="gives you miles as reward" icon="bank" color={GOLD} t={t - 0.8} />
     <Node x={1250} y={470} w={480} title="AIRLINE" sub="gets the cash" icon="coin" color={GREEN} t={t - 1.6} />
@@ -272,16 +274,17 @@ export const C3a: React.FC<SP> = ({t}) => (
     <Kinetic t={t} x={130} y={330} size={120} maxW={1500} words={[{w: 'It', at: 0.2}, {w: 'pays', at: 0.45}, {w: 'for', at: 0.7}, {w: 'miles.', at: 1.0, color: GOLD}, {w: 'In', at: 1.8}, {w: 'bulk.', at: 2.0, color: RED}, {w: 'Years', at: 2.5}, {w: 'in', at: 2.8}, {w: 'advance.', at: 3.0, serif: true, color: GOLD}]} />
   </Stage>
 );
-export const C3b: React.FC<SP> = ({t}) => (
+export const C3b: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b2" t={t} d={d} side="none" dim={0.55} />
     <Head text="How it works" t={t} at={0.2} y={140} size={66} />
     <Node x={100} y={440} w={440} title="YOU" sub="spend on the card" icon="crowd" color={AIRBLUE} t={t - 0.6} />
     <Node x={740} y={440} w={440} title="BANK" sub="buys miles" icon="bank" color={GOLD} t={t - 3.7} />
     <Node x={1380} y={440} w={440} title="AIRLINE" sub="cash today" icon="coin" color={GREEN} t={t - 7.0} />
     <Arrow x1={560} y1={570} x2={720} y2={570} t={t} at={3.0} color={AIRBLUE} />
     <Arrow x1={1200} y1={570} x2={1360} y2={570} t={t} at={6.4} color={GREEN} />
-    <Chip x={100} y={930} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
-    <Chip x={780} y={930} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
+    <Chip x={100} y={905} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
+    <Chip x={780} y={905} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
   </Stage>
 );
 export const C3c: React.FC<SP> = ({t}) => (
@@ -291,15 +294,17 @@ export const C3c: React.FC<SP> = ({t}) => (
     <Panel x={990} y={380} w={780} h={460} t={t - 5.4} glow="rgba(242,193,78,.45)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 30, color: GOLD, letterSpacing: '0.2em'}}>TWO</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 70, color: WHITE, lineHeight: 1.05, marginTop: 18}}>The airline sets <span style={{color: GOLD}}>how many miles</span> a seat costs</div></Panel>
   </Stage>
 );
-export const C3d: React.FC<SP> = ({t}) => (
+export const C3d: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b7" t={t} d={d} side="none" dim={0.6} />
     <Head text="Miles you hold are a debt the airline owes" sub="year-end 2025 · balance of promises" t={t} at={0.2} y={140} size={60} />
     <Bars items={[{label: 'Delta', v: 9.3, shown: '$9.3B', at: 3.2, color: GOLD}, {label: 'American', v: 10.6, shown: '$10.6B', at: 4.6, color: AIRBLUE}, {label: 'United', v: 7.8, shown: '$7.8B', at: 5.6, color: GREEN}]} max={11} x={330} y={420} w={1260} h={520} t={t} bw={230} />
     <Source text="Source: airline 10-K filings, loyalty deferred revenue, Dec 31 2025" t={t} />
   </Stage>
 );
-export const C3e: React.FC<SP> = ({t}) => (
+export const C3e: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b7" t={t} d={d} side="none" dim={0.55} />
     <Node x={200} y={380} w={640} h={330} title="BANK" sub="holds your deposits" icon="bank" color={AIRBLUE} t={t - 0.4} />
     <Node x={1080} y={380} w={640} h={330} title="AIRLINE" sub="holds your miles" icon="ring" color={GOLD} t={t - 1.6} />
     <div style={{position: 'absolute', left: 900, top: 500, fontFamily: HG, fontWeight: 800, fontSize: 90, color: WHITE, opacity: ease(2.4, 2.9, t)}}>=</div>
@@ -314,8 +319,9 @@ export const C4a: React.FC<SP> = ({t, d}) => (
     <Kinetic t={t} x={130} y={290} size={110} maxW={1100} words={[{w: 'If', at: 0.2}, {w: 'miles', at: 0.5, color: GOLD}, {w: 'are', at: 0.8}, {w: 'the', at: 0.95}, {w: 'product,', at: 1.1}, {w: 'what', at: 2.4}, {w: 'is', at: 2.6}, {w: 'the', at: 2.75}, {w: 'plane', at: 2.9, color: AIRBLUE}, {w: 'for?', at: 3.2, serif: true, color: RED}]} />
   </Stage>
 );
-export const C4b: React.FC<SP> = ({t}) => (
+export const C4b: React.FC<SP> = ({t, d}) => (
   <Stage tone="warm">
+    <Clip file="b8" t={t} d={d} side="none" dim={0.55} />
     <Head text="The plane is the shop window" t={t} at={0.2} y={150} size={72} />
     {[['The seat', 'where you feel loyalty', 'crowd'], ['The cabin', 'where you pick a card', 'chip'], ['The system', 'keeps you inside', 'lock']].map(([a, b, ic], i) => <Node key={i} x={150 + i * 590} y={430} w={520} h={300} title={a} sub={b} icon={ic} color={[AIRBLUE, GOLD, RED][i]} t={t - 0.7 - i * 2.4} />)}
     <Arrow x1={700} y1={580} x2={730} y2={580} t={t} at={3.2} />
@@ -323,7 +329,7 @@ export const C4b: React.FC<SP> = ({t}) => (
 );
 export const C4c: React.FC<SP> = ({t, d}) => (
   <Stage tone="warm">
-    <Clip file="a3" t={t} d={d} side="bottom" dim={0.3} start={3} />
+    <Clip file="b8" t={t} d={d} side="bottom" dim={0.3} />
     <Chip x={140} y={150} t={t - 0.3} text="THE AIRLINE SPENDS BILLIONS TO KEEP YOU IN" color={GOLD} size={40} />
     <Head text="…then sells your spending to a bank" t={t} at={2.8} y={790} size={70} />
   </Stage>
@@ -343,7 +349,7 @@ export const C4e: React.FC<SP> = ({t}) => (
 );
 export const C4f: React.FC<SP> = ({t, d}) => (
   <Stage tone="warm">
-    <Clip file="a2" t={t} d={d} side="left" dim={0.4} start={4} />
+    <Clip file="b3" t={t} d={d} side="left" dim={0.35} />
     <Head text="Why airlines fight for premium cabins, lounges, status" t={t} at={0.3} y={250} size={64} />
     <Chip x={130} y={600} t={t - 5.0} text="LOYAL CUSTOMER" color={AIRBLUE} size={42} />
     <Chip x={130} y={700} t={t - 6.4} text="WORTH MORE AS A CARD HOLDER" color={GOLD} size={42} />
@@ -429,8 +435,9 @@ export const C6b: React.FC<SP> = ({t}) => {
     </Stage>
   );
 };
-export const C6c: React.FC<SP> = ({t}) => (
+export const C6c: React.FC<SP> = ({t, d}) => (
   <Stage tone="red">
+    <Clip file="b6" t={t} d={d} side="none" dim={0.55} />
     <Chip x={130} y={150} t={t - 0.2} text="FEBRUARY 2015" color={GOLD} size={42} />
     <Head text="Delta removed its published award chart" sub="nobody could see in advance what a ticket costs in miles" t={t} at={0.5} y={230} size={64} />
     <Panel x={260} y={505} w={1400} h={330} t={t - 1.0} glow="rgba(255,59,48,.3)">
@@ -466,8 +473,9 @@ export const C6f: React.FC<SP> = ({t}) => (
     <Chip x={330} y={700} t={t - 5.4} text="AN EXPLANATION, NOT ADVICE" color={ICE} size={44} />
   </Stage>
 );
-export const C6g: React.FC<SP> = ({t}) => (
+export const C6g: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
+    <Clip file="b5" t={t} d={d} side="none" dim={0.55} />
     <Chip x={130} y={150} t={t - 0.2} text="CHECK IT YOURSELF" color={GOLD} size={40} />
     <Head text="Every U.S. airline publishes this in its annual report" t={t} at={0.4} y={230} size={60} />
     {[['loyalty program', 'what miles are owed'], ['deferred revenue', 'the pile of promises'], ['payments from American Express', 'the cash from the bank']].map(([a, b], i) => <Panel key={i} x={130 + i * 590} y={520} w={540} h={330} t={t - 5.2 - i * 1.6} glow="rgba(242,193,78,.4)"><div style={{fontFamily: MN, fontWeight: 700, fontSize: 26, color: GOLD, letterSpacing: '0.2em'}}>{String(i + 1).padStart(2, '0')}</div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 48, color: WHITE, marginTop: 12, lineHeight: 1.05}}>{a}</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 40, color: ICE, marginTop: 14}}>{b}</div></Panel>)}
