@@ -190,8 +190,10 @@ export const C2d: React.FC<SP> = ({t}) => {
   return (
     <Stage tone="warm">
       <Head text="A big slice of the whole airline" t={t} at={0.2} y={160} size={68} />
-      <svg width="600" height="600" style={{position: 'absolute', left: 300, top: 330}}>
+      <svg width="600" height="600" style={{position: 'absolute', left: 300, top: 330, transform: `perspective(1200px) rotateX(${24 + Math.sin(t) * 5}deg) rotateY(${-14 + t * 2}deg)`, filter: 'drop-shadow(0 40px 40px rgba(0,0,0,.6))', overflow: 'visible'}}>
         <circle cx="300" cy="300" r={R} stroke="rgba(255,255,255,.14)" strokeWidth="60" fill="none" />
+        {Array.from({length: 14}).map((_, k) => <g key={k} transform={`translate(0,${14 - k})`}><circle cx="300" cy="300" r={R} stroke="#141d2e" strokeWidth="60" fill="none" /><circle cx="300" cy="300" r={R} stroke="#7d5c14" strokeWidth="60" fill="none" strokeDasharray={`${C * p} ${C}`} transform="rotate(-90 300 300)" /></g>)}
+        <circle cx="300" cy="300" r={R} stroke="#2b3852" strokeWidth="60" fill="none" />
         <circle cx="300" cy="300" r={R} stroke={GOLD} strokeWidth="60" fill="none" strokeDasharray={`${C * p} ${C}`} transform="rotate(-90 300 300)" strokeLinecap="round" />
         <text x="300" y="330" textAnchor="middle" fontFamily="HG" fontWeight={800} fontSize="130" fill="#fff">13%</text>
       </svg>
@@ -264,7 +266,15 @@ export const Ill4: React.FC<SP> = ({t}) => (
 export const Ill5: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <Head text="Now multiply by millions of card holders" t={t} at={0.2} y={160} size={72} />
-    {Array.from({length: 60}).map((_, i) => { const p = ease(0.8 + i * 0.07, 1.4 + i * 0.07, t); const cx = 200 + (i % 12) * 130, cy = 360 + Math.floor(i / 12) * 130; return <div key={i} style={{position: 'absolute', left: cx, top: cy, opacity: p, transform: `scale(${0.4 + 0.6 * p})`}}><Card w={104} x={0} y={0} t={t - 0.8 - i * 0.07} tilt={0} /></div>; })}
+    <div style={{position: 'absolute', left: 0, top: 440, width: 1920, height: 640, overflow: 'hidden', perspective: 900, perspectiveOrigin: '45% 0%', maskImage: 'linear-gradient(180deg, transparent 0%, #000 22%)', WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 22%)'}}>
+      <div style={{position: 'absolute', left: -300, top: 0, width: 2500, height: 1100, transform: 'rotateX(52deg)', transformOrigin: '50% 0%'}}>
+        {Array.from({length: 84}).map((_, i) => { const col = i % 12, row = Math.floor(i / 12); const at = 0.5 + ((i * 37) % 84) * 0.045; const p = ease(at, at + 0.6, t); return <div key={i} style={{position: 'absolute', left: col * 205 + (row % 2) * 90, top: row * 150 + ((t * 40) % 150) - 150, width: 180, height: 114, opacity: p, borderRadius: 14, transform: `translateY(${(1 - p) * -260}px) rotate(${(1 - p) * 60 - 4}deg)`, background: 'linear-gradient(135deg,#ff5a4a,#8f100a 75%)', boxShadow: '0 22px 30px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.4)'}}><div style={{position: 'absolute', left: 16, top: 26, width: 30, height: 22, borderRadius: 4, background: 'linear-gradient(135deg,#f6d77c,#b88a24)'}} /></div>; })}
+      </div>
+    </div>
+    <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0}}>
+      {Array.from({length: 34}).map((_, i) => { const u = (t * 0.34 + i * 0.137) % 1; const x0 = 140 + ((i * 263) % 1600); const x = x0 + (1520 - x0) * u * u, y = 940 - ((i * 91) % 240) - (940 - ((i * 91) % 240) - 470) * u; const sq = Math.abs(Math.cos(t * 4 + i)) * 0.75 + 0.25; return <g key={i} opacity={ease(1.4, 2.2, t) * Math.min(1, Math.sin(u * Math.PI) * 2.5)} transform={`translate(${x},${y}) scale(${sq},1)`}><circle r="22" fill="#f2c14e" stroke="#9c741c" strokeWidth="4" /><text y="9" textAnchor="middle" fontSize="26" fontWeight={800} fill="#8a6412">$</text></g>; })}
+    </svg>
+    <div style={{position: 'absolute', left: 1330, top: 340, width: 530, height: 230, borderRadius: 26, background: 'rgba(8,14,24,.86)', opacity: ease(3.6, 4.1, t), boxShadow: '0 30px 80px rgba(0,0,0,.6)'}} />
     <BigStat x={1380} y={380} value="billions" label="from one partner" t={t - 3.6} size={120} color={GOLD} w={500} />
   </Stage>
 );
@@ -432,8 +442,10 @@ export const C6b: React.FC<SP> = ({t}) => {
     <Stage tone="red">
       <Chip x={130} y={150} t={t - 0.2} text="RISK 1 · MILES ARE A PROMISE" color={RED} size={40} />
       <Head text="The airline writes the rules" t={t} at={0.4} y={230} size={74} />
-      <svg width="520" height="520" style={{position: 'absolute', left: 170, top: 400}}>
+      <svg width="520" height="520" style={{position: 'absolute', left: 170, top: 400, transform: `perspective(1100px) rotateX(${34 + Math.sin(t) * 4}deg) rotateZ(${-6 + t * 1.2}deg)`, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,.6))', overflow: 'visible'}}>
         <circle cx="260" cy="260" r={R} stroke="rgba(255,255,255,.14)" strokeWidth="56" fill="none" />
+        {Array.from({length: 14}).map((_, k) => <g key={k} transform={`translate(0,${14 - k})`}><circle cx="260" cy="260" r={R} stroke="#141d2e" strokeWidth="56" fill="none" /><circle cx="260" cy="260" r={R} stroke="#7a120c" strokeWidth="56" fill="none" strokeDasharray={`${C * p} ${C}`} transform="rotate(-90 260 260)" /></g>)}
+        <circle cx="260" cy="260" r={R} stroke="#2b3852" strokeWidth="56" fill="none" />
         <circle cx="260" cy="260" r={R} stroke={RED} strokeWidth="56" fill="none" strokeDasharray={`${C * p} ${C}`} transform="rotate(-90 260 260)" strokeLinecap="round" />
         <text x="260" y="290" textAnchor="middle" fontFamily="HG" fontWeight={800} fontSize="110" fill="#fff">12%</text>
       </svg>
