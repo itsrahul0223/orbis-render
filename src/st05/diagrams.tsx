@@ -1,6 +1,6 @@
 // ep05 diagrams. Every component is driven by local time t (seconds) so beats can be retimed from word timings.
 import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {AbsoluteFill, Img, staticFile, OffthreadVideo, Loop} from 'remotion';
 import {Bg, C, HEAD, BODY, Glass, ez, pop, W, H} from './kit';
 
 const Label: React.FC<{x: number; y: number; t: number; at: number; size?: number; color?: string; children: React.ReactNode}> = ({x, y, t, at, size = 46, color = C.ice, children}) => (
@@ -201,7 +201,7 @@ export const LandWater: React.FC<{t: number}> = ({t}) => (
 );
 
 export const Recap: React.FC<{t: number}> = ({t}) => (
-  <AbsoluteFill><Photo n="sunrise2" t={t} dim={0.45} />
+  <AbsoluteFill><Plate n="c1_shawl" t={t} blur={10} />
     {['Not caused by being near the Sun', 'Caused by the tilt: height and hours', 'Distance: only a small supporting role'].map((s, i) => (
       <Glass key={i} x={260} y={190 + i * 240} w={1400} h={180} style={{opacity: ez(0.5 + i * 2.2, 1 + i * 2.2, t)}}>
         <div style={{padding: '48px 60px', fontFamily: HEAD, fontSize: 60, color: i === 1 ? C.amber : C.ice}}>{s}</div>
@@ -232,7 +232,7 @@ export const MoonScale: React.FC<{t: number}> = ({t}) => (
 export const Lamp: React.FC<{t: number}> = ({t}) => {
   const k = ez(2, 4, t);
   return (
-    <AbsoluteFill><Bg t={t} hue={15} />
+    <AbsoluteFill><Plate n="c3_torch" t={t} blur={18} dim={0.65} />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <Sun cx={380 + 46 * k} cy={540} r={120} t={t} />
         <circle cx={1540} cy={540} r={90} fill="#F2C9A0" /><path d="M1430 850 Q1540 560 1650 850 Z" fill="#8E2436" />
@@ -276,6 +276,16 @@ export const Card: React.FC<{t: number; img: string; top: string; big: string; s
   </AbsoluteFill>
 );
 
+/** real-looking footage (our own Flow clips) as a graded plate under graphics */
+export const Plate: React.FC<{n: string; t: number; from?: number; blur?: number; dim?: number; z?: number}> = ({n, t, from = 0, blur = 6, dim = 0.55, z = 1.15}) => (
+  <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+    <Loop durationInFrames={Math.floor((7.9 - from) * 30)}>
+      <OffthreadVideo muted startFrom={Math.round(from * 30)} src={staticFile(`st05/clips/${n}.mp4`)} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${z + t * 0.006})`, filter: `blur(${blur}px) saturate(0.9)`}} />
+    </Loop>
+    <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(4,9,22,${dim + 0.2}), rgba(4,9,22,${dim - 0.15}) 50%, rgba(4,9,22,${dim + 0.25}))`}} />
+  </AbsoluteFill>
+);
+
 const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={W} height={H} style={{position: 'absolute'}}>{children}</svg>;
 const Thermo: React.FC<{x: number; v: number; col: string}> = ({x, v, col}) => (
   <g transform="translate(0 -80)"><rect x={x} y={250} width={70} height={520} rx={35} fill="#0f1c38" stroke={C.ice} strokeWidth={4} /><rect x={x + 18} y={740 - 460 * v} width={34} height={460 * v} rx={17} fill={col} /><circle cx={x + 35} cy={790} r={62} fill={col} stroke={C.ice} strokeWidth={4} /></g>
@@ -283,17 +293,14 @@ const Thermo: React.FC<{x: number; v: number; col: string}> = ({x, v, col}) => (
 
 /** Delhi skyline with drifting fog and falling temperature */
 export const Fog: React.FC<{t: number; wind?: boolean}> = ({t, wind = false}) => (
-  <AbsoluteFill><Bg t={t} hue={-12} />
+  <AbsoluteFill>
+    {wind ? <Photo n="hima0" t={t} dim={0.3} /> : <Plate n="c1_shawl" t={t} blur={3} dim={0.4} z={1.2} />}
     <Svg>
-      <circle cx={1500} cy={300} r={90} fill="#ffe2a8" opacity={0.55} />
-      {wind && <path d="M0 620 L260 300 L420 470 L640 190 L900 520 L1080 380 L1300 640 Z" fill="#54698c" />}
-      {Array.from({length: 18}, (_, i) => { const h = 150 + ((i * 97) % 230); return <g key={i}><rect x={i * 110} y={900 - h} width={96} height={h} fill={i % 2 ? '#14213d' : '#1b2a4a'} /><rect x={i * 110 + 20} y={900 - h + 24} width={18} height={22} fill="#ffc861" opacity={0.7} /></g>; })}
-      <rect x={0} y={900} width={W} height={180} fill="#0b1326" />
-      {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={((i * 360 + t * (30 + i * 9)) % 2500) - 300} cy={620 + (i % 3) * 110} rx={430} ry={70} fill="#cfd9ea" opacity={0.16} />)}
-      {wind && Array.from({length: 6}, (_, i) => <path key={i} d={`M ${180 + i * 40} ${240 + i * 90} q 300 60 600 20 t 600 80`} fill="none" stroke="#bfe3ff" strokeWidth={7} strokeDasharray="90 70" strokeDashoffset={-t * 260} opacity={0.75} />)}
+      {Array.from({length: 7}, (_, i) => <ellipse key={i} cx={((i * 360 + t * (40 + i * 11)) % 2500) - 300} cy={560 + (i % 3) * 130} rx={450} ry={80} fill="#dfe8f5" opacity={0.14} style={{filter: 'blur(22px)'}} />)}
+      {wind && Array.from({length: 7}, (_, i) => <path key={i} d={`M ${100 + i * 40} ${230 + i * 92} q 300 60 640 20 t 700 90`} fill="none" stroke="#d6efff" strokeWidth={6} strokeDasharray="110 80" strokeDashoffset={-t * 300} opacity={0.8} />)}
     </Svg>
-    <Label x={180} y={80} t={t} at={0.2} size={76}>{wind ? 'Cold wind from the Himalaya' : 'North India, late December'}</Label>
-    <Label x={180} y={180} t={t} at={wind ? 2 : 1} size={60} color={C.amber}>{wind ? 'It does not help, but it is not the cause' : 'Blankets out. Fog everywhere.'}</Label>
+    <Label x={180} y={80} t={t} at={0.2} size={80}>{wind ? 'Cold wind from the Himalaya' : 'North India, late December'}</Label>
+    <Label x={180} y={185} t={t} at={wind ? 2 : 1} size={60} color={C.amber}>{wind ? 'It does not help, but it is not the cause' : 'Blankets out. Fog everywhere.'}</Label>
   </AbsoluteFill>
 );
 
@@ -315,7 +322,7 @@ export const Balance: React.FC<{t: number}> = ({t}) => {
   const a = 14 * ez(1.2, 3, t); const r = (a * Math.PI) / 180; const L = 520;
   const lx = 960 - L * Math.cos(r), ly = 430 - L * Math.sin(r), rx = 960 + L * Math.cos(r), ry = 430 + L * Math.sin(r);
   return (
-    <AbsoluteFill><Bg t={t} hue={14} />
+    <AbsoluteFill><Photo n="sunrise2" t={t} dim={0.62} />
       <Svg><g transform="translate(0 -90)"><path d="M960 430 L880 860 L1040 860 Z" fill="#54698c" /><line x1={lx} y1={ly} x2={rx} y2={ry} stroke={C.ice} strokeWidth={16} />
         {[[lx, ly, '7% closer sun', C.blue, 70], [rx, ry, 'Something else', C.amber, 140]].map(([x, y, n, c, s], i) => <g key={i}><line x1={x as number} y1={y as number} x2={x as number} y2={(y as number) + 120} stroke={C.ice} strokeWidth={4} /><circle cx={x as number} cy={(y as number) + 120 + (s as number)} r={s as number} fill={c as string} /><text x={x as number} y={(y as number) + 130 + 2 * (s as number) + 60} textAnchor="middle" fontSize={52} fill={C.ice} fontFamily={HEAD}>{n}</text></g>)}</g>
       </Svg>
@@ -327,7 +334,7 @@ export const Balance: React.FC<{t: number}> = ({t}) => {
 export const Bucket: React.FC<{t: number}> = ({t}) => {
   const k = ez(0.3, 2.5, t), sp = ez(3, 4.5, t);
   return (
-    <AbsoluteFill><Bg t={t} />
+    <AbsoluteFill><Plate n="c3_torch" t={t} from={2} blur={18} dim={0.65} />
       <Svg>
         <clipPath id="bk"><path d="M500 300 L1040 300 L960 860 L580 860 Z" /></clipPath>
         <rect x={480} y={860 - 480 * k} width={600} height={480 * k} fill={C.amber} opacity={0.85} clipPath="url(#bk)" />
@@ -342,12 +349,20 @@ export const Bucket: React.FC<{t: number}> = ({t}) => {
 };
 
 export const Seasons: React.FC<{t: number; all?: boolean}> = ({t, all = false}) => {
-  const k = ez(0.4, 2.5, t);
-  const rows: [string, number, string][] = all ? [['India', 0.9, C.red], ['Australia', 0.9, C.red], ['Brazil', 0.9, C.red]] : [['India', 0.25, C.blue], ['Australia', 0.85, C.red], ['Brazil', 0.8, C.red]];
+  const rows: [string, string, number, string, string][] = all
+    ? [['India', 'delhi1', 0.9, C.red, 'Hot?'], ['Australia', 'aus0', 0.9, C.red, 'Hot?'], ['Africa', 'sahara2', 0.9, C.red, 'Hot?']]
+    : [['India', 'hima3', 0.25, C.blue, 'Winter'], ['Australia', 'aus0', 0.85, C.red, 'Summer'], ['South Africa', 'sahara2', 0.8, C.red, 'Summer']];
   return (
-    <AbsoluteFill><Bg t={t} hue={10} />
-      <Svg>{rows.map(([n, v, c], i) => <g key={n}><Thermo x={420 + i * 500} v={v * k} col={c} /><text x={455 + i * 500} y={860} textAnchor="middle" fontSize={56} fill={C.ice} fontFamily={HEAD}>{n}</text></g>)}
-        {all && <path d="M300 200 L1620 880 M1620 200 L300 880" stroke={C.red} strokeWidth={22} opacity={ez(3, 3.4, t)} />}</Svg>
+    <AbsoluteFill><Photo n="sunrise4" t={t} dim={0.45} />
+      {rows.map(([n, img, v, col, season], i) => { const q = pop(t, 0.3 + i * 0.5); const k = ez(0.6 + i * 0.5, 2.4 + i * 0.5, t); return (
+        <div key={n} style={{position: 'absolute', left: 110 + i * 590, top: 230, width: 520, height: 650, borderRadius: 36, overflow: 'hidden', border: `4px solid ${col}`, boxShadow: '0 30px 80px rgba(0,0,0,0.6)', opacity: ez(0.3 + i * 0.5, 0.6 + i * 0.5, t), transform: `translateY(${(1 - q) * 120}px)`}}>
+          <Img src={na(img)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.1 + t * 0.012})`}} />
+          <AbsoluteFill style={{background: 'linear-gradient(rgba(3,8,20,0.15), rgba(3,8,20,0.9))'}} />
+          <div style={{position: 'absolute', right: 34, bottom: 40, width: 46, height: 360, borderRadius: 23, background: 'rgba(255,255,255,0.18)'}}><div style={{position: 'absolute', bottom: 0, width: 46, height: 360 * v * k, borderRadius: 23, background: col}} /></div>
+          <div style={{position: 'absolute', left: 36, bottom: 120, fontFamily: HEAD, fontWeight: 700, fontSize: 54, color: C.ice}}>{n}</div>
+          <div style={{position: 'absolute', left: 36, bottom: 40, fontFamily: HEAD, fontWeight: 700, fontSize: 64, color: col}}>{season}</div>
+        </div>); })}
+      {all && <div style={{position: 'absolute', left: 560, top: 430, fontFamily: HEAD, fontWeight: 700, fontSize: 150, color: '#fff', background: C.red, padding: '10px 50px', borderRadius: 24, opacity: ez(3, 3.3, t), transform: `rotate(-8deg) scale(${1.4 - 0.4 * pop(t, 3)})`}}>NOT TRUE</div>}
       <Label x={440} y={90} t={t} at={0.2} size={76}>{all ? 'If distance ruled: all hot at once' : 'Same day in January'}</Label>
     </AbsoluteFill>
   );
@@ -422,7 +437,7 @@ export const Calendar: React.FC<{t: number}> = ({t}) => (
 export const Monsoon: React.FC<{t: number}> = ({t}) => {
   const g = ez(1.5, 6, t);
   return (
-    <AbsoluteFill><Bg t={t} hue={-4} />
+    <AbsoluteFill><Photo n="thar0" t={t} dim={0.5} />
       <Svg>
         <path d="M0 800 Q480 690 960 790 T1920 770 L1920 1080 L0 1080 Z" fill="#c9974f" />
         <path d="M0 800 Q480 690 960 790 T1920 770 L1920 1080 L0 1080 Z" fill="#3f9b57" opacity={g} />
@@ -437,7 +452,7 @@ export const Monsoon: React.FC<{t: number}> = ({t}) => {
 };
 
 export const Shrink: React.FC<{t: number}> = ({t}) => (
-  <AbsoluteFill><Bg t={t} hue={-6} />
+  <AbsoluteFill><Plate n="c2_shadow" t={t} blur={7} dim={0.5} />
     <Svg><rect x={0} y={780} width={W} height={300} fill="#3b2a22" />
       {[['3 January', 560, C.blue], ['Late March', 340, C.teal], ['June', 60, C.amber]].map(([n, L, c], i) => { const x = 180 + i * 620; const l = (L as number) * ez(0.4 + i, 1.6 + i, t); return <g key={i}><rect x={x + 40} y={600} width={26} height={180} fill="#cfd6e4" /><rect x={x + 53} y={784} width={Math.min(l, 520)} height={24} rx={12} fill="#000" /><circle cx={x + 53 + Math.min(l, 520)} cy={796} r={18} fill={c as string} /><text x={x} y={880} fontSize={56} fill={c as string} fontFamily={HEAD}>{n}</text></g>; })}
     </Svg>
