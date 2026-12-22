@@ -1,7 +1,7 @@
 import json,sys
 from faster_whisper import WhisperModel
 m=WhisperModel('small',device='cpu',compute_type='int8')
-for lang in ['en','hi']:
+for lang in ['en']:
     segs,_=m.transcribe(f'tts/voice_{lang}.mp3',language=lang,word_timestamps=True,vad_filter=False)
     out=[]
     for s in segs:
