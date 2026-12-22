@@ -103,7 +103,7 @@ export const Ignore: React.FC<SP> = ({a}) => {
   const clock = ez(tw('first', a), tw('first', a) + 2, abs);
   return (
     <AbsoluteFill>
-      <Bg t={abs} hue={-20} />
+      <Film clips={['p6_recovery', 'p9_eye', 'p10_fluid']} />
       <Sec abs={abs} at={a} title="FACT CHECK" sub="Photos vs. space medicine" />
       <Glass x={110} y={380} w={800} h={420}>
         <div style={{padding: 40, fontFamily: BODY, color: C.ice}}>
@@ -121,11 +121,11 @@ export const Ignore: React.FC<SP> = ({a}) => {
         </div>
       </Glass>
       <svg width={W} height={H} style={{position: 'absolute'}}>
-        <g transform="translate(960,930)"><circle r="70" fill="none" stroke={C.amber} strokeWidth="8" />
+        <g transform="translate(960,870)"><circle r="70" fill="none" stroke={C.amber} strokeWidth="8" />
           <line x1="0" y1="0" x2="0" y2="-48" stroke="#fff" strokeWidth="7" strokeLinecap="round" transform={`rotate(${clock * 360})`} />
           <line x1="0" y1="0" x2="34" y2="0" stroke={C.amber} strokeWidth="7" strokeLinecap="round" /></g>
       </svg>
-      <Label x={1060} y={900} text="Change #1 starts within the first hour" at={tw('first', a)} abs={abs} size={42} color={C.amber} />
+      <Label x={1060} y={850} text="Change #1 starts within the first hour" at={tw('first', a)} abs={abs} size={42} color={C.amber} />
     </AbsoluteFill>
   );
 };
@@ -177,8 +177,7 @@ export const Exercise: React.FC<SP> = ({a}) => {
   const items: [string, string, number][] = [['TREADMILL', 'Strapped in with a harness', a + 1.0], ['BIKE', 'Pedalling in zero g', a + 2.6], ['LIFTING MACHINE', 'Heavy weights, no gravity', a + 4.2]];
   return (
     <AbsoluteFill>
-      <Clip n="p3_treadmill" scale={1.02 + t * 0.004} fallback={<Bg t={abs} hue={40} />} />
-      <AbsoluteFill style={{background: 'rgba(5,10,24,0.55)'}} />
+      <Film clips={['p3_treadmill', 'p7_bone', 'p3_treadmill']} />
       <Sec abs={abs} at={a} title="THE FIX" sub="2 hours of exercise. Every day." />
       {items.map(([h, s, at], i) => (
         <Glass key={h} x={110 + i * 590} y={430} w={540} h={250} style={{opacity: ez(at, at + 0.5, abs), transform: `translateY(${(1 - ez(at, at + 0.5, abs)) * 40}px)`}}>

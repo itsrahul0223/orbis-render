@@ -18,8 +18,7 @@ export const Landing: React.FC<SP> = ({a}) => {
   const prog = ez(tw('weeks', a), tw('weeks', a) + 4, abs);
   return (
     <AbsoluteFill>
-      <Clip n="p6_recovery" scale={1.02 + t * 0.004} fallback={<Bg t={abs} hue={30} />} />
-      <AbsoluteFill style={{background: 'rgba(5,10,24,0.62)'}} />
+      <Film clips={['p6_recovery', 'p1_splash', 'p6_recovery']} />
       <Sec abs={abs} at={a} title="LANDING DAY" sub="Gravity came back all at once" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1="200" y1="760" x2="1720" y2="760" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
@@ -89,7 +88,7 @@ export const Future: React.FC<SP> = ({a}) => {
   const p = ez(tw('months', a), tw('months', a) + 4, abs);
   return (
     <AbsoluteFill>
-      <Bg t={abs} hue={20} />
+      <Film clips={['p14_centrifuge', 'p4_sunrise', 'p1_splash']} />
       <Sec abs={abs} at={a} title="ONE DAY" sub="Indians will go for months" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1="160" y1="560" x2="1760" y2="560" stroke="rgba(255,255,255,0.2)" strokeWidth="12" strokeLinecap="round" />
@@ -108,8 +107,7 @@ export const Recap: React.FC<SP> = ({a}) => {
   const items = ['Blood', 'Bones', 'Muscles', 'Heart', 'Sleep', 'Taste', 'Height', 'Tears', 'Eyes'];
   return (
     <AbsoluteFill>
-      <Clip n="p1_splash" from={4} scale={1.03} fallback={<Bg t={abs} hue={10} />} />
-      <AbsoluteFill style={{background: 'rgba(5,10,24,0.7)'}} />
+      <Film clips={['p10_fluid', 'p7_bone', 'p8_heart', 'p11_spine', 'p9_eye', 'p12_tear']} />
       <Sec abs={abs} at={a} title="THE STRETCHER WAS THE BILL" sub="Nine changes. Almost all came back." />
       {items.map((s, i) => { const at = tw(s.toLowerCase(), a); const p = ez(at, at + 0.4, abs);
         return <div key={s} style={{position: 'absolute', left: 140 + (i % 5) * 340, top: 480 + Math.floor(i / 5) * 190, width: 300, height: 140, borderRadius: 26, background: 'rgba(255,255,255,0.08)', border: `2px solid ${C.teal}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 46, color: C.ice, opacity: p, transform: `scale(${0.8 + p * 0.2})`}}>{s}</div>; })}

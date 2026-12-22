@@ -36,7 +36,7 @@ const LIST: Sc[] = [
   {from: ss('So remember the stretcher'), C: D.Recap},
   {from: ss('If this changed'), C: D.EndCta},
 ];
-const PLATES: Record<string, string> = {Ignore: 'p6_recovery', India: 'p4_sunrise', Future: 'p4_sunrise', EndCta: 'p1_splash', Exercise: 'p3_treadmill', ThreeTools: 'p5_sleep', Landing: 'p6_recovery', Recap: 'p1_splash'};
+const PLATES: Record<string, string> = {India: 'p4_sunrise', EndCta: 'p1_splash'};
 const nameOf = (C: any) => Object.keys({...A, ...B, ...D}).find((k) => ({...A, ...B, ...D} as any)[k] === C) || '';
 /** slow-motion cinematic plate (same Flow grade) under every graphic scene: fills the frame, ties scenes together */
 const Plate: React.FC<{n: string; dur: number}> = ({n, dur}) => {
