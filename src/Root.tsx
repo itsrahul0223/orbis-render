@@ -4,6 +4,7 @@ import {PcosShort, PCOS_FRAMES} from './pcos/PcosShort';
 import {PcosLong, PL_FRAMES} from './pcoslong/PcosLong';
 import {NipahLong, NP_FRAMES, NipahThumb} from './nipah/NipahLong';
 import {LabelLong, DR_FRAMES, LabelThumb} from './lab/LabelLong';
+import {COLong, DR_FRAMES as CO_FRAMES, COThumb} from './lab/COLong';
 import {RbTest, RbClip} from './rb/RbTest';
 import {GtaSample} from './rb/Gta';
 import {GtaThumb} from './rb/GtaThumb';
@@ -46,7 +47,9 @@ export const Root: React.FC = () => (
     <Composition id="GtaP2" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA2_TOTAL} defaultProps={{part: 2}} />
     <Composition id="PcosShort" component={PcosShort} width={1080} height={1920} fps={30} durationInFrames={PCOS_FRAMES} />
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
-    <Composition id="LabelLong" component={LabelLong} width={1920} height={1080} fps={30} durationInFrames={DR_FRAMES} />
+    <Composition id="COLong" component={COLong} durationInFrames={CO_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="COThumb" component={COThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="LabelLong" component={LabelLong} width={1920} height={1080} fps={30} durationInFrames={DR_FRAMES} />
       <Composition id="LabelThumb" component={LabelThumb} width={1280} height={720} fps={30} durationInFrames={1} />
       <Composition id="NipahLong" component={NipahLong} width={1920} height={1080} fps={30} durationInFrames={NP_FRAMES} />
     <Composition id="PcosLong" component={PcosLong} width={1920} height={1080} fps={30} durationInFrames={PL_FRAMES} />
