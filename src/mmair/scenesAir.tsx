@@ -46,13 +46,16 @@ const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; t: number
     </svg>
   );
 };
-const Node: React.FC<{x: number; y: number; w?: number; h?: number; title: string; sub?: string; icon: any; color?: string; t: number}> = ({x, y, w = 420, h = 440, title, sub, icon, color = GOLD, t}) => (
-  <Panel x={x} y={y} w={w} h={h} t={t} glow={color + '55'}>
-    <div style={{textAlign: 'center'}}><Icon k={icon} size={150} color={color} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: 76, color, marginTop: 16, letterSpacing: -1.5}}>{title}</div>{sub && <div style={{fontFamily: BD, fontWeight: 700, fontSize: 42, color: ICE, marginTop: 8}}>{sub}</div>}</div>
-  </Panel>
-);
-const Head: React.FC<{text: string; sub?: string; t: number; at?: number; y?: number; x?: number; size?: number}> = ({text, sub, t, at = 0.2, y = 200, x = 120, size = 72}) => {
-  const p = ease(at, at + 0.5, t);
+const Node: React.FC<{x: number; y: number; w?: number; h?: number; title: string; sub?: string; icon: any; color?: string; t: number}> = ({x, y, w = 420, h = 440, title, sub, icon, color = GOLD, t}) => {
+  const k = h < 260 ? 0.5 : h < 360 ? 0.72 : 1;
+  return (
+    <Panel x={x} y={y} w={w} h={h} t={t} glow={color + '55'}>
+      <div style={{textAlign: 'center'}}><Icon k={icon} size={Math.round(150 * k)} color={color} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: Math.round(76 * Math.max(k, 0.75)), color, marginTop: Math.round(16 * k), letterSpacing: -1.5, lineHeight: 1.05}}>{title}</div>{sub && <div style={{fontFamily: BD, fontWeight: 700, fontSize: Math.round(42 * Math.max(k, 0.85)), color: ICE, marginTop: 8}}>{sub}</div>}</div>
+    </Panel>
+  );
+};
+const Head: React.FC<{text: string; sub?: string; t: number; at?: number; y?: number; x?: number; size?: number}> = ({text, sub, t, at = 0.2, y: y0 = 200, x = 120, size: s0 = 72}) => {
+  const p = ease(at, at + 0.5, t); const size = Math.round(s0 * 1.16); const y = y0 < 400 ? y0 + 70 : y0;
   return (
     <div style={{position: 'absolute', left: x, top: y, opacity: p, transform: `translateX(${(1 - p) * -50}px)`, display: 'flex', gap: 18}}>
       <div style={{width: 8, background: GOLD, borderRadius: 4, boxShadow: `0 0 24px ${GOLD}`}} />
@@ -147,13 +150,13 @@ export const C1d: React.FC<SP> = ({t, d}) => (
 // CHAPTER 2
 export const C2a: React.FC<SP> = ({t}) => {
   const p = ease(0.4, 3.6, t, (x) => x);
-  const x = 280 + p * 1360, y = 560 - Math.sin(p * Math.PI) * 220;
+  const x = 280 + p * 1280, y = 560 - Math.sin(p * 0.94 * Math.PI) * 220;
   return (
     <Stage tone="navy">
       <Head text="What an airline sells you" t={t} at={0.2} y={170} size={72} />
       <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0}}><path d="M280 560 Q960 120 1640 560" fill="none" stroke="rgba(255,255,255,.25)" strokeWidth="4" strokeDasharray="4 16" /></svg>
-      <div style={{position: 'absolute', left: 240, top: 590, fontFamily: HG, fontWeight: 800, fontSize: 90, color: GOLD}}>A</div>
-      <div style={{position: 'absolute', left: 1620, top: 590, fontFamily: HG, fontWeight: 800, fontSize: 90, color: GOLD}}>B</div>
+      <div style={{position: 'absolute', left: 240, top: 640, fontFamily: HG, fontWeight: 800, fontSize: 90, color: GOLD}}>A</div>
+      <div style={{position: 'absolute', left: 1620, top: 640, fontFamily: HG, fontWeight: 800, fontSize: 90, color: GOLD}}>B</div>
       <div style={{position: 'absolute', left: x - 70, top: y - 70}}><Plane size={140} rot={90 - (p - 0.5) * 70} /></div>
       <Chip x={700} y={800} t={t - 2.4} text="ONE SEAT · A TO B" color={ICE} size={42} />
     </Stage>
@@ -163,7 +166,7 @@ export const C2b: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Head text="A hard business" sub="costs that keep rising · thin margins" t={t} at={0.2} y={160} size={80} />
     {[['Fuel', 'fed'], ['Crews', 'crowd'], ['Airports', 'bank']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={470} w={520} title={n as string} sub="cost goes up" icon={ic} color={[RED, GOLD, AIRBLUE][i]} t={t - 0.9 - i * 1.4} />)}
-    <Chip x={620} y={820} t={t - 5.9} text="ONE BAD YEAR ERASES MANY GOOD ONES" color={RED} size={40} />
+    <Chip x={560} y={960} t={t - 5.9} text="ONE BAD YEAR ERASES MANY GOOD ONES" color={RED} size={40} />
   </Stage>
 );
 export const C2c: React.FC<SP> = ({t, d}) => (
@@ -193,14 +196,14 @@ export const C2d: React.FC<SP> = ({t}) => {
 export const C2e: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <Head text="Delta expects it to keep growing" t={t} at={0.2} y={170} size={72} />
-    <Bars items={[{label: '2025', v: 8.2, shown: '$8.2B', at: 0.6, color: GOLD}, {label: 'next few years (Delta forecast)', v: 10, shown: '$10B', at: 2.0, color: GREEN}]} max={10} x={460} y={300} w={1000} h={640} t={t} bw={230} />
+    <Bars items={[{label: '2025', v: 8.2, shown: '$8.2B', at: 0.6, color: GOLD}, {label: 'next few years (Delta forecast)', v: 10, shown: '$10B', at: 2.0, color: GREEN}]} max={10} x={460} y={400} w={1000} h={520} t={t} bw={230} />
     <Source text="Source: Delta Air Lines 2025 annual report (10-K)" t={t} />
   </Stage>
 );
 export const C2f: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <Head text="Now compare it with this" t={t} at={0.2} y={150} size={70} />
-    <Bars items={[{label: 'Paid by American Express', v: 8.2, shown: '$8.2B', at: 1.0, color: GOLD}, {label: 'Cash made by all Delta operations', v: 8.3, shown: '$8.3B', at: 2.8, color: AIRBLUE}]} max={9} x={300} y={260} w={1100} h={700} t={t} bw={250} />
+    <Bars items={[{label: 'Paid by American Express', v: 8.2, shown: '$8.2B', at: 1.0, color: GOLD}, {label: 'Cash made by all Delta operations', v: 8.3, shown: '$8.3B', at: 2.8, color: AIRBLUE}]} max={9} x={300} y={400} w={1100} h={540} t={t} bw={250} />
     <Panel x={1440} y={400} w={400} h={300} t={t - 5.8} glow="rgba(255,59,48,.4)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 54, color: RED, lineHeight: 1.1}}>Almost the same size.</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 40, color: ICE, marginTop: 14}}>one partner vs the whole airline</div></Panel>
     <Source text="Source: Delta 2025 10-K (operating cash flow $8.3B)" t={t} />
   </Stage>
@@ -224,7 +227,7 @@ export const Ill1: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Chip x={130} y={160} t={t - 0.2} text="ILLUSTRATION · MADE-UP NUMBERS" color={RED} size={40} />
     <Head text="Imagine one card holder" sub="spending on boring things" t={t} at={0.8} y={290} size={90} />
-    <Card x={1150} y={420} t={t - 1.4} tilt={-9} w={440} />
+    <Card x={1300} y={560} t={t - 1.4} tilt={-9} w={440} />
   </Stage>
 );
 export const Ill2: React.FC<SP> = ({t}) => (
@@ -246,7 +249,7 @@ export const Ill4: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <BigStat x={130} y={220} value="A few hundred $" label="paid to the airline over a year, from one person's boring spending" t={t - 0.2} size={150} color={GOLD} w={1500} />
     <Chip x={130} y={760} t={t - 2.2} text="NOT FOR A SEAT" color={RED} size={42} />
-    <Chip x={520} y={760} t={t - 3.4} text="NOTHING TO FUEL OR CARRY" color={RED} size={42} />
+    <Chip x={640} y={760} t={t - 3.4} text="NOTHING TO FUEL OR CARRY" color={RED} size={42} />
   </Stage>
 );
 export const Ill5: React.FC<SP> = ({t}) => (
@@ -277,8 +280,8 @@ export const C3b: React.FC<SP> = ({t}) => (
     <Node x={1380} y={440} w={440} title="AIRLINE" sub="cash today" icon="coin" color={GREEN} t={t - 7.0} />
     <Arrow x1={560} y1={570} x2={720} y2={570} t={t} at={3.0} color={AIRBLUE} />
     <Arrow x1={1200} y1={570} x2={1360} y2={570} t={t} at={6.4} color={GREEN} />
-    <Chip x={720} y={760} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
-    <Chip x={1180} y={860} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
+    <Chip x={100} y={930} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
+    <Chip x={780} y={930} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
   </Stage>
 );
 export const C3c: React.FC<SP> = ({t}) => (
@@ -291,7 +294,7 @@ export const C3c: React.FC<SP> = ({t}) => (
 export const C3d: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Head text="Miles you hold are a debt the airline owes" sub="year-end 2025 · balance of promises" t={t} at={0.2} y={140} size={60} />
-    <Bars items={[{label: 'Delta', v: 9.3, shown: '$9.3B', at: 3.2, color: GOLD}, {label: 'American', v: 10.6, shown: '$10.6B', at: 4.6, color: AIRBLUE}, {label: 'United', v: 7.8, shown: '$7.8B', at: 5.6, color: GREEN}]} max={11} x={330} y={300} w={1260} h={680} t={t} bw={230} />
+    <Bars items={[{label: 'Delta', v: 9.3, shown: '$9.3B', at: 3.2, color: GOLD}, {label: 'American', v: 10.6, shown: '$10.6B', at: 4.6, color: AIRBLUE}, {label: 'United', v: 7.8, shown: '$7.8B', at: 5.6, color: GREEN}]} max={11} x={330} y={420} w={1260} h={520} t={t} bw={230} />
     <Source text="Source: airline 10-K filings, loyalty deferred revenue, Dec 31 2025" t={t} />
   </Stage>
 );
@@ -328,7 +331,7 @@ export const C4c: React.FC<SP> = ({t, d}) => (
 export const C4d: React.FC<SP> = ({t}) => (
   <Stage tone="warm">
     <Head text="Same engine, different airlines" t={t} at={0.2} y={140} size={68} />
-    <Bars items={[{label: 'American · cash from card and partners', v: 6.2, shown: '$6.2B', at: 0.8, color: AIRBLUE}, {label: 'United · partner revenue', v: 3.2, shown: '$3.2B', at: 4.4, color: GREEN}]} max={7} x={340} y={280} w={1240} h={700} t={t} bw={260} />
+    <Bars items={[{label: 'American · cash from card and partners', v: 6.2, shown: '$6.2B', at: 0.8, color: AIRBLUE}, {label: 'United · partner revenue', v: 3.2, shown: '$3.2B', at: 4.4, color: GREEN}]} max={7} x={340} y={400} w={1240} h={540} t={t} bw={260} />
     <Source text="Source: American and United FY2025 10-Ks" t={t} />
   </Stage>
 );
@@ -430,11 +433,11 @@ export const C6c: React.FC<SP> = ({t}) => (
   <Stage tone="red">
     <Chip x={130} y={150} t={t - 0.2} text="FEBRUARY 2015" color={GOLD} size={42} />
     <Head text="Delta removed its published award chart" sub="nobody could see in advance what a ticket costs in miles" t={t} at={0.5} y={230} size={64} />
-    <Panel x={260} y={520} w={1400} h={380} t={t - 1.0} glow="rgba(255,59,48,.3)">
+    <Panel x={260} y={505} w={1400} h={330} t={t - 1.0} glow="rgba(255,59,48,.3)">
       {[['Domestic', '25,000'], ['Europe', '60,000'], ['Asia', '75,000']].map(([a, b], i) => <div key={i} style={{display: 'flex', justifyContent: 'space-between', fontFamily: MN, fontWeight: 700, fontSize: 40, color: WHITE, padding: '14px 40px', opacity: 1 - ease(4.5 + i * 0.3, 5.0 + i * 0.3, t), transform: `translateX(${ease(4.5 + i * 0.3, 5.4 + i * 0.3, t) * 400}px)`}}><span>{a}</span><span style={{color: GOLD}}>{b}</span></div>)}
       <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', fontFamily: HG, fontWeight: 800, fontSize: 90, color: RED, opacity: ease(5.2, 5.8, t)}}>? ? ?</div>
     </Panel>
-    <Chip x={540} y={940} t={t - 8.0} text="your points did not disappear. the price tag did." color={GOLD} size={40} />
+    <Chip x={380} y={866} t={t - 8.0} text="your points did not disappear. the price tag did." color={GOLD} size={40} />
     <Source text="Illustrative table. Source for the change: Skift, Feb 2015" t={t} />
   </Stage>
 );

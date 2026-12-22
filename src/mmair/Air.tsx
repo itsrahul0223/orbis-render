@@ -9,8 +9,20 @@ const Scene: React.FC<{k: string; a: number; d: number; o: any}> = ({k, a, d, o}
   const f = useCurrentFrame(); const t = f / FPS;
   const R: any = require('./registry').REG; const C = R[k];
   if (!C) return <AbsoluteFill style={{background: '#300'}} />;
-  const c = () => 0; const p = Math.min(1, t / Math.max(d, 1));
-  return <AbsoluteFill style={{transform: `scale(${1 + 0.045 * p}) translate(${(0.5 - p) * 18}px, ${(0.5 - p) * 8}px)`}}><C t={t} a={a} d={d} c={c} {...o} /></AbsoluteFill>;
+  const c = () => 0; const p = Math.min(1, t / Math.max(d, 1)); const sw = Math.min(1, t / 0.55);
+  return <AbsoluteFill style={{opacity: Math.min(1, 0.35 + t / 0.25), transform: `scale(${1 + 0.045 * p}) translate(${(0.5 - p) * 18}px, ${(0.5 - p) * 8}px)`}}><C t={t} a={a} d={d} c={c} {...o} />{sw < 1 && <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${sw * 160 - 45}%, rgba(242,193,78,${0.38 * (1 - sw)}) ${sw * 160 - 20}%, transparent ${sw * 160}%)`, mixBlendMode: 'screen'}} />}</AbsoluteFill>;
+};
+const CH: [number, string][] = [[23.96, 'THE LOAN THAT MADE NO SENSE'], [57.44, 'THE PRODUCT IS NOT THE SEAT'], [154.48, 'WHAT AMERICAN EXPRESS IS BUYING'], [210.46, 'WHY THE PLANE IS THE MARKETING'], [289.14, 'WHEN THE PLANES STOPPED'], [323.7, 'THE CATCH'], [397.4, 'WHAT IT MEANS FOR YOU']];
+const Ticker: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  let n = 0; for (let i = 0; i < CH.length; i++) if (t >= CH[i][0] + 3.5) n = i + 1;
+  const prog = Math.min(1, t / TOTAL_S);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: 0, bottom: 0, width: '100%', height: 8, background: 'rgba(255,255,255,.12)'}}><div style={{width: `${prog * 100}%`, height: '100%', background: 'linear-gradient(90deg,#FF3B30,#F2C14E)', boxShadow: '0 0 18px rgba(242,193,78,.8)'}} /></div>
+      {n > 0 && t < 433 && <div style={{position: 'absolute', right: 56, bottom: 34, fontFamily: "'MN', monospace", fontWeight: 700, fontSize: 28, letterSpacing: '0.16em', color: '#F2C14E', textShadow: '0 2px 14px rgba(0,0,0,.9)', padding: '8px 18px', borderRadius: 999, background: 'rgba(8,14,24,.6)', border: '1.5px solid rgba(242,193,78,.5)'}}>{String(n).padStart(2, '0')} · {CH[n - 1][1]}</div>}
+    </AbsoluteFill>
+  );
 };
 export const Air: React.FC = () => (
   <AbsoluteFill style={{background: '#0A111C'}}>
@@ -20,6 +32,7 @@ export const Air: React.FC = () => (
       return <Sequence key={i} from={from} durationInFrames={dur} layout="none"><AbsoluteFill><BeatCtx.Provider value={b.a}><Scene k={b.k} a={b.a} d={b.b - b.a} o={b.o || {}} /></BeatCtx.Provider></AbsoluteFill></Sequence>;
     })}
     <Overlays />
+    <Ticker />
     <Finish />
     <Brand />
     <Audio src={staticFile('mmair/mix.mp3')} />
