@@ -1,1 +1,1 @@
-PcosLong ep/lumina-pcos-long 8005 600
+NipahLong ep/lumina-nipah 6745 450

@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, AbsoluteFill} from 'remotion';
 import {PcosShort, PCOS_FRAMES} from './pcos/PcosShort';
 import {PcosLong, PL_FRAMES} from './pcoslong/PcosLong';
+import {NipahLong, NP_FRAMES, NipahThumb} from './nipah/NipahLong';
 import {RbTest, RbClip} from './rb/RbTest';
 import {GtaSample} from './rb/Gta';
 import {GtaThumb} from './rb/GtaThumb';
@@ -43,6 +44,8 @@ export const Root: React.FC = () => (
     <Composition id="GtaP1" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA_TOTAL} defaultProps={{part: 1}} />
     <Composition id="GtaP2" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA2_TOTAL} defaultProps={{part: 2}} />
     <Composition id="PcosShort" component={PcosShort} width={1080} height={1920} fps={30} durationInFrames={PCOS_FRAMES} />
+    <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
+    <Composition id="NipahLong" component={NipahLong} width={1920} height={1080} fps={30} durationInFrames={NP_FRAMES} />
     <Composition id="PcosLong" component={PcosLong} width={1920} height={1080} fps={30} durationInFrames={PL_FRAMES} />
     <Composition id="Video" component={Video} width={W} height={H} fps={FPS} durationInFrames={TOTAL_FRAMES} />
     <Composition id="AntLong" component={AntLong} durationInFrames={ANT_LONG_FRAMES} fps={30} width={1920} height={1080} />
