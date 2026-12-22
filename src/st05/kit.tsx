@@ -123,7 +123,7 @@ export const QrAd: React.FC<{abs: number; at: number; dur?: number}> = ({abs, at
   const p = pop(abs, at); const out = ez(dur - 0.5, dur, t);
   return (
     <div style={{position: 'absolute', right: 40, bottom: 190, transform: `translateX(${(1 - p) * 260 + out * 260}px)`, width: 250, padding: 16, borderRadius: 24, background: 'rgba(10,22,48,0.88)', border: '2px solid rgba(45,212,191,0.5)', boxShadow: '0 20px 60px rgba(0,0,0,0.5)', textAlign: 'center', fontFamily: BODY}}>
-      <Img src={staticFile('st04/qr.png')} style={{width: 218, height: 218, borderRadius: 12}} />
+      <Img src={staticFile('st05/qr.png')} style={{width: 218, height: 218, borderRadius: 12}} />
       <div style={{color: C.ice, fontWeight: 700, fontSize: 24, marginTop: 8, lineHeight: 1.2}}>Cheap medicine info, every week</div>
       <div style={{color: C.teal, fontWeight: 600, fontSize: 21, marginTop: 4}}>Follow Lumina Care on WhatsApp</div>
     </div>

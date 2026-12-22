@@ -151,3 +151,50 @@ export const BigQuestion: React.FC<{t: number; top: string; big: string}> = ({t,
     </div>
   </AbsoluteFill>
 );
+
+export const Beam: React.FC<{t: number}> = ({t}) => {
+  const k = ez(2, 5, t);
+  return (
+    <AbsoluteFill><Bg t={t} />
+      <svg width={W} height={H}>
+        <rect x={0} y={820} width={W} height={260} fill="#1c2942" />
+        <polygon points={`${940 - 420 * k},200 ${980 - 420 * k},200 ${1050 + 500 * k},840 ${870 - 40 * k},840`} fill="#FFD36B" opacity={0.5 - 0.22 * k} />
+        <ellipse cx={960 + 230 * k} cy={845} rx={110 + 500 * k} ry={36} fill="#FFD36B" opacity={1 - 0.55 * k} />
+        <rect x={920 - 420 * k} y={130} width={80} height={90} rx={12} fill="#8FA3C4" />
+      </svg>
+      <Label x={1220} y={180} t={t} at={0.4} size={60}>{k < 0.5 ? 'Straight: bright spot' : 'Tilted: same light,'}</Label>
+      {k >= 0.5 && <Label x={1220} y={260} t={t} at={3.5} size={60} color={C.amber}>spread thin</Label>}
+    </AbsoluteFill>
+  );
+};
+
+export const LandWater: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} />
+    {[['North: mostly land', 'heats fast', C.amber, 1], ['South: mostly ocean', 'heats slowly', C.blue, 0.35]].map(([a, b, col, sp], i) => {
+      const h = 520 * ez(0.6, 0.6 + 2 / Number(sp), t) * (i ? 0.45 : 1);
+      return (<React.Fragment key={i}>
+        <div style={{position: 'absolute', left: 340 + i * 900, top: 800 - h, width: 340, height: h, borderRadius: 24, background: col as string}} />
+        <Label x={250 + i * 900} y={830} t={t} at={0.2 + i * 0.5} size={54}>{a}</Label>
+        <Label x={340 + i * 900} y={910} t={t} at={0.5 + i * 0.5} size={40} color={C.dim}>{b}</Label>
+      </React.Fragment>); })}
+    <Label x={640} y={90} t={t} at={0.1} size={70}>Why the south stays mild</Label>
+  </AbsoluteFill>
+);
+
+export const Recap: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} />
+    {['Not caused by being near the Sun', 'Caused by the tilt: height and hours', 'Distance: only a small supporting role'].map((s, i) => (
+      <Glass key={i} x={260} y={190 + i * 240} w={1400} h={180} style={{opacity: ez(0.5 + i * 2.2, 1 + i * 2.2, t)}}>
+        <div style={{padding: '48px 60px', fontFamily: HEAD, fontSize: 60, color: i === 1 ? C.amber : C.ice}}>{s}</div>
+      </Glass>
+    ))}
+  </AbsoluteFill>
+);
+
+export const EndCta: React.FC<{t: number}> = ({t}) => (
+  <AbsoluteFill><Bg t={t} />
+    <Label x={520} y={260} t={t} at={0.2} size={110}>Follow Science Today</Label>
+    <Label x={690} y={480} t={t} at={1.2} size={80} color={C.amber}>Share this video</Label>
+    <Label x={560} y={680} t={t} at={2.4} size={48} color={C.dim}>Ask your friend first. Then send this.</Label>
+  </AbsoluteFill>
+);
