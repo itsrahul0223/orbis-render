@@ -38,9 +38,11 @@ export const IngotStack: React.FC<{cx: number; base: number; rows: number; w?: n
 export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: number; children?: React.ReactNode; glow?: string; pad?: number}> = ({x, y, w, h, t = 1, children, glow = 'rgba(242,193,78,.25)', pad = 28}) => {
   const p = ease(0, 0.5, t);
   const fl = Math.sin(t * 1.1 + x * 0.01) * 6;
+  const side = x + w / 2 < 960 ? 1 : -1;
+  const ry = (1 - p) * -55 * side + side * (7 + Math.sin(t * 0.7 + x) * 4), rx = (1 - p) * 14 + Math.cos(t * 0.6 + y) * 2.5;
   const sh = ((t + x * 0.0009) % 4.5) / 0.9;
   return (
-    <div style={{position: 'absolute', left: x, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: p, borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `0 30px 80px rgba(0,0,0,.5), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div>
+    <div style={{position: 'absolute', left: x, transform: `perspective(1500px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${0.88 + 0.12 * p})`, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: p, borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `${side * -14}px 16px 0 -2px rgba(6,10,18,.85), 0 46px 90px rgba(0,0,0,.6), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div>
   );
 };
 
@@ -99,8 +101,28 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
       const c = it.color || GOLD;
       return (
         <div key={i}>
-          <div style={{position: 'absolute', left: cx - bw / 2, bottom: 60, width: bw, height: bh, borderRadius: '14px 14px 0 0', background: `linear-gradient(180deg, ${c}, ${c}88)`, boxShadow: `0 0 40px ${c}66`}} />
-          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + bh + 12, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), ...TN}}>{it.shown}</div>
+          {(() => {
+            const full = (h - 140) * it.v / max, ch = 26, n = Math.max(3, Math.round(full / ch)), step = full / n, rx = bw / 2, ry = bw * 0.13;
+            return (
+              <svg width={bw + 40} height={full + 260} style={{position: 'absolute', left: cx - bw / 2 - 20, bottom: 60 - ry - 10, overflow: 'visible', filter: `drop-shadow(0 0 26px ${c}66)`}}>
+                {Array.from({length: n}).map((_, k) => {
+                  const q = ease(it.at + k * (0.9 / n), it.at + k * (0.9 / n) + 0.35, t, EO);
+                  if (q <= 0) return null;
+                  const yy = full + 260 - ry - 10 - (k + 1) * step - (1 - q) * 190, jit = Math.sin(k * 7.3 + i * 3) * 6, side = step * 0.84;
+                  return (
+                    <g key={k} opacity={Math.min(1, q * 2)} transform={`translate(${20 + jit},${yy})`}>
+                      <path d={`M0 0 V${side} A${rx} ${ry} 0 0 0 ${bw} ${side} V0 Z`} fill={c} />
+                      <path d={`M0 0 V${side} A${rx} ${ry} 0 0 0 ${bw} ${side} V0 Z`} fill="rgba(0,0,0,.34)" />
+                      <path d={`M${bw * 0.16} ${ry * 0.6} V${side + ry * 0.6} M${bw * 0.3} ${ry * 0.9} V${side + ry * 0.9}`} stroke="rgba(255,255,255,.3)" strokeWidth="5" />
+                      <ellipse cx={rx} cy={0} rx={rx} ry={ry} fill={c} />
+                      <ellipse cx={rx} cy={0} rx={rx * 0.74} ry={ry * 0.72} fill="rgba(255,255,255,.18)" stroke="rgba(0,0,0,.25)" strokeWidth="2" />
+                    </g>
+                  );
+                })}
+              </svg>
+            );
+          })()}
+          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), ...TN}}>{it.shown}</div>
           <div style={{position: 'absolute', left: cx - 230, width: 460, bottom: -26, textAlign: 'center', fontFamily: BD, fontWeight: 700, fontSize: 36, lineHeight: 1.1, color: WHITE, padding: '8px 12px', borderRadius: 14, background: 'rgba(8,14,24,.82)', opacity: ease(it.at, it.at + 0.4, t)}}>{it.label}</div>
         </div>
       );

@@ -45,6 +45,11 @@ const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; t: number
     <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0, opacity: Math.min(1, p * 3)}}>
       <line x1={x1} y1={y1} x2={ex} y2={ey} stroke={color} strokeWidth={w} strokeLinecap="round" strokeDasharray="2 14" />
       <polygon points="0,-16 28,0 0,16" fill={color} transform={`translate(${ex},${ey}) rotate(${(ang * 180) / Math.PI})`} />
+      {p >= 1 && Array.from({length: 4}).map((_, k) => { const u = ((t - at) * 0.55 + k / 4) % 1; const cx = x1 + (x2 - x1) * u, cy = y1 + (y2 - y1) * u - Math.sin(u * Math.PI) * 46; const sq = Math.abs(Math.cos((t * 4 + k * 1.7))) * 0.75 + 0.25; return (
+        <g key={k} transform={`translate(${cx},${cy}) scale(${sq},1)`} opacity={Math.min(1, Math.sin(u * Math.PI) * 3)}>
+          <circle r="26" fill="#f2c14e" stroke="#9c741c" strokeWidth="4" /><circle r="17" fill="none" stroke="#fff3c4" strokeWidth="2.5" />
+          <text y="11" textAnchor="middle" fontSize="30" fontWeight={800} fill="#8a6412">$</text>
+        </g>); })}
     </svg>
   );
 };
@@ -246,7 +251,7 @@ export const Ill3: React.FC<SP> = ({t, d}) => (
     <Node x={170} y={470} w={480} title="BANK" sub="gives you miles as reward" icon="bank" color={GOLD} t={t - 0.8} />
     <Node x={1250} y={470} w={480} title="AIRLINE" sub="gets the cash" icon="coin" color={GREEN} t={t - 1.6} />
     <Arrow x1={680} y1={600} x2={1220} y2={600} t={t} at={2.0} color={GREEN} w={8} />
-    <div style={{position: 'absolute', left: 800, top: 520, fontFamily: MN, fontWeight: 700, fontSize: 40, color: GREEN, opacity: ease(2.6, 3.1, t)}}>$ $ $</div>
+    <div style={{position: 'absolute', left: 800, top: 520, fontFamily: MN, fontWeight: 700, fontSize: 40, color: GREEN, opacity: ease(2.6, 3.1, t)}}></div>
   </Stage>
 );
 export const Ill4: React.FC<SP> = ({t}) => (
