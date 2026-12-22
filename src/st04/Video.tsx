@@ -76,6 +76,8 @@ export const St04: React.FC = () => {
     <AbsoluteFill style={{background: '#050A18'}}>
       <Fonts />
       <Audio src={staticFile('st04/voice.mp3')} />
+      {/* synthesized ambient bed (own, copyright-free), well under the voice */}
+      <Audio src={staticFile('st04/music.mp3')} loop volume={0.22} />
       <SentCam abs={abs}>
       {SCENES.map((sc, i) => (
         <Sequence key={i} from={Math.round(sc.from * FPS)} durationInFrames={Math.max(1, Math.round((sc.to - sc.from) * FPS))} layout="none">

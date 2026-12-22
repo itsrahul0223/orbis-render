@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, Sequence, useCurrentFrame, spring} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, staticFile, Sequence, useCurrentFrame, spring} from 'remotion';
 import {C, HEAD, BODY, FPS, SENT} from './kit';
 
 /** punch-in inserts: a new full-frame shot (re-framed Flow clip) + the key words, about every 10 s, so no layout holds too long */
@@ -61,6 +61,7 @@ export const Inserts: React.FC<{abs: number}> = () => (
       return (
         <Sequence key={k} from={Math.round(s[1] * FPS)} durationInFrames={Math.round(DUR * FPS)}>
           <Card i={i} k={k} />
+          <Audio src={staticFile('st04/whoosh.mp3')} volume={0.18} />
         </Sequence>
       );
     })}
