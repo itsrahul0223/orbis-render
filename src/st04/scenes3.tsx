@@ -21,10 +21,10 @@ export const Landing: React.FC<SP> = ({a}) => {
       <Film clips={['p6_recovery', 'p1_splash', 'p6_recovery']} />
       <Sec abs={abs} at={a} title="LANDING DAY" sub="Gravity came back all at once" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
-        <line x1="200" y1="760" x2="1720" y2="760" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
-        <line x1="200" y1="760" x2={200 + 1520 * prog} y2="760" stroke={C.teal} strokeWidth="10" strokeLinecap="round" />
-        {steps.map((s, i) => <g key={s}><circle cx={200 + i * 380} cy="760" r="22" fill={prog >= i / 4 ? C.amber : '#27395f'} stroke="#fff" strokeWidth="3" />
-          <text x={200 + i * 380} y="830" fill={C.ice} fontSize="34" textAnchor="middle" fontFamily="Inter" fontWeight="600">{s}</text></g>)}
+        <line x1="320" y1="760" x2="1600" y2="760" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
+        <line x1="320" y1="760" x2={320 + 1280 * prog} y2="760" stroke={C.teal} strokeWidth="10" strokeLinecap="round" />
+        {steps.map((s, i) => <g key={s}><circle cx={320 + i * 320} cy="760" r="22" fill={prog >= i / 4 ? C.amber : '#27395f'} stroke="#fff" strokeWidth="3" />
+          <text x={320 + i * 320} y="830" fill={C.ice} fontSize="34" textAnchor="middle" fontFamily="Inter" fontWeight="600">{s}</text></g>)}
       </svg>
       <Chip x={960} y={500} text="NASA: in good health, recovering" at={tw('NASA', a)} abs={abs} color={C.teal} size={44} />
       <Chip x={960} y={640} text="Weeks of rehab, not days" at={tw('weeks', a)} abs={abs} color={C.amber} size={44} />
