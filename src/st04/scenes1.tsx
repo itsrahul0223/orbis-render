@@ -68,7 +68,7 @@ export const Hook: React.FC<SP> = ({a}) => {
   const day = ez(tw('286', a), tw('286', a) + 1.2, abs, Easing.out(Easing.exp));
   return (
     <AbsoluteFill>
-      <Film clips={['p1_splash', 'p2_float', 'p6_recovery']} />
+      <Film clips={['p1_splash', 'p1_splash', 'p6_recovery']} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,10,24,0.6) 0%, transparent 40%, rgba(5,10,24,0.78) 100%)'}} />
       <Kinetic words={[['WHAT', tw('^what$', 0)], ['DOES', tw('^does$', 0)], ['SPACE', tw('^space$', 0)], ['DO TO', tw('^do$', 0)], ['YOUR BODY?', tw('^body\\?', 0)]]} abs={abs} size={118} y={90} hl={[2]} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 220, color: C.amber, opacity: day, textShadow: '0 0 70px rgba(255,176,32,0.5)', transform: `scale(${0.85 + day * 0.15})`}}>
