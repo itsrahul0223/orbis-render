@@ -62,11 +62,11 @@ export const India: React.FC<SP> = ({a, b}) => {
   return (
     <AbsoluteFill>
       <Bg t={abs} hue={0} />
-      <IndiaMap w={W} h={H} center={[80, 21]} scale={1.1 + t * 0.01}>{(P) => { const [x, y] = P(SRI); const k = (t * 1.3) % 1;
+      <IndiaMap w={W} h={H} center={[88, 21]} scale={1.1 + t * 0.01}>{(P) => { const [x, y] = P(SRI); const k = (t * 1.3) % 1;
         return <g><circle cx={x} cy={y} r={10 + k * 60} fill="none" stroke={C.amber} strokeWidth={4 * (1 - k)} opacity={1 - k} /><circle cx={x} cy={y} r={12} fill={C.amber} stroke="#fff" strokeWidth={3} /></g>; }}</IndiaMap>
       <Sec abs={abs} at={a} title="NOW, INDIA" sub="Gaganyaan: about 400 km" />
-      <BarRow x={1080} y={430} w={760} label="Gaganyaan trip" value={3} max={286} at={tw('few', a)} abs={abs} color={C.teal} unit=" days (a few)" fmt={(n) => (n < 3 ? '1' : '3')} />
-      <BarRow x={1080} y={600} w={760} label="Sunita Williams stay" value={286} max={286} at={tw('long', a)} abs={abs} color={C.amber} unit=" days" dur={2.2} />
+      <BarRow x={1040} y={430} w={780} label="Gaganyaan trip" value={3} max={286} at={tw('few', a)} abs={abs} color={C.teal} unit=" days (a few)" fmt={(n) => (n < 3 ? '1' : '3')} />
+      <BarRow x={1040} y={600} w={780} label="Sunita Williams stay" value={286} max={286} at={tw('long', a)} abs={abs} color={C.amber} unit=" days" dur={2.2} />
       <Chip x={1460} y={800} text="Fluid shift + space sickness" at={tw('fluid', a)} abs={abs} color={C.blue} size={38} />
       <Chip x={1460} y={880} text="Big bone/muscle loss = long stays" at={tw('losses', a)} abs={abs} color={C.red} size={34} />
     </AbsoluteFill>

@@ -164,7 +164,7 @@ export const Fluid: React.FC<SP> = ({a}) => {
 /** 5 BONES: cross-section loses density 1%/month over 9 months */
 export const Bones: React.FC<SP> = ({a}) => {
   const t = useLocal(), abs = a + t;
-  const m = ez(tw('density', a), tw('density', a) + 6, abs) * 9;
+  const m = ez(a + 3, a + 24, abs, Easing.inOut(Easing.cubic)) * 9;
   const holes = React.useMemo(() => Array.from({length: 120}, (_, i) => ({x: 40 + ((i * 97) % 340), y: 40 + ((i * 59) % 340), r: 6 + (i % 5) * 2, k: (i % 40) / 40})), []);
   return (
     <AbsoluteFill>
