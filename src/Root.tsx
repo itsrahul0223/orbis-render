@@ -47,7 +47,7 @@ export const Root: React.FC = () => (
     <Composition id="PcosShort" component={PcosShort} width={1080} height={1920} fps={30} durationInFrames={PCOS_FRAMES} />
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
     <Composition id="DrugLong" component={DrugLong} width={1920} height={1080} fps={30} durationInFrames={DR_FRAMES} />
-      <Composition id="DrugThumb" component={DrugThumb} width={1280} height={720} durationInFrames={1} />
+      <Composition id="DrugThumb" component={DrugThumb} width={1280} height={720} fps={30} durationInFrames={1} />
       <Composition id="NipahLong" component={NipahLong} width={1920} height={1080} fps={30} durationInFrames={NP_FRAMES} />
     <Composition id="PcosLong" component={PcosLong} width={1920} height={1080} fps={30} durationInFrames={PL_FRAMES} />
     <Composition id="Video" component={Video} width={W} height={H} fps={FPS} durationInFrames={TOTAL_FRAMES} />

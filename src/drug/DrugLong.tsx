@@ -22,25 +22,26 @@ export const SHOTS: Shot[] = [
   {a: 29.4, b: 33.5, src: 'M3', ss: 3.5, ov: 'big', t: 'They did not meet the set quality'},
   {a: 33.5, b: 38.7, src: 'M4', ss: 0, ov: 'title', t: 'What failed?', t2: 'Paracetamol samples'},
   {a: 38.7, b: 43.9, src: 'M4', ss: 2.5, ov: 'chips', t: 'Dissolution test', t2: 'Tablet may not dissolve on time'},
-  {a: 43.9, b: 50, src: 'M5', ss: 0, ov: 'chips', t: 'Amoxicillin + Clavulanate', t2: '2 batches failed', sub: true},
-  {a: 50, b: 55.2, src: 'M5', ss: 2.6, ov: 'big', t: 'A weak antibiotic may not clear infection'},
+  {a: 43.9, b: 46.5, src: 'M5', ss: 0, ov: 'chips', t: 'Amoxicillin + Clavulanate', t2: '2 batches failed'},
+  {a: 46.5, b: 50, src: 'M1', ss: 4, ov: 'chips', t: 'Two tests failed', t2: 'dissolution and clavulanate level', sub: true},
+  {a: 50, b: 55.2, src: 'M4', ss: 4, ov: 'big', t: 'A weak antibiotic may not clear infection'},
   {a: 55.2, b: 58.6, src: 'M6', ss: 0, ov: 'title', t: 'The bigger worry:', t2: 'drips and injections'},
   {a: 58.6, b: 63.1, src: 'X', bg: 'M6', ss: 0, ov: 'count', t: '5', t2: 'batches of Ringer lactate drip failed'},
   {a: 63.1, b: 66.3, src: 'M6', ss: 2.5, ov: 'chips', t: '3 failed sterility', t2: 'a germ risk'},
-  {a: 66.3, b: 71.7, src: 'M6', ss: 0.5, ov: 'big', t: 'An oxytocin injection sample failed sterility too'},
+  {a: 66.3, b: 71.7, src: 'M5', ss: 3.4, ov: 'big', t: 'An oxytocin injection sample failed sterility too'},
   {a: 71.7, b: 74.8, src: 'M9', ss: 0, ov: 'title', t: "Don't panic.", t2: 'Know this first'},
-  {a: 74.8, b: 77.2, src: 'M9', ss: 3, ov: 'big', t: 'Failed does not mean fake'},
-  {a: 77.2, b: 81.8, src: 'X', bg: 'M9', ss: 0, ov: 'note', t: 'Only the tested batch', t2: 'Not the whole company or every strip', qr: true},
-  {a: 81.8, b: 86.7, src: 'M7', ss: 1, ov: 'step', n: 1, t: 'Find the Batch Number', t2: 'printed on your strip'},
+  {a: 74.8, b: 77.2, src: 'M3', ss: 4, ov: 'big', t: 'Failed does not mean fake'},
+  {a: 77.2, b: 81.8, src: 'X', bg: 'M3', ss: 1, ov: 'note', t: 'Only the tested batch', t2: 'Not the whole company or every strip', qr: true},
+  {a: 81.8, b: 86.7, src: 'M7', ss: 0, ov: 'step', n: 1, t: 'Find the Batch Number', t2: 'printed on your strip'},
   {a: 86.7, b: 91.2, src: 'M8', ss: 0, ov: 'step', n: 2, t: 'Open the CDSCO website', t2: 'NSQ Drug Alert page'},
   {a: 91.2, b: 94.9, src: 'M8', ss: 3.8, ov: 'step', n: 3, t: 'Match all three', t2: 'name, batch, company'},
   {a: 94.9, b: 99.9, src: 'M2', ss: 2.5, ov: 'note', t: 'All three match?', t2: 'Stop that strip. Show a pharmacist or doctor', sub: true},
-  {a: 99.9, b: 103.6, src: 'M9', ss: 1, ov: 'title', t: "Don't stop", t2: 'your medicine'},
-  {a: 103.6, b: 107.3, src: 'M9', ss: 4, ov: 'chips', t: 'BP, sugar, heart', t2: 'Ask your doctor first'},
+  {a: 99.9, b: 103.6, src: 'M9', ss: 0, ov: 'title', t: "Don't stop", t2: 'your medicine'},
+  {a: 103.6, b: 107.3, src: 'M5', ss: 3.4, ov: 'chips', t: 'BP, sugar, heart', t2: 'Ask your doctor first'},
   {a: 107.3, b: 115.1, src: 'X', bg: 'M8', ss: 0, ov: 'count', t: '1800 180 3024', t2: 'PvPI toll-free: report side effects', n: 170, qr: true},
   {a: 115.1, b: 119, src: 'M10', ss: 0, ov: 'title', t: '3 habits', t2: 'for every home'},
   {a: 119, b: 123, src: 'M2', ss: 0.5, ov: 'chips', t: 'Licensed medical store', t2: 'every time'},
-  {a: 123, b: 127, src: 'M9', ss: 2, ov: 'chips', t: 'Take the bill', t2: 'batch number is on it'},
+  {a: 123, b: 127, src: 'M9', ss: 0, ov: 'chips', t: 'Take the bill', t2: 'batch number is on it'},
   {a: 127, b: 131.7, src: 'M1', ss: 1, ov: 'end'},
   {a: 131.7, b: 136.13, src: 'M10', ss: 2, ov: 'end2'},
 ];
@@ -190,7 +191,7 @@ const Overlay: React.FC<{s: Shot; f: number}> = ({s, f}) => {
     case 'title': return <Title f={f} t={s.t} t2={s.t2} size={110} />;
     case 'big': return <Big f={f} t={s.t ?? ''} />;
     case 'chips': return <Chips f={f} t={s.t} t2={s.t2} />;
-    case 'count': return <Count f={f} t={s.t} t2={s.t2} size={s.n} />;
+    case 'count': return <><Count f={f} t={s.t} t2={s.t2} size={s.n} />{(s.t === '53' || s.t === '5') && <Tally f={f} n={Number(s.t)} />}</>;
     case 'dots': return <Dots f={f} t={s.t} t2={s.t2} />;
     case 'dates': return <Dates f={f} t={s.t} t2={s.t2} />;
     case 'chain': return <Chain f={f} />;
@@ -233,19 +234,32 @@ const Backdrop: React.FC<{f: number; vir?: boolean; transparent?: boolean}> = ({
   );
 };
 
+const Tally: React.FC<{f: number; n: number}> = ({f, n}) => {
+  const big = n < 10; const cols = big ? n : 9; const w = big ? 92 : 62; const h = big ? 250 : 34;
+  return (
+    <div style={{position: 'absolute', right: 110, top: big ? 420 : 620, display: 'grid', gridTemplateColumns: `repeat(${cols}, ${w}px)`, gap: big ? 28 : 24}}>
+      {Array.from({length: n}).map((_, i) => {
+        const k = interpolate(f, [8 + i * (big ? 7 : 1.6), 16 + i * (big ? 7 : 1.6)], [0, 1], clamp);
+        return <div key={i} style={{width: w, height: h, borderRadius: 60, opacity: k, transform: `scale(${0.4 + 0.6 * k}) translateY(${Math.sin((f + i * 9) / 14) * 4}px)`, background: 'linear-gradient(180deg,#ff6b6b 0 50%,#f4ead2 50% 100%)', boxShadow: '0 0 26px rgba(255,90,90,.45)'}} />;
+      })}
+    </div>
+  );
+};
+
 const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const f = useCurrentFrame(); const e = Easing.inOut(Easing.cubic)(f / Math.max(1, len));
   if (s.src === 'X') return (
     <AbsoluteFill>
-      {s.bg ? <AbsoluteFill style={{overflow: 'hidden', background: '#05090c'}}><AbsoluteFill style={{transform: 'scale(1.25)'}}><OffthreadVideo src={staticFile(`drug/${s.bg}.mp4`)} startFrom={Math.round(Math.min(s.ss + 1, 5) * DR_FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(14px) brightness(.42) saturate(1.1)'}} /></AbsoluteFill><AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 50%, rgba(18,58,66,.55), rgba(5,9,12,.7))'}} /></AbsoluteFill> : null}
+      {s.bg ? <AbsoluteFill style={{overflow: 'hidden', background: '#05090c'}}><AbsoluteFill style={{transform: 'scale(1.25)'}}><OffthreadVideo src={staticFile(`drug/${s.bg}.mp4`)} startFrom={s.bg === 'M9' ? 0 : Math.round(Math.min(s.ss + 1, 5) * DR_FPS)} playbackRate={s.bg === 'M9' ? 0.4 : 1} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(5px) brightness(.62) saturate(1.1)'}} /></AbsoluteFill><AbsoluteFill style={{background: 'radial-gradient(ellipse at 70% 50%, rgba(18,58,66,.55), rgba(5,9,12,.7))'}} /></AbsoluteFill> : null}
       <Backdrop f={f} vir={!!s.vir} transparent={!!s.bg} />
     </AbsoluteFill>
   );
+  const rate = s.src === 'M9' ? 0.55 : 1;
   const ss = Math.max(0, Math.min(s.ss, 8 - len / DR_FPS - 0.15));
-  const z = 1.1 + 0.08 * e;
+  const z = 1.1 + 0.08 * e + (len > 4.2 * DR_FPS && f >= len / 2 ? 0.13 : 0); // mid-shot punch-in
   return (
     <AbsoluteFill style={{background: '#0b0c0f', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '20% 30%'}}><OffthreadVideo src={staticFile(`drug/${s.src}.mp4`)} startFrom={Math.round(ss * DR_FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06) saturate(1.05)'}} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${s.src === 'M10' ? z + 0.46 : z})`, transformOrigin: s.src === 'M10' ? '48% 100%' : '20% 30%'}}><OffthreadVideo src={staticFile(`drug/${s.src}.mp4`)} startFrom={Math.round(ss * DR_FPS)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06) saturate(1.05)'}} /></AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(135deg, rgba(255,170,90,.12), rgba(40,150,160,.16))', mixBlendMode: 'soft-light'}} />
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,12,15,.72) 0%, rgba(11,12,15,.3) 45%, rgba(11,12,15,0) 72%)'}} />
     </AbsoluteFill>
@@ -299,7 +313,7 @@ export const DrugLong: React.FC = () => {
 export const DrugThumb: React.FC = () => (
   <AbsoluteFill style={{background: '#05090c', overflow: 'hidden'}}>
     <FontLoader /><FontLoader2 />
-    <AbsoluteFill style={{transform: 'scale(1.12)', transformOrigin: '80% 40%'}}><OffthreadVideo src={staticFile('drug/M2.mp4')} startFrom={100} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.12) saturate(1.1)'}} /></AbsoluteFill>
+    <AbsoluteFill style={{transform: 'translateX(270px) scale(1.44)', transformOrigin: '50% 30%'}}><OffthreadVideo src={staticFile('drug/M2.mp4')} startFrom={100} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.12) saturate(1.1)'}} /></AbsoluteFill>
     <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,9,12,.94) 0%, rgba(5,9,12,.7) 52%, rgba(5,9,12,0) 80%)'}} />
     <div style={{position: 'absolute', left: 50, top: 120, fontFamily: SG, fontWeight: 700, fontSize: 92, color: GOLD2, textShadow: '0 6px 0 rgba(0,0,0,.6)'}}>PARACETAMOL</div>
     <div style={{position: 'absolute', left: 50, top: 240, fontFamily: IS, fontSize: 150, lineHeight: 1, color: '#ff5a5a', textShadow: '0 8px 0 rgba(0,0,0,.55)'}}>TEST FAILED</div>
