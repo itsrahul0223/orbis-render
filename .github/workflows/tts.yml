@@ -1,0 +1,24 @@
+name: tts
+on:
+  push:
+    branches: ['tts-fsu04']
+permissions:
+  contents: write
+jobs:
+  t:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -y -q && sudo apt-get install -y -q ffmpeg
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tts/voice_fsu.py
+      - run: pip install -q faster-whisper && python tts/words.py
+      - if: always()
+        run: |
+          ffmpeg -y -i tts/out/voice.wav -af loudnorm=I=-14:TP=-1.5 tts/out/voice_ln.wav || true
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -f tts/out && git commit -qm "tts outputs [skip ci]" && git push origin HEAD || echo none
