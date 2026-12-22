@@ -21,8 +21,8 @@ jobs:
       - name: Render Short and cover
         run: |
           mkdir -p output
-          npx remotion render EarwaxShort output/lumina-earwax-short.mp4 --concurrency=2 --crf=19 --pixel-format=yuv420p --gl=angle
-          npx remotion still EarwaxCover output/cover.png
+          npx remotion render src/earwax/build/EarwaxShort.tsx EarwaxShort output/lumina-earwax-short.mp4 --concurrency=3 --crf=19 --pixel-format=yuv420p --gl=angle
+          npx remotion still src/earwax/build/EarwaxShort.tsx EarwaxCover output/cover.png
       - name: Check media
         run: |
           ffprobe -v error -show_streams -show_format -of json output/lumina-earwax-short.mp4 > output/probe.json
