@@ -67,7 +67,7 @@ const Backdrop: React.FC = () => {
   if (!HAVEBG[file]) return null;
   const start = Math.floor((a * 7) % 5) * FPS;
   return (
-    <AbsoluteFill style={{opacity: 0.34, filter: 'blur(9px) saturate(1.1)', transform: `scale(${1.25 + f * 0.0003})`}}>
+    <AbsoluteFill style={{opacity: 0.62, filter: 'blur(2.5px) saturate(1.15) contrast(1.05)', transform: `scale(${1.2 + f * 0.0004})`}}>
       <OffthreadVideo src={staticFile(`mmair/${file}`)} startFrom={start} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
   );
@@ -92,6 +92,7 @@ export const Stage: React.FC<{children?: React.ReactNode; tone?: 'navy' | 'warm'
       <Backdrop />
       <AbsoluteFill style={{background: `radial-gradient(ellipse at 70% 80%, ${glow}, transparent 60%)`}} />
       <AbsoluteFill style={{opacity: 0.07, backgroundImage: 'linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)', backgroundSize: '96px 96px', transform: `translateY(${(f * 0.2) % 96}px)`}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,8,14,.72) 0%, rgba(5,8,14,.35) 55%, rgba(5,8,14,.15) 100%)'}} />
       <Routes />
       <Dust />
       <AbsoluteFill style={{transform: 'none'}}>{children}</AbsoluteFill>

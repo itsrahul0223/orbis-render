@@ -9,8 +9,8 @@ const Scene: React.FC<{k: string; a: number; d: number; o: any}> = ({k, a, d, o}
   const f = useCurrentFrame(); const t = f / FPS;
   const R: any = require('./registry').REG; const C = R[k];
   if (!C) return <AbsoluteFill style={{background: '#300'}} />;
-  const c = () => 0;
-  return <AbsoluteFill><C t={t} a={a} d={d} c={c} {...o} /></AbsoluteFill>;
+  const c = () => 0; const p = Math.min(1, t / Math.max(d, 1));
+  return <AbsoluteFill style={{transform: `scale(${1 + 0.045 * p}) translate(${(0.5 - p) * 18}px, ${(0.5 - p) * 8}px)`}}><C t={t} a={a} d={d} c={c} {...o} /></AbsoluteFill>;
 };
 export const Air: React.FC = () => (
   <AbsoluteFill style={{background: '#0A111C'}}>
