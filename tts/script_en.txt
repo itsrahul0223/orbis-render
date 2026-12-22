@@ -1,45 +1,75 @@
-In July, India fired a missile that the news called a "desi S four hundred". It hit its target. But here is what almost no headline told you: the version that flew can reach about one hundred and fifty kilometres. The version people are cheering about, four hundred kilometres, has not flown at all. So what did India really test? Stay to the end, because one number in this story is far bigger than the missile.
+India has no stealth fighter in service. Russia says, here, take ours. There is just one problem. India walked away from this very aircraft programme once before. And only a few months ago, India's defence secretary signalled no. So why is Moscow back at the door?
 
-On the twenty-third of July, twenty twenty-six, on a small island off the coast of Odisha, D R D O launched a new long-range missile called Kusha. The target was a fast, high-flying fake enemy. Kusha hit it. The Defence Ministry said the missile, the radar, the launcher and the command centre all worked together as one system. Defence Minister Rajnath Singh called it an important milestone, and said only a handful of nations can build such a system.
+This month, reports say Russia is pitching an upgraded Sukhoi fifty-seven, with better sensors, a new cockpit, a proposed two-seat version and a newer engine. It sounds like a dream deal. But one number explains why it is so tempting. Another explains why India may still say no. And near the end, there is a four-question test you can use on any fighter jet headline.
 
-That part is real. Now let us separate it from the noise.
+Let us check what is real, and what is hype.
 
-Picture India's sky as three floors. On the ground floor, short-range missiles like Akash and Barak eight guard up to about eighty kilometres. On the top floor sits the Russian S four hundred, which can reach out to four hundred kilometres. But there are only a few of those, and they were bought from another country. In between, and above, there is a gap. Kusha is built to fill it.
+Start with the first number. Twenty-nine. That is roughly how many fighter squadrons the Indian Air Force has today, according to recent reports. The approved strength is forty-two. A squadron has about eighteen jets. So the gap is more than two hundred fighters.
 
-So is Kusha simply a copy of the S four hundred? Not quite. Here is the catch.
+Now look across the border. China does not publish its numbers. But one respected British estimate put its J twenty stealth fleet at about three hundred jets in the middle of twenty twenty-five. And China has shown newer designs in test flights. India has zero stealth fighters in service. Zero. That is the pressure.
 
-How does a missile like this stop a fighter jet fifty kilometres away? Three steps. First, a big ground radar spots the target and tracks it. Second, the launcher fires the missile, and for most of the flight the radar sends it course corrections, a little like a driver following a map. Third, in the last few seconds, a small seeker in the missile's nose takes over, looks at the target itself, and steers the final metres. The faster and higher the target, the harder every step becomes. That is why testing against a fast, high-flying fake target matters. It is also why one test is only the beginning.
+First, what does stealth actually mean? It does not mean invisible. A stealth fighter is shaped and coated so that radar gets a much weaker echo back. The enemy sees it later, and closer. In an air battle, those extra seconds and kilometres decide who shoots first. A normal jet is like a person walking with a torch at night. A stealth jet switches the torch off. You can still find it. But you have to be much nearer.
 
-Kusha is not one missile. It is a family of three. Reported ranges: M one, about one hundred and fifty kilometres, M two about two hundred and fifty, and M three between three hundred and fifty and four hundred. These are reported figures, not official ones.
+And there is Pakistan. In twenty twenty-five, Pakistan said China had offered it forty J thirty-five stealth jets. Here is the honest part. No delivery has been confirmed. No final contract has been announced. So when a video tells you Pakistan already flies Chinese stealth jets, ask for proof.
 
-Only the smallest one, M one, is understood to have flown. The M two and M three tests are planned for twenty twenty-seven and twenty twenty-eight. The plan is to put it in service between twenty twenty-eight and twenty thirty.
+Still, the clock is real. And that is exactly where Russia's offer lands.
 
-So when a headline says "India's S four hundred killer", ask one question: which Kusha? Today, the answer is the shortest one.
+But wait. India has been here before. And most people forget how that story ended.
 
-Here is the honest comparison people skip. The S four hundred is already built, already sold to several countries, and has years of use behind it. Kusha M one has flown once. Kusha M three exists on paper and in test plans. A fair line is this: Kusha is not yet an S four hundred rival. It is an S four hundred rival in the making, and that is still a big achievement for a first test.
+In twenty ten, India and Russia signed a design contract, worth about two hundred and ninety-five million dollars, to build a fifth-generation fighter together. It was based on the same aircraft that became the Sukhoi fifty-seven. India would get a share of the work and the technology.
 
-And there is a second point. Long range alone does not win. A missile that reaches four hundred kilometres is useless if the radar cannot see that far, or if the network cannot tell friend from enemy fast enough. Range is only the headline. The radar, the software and the people are the real weapon.
+Eight years later, in twenty eighteen, India walked away. The reported reasons were serious. Doubts about stealth. Doubts about sensors and avionics. Rising cost. And not enough say in the work and the know-how.
 
-Why does India want its own? Because a long-range air defence missile is not something you can always buy when you need it. Deliveries can be late. Spare parts can be held up. The rules can change after a political argument. A country that builds its own, even a slower and rougher version, owns the decision to use it. That is the real prize behind the headline, and it is bigger than any single test.
+Remember another story too. India bought the Sukhoi thirty from Russia in the 1990s, and later built it at Nashik. Today it is the backbone of the Air Force. So a Russian partnership can work. It can also take many years to mature, with spares and upgrades that depend on the seller. Both lessons are true at the same time.
 
-Now the number bigger than the missile. In twenty twenty-three the government approved buying Kusha for five Air Force squadrons. The cost: about twenty-one thousand seven hundred crore rupees. Bharat Electronics will integrate the system, and Bharat Dynamics will build the missiles. That money has to be spent on something that works against real enemies, not only on a clean test.
+So the question is not whether the Sukhoi fifty-seven looks good at an airshow. The question is this. What has changed since twenty eighteen?
 
-But is a test like this proof that it works in a real war? Not yet.
+Here is what Russia says has changed. It says recent batches have a new configuration. It says a newer engine, called product one seven seven, began flight testing at the end of twenty twenty-five. And it says India could build the jet at home.
 
-Real: the first flight worked, the whole chain, radar to missile, was tested as one unit, and India designed it at home.
+Here is what we can check. The Sukhoi fifty-seven does exist, and it is in Russian service. Algeria is the first known foreign buyer. But the total fleet is small. Public estimates put it at around forty-four built, including test aircraft. Compare that with China's hundreds. And the new engine is still in testing. A tested engine on paper is not an engine in your hangar.
 
-Not proven: the long-range versions, how it fights against many targets at once, how it handles jamming, and whether it can stop ballistic missiles. A single test against one simulated target is a first step, not a finished weapon.
+And here is a point for the fans on both sides. A radar-hiding shape is only one part. Sensors, software, engines and weapons decide the rest. Analysts have long questioned how stealthy the Sukhoi fifty-seven is from some angles, compared with American jets. Russia disputes that. Without independent data, nobody outside those programmes can settle it. So be careful with anyone who is very sure, in either direction.
 
-Hype: the claim that India no longer needs the S four hundred. Even the government says Kusha will work with the S four hundred, not replace it.
+Now the part that almost nobody talks about. Building at home.
 
-Here is a simple test for any missile headline you see this year. Ask four questions. Which version? How many tests? Against what target? And when does it join the army? For Kusha, today, the answers are: the shortest version, one test, one simulated target, and sometime between twenty twenty-eight and twenty thirty. That is a good start, and a fair summary. It is not yet a shield.
+It sounds wonderful. Indian jobs. Indian factory. Indian control. But assembly is not control. If you bolt together parts made abroad, you may still need permission to change the software, to fit your own missiles, or to repair the core systems. That is the detail to read in any deal. Not the headline.
 
-Kusha will be one layer in a much bigger shield. Akash N G, M R S A M and short-range guns sit below it. A national command network, called I A C C S, joins all the radars, so one radar can see a threat while another launcher fires. This is the idea behind Mission Sudarshan Chakra, India's plan for a layered air shield.
+And analysts say a local line only makes sense with a large order, close to a hundred jets. That is not a stopgap. That is a second air force programme.
 
-And that raises the real question. Can India build the radars and the factories fast enough?
+There is one more risk, and it is political. Russia is at war and under heavy sanctions. That can slow parts, engines and deliveries. It can also create friction with the United States, which has a law that allows penalties on big Russian defence purchases. India has handled that pressure before. It did not disappear.
 
-Defence programmes rarely run on time. A new missile has to pass many tests, in many conditions, against many kinds of targets, before the Air Force will accept it. Seekers can fail. Rocket motors can fail. A schedule that says twenty twenty-eight to twenty thirty can easily become twenty thirty-one. That is not a reason to doubt India. It is the normal story of every country that builds its own long-range missile, and it is why you should treat dates as plans, not promises.
+Which brings us to the number India is really betting on. Twenty thirty-five. Roughly.
 
-Three things will tell you if Kusha is real: the M two test in twenty twenty-seven, the M three test in twenty twenty-eight, and the first production order. If those happen on time, India joins a very small club. If they slip, as many defence projects do, the S four hundred stays the backbone.
+India is building its own stealth fighter, called AM-ka. The government cleared its design in March twenty twenty-four. This month, reports said a group led by Bharat Forge was picked to build five flying prototypes, a deal of about fifteen thousand crore rupees. The first prototype is meant to fly within thirty months of signing the contract. Real service is expected only in the mid-2030s.
 
-So: real test, real progress, long road ahead. If this helped you cut through the hype, follow Orbis Report and share this with one friend who argues about defence. Next week, another claim, checked.
+Read that again. Mid-2030s. That is the gap. And that gap is the whole argument.
+
+Is AM-ka guaranteed? No. Fighter programmes slip everywhere, and this one needs a new company, a new production line, and at first an American engine, the G E F four fourteen. India's own engine for the later version is one of the hardest problems in the whole plan. So the honest choice is not between a sure thing and a dream. It is between two different risks.
+
+So here are the two sides, fairly.
+
+The case for buying. India needs stealth now, not in ten years. A foreign jet can train pilots and crews early. And it can keep China and Pakistan guessing while AM-ka matures.
+
+The case against. Money and engineers are limited. Every rupee and every skilled team sent to a Russian line is missing from AM-ka. India would add one more aircraft type to maintain. Sanctions and war can slow Russian supplies. And India has already walked out of this aircraft's joint programme once.
+
+But here is the twist. The choice is not only Sukhoi fifty-seven or nothing.
+
+India is weighing about one hundred and fourteen more Rafale fighters. It is upgrading its large fleet of around two hundred and sixty Sukhoi thirties with new radars and systems. It has ordered a dozen more of them. These are not stealth jets. But they can be in the sky far sooner, with better missiles, better radar and more airborne early warning. Stealth matters. It is not the only thing that wins a fight.
+
+And stealth itself has a price. These jets are costly to buy and costly to keep. Their coatings need care. Their spare parts need a steady supply. A small fleet of twenty or forty can end up as a showpiece, unless it has trained crews, good data links, and airborne radar planes to feed it. A fighter alone is never the whole system.
+
+So, is Russia's offer real? Yes, the pitch is real. Is a deal real? No. India has not announced one. Is the upgraded jet ready today? Not proven. Is India desperate? The shortage is real. Desperate is a headline word.
+
+What would a smart middle path look like? Some experts suggest a small, limited purchase to fill the gap, while AM-ka stays the main effort. Others say even a small buy drains money and attention. Reasonable people disagree. What matters is that the decision is made on delivery dates, control and cost, and not on airshow videos.
+
+Before you share the next fighter jet headline, ask four questions. One. Is it an offer, or a signed contract? Two. Is it flying now, or promised later? Three. Who controls the software and the weapons? Four. What does India give up to pay for it?
+
+Use these, and most hype falls apart in seconds.
+
+My reading, and this is a judgement, not a fact. India is unlikely to sign a big Sukhoi fifty-seven deal unless AM-ka slips badly, or the threat jumps suddenly. Watch three things. Whether AM-ka's prototype contract is signed on time. Whether Russia shows the upgraded jet at Aero India in twenty twenty-seven. And whether Pakistan actually receives a Chinese stealth fighter.
+
+If any of those changes, this debate changes overnight.
+
+So tell me. If you had to choose today, would you buy twenty stealth jets from Russia, or put that money into India's own fighter? Write your answer and your reason.
+
+If this helped you cut through the noise, follow and share. Orbis Report checks one big claim every week.
