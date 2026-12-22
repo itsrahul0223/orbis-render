@@ -8,6 +8,7 @@
     "@fontsource/ibm-plex-mono": "*",
     "@fontsource/instrument-serif": "^5.3.0",
     "@fontsource/inter": "*",
+    "@fontsource/poppins": "^5.3.1",
     "@fontsource/space-grotesk": "*",
     "@remotion/cli": "4.0.544",
     "@remotion/noise": "^4.0.544",

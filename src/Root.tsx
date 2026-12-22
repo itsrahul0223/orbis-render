@@ -1,3 +1,4 @@
+import {Fsu04, FSU4_TOTAL} from './fsu04/Fsu04';
 import React from 'react';
 import {Composition, AbsoluteFill} from 'remotion';
 import {RbTest, RbClip} from './rb/RbTest';
@@ -24,6 +25,7 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 };
 export const Root: React.FC = () => (
   <>
+    <Composition id="Fsu04" component={Fsu04} width={1080} height={1920} fps={30} durationInFrames={FSU4_TOTAL} />
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
     <Composition id="RbAurora" component={RbTest as any} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{kind: 'aurora'}} />
