@@ -45,8 +45,8 @@ const Arrow: React.FC<{x1: number; y1: number; x2: number; y2: number; t: number
     <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0, opacity: Math.min(1, p * 3)}}>
       <line x1={x1} y1={y1} x2={ex} y2={ey} stroke={color} strokeWidth={w} strokeLinecap="round" strokeDasharray="2 14" />
       <polygon points="0,-16 28,0 0,16" fill={color} transform={`translate(${ex},${ey}) rotate(${(ang * 180) / Math.PI})`} />
-      {p >= 1 && Array.from({length: 4}).map((_, k) => { const u = ((t - at) * 0.55 + k / 4) % 1; const cx = x1 + (x2 - x1) * u, cy = y1 + (y2 - y1) * u - Math.sin(u * Math.PI) * 46; const sq = Math.abs(Math.cos((t * 4 + k * 1.7))) * 0.75 + 0.25; return (
-        <g key={k} transform={`translate(${cx},${cy}) scale(${sq},1)`} opacity={Math.min(1, Math.sin(u * Math.PI) * 3)}>
+      {p >= 1 && Array.from({length: 4}).map((_, k) => { const v = ((t - at) * 0.55 + k / 4) % 1; const u = v < 0.8 ? Math.pow(v / 0.8, 1.7) : 1; const hop = v < 0.8 ? 0 : Math.sin(((v - 0.8) / 0.2) * Math.PI) * 18; const cx = x1 + (x2 - x1) * u, cy = y1 + (y2 - y1) * u - Math.sin(u * Math.PI) * 70 - hop; const sq = Math.abs(Math.cos((t * 4 + k * 1.7))) * 0.75 + 0.25; return (
+        <g key={k} transform={`translate(${cx},${cy}) scale(${sq},1)`} opacity={Math.min(1, v * 8, (1 - v) * 8)}>
           <circle r="26" fill="#f2c14e" stroke="#9c741c" strokeWidth="4" /><circle r="17" fill="none" stroke="#fff3c4" strokeWidth="2.5" />
           <text y="11" textAnchor="middle" fontSize="30" fontWeight={800} fill="#8a6412">$</text>
         </g>); })}

@@ -110,7 +110,7 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
                 {Array.from({length: n}).map((_, k) => {
                   const q = ease(it.at + k * (0.9 / n), it.at + k * (0.9 / n) + 0.35, t, EO);
                   if (q <= 0) return null;
-                  const yy = full + 260 - ry - 10 - (k + 1) * step - (1 - q) * 190, jit = Math.sin(k * 7.3 + i * 3) * 6, side = step * 0.84;
+                  const yy = full + 260 - ry - 10 - (k + 1) * step - (1 - q) * 190 - Math.sin(Math.min(1, Math.max(0, (t - it.at - k * (0.9 / n) - 0.35) / 0.3)) * Math.PI) * 9, jit = Math.sin(k * 7.3 + i * 3) * 6, side = step * 0.84;
                   return (
                     <g key={k} opacity={Math.min(1, q * 2)} transform={`translate(${20 + jit},${yy})`}>
                       <path d={`M0 0 V${side} A${rx} ${ry} 0 0 0 ${bw} ${side} V0 Z`} fill={c} />
@@ -124,7 +124,7 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
               </svg>
             );
           })()}
-          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), textShadow: "0 3px 6px #000, 0 0 18px #000, 0 0 30px #000", ...TN}}>{it.shown}</div>
+          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), textShadow: "0 3px 6px #000, 0 0 18px #000, 0 0 30px #000", ...TN}}>{it.shown.replace(/[\d.]+/, (m) => (parseFloat(m) * ease(it.at, it.at + 1.1, t, EO)).toFixed(m.includes('.') ? 1 : 0))}</div>
           <div style={{position: 'absolute', left: cx - 230, width: 460, bottom: -26, textAlign: 'center', fontFamily: BD, fontWeight: 700, fontSize: 36, lineHeight: 1.1, color: WHITE, padding: '8px 12px', borderRadius: 14, background: 'rgba(8,14,24,.82)', opacity: ease(0.3 + i * 0.2, 0.8 + i * 0.2, t)}}>{it.label}</div>
           <div style={{position: 'absolute', left: cx - bw / 2, bottom: 60, width: bw, height: (h - 140) * it.v / max, borderRadius: 18, border: `2.5px dashed ${c}`, boxSizing: 'border-box', opacity: 0.4 * ease(0.3 + i * 0.2, 0.8 + i * 0.2, t) * (1 - ease(it.at, it.at + 0.9, t))}} />
         </div>
