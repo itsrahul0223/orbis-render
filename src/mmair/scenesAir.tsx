@@ -396,17 +396,20 @@ export const C5a: React.FC<SP> = ({t}) => {
   const w = 1100, h = 420, X = (p: number) => 280 + p * w;
   const flights = (p: number) => 1 - 0.8 * Math.min(1, Math.max(0, (p - 0.25) / 0.2)) + 0.5 * Math.max(0, (p - 0.7) / 0.3) * 0.7;
   const cards = (p: number) => 0.9 + 0.1 * Math.sin(p * 8) * 0.4;
-  const mk = (fn: (p: number) => number) => Array.from({length: 61}).map((_, i) => { const p = i / 60; return `${X(p)},${450 + (1 - fn(p)) * h * 0.8}`; }).join(' ');
-  const prog = ease(1.0, 8.0, t, (x) => x);
+  const mk = (fn: (p: number) => number) => Array.from({length: 61}).map((_, i) => { const p = i / 60; return `${X(p)},${560 + (1 - fn(p)) * h * 0.8}`; }).join(' ');
+  const prog = ease(0.6, 4.2, t, (x) => x);
   return (
     <Stage tone="navy">
       <Chip x={130} y={150} t={t - 0.2} text="ILLUSTRATION · NOT REAL DATA" color={RED} size={36} />
       <Head text="2020: the flying stopped" sub="the spending did not" t={t} at={0.5} y={210} size={68} />
       <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0}}>
-        <clipPath id="c5"><rect x="260" y="400" width={w * prog + 40} height="600" /></clipPath>
+        <clipPath id="c5"><rect x="260" y="500" width={w * prog + 40} height="500" /></clipPath>
+        {[0, 1, 2, 3].map((i) => <line key={i} x1="280" x2="1380" y1={560 + i * 100} y2={560 + i * 100} stroke="rgba(255,255,255,.14)" strokeWidth="2" />)}
+        <circle cx={X(prog)} cy={560 + (1 - flights(prog)) * h * 0.8} r={16 * pop(t - 0.6)} fill={RED} />
+        <circle cx={X(prog)} cy={560 + (1 - cards(prog)) * h * 0.8} r={16 * pop(t - 0.6)} fill={GREEN} />
         <g clipPath="url(#c5)"><polyline points={mk(flights)} fill="none" stroke={RED} strokeWidth="8" strokeLinejoin="round" /><polyline points={mk(cards)} fill="none" stroke={GREEN} strokeWidth="8" strokeLinejoin="round" /></g>
-        <text x="1400" y="760" fill={RED} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(2.5, 3, t)}>flying</text>
-        <text x="1400" y="500" fill={GREEN} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(4, 4.5, t)}>card spending</text>
+        <text x="1400" y="725" fill={RED} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(2.5, 3, t)}>flying</text>
+        <text x="1400" y="610" fill={GREEN} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(4, 4.5, t)}>card spending</text>
       </svg>
     </Stage>
   );

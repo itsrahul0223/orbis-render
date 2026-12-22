@@ -41,9 +41,8 @@ export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: nu
   const side = x + w / 2 < 960 ? 1 : -1;
   const ry = (1 - p) * -55 * side + side * (7 + Math.sin(t * 0.7 + x) * 4), rx = (1 - p) * 14 + Math.cos(t * 0.6 + y) * 2.5;
   const sh = ((t + x * 0.0009) % 4.5) / 0.9;
-  const ghost = t < 0.5 ? <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 26, border: '2.5px dashed rgba(242,193,78,.34)', background: 'rgba(8,14,24,.28)', boxSizing: 'border-box', opacity: 1 - ease(0, 0.5, t)}} /> : null;
-  return (
-    <>{ghost}
+    return (
+    <>
     <div style={{position: 'absolute', left: x, transform: `perspective(1500px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${0.88 + 0.12 * p})`, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: Math.min(1, p * 1.6), borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `${side * -14}px 16px 0 -2px rgba(6,10,18,.85), 0 46px 90px rgba(0,0,0,.6), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div></>
   );
 };
@@ -126,7 +125,6 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
           })()}
           <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), textShadow: "0 3px 6px #000, 0 0 18px #000, 0 0 30px #000", ...TN}}>{it.shown.replace(/[\d.]+/, (m) => (parseFloat(m) * ease(it.at, it.at + 1.1, t, EO)).toFixed(m.includes('.') ? 1 : 0))}</div>
           <div style={{position: 'absolute', left: cx - 230, width: 460, bottom: -26, textAlign: 'center', fontFamily: BD, fontWeight: 700, fontSize: 36, lineHeight: 1.1, color: WHITE, padding: '8px 12px', borderRadius: 14, background: 'rgba(8,14,24,.82)', opacity: ease(0.3 + i * 0.2, 0.8 + i * 0.2, t)}}>{it.label}</div>
-          <div style={{position: 'absolute', left: cx - bw / 2, bottom: 60, width: bw, height: (h - 140) * it.v / max, borderRadius: 18, border: `2.5px dashed ${c}`, boxSizing: 'border-box', opacity: 0.4 * ease(0.3 + i * 0.2, 0.8 + i * 0.2, t) * (1 - ease(it.at, it.at + 0.9, t))}} />
         </div>
       );
     })}
