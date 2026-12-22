@@ -1,0 +1,45 @@
+In July, India fired a missile that the news called a "desi S four hundred". It hit its target. But here is what almost no headline told you: the version that flew can reach about one hundred and fifty kilometres. The version people are cheering about, four hundred kilometres, has not flown at all. So what did India really test? Stay to the end, because one number in this story is far bigger than the missile.
+
+On the twenty-third of July, twenty twenty-six, on a small island off the coast of Odisha, D R D O launched a new long-range missile called Kusha. The target was a fast, high-flying fake enemy. Kusha hit it. The Defence Ministry said the missile, the radar, the launcher and the command centre all worked together as one system. Defence Minister Rajnath Singh called it an important milestone, and said only a handful of nations can build such a system.
+
+That part is real. Now let us separate it from the noise.
+
+Picture India's sky as three floors. On the ground floor, short-range missiles like Akash and Barak eight guard up to about eighty kilometres. On the top floor sits the Russian S four hundred, which can reach out to four hundred kilometres. But there are only a few of those, and they were bought from another country. In between, and above, there is a gap. Kusha is built to fill it.
+
+So is Kusha simply a copy of the S four hundred? Not quite. Here is the catch.
+
+How does a missile like this stop a fighter jet fifty kilometres away? Three steps. First, a big ground radar spots the target and tracks it. Second, the launcher fires the missile, and for most of the flight the radar sends it course corrections, a little like a driver following a map. Third, in the last few seconds, a small seeker in the missile's nose takes over, looks at the target itself, and steers the final metres. The faster and higher the target, the harder every step becomes. That is why testing against a fast, high-flying fake target matters. It is also why one test is only the beginning.
+
+Kusha is not one missile. It is a family of three. Reported ranges: M one, about one hundred and fifty kilometres, M two about two hundred and fifty, and M three between three hundred and fifty and four hundred. These are reported figures, not official ones.
+
+Only the smallest one, M one, is understood to have flown. The M two and M three tests are planned for twenty twenty-seven and twenty twenty-eight. The plan is to put it in service between twenty twenty-eight and twenty thirty.
+
+So when a headline says "India's S four hundred killer", ask one question: which Kusha? Today, the answer is the shortest one.
+
+Here is the honest comparison people skip. The S four hundred is already built, already sold to several countries, and has years of use behind it. Kusha M one has flown once. Kusha M three exists on paper and in test plans. A fair line is this: Kusha is not yet an S four hundred rival. It is an S four hundred rival in the making, and that is still a big achievement for a first test.
+
+And there is a second point. Long range alone does not win. A missile that reaches four hundred kilometres is useless if the radar cannot see that far, or if the network cannot tell friend from enemy fast enough. Range is only the headline. The radar, the software and the people are the real weapon.
+
+Why does India want its own? Because a long-range air defence missile is not something you can always buy when you need it. Deliveries can be late. Spare parts can be held up. The rules can change after a political argument. A country that builds its own, even a slower and rougher version, owns the decision to use it. That is the real prize behind the headline, and it is bigger than any single test.
+
+Now the number bigger than the missile. In twenty twenty-three the government approved buying Kusha for five Air Force squadrons. The cost: about twenty-one thousand seven hundred crore rupees. Bharat Electronics will integrate the system, and Bharat Dynamics will build the missiles. That money has to be spent on something that works against real enemies, not only on a clean test.
+
+But is a test like this proof that it works in a real war? Not yet.
+
+Real: the first flight worked, the whole chain, radar to missile, was tested as one unit, and India designed it at home.
+
+Not proven: the long-range versions, how it fights against many targets at once, how it handles jamming, and whether it can stop ballistic missiles. A single test against one simulated target is a first step, not a finished weapon.
+
+Hype: the claim that India no longer needs the S four hundred. Even the government says Kusha will work with the S four hundred, not replace it.
+
+Here is a simple test for any missile headline you see this year. Ask four questions. Which version? How many tests? Against what target? And when does it join the army? For Kusha, today, the answers are: the shortest version, one test, one simulated target, and sometime between twenty twenty-eight and twenty thirty. That is a good start, and a fair summary. It is not yet a shield.
+
+Kusha will be one layer in a much bigger shield. Akash N G, M R S A M and short-range guns sit below it. A national command network, called I A C C S, joins all the radars, so one radar can see a threat while another launcher fires. This is the idea behind Mission Sudarshan Chakra, India's plan for a layered air shield.
+
+And that raises the real question. Can India build the radars and the factories fast enough?
+
+Defence programmes rarely run on time. A new missile has to pass many tests, in many conditions, against many kinds of targets, before the Air Force will accept it. Seekers can fail. Rocket motors can fail. A schedule that says twenty twenty-eight to twenty thirty can easily become twenty thirty-one. That is not a reason to doubt India. It is the normal story of every country that builds its own long-range missile, and it is why you should treat dates as plans, not promises.
+
+Three things will tell you if Kusha is real: the M two test in twenty twenty-seven, the M three test in twenty twenty-eight, and the first production order. If those happen on time, India joins a very small club. If they slip, as many defence projects do, the S four hundred stays the backbone.
+
+So: real test, real progress, long road ahead. If this helped you cut through the hype, follow Orbis Report and share this with one friend who argues about defence. Next week, another claim, checked.

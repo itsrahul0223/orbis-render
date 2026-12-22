@@ -7,7 +7,7 @@ permissions:
 jobs:
   t:
     env:
-      LANGS: hi
+      LANGS: en
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
     steps:
