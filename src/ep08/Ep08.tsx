@@ -11,6 +11,16 @@ const ap = (t: number, d = 0, len = 0.6) => interpolate(t, [d, d + len], [0, 1],
 const rise = (t: number, d = 0): React.CSSProperties => ({opacity: ap(t, d), transform: `translateY(${(1 - ap(t, d)) * 36}px)`});
 
 const BGV = ['c3_radar', 'c5_control_room', 'c4_layers', 'c10_night_network', 'd1_hands', 'd8_runway', 'c1_launch', 'd2_lids', 'd4_dock', 'd7_tent', 'c8_factory'];
+const Foot: React.FC<{src: string; from?: number; rate?: number; z?: number; o?: string; dim?: number}> = ({src, from = 0, rate = 0.8, z = 1.1, o = '50% 50%', dim = 0}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{overflow: 'hidden'}}>
+      <OffthreadVideo src={staticFile(`ep08/clips/${src}.mp4`)} startFrom={Math.round(from * F)} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z + t * 0.01})`, transformOrigin: o, filter: 'contrast(1.08) saturate(1)'}} />
+      <AbsoluteFill style={{background: `rgba(4,9,22,${dim})`}} />
+    </AbsoluteFill>
+  );
+};
+const Scrim: React.FC = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,9,22,.86) 0%, rgba(4,9,22,.25) 34%, rgba(4,9,22,0) 55%, rgba(4,9,22,.9) 100%)'}} />;
 const Bg: React.FC<{red?: boolean; v?: number}> = ({red, v = 0}) => {
   const t = useT();
   return (
@@ -63,7 +73,7 @@ const Clip: React.FC<any> = ({src, k, title, sub, start = 0, len}) => {
 };
 const Stat: React.FC<any> = ({v, k, big, sub, red}) => {
   const t = useT();
-  return (<AbsoluteFill><Bg red={red} v={v} /><Head k={k} /><div style={{position: 'absolute', top: 300, width: '100%', textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 340, color: red ? C.red : C.ice, transform: `scale(${0.85 + 0.15 * ap(t, 0.1, 1) + t * 0.008})`, opacity: ap(t, 0.1)}}>{big}</div><div style={{position: 'absolute', top: 720, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 52, color: C.amber, ...rise(t, 1.2)}}>{sub}</div></AbsoluteFill>);
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Foot src={BGV[v % BGV.length]} dim={0.48} z={1.14} />{red && <AbsoluteFill style={{background: 'rgba(90,6,14,.5)'}} />}<Scrim /><Head k={k} /><div style={{position: 'absolute', top: 280, width: '100%', textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 340, color: red ? '#ff6a58' : '#fff', textShadow: '0 12px 60px #000', transform: `scale(${0.85 + 0.15 * ap(t, 0.1, 1) + t * 0.008})`, opacity: ap(t, 0.1)}}>{big}</div><div style={{position: 'absolute', top: 720, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 56, color: C.amber, textShadow: '0 3px 16px #000', ...rise(t, 1.2)}}>{sub}</div></AbsoluteFill>);
 };
 // stroke icons, drawn on with dashoffset
 const IC: Record<string, string[]> = {
@@ -83,60 +93,114 @@ const IC: Record<string, string[]> = {
 };
 const ICONMAP: Record<string, string> = {Missile: 'missile', Radar: 'radar', Launcher: 'truck', 'Command centre': 'screen', Software: 'code', People: 'people', 'Late deliveries': 'clock', 'Spare parts held': 'gear', 'Rules change': 'doc', 'Bharat Electronics: system': 'screen', 'Bharat Dynamics: missiles': 'missile', 'First flight worked': 'check', 'Radar to missile as one unit': 'radar', 'Designed in India': 'gear', 'Long-range versions': 'missile', 'Many targets at once': 'many', Jamming: 'wave', 'Ballistic missiles': 'target', 'Which version?': 'missile', 'How many tests?': 'check', 'What target?': 'target', 'When does it join?': 'clock', 'Shortest version': 'missile', 'One test': 'check', 'Simulated target': 'target', '2028–2030': 'clock', 'Many conditions': 'wave', 'Many target types': 'many', Seekers: 'target', 'Rocket motors': 'missile', 'Schedules: 2030 can become 2031': 'clock'};
 const Icon: React.FC<{n: string; c: string; d: number}> = ({n, c, d}) => { const t = useT(); const p = ap(t, d, 1.1); return <svg width={170} height={170} viewBox="0 0 100 100">{IC[n].map((q, i) => <path key={i} d={q} fill="none" stroke={c} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />)}</svg>; };
-const List: React.FC<any> = ({v, k, title, items, red, len}) => {
+const ITEMCLIP: Record<string, string> = {missile: 'c2_launch', radar: 'c3_radar', truck: 'd2_lids', screen: 'c5_control_room', code: 'd1_hands', people: 'd7_tent', clock: 'd4_dock', gear: 'c8_factory', doc: 'c10_night_network', target: 'c7_intercept', check: 'c1_launch', wave: 'd8_runway', many: 'd6_drones'};
+const List: React.FC<any> = ({k, title, items, red, len}) => {
   const t = useT();
   const gap = Math.min(2, (len - 1.2) / items.length);
-  const n = items.length, w = Math.min(540, (1660 - (n - 1) * 36) / n), x0 = (1920 - (n * w + (n - 1) * 36)) / 2;
-  return (<AbsoluteFill><Bg red={red} v={v} /><Head k={k} title={title} red={red} />{items.map((it: string, i: number) => { const on = 0.16 + 0.84 * ap(t, 0.5 + i * gap); const col = red ? '#ff7a6c' : C.cyan; return <div key={it} style={{position: 'absolute', left: x0 + i * (w + 36), top: 410, width: w, height: 470, opacity: on, transform: `translateY(${(1 - on) * 60 + Math.sin(t * 1.4 + i) * 6}px) scale(${0.94 + 0.06 * on})`, borderRadius: 30, border: `2px solid ${red ? C.red : 'rgba(143,188,255,.45)'}`, background: red ? 'linear-gradient(160deg, rgba(120,30,30,.55), rgba(20,8,20,.75))' : 'linear-gradient(160deg, rgba(40,80,150,.55), rgba(8,18,40,.78))', boxShadow: '0 30px 70px rgba(0,0,0,.5)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 36, padding: 26, boxSizing: 'border-box'}}><Icon n={ICONMAP[it] || 'check'} c={col} d={0.6 + i * gap} /><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 46, lineHeight: 1.15, textAlign: 'center', color: C.ice}}>{it}</div><div style={{height: 6, width: 90 * on, background: col, borderRadius: 4}} /></div>; })}</AbsoluteFill>);
+  const n = items.length, w = 1920 / n;
+  const col = red ? '#ff7a6c' : C.cyan;
+  const used: string[] = [];
+  return (<AbsoluteFill style={{background: '#050b1a'}}>
+    {items.map((it: string, i: number) => {
+      const on = ap(t, 0.25 + i * gap, 0.8);
+      const ic = ICONMAP[it] || 'check';
+      let src = ITEMCLIP[ic];
+      if (used.includes(src)) src = BGV.find((c) => !used.includes(c)) as string;
+      used.push(src);
+      return <div key={it} style={{position: 'absolute', left: i * w, top: 0, width: w, height: 1080, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: -(1920 - w) / 2, top: 0, width: 1920, height: 1080, opacity: 0.28 + 0.72 * on}}><Foot src={src} z={1.12} from={i * 0.7} /></div>
+        <AbsoluteFill style={{background: `linear-gradient(0deg, ${red ? 'rgba(48,6,12,.95)' : 'rgba(4,10,26,.95)'} 8%, rgba(4,9,22,0) 62%)`}} />
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 90, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, opacity: on, transform: `translateY(${(1 - on) * 50}px)`}}>
+          <Icon n={ic} c={col} d={0.3 + i * gap} />
+          <div style={{fontFamily: SANS, fontWeight: 700, fontSize: n > 3 ? 42 : 54, lineHeight: 1.15, textAlign: 'center', color: '#fff', padding: '0 24px', textShadow: '0 3px 18px #000'}}>{it}</div>
+          <div style={{height: 7, width: (w - 90) * on, background: col, borderRadius: 4}} />
+        </div>
+        {i > 0 && <div style={{position: 'absolute', left: 0, top: 0, width: 4, height: 1080, background: 'rgba(220,235,255,.55)'}} />}
+      </div>;
+    })}
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,9,22,.88) 0%, rgba(4,9,22,0) 36%)'}} />
+    <Head k={k} title={title} red={red} />
+  </AbsoluteFill>);
 };
-const Win: React.FC<{v: number; len: number}> = ({v, len}) => {
+// full-screen footage that cuts to a new shot every ~3 s, darkened on the text side
+const Full: React.FC<{v: number; len: number; red?: boolean}> = ({v, len, red}) => {
   const t = useT();
   const shots = Math.max(1, Math.round(len / 3));
   const shot = Math.min(shots - 1, Math.floor((t / len) * shots));
-  const src = BGV[(v + 4 + shot * 3) % BGV.length];
-  return <div style={{position: 'absolute', left: 1120, top: 300, width: 680, height: 420, borderRadius: 26, overflow: 'hidden', border: '2px solid rgba(143,188,255,.5)', boxShadow: '0 40px 90px rgba(0,0,0,.6)', opacity: ap(t, 0.3), transform: `translateX(${(1 - ap(t, 0.3, 0.9)) * 120}px)`}}><Sequence key={shot} from={Math.round((shot * len * F) / shots)} layout="none"><OffthreadVideo src={staticFile(`ep08/clips/${src}.mp4`)} playbackRate={0.8} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.15 + t * 0.012})`}} /></Sequence></div>;
+  const src = ['c2_launch', 'c3_radar', 'd2_lids', 'c5_control_room', 'd5_motor', 'd6_drones', 'c8_factory', 'd8_runway', 'c4_layers', 'd4_dock', 'c9_road'][(v + shot * 4) % 11];
+  return (<AbsoluteFill><Sequence key={shot} from={Math.round((shot * len * F) / shots)} layout="none"><Foot src={src} z={1.16} o="75% 45%" /></Sequence>
+    <AbsoluteFill style={{background: `linear-gradient(90deg, ${red ? 'rgba(52,6,12,.95)' : 'rgba(4,9,22,.95)'} 0%, ${red ? 'rgba(52,6,12,.8)' : 'rgba(4,9,22,.78)'} 45%, rgba(4,9,22,.05) 72%)`}} /></AbsoluteFill>);
 };
 const Quote: React.FC<any> = ({v, k, title, sub, red, len}) => {
   const t = useT();
-  return (<AbsoluteFill><Bg red={red} v={v} /><Head k={k} /><div style={{position: 'absolute', left: 130, top: 300, width: 920, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 100, lineHeight: 1.12, color: C.ice, }}>{String(title).split(' ').map((w, i, a) => <span key={i} style={{display: 'inline-block', marginRight: 28, ...rise(t, 0.2 + i * Math.min(0.6, 3 / a.length))}}>{w}</span>)}</div><div style={{position: 'absolute', left: 130, top: 780, height: 8, width: 800 * ap(t, 2.8, 1.5), background: C.amber}} /><div style={{position: 'absolute', left: 130, top: 820, width: 920, fontFamily: SANS, fontWeight: 600, fontSize: 44, color: C.amber, ...rise(t, 1.8)}}>{sub}</div><Win v={v} len={len} /></AbsoluteFill>);
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Full v={v} len={len} red={red} /><Head k={k} /><div style={{position: 'absolute', left: 130, top: 300, width: 920, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 100, lineHeight: 1.12, color: C.ice, }}>{String(title).split(' ').map((w, i, a) => <span key={i} style={{display: 'inline-block', marginRight: 28, ...rise(t, 0.2 + i * Math.min(0.6, 3 / a.length))}}>{w}</span>)}</div><div style={{position: 'absolute', left: 130, top: 780, height: 8, width: 800 * ap(t, 2.8, 1.5), background: C.amber}} /><div style={{position: 'absolute', left: 130, top: 820, width: 920, fontFamily: SANS, fontWeight: 600, fontSize: 44, color: C.amber, ...rise(t, 1.8)}}>{sub}</div></AbsoluteFill>);
 };
-const TitleCard: React.FC<any> = ({v, k, title, len}) => (<AbsoluteFill><Bg v={v} /><div style={{position: 'absolute', width: 960, height: 1080, overflow: 'visible'}}><Head k={k} title={title} y={340} size={110} w={920} /></div><Win v={v} len={len} /></AbsoluteFill>);
-const Floors: React.FC<any> = ({v, step, len}) => {
+const TitleCard: React.FC<any> = ({v, k, title, len}) => (<AbsoluteFill><Bg v={v} /><div style={{position: 'absolute', width: 960, height: 1080, overflow: 'visible'}}><Head k={k} title={title} y={340} size={110} w={920} /></div></AbsoluteFill>);
+const Floors: React.FC<any> = ({step}) => {
   const t = useT();
   const rows = [['TOP FLOOR', 'S-400: up to 400 km', 2], ['THE GAP', 'Kusha is built to fill it', 3], ['GROUND FLOOR', 'Akash, Barak-8: up to ~80 km', 1]] as const;
-  return (<AbsoluteFill><Bg v={v} /><Head k="INDIA'S SKY" title="Three floors of defence" />{rows.map(([a, b, s], i) => { const seen = step >= s || (s === 2 && step === 3); const hot = step === s; return <Card key={i} x={260} y={400 + i * 185} w={1400} h={160} on={seen ? (hot ? ap(t, 0.3) : 0.8) : 0.55} hot={hot && s === 3}><span style={{width: 460, color: C.blue, letterSpacing: 4, fontSize: 36}}>{a}</span><span style={{fontSize: 52}}>{seen ? b : ''}</span></Card>; })}</AbsoluteFill>);
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Foot src={step === 1 ? 'c3_radar' : step === 2 ? 'c4_layers' : 'c7_intercept'} dim={0.18} z={1.12} /><Scrim />
+    <Head k="INDIA'S SKY" title="Three floors of defence" />
+    {rows.map(([a, b, st], i) => { const seen = step >= st || (st === 2 && step === 3); const hot = step === st; const on = seen ? (hot ? ap(t, 0.3, 0.9) : 1) : 0; const y = 420 + i * 200; return <React.Fragment key={i}>
+      <div style={{position: 'absolute', left: 0, top: y, height: 180, width: 1920 * (seen ? on : 0), background: hot ? 'linear-gradient(90deg, rgba(229,53,41,.82), rgba(229,53,41,.08))' : 'linear-gradient(90deg, rgba(20,60,130,.78), rgba(20,60,130,.05))', borderTop: '3px solid rgba(255,255,255,.6)'}} />
+      <div style={{position: 'absolute', left: 130, top: y + 26, opacity: seen ? on : 0.45, fontFamily: SANS, fontWeight: 700, letterSpacing: 5, fontSize: 32, color: '#cfe0ff'}}>{a}</div>
+      <div style={{position: 'absolute', left: 130, top: y + 76, opacity: on, transform: `translateX(${(1 - on) * -60}px)`, fontFamily: SERIF, fontWeight: 700, fontSize: 70, color: '#fff', textShadow: '0 3px 16px #000'}}>{b}</div>
+    </React.Fragment>; })}
+  </AbsoluteFill>);
 };
-const Steps: React.FC<any> = ({v, step, len}) => {
+const Steps: React.FC<any> = ({step, len}) => {
   const t = useT();
-  const s = [['RADAR', 'Spots and tracks'], ['MIDCOURSE', 'Radar sends corrections'], ['SEEKER', 'Nose sensor steers the final metres']];
-  return (<AbsoluteFill><Bg v={v} /><Head k="HOW IT WORKS" title={s[step - 1][1]} />{s.map(([a], i) => <Card key={i} x={130 + i * 570} y={430} w={520} h={170} on={i < step ? (i === step - 1 ? ap(t, 0.2) : 0.7) : 0.2} hot={i === step - 1}><span style={{margin: '0 auto'}}>{i + 1}. {a}</span></Card>)}
-    <svg width={1920} height={1080} style={{position: 'absolute'}}>
-      <path d="M 300 960 Q 900 560 1600 720" fill="none" stroke="rgba(143,188,255,.35)" strokeWidth={4} strokeDasharray="14 14" />
-      {(() => { const p = Math.min(1, (step - 1) / 3 + (t / len) / 3); const x = (1 - p) * (1 - p) * 300 + 2 * (1 - p) * p * 900 + p * p * 1600; const y = (1 - p) * (1 - p) * 960 + 2 * (1 - p) * p * 560 + p * p * 720; return <><circle cx={x} cy={y} r={16} fill={C.red} /><circle cx={x} cy={y} r={16 + ((t * 40) % 40)} fill="none" stroke={C.red} opacity={0.5} /></>; })()}
-      <circle cx={300} cy={960} r={24} fill={C.cyan} /><circle cx={1600} cy={720} r={22} fill="none" stroke={C.amber} strokeWidth={6} />
-    </svg></AbsoluteFill>);
+  const d = [['RADAR', 'Spots and tracks', 'c3_radar'], ['MIDCOURSE', 'Radar sends corrections', 'c5_control_room'], ['SEEKER', 'Nose sensor steers the final metres', 'c7_intercept']];
+  const lock = ap(t, 0.2, Math.max(1, len * 0.7));
+  const r = 260 - 150 * lock;
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Foot src={d[step - 1][2]} z={1.14} /><Scrim />
+    <svg width={1920} height={1080} style={{position: 'absolute'}}><g transform={`translate(${1400 - 80 * lock} ${480 + 40 * Math.sin(t)}) rotate(${t * 24})`} stroke={step === 3 ? '#ff5a48' : '#6ff0e0'} strokeWidth={5} fill="none"><circle r={r} strokeDasharray="60 34" /><circle r={r * 0.55} opacity={0.7} /><path d={`M ${-r - 50} 0 H ${-r + 30} M ${r - 30} 0 H ${r + 50} M 0 ${-r - 50} V ${-r + 30} M 0 ${r - 30} V ${r + 50}`} /></g></svg>
+    <Head k="HOW IT WORKS" title={d[step - 1][1]} />
+    {d.map(([a], i) => <div key={a} style={{position: 'absolute', left: 130 + i * 560, top: 900, width: 520}}><div style={{height: 10, background: 'rgba(255,255,255,.28)'}}><div style={{height: 10, width: `${i < step - 1 ? 100 : i === step - 1 ? lock * 100 : 0}%`, background: C.red}} /></div><div style={{fontFamily: SANS, fontWeight: 700, fontSize: 46, marginTop: 18, color: i === step - 1 ? '#fff' : C.dim}}>{i + 1}. {a}</div></div>)}
+  </AbsoluteFill>);
 };
 const Bars: React.FC<any> = ({v, step, note}) => {
   const t = useT();
   const r = [['M1', 150, '~150 km'], ['M2', 250, '~250 km'], ['M3', 400, '350–400 km']] as const;
-  return (<AbsoluteFill><Bg v={v} /><Head k="THE KUSHA FAMILY" title="Three missiles, one name" />{r.map(([n, v, lab], i) => { const on = ap(t, 0.3 + i * 0.6, 0.9); const hot = step === 1 && i === 0; return <React.Fragment key={n}><div style={{position: 'absolute', left: 130, top: 420 + i * 160, fontFamily: SERIF, fontSize: 80, fontWeight: 700, color: C.ice}}>{n}</div><div style={{position: 'absolute', left: 340, top: 432 + i * 160, height: 80, width: (v / 400) * 950 * on, borderRadius: 14, background: hot ? C.red : 'linear-gradient(90deg,#2b5aa8,#8fbcff)', opacity: step === 1 && i > 0 ? 0.3 : 1}} /><div style={{position: 'absolute', left: 370 + (v / 400) * 950 * on, top: 448 + i * 160, fontFamily: SANS, fontWeight: 700, fontSize: 38, color: C.amber}}>{lab}</div></React.Fragment>; })}<div style={{position: 'absolute', left: 130, top: 930, fontFamily: SANS, fontSize: 36, color: C.dim, ...rise(t, 2)}}>{note || 'Reported ranges'}</div></AbsoluteFill>);
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Foot src={step === 1 ? 'c1_launch' : 'd2_lids'} dim={0.5} z={1.14} /><Scrim /><Head k="THE KUSHA FAMILY" title="Three missiles, one name" />{r.map(([n, v, lab], i) => { const on = ap(t, 0.3 + i * 0.6, 0.9); const hot = step === 1 && i === 0; return <React.Fragment key={n}><div style={{position: 'absolute', left: 130, top: 420 + i * 160, fontFamily: SERIF, fontSize: 80, fontWeight: 700, color: C.ice}}>{n}</div><div style={{position: 'absolute', left: 340, top: 432 + i * 160, height: 80, width: (v / 400) * 950 * on, borderRadius: 14, background: hot ? C.red : 'linear-gradient(90deg,#2b5aa8,#8fbcff)', opacity: step === 1 && i > 0 ? 0.3 : 1}} /><div style={{position: 'absolute', left: 370 + (v / 400) * 950 * on, top: 448 + i * 160, fontFamily: SANS, fontWeight: 700, fontSize: 38, color: C.amber}}>{lab}</div></React.Fragment>; })}<div style={{position: 'absolute', left: 130, top: 930, fontFamily: SANS, fontSize: 36, color: C.dim, ...rise(t, 2)}}>{note || 'Reported ranges'}</div></AbsoluteFill>);
 };
-const Timeline: React.FC<any> = ({v, step}) => {
+const Timeline: React.FC<any> = ({step, len}) => {
   const t = useT();
-  const m = [['2026', 'M1 first flight'], ['2027', 'M2 trials planned'], ['2028', 'M3 trials planned'], ['2028–30', 'Service (planned)']];
-  return (<AbsoluteFill><Bg v={v} /><Head k="ROAD AHEAD" title="Plans, not promises" /><div style={{position: 'absolute', left: 160, top: 675, height: 6, width: 1600 * ap(t, 0.2, 2), background: C.blue}} />{m.map(([y, d], i) => { const hot = step === 4 ? i === 1 || i === 2 : i === step - 1 || (step === 2 && i === 2); const on = ap(t, 0.4 + i * 0.7); return <div key={y} style={{position: 'absolute', left: 130 + i * 450, top: 530, width: 400, opacity: on}}><div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 96, color: hot ? C.red : C.ice}}>{y}</div><div style={{width: 34, height: 34, borderRadius: 20, background: hot ? C.red : C.blue, marginTop: 14, transform: `scale(${hot ? 1 + 0.25 * Math.sin(t * 5) : 1})`}} /><div style={{fontFamily: SANS, fontWeight: 600, fontSize: 44, color: C.ice, marginTop: 24}}>{d}</div></div>; })}</AbsoluteFill>);
+  const m = [['2026', 'M1 first flight', 'c1_launch'], ['2027', 'M2 trials planned', 'd5_motor'], ['2028', 'M3 trials planned', 'd8_runway'], ['2028–30', 'Service (planned)', 'c10_night_network']];
+  const i = step === 4 ? (t < len / 2 ? 1 : 2) : step === 2 ? (t < len / 2 ? 1 : 2) : step - 1;
+  const x = (k: number) => 210 + k * 500;
+  return (<AbsoluteFill style={{background: '#050b1a'}}>
+    <Sequence key={i} from={step === 2 || step === 4 ? Math.round((i === 2 ? len / 2 : 0) * F) : 0} layout="none"><Foot src={m[i][2]} z={1.14} /></Sequence>
+    <Scrim />
+    <Head k="ROAD AHEAD" title="Plans, not promises" />
+    <div key={'y' + i} style={{position: 'absolute', left: 130, top: 430, fontFamily: SERIF, fontWeight: 700, fontSize: 230, lineHeight: 1, color: '#fff', textShadow: '0 10px 50px #000'}}>{m[i][0]}<div style={{fontFamily: SANS, fontSize: 58, color: C.amber, marginTop: 12}}>{m[i][1]}</div></div>
+    <div style={{position: 'absolute', left: 210, top: 920, height: 6, width: 1500, background: 'rgba(255,255,255,.3)'}} />
+    <div style={{position: 'absolute', left: 210, top: 920, height: 6, width: (x(i) - 210) * ap(t, 0, 1), background: C.red}} />
+    {m.map(([y], k) => <React.Fragment key={y}><div style={{position: 'absolute', left: x(k) - 16, top: 907, width: 32, height: 32, borderRadius: 20, background: k <= i ? C.red : '#8fbcff', transform: `scale(${k === i ? 1.3 + 0.25 * Math.sin(t * 5) : 1})`}} /><div style={{position: 'absolute', left: x(k) - 120, top: 956, width: 240, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 38, color: k === i ? '#fff' : C.dim}}>{y}</div></React.Fragment>)}
+  </AbsoluteFill>);
 };
-const Vs: React.FC<any> = ({v, step}) => {
+const Vs: React.FC<any> = ({step}) => {
   const t = useT();
-  return (<AbsoluteFill><Bg v={v} /><Head k="HONEST COMPARISON" title="S-400 vs Kusha" />{[['S-400', ['Already built', 'Sold to several countries', 'Years of use']], ['KUSHA', ['M1 flown once', 'M3 still on paper', 'Still in the making']]].map(([n, l]: any, c) => { const show = c === 0 ? step >= 2 || step === 1 : step >= 3; return <React.Fragment key={n}><Card x={130 + c * 850} y={380} w={800} h={130} on={ap(t, 0.3 + c * 0.6)} hot={c === 1}><span style={{margin: '0 auto', fontFamily: SERIF, fontSize: 72}}>{n}</span></Card>{l.map((x: string, i: number) => <Card key={x} x={130 + c * 850} y={540 + i * 130} w={800} h={108} on={show ? ap(t, 0.8 + i * 1.2) : 0.12}>{show ? x : ''}</Card>)}</React.Fragment>; })}</AbsoluteFill>);
+  const sides: any[] = [['S-400', ['Already built', 'Sold to several countries', 'Years of use'], 'c9_road', '#8fbcff'], ['KUSHA', ['M1 flown once', 'M3 still on paper', 'Still in the making'], 'c2_launch', '#ff6a58']];
+  return (<AbsoluteFill style={{background: '#050b1a'}}>
+    {sides.map(([n, l, src, col], c) => { const show = c === 0 ? true : step >= 3; return <div key={n} style={{position: 'absolute', left: c * 960, top: 0, width: 960, height: 1080, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: -480, top: 0, width: 1920, height: 1080, opacity: show ? 1 : 0.35}}><Foot src={src} z={1.12} from={1} /></div>
+      <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(4,9,22,.96) 22%, rgba(4,9,22,0) 68%)'}} />
+      <div style={{position: 'absolute', left: 90, top: 560, fontFamily: SERIF, fontWeight: 700, fontSize: 104, color: col, textShadow: '0 4px 24px #000', ...rise(t, 0.2 + c * 0.4)}}>{n}</div>
+      {show && l.map((x: string, i: number) => <div key={x} style={{position: 'absolute', left: 90, top: 710 + i * 90, fontFamily: SANS, fontWeight: 700, fontSize: 48, color: '#fff', textShadow: '0 2px 14px #000', ...rise(t, 0.6 + i * 1.1)}}><span style={{display: 'inline-block', width: 22, height: 22, borderRadius: 12, background: col, marginRight: 24}} />{x}</div>)}
+    </div>; })}
+    <div style={{position: 'absolute', left: 956, top: 0, width: 8, height: 1080 * ap(t, 0, 1), background: '#fff'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(4,9,22,.85) 0%, rgba(4,9,22,0) 34%)'}} />
+    <Head k="HONEST COMPARISON" title="S-400 vs Kusha" />
+  </AbsoluteFill>);
 };
 const Shield: React.FC<any> = ({v, step}) => {
   const t = useT();
   const nodes = [[360, 830, 'Short-range guns'], [700, 640, 'Akash-NG / MRSAM'], [1220, 640, 'S-400'], [1560, 830, 'Kusha']] as const;
-  return (<AbsoluteFill><Bg v={v} /><Head k={step === 1 ? 'LAYERED SHIELD' : 'IACCS NETWORK'} title={step === 1 ? 'Kusha is one layer' : 'One network joins every radar'} /><svg width={1920} height={1080} style={{position: 'absolute'}}>{[220, 420, 620].map((r, i) => <path key={r} d={`M ${960 - r} 1000 A ${r} ${r} 0 0 1 ${960 + r} 1000`} fill="none" stroke={C.blue} strokeWidth={4} opacity={ap(t, 0.3 + i * 0.6) * 0.7} />)}{step === 2 && nodes.map(([x, y], i) => <line key={i} x1={960} y1={470} x2={x} y2={y} stroke={C.amber} strokeWidth={5} strokeDasharray="18 12" strokeDashoffset={-t * 60} opacity={ap(t, 0.3 + i * 0.3)} />)}</svg>{nodes.map(([x, y, n], i) => <Card key={n} x={x - 220} y={y - 45} w={440} h={90} on={ap(t, 0.6 + i * 0.6)} hot={n === 'Kusha'}><span style={{margin: '0 auto', fontSize: 36, whiteSpace: 'nowrap'}}>{n}</span></Card>)}{step === 2 && <Card x={770} y={425} w={380} h={90} on={ap(t, 0.2)}><span style={{margin: '0 auto', fontSize: 32}}>Command network</span></Card>}</AbsoluteFill>);
+  return (<AbsoluteFill style={{background: '#050b1a'}}><Foot src={step === 1 ? 'c4_layers' : 'c10_night_network'} dim={0.4} z={1.12} /><Scrim /><Head k={step === 1 ? 'LAYERED SHIELD' : 'IACCS NETWORK'} title={step === 1 ? 'Kusha is one layer' : 'One network joins every radar'} /><svg width={1920} height={1080} style={{position: 'absolute'}}>{[220, 420, 620].map((r, i) => <path key={r} d={`M ${960 - r} 1000 A ${r} ${r} 0 0 1 ${960 + r} 1000`} fill="none" stroke={C.blue} strokeWidth={4} opacity={ap(t, 0.3 + i * 0.6) * 0.7} />)}{step === 2 && nodes.map(([x, y], i) => <line key={i} x1={960} y1={470} x2={x} y2={y} stroke={C.amber} strokeWidth={5} strokeDasharray="18 12" strokeDashoffset={-t * 60} opacity={ap(t, 0.3 + i * 0.3)} />)}</svg>{nodes.map(([x, y, n], i) => <Card key={n} x={x - 220} y={y - 45} w={440} h={90} on={ap(t, 0.6 + i * 0.6)} hot={n === 'Kusha'}><span style={{margin: '0 auto', fontSize: 36, whiteSpace: 'nowrap'}}>{n}</span></Card>)}{step === 2 && <Card x={770} y={425} w={380} h={90} on={ap(t, 0.2)}><span style={{margin: '0 auto', fontSize: 32}}>Command network</span></Card>}</AbsoluteFill>);
 };
 const Pill: React.FC<{text: string; bg: string; d: number}> = ({text, bg, d}) => { const t = useT(); return <div style={{padding: '22px 46px', borderRadius: 60, background: bg, fontFamily: SANS, fontWeight: 700, fontSize: 44, color: '#fff', opacity: ap(t, d), transform: `scale(${ap(t, d) * (1 + 0.04 * Math.sin(t * 6))})`, boxShadow: '0 12px 40px rgba(0,0,0,.5)'}}>{text}</div>; };
-const End: React.FC = () => (<AbsoluteFill><Bg /><Head k="NEXT WEEK: ANOTHER CLAIM, CHECKED" title="Cut through the hype" y={260} size={100} w={920} /><div style={{position: 'absolute', left: 130, top: 640, display: 'flex', gap: 40}}><Pill text="FOLLOW Orbis Report" bg="#e53529" d={0.5} /><Pill text="SHARE" bg="#2b5aa8" d={1} /></div><Win v={2} len={13.6} /></AbsoluteFill>);
+const End: React.FC = () => (<AbsoluteFill style={{background: '#050b1a'}}><Full v={0} len={13.6} /><Head k="NEXT WEEK: ANOTHER CLAIM, CHECKED" title="Cut through the hype" y={260} size={100} w={920} /><div style={{position: 'absolute', left: 130, top: 640, display: 'flex', gap: 40}}><Pill text="FOLLOW Orbis Report" bg="#e53529" d={0.5} /><Pill text="SHARE" bg="#2b5aa8" d={1} /></div></AbsoluteFill>);
 
 const MAP: Record<string, React.FC<any>> = {clip: Clip, stat: Stat, list: List, quote: Quote, title: TitleCard, floors: Floors, steps: Steps, bars: Bars, timeline: Timeline, vs: Vs, shield: Shield, end: End};
 
