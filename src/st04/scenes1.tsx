@@ -216,7 +216,7 @@ export const Taller: React.FC<SP> = ({a}) => {
     <AbsoluteFill>
       <Film clips={['p11_spine', 'p5_sleep', 'p11_spine']} />
       <Sec abs={abs} at={a} title="STRANGE BUT TRUE" sub="Astronauts grow taller" />
-      <div style={{position: 'absolute', left: 110, top: 420, fontFamily: HEAD, fontWeight: 700, fontSize: 200, color: C.amber}}>+{(3 * e).toFixed(0)}<span style={{fontSize: 70, color: C.ice}}> cm</span></div>
+      <div style={{position: 'absolute', left: 110, top: 420, fontFamily: HEAD, fontWeight: 700, fontSize: 200, color: C.amber, opacity: e > 0.2 ? 1 : 0}}>+{(3 * e).toFixed(0)}<span style={{fontSize: 70, color: C.ice}}> cm</span></div>
       <Chip x={500} y={700} text="Spine stops being squashed" at={tw('squashing', a)} abs={abs} color={C.teal} size={38} />
       <Chip x={500} y={790} text="Gone within days on Earth" at={tw('disappears', a)} abs={abs} color={C.amber} size={38} />
     </AbsoluteFill>
