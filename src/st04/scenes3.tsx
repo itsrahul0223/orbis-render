@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Easing} from 'remotion';
 import {C, W, H, HEAD, BODY, Bg, Kinetic, Glass, Chip, Label, BarRow, useLocal, ez, tw} from './kit';
 import {IndiaMap, SRI} from './maps';
-import {SP, Clip, Body} from './scenes1';
+import {SP, Clip, Body, Film} from './scenes1';
 
 const Sec: React.FC<{abs: number; at: number; title: string; sub?: string; color?: string}> = ({abs, at, title, sub, color = C.amber}) => (
   <>
@@ -39,13 +39,8 @@ export const Brain: React.FC<SP> = ({a}) => {
   const drop = ez(tw('drop', a), tw('drop', a) + 1.1, abs, Easing.in(Easing.quad));
   return (
     <AbsoluteFill>
-      <Bg t={abs} hue={40} />
+      <Film clips={['p2_float', 'p6_recovery', 'p5_sleep']} />
       <Sec abs={abs} at={a} title="THE PART PEOPLE MISS" sub="The brain has to relearn too" />
-      <svg width={W} height={H} style={{position: 'absolute'}}>
-        <g transform="translate(560,700)"><path d="M0 0 q-30 -90 0 -150 q40 -40 80 0 q40 60 0 150 z" fill="#d9a37a" stroke="#fff" strokeWidth="4" /></g>
-        <g transform={`translate(560,${480 + drop * 360}) rotate(${drop * 160})`}><rect x="-26" y="-40" width="52" height="80" rx="12" fill="#6fd0ff" stroke="#fff" strokeWidth="4" /></g>
-        <text x="560" y="1010" fill={C.dim} fontSize="32" textAnchor="middle" fontFamily="Inter">In orbit, letting go = it stays in the air</text>
-      </svg>
       <Glass x={1000} y={420} w={800} h={380}>
         <div style={{padding: 40, fontFamily: BODY, color: C.ice}}>
           <div style={{fontFamily: HEAD, fontSize: 56, fontWeight: 700}}>"I keep dropping things"</div>
@@ -79,15 +74,8 @@ export const Centrifuge: React.FC<SP> = ({a}) => {
   const spin = t * 140 * ez(a, a + 3, abs + 0) ;
   return (
     <AbsoluteFill>
-      <Bg t={abs} hue={-20} />
+      <Film clips={['p14_centrifuge', 'p3_treadmill', 'p14_centrifuge']} />
       <Sec abs={abs} at={a} title="ALREADY IN TRAINING" sub="Russia and India" />
-      <svg width={W} height={H} style={{position: 'absolute'}}>
-        <g transform="translate(1260,640)">
-          <circle r="330" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="4" />
-          <g transform={`rotate(${spin})`}><line x1="0" y1="0" x2="300" y2="0" stroke={C.amber} strokeWidth="12" strokeLinecap="round" /><rect x="260" y="-36" width="110" height="72" rx="16" fill="#e8f1ff" stroke={C.amber} strokeWidth="5" /></g>
-          <circle r="26" fill="#fff" />
-        </g>
-      </svg>
       <Chip x={500} y={520} text="Simulators" at={tw('simulators', a)} abs={abs} color={C.teal} size={44} />
       <Chip x={500} y={640} text="Machines pressing the body" at={tw('machines', a)} abs={abs} color={C.amber} size={40} />
       <Chip x={500} y={760} text="Teach body + mind to stay calm" at={tw('calm', a)} abs={abs} color={C.blue} size={38} />

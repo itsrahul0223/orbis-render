@@ -85,7 +85,7 @@ export const Kinetic: React.FC<{words: [string, number][]; abs: number; size?: n
 );
 
 export const Glass: React.FC<{x: number; y: number; w: number; h?: number; children?: React.ReactNode; style?: React.CSSProperties}> = ({x, y, w, h, children, style}) => (
-  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 28, background: 'linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03))', border: '1.5px solid rgba(160,190,235,0.28)', boxShadow: '0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', ...style}}>{children}</div>
+  <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 28, background: 'linear-gradient(160deg, rgba(16,30,62,0.86), rgba(8,16,36,0.78))', border: '1.5px solid rgba(160,190,235,0.28)', boxShadow: '0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)', backdropFilter: 'blur(10px)', ...style}}>{children}</div>
 );
 
 export const Counter: React.FC<{from?: number; to: number; at: number; dur?: number; abs: number; fmt?: (n: number) => string; style?: React.CSSProperties}> = ({from = 0, to, at, dur = 1.4, abs, fmt = (n) => Math.round(n).toLocaleString('en-US'), style}) => {

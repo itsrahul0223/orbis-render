@@ -1,16 +1,17 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence, OffthreadVideo, Loop} from 'remotion';
 import {Fonts, Logo, Captions, Vignette, SubPill, QrAd, SENT, FPS, tw, ez} from './kit';
 import * as A from './scenes1';
 import * as B from './scenes2';
 import * as D from './scenes3';
+import {Inserts} from './Inserts';
 
 export const TOTAL_SEC = 463;
 export const ST04_FRAMES = TOTAL_SEC * FPS;
 /** start time (s) of the first sentence that starts with the prefix */
 const ss = (prefix: string): number => { const r = SENT.find((x) => x[3].toLowerCase().startsWith(prefix.toLowerCase())); if (!r) throw new Error('no sentence ' + prefix); return r[1]; };
 
-type Sc = {from: number; C: React.FC<any>};
+type Sc = {from: number; C: React.FC<any>; plate?: string};
 const LIST: Sc[] = [
   {from: 0, C: A.Hook},
   {from: ss('It was supposed'), C: A.Plan},
@@ -35,6 +36,20 @@ const LIST: Sc[] = [
   {from: ss('So remember the stretcher'), C: D.Recap},
   {from: ss('If this changed'), C: D.EndCta},
 ];
+const PLATES: Record<string, string> = {Ignore: 'p6_recovery', India: 'p4_sunrise', Future: 'p4_sunrise', EndCta: 'p1_splash', Exercise: 'p3_treadmill', ThreeTools: 'p5_sleep', Landing: 'p6_recovery', Recap: 'p1_splash'};
+const nameOf = (C: any) => Object.keys({...A, ...B, ...D}).find((k) => ({...A, ...B, ...D} as any)[k] === C) || '';
+/** slow-motion cinematic plate (same Flow grade) under every graphic scene: fills the frame, ties scenes together */
+const Plate: React.FC<{n: string; dur: number}> = ({n, dur}) => {
+  const f = useCurrentFrame();
+  const o = Math.min(1, f / 20, (dur * FPS - f) / 20);
+  return (
+    <AbsoluteFill style={{opacity: 0.25 * Math.max(0, o), mixBlendMode: 'screen'}}>
+      <Loop durationInFrames={Math.round(8 * FPS / 0.45)}>
+        <OffthreadVideo src={staticFile(`st04/clips/${n}.mp4`)} muted playbackRate={0.45} style={{width: 1920, height: 1080, objectFit: 'cover', transform: 'scale(1.12)', transformOrigin: '0% 0%', filter: 'saturate(0.8) blur(1.5px)'}} />
+      </Loop>
+    </AbsoluteFill>
+  );
+};
 export const SCENES = LIST.map((s, i) => ({...s, to: i + 1 < LIST.length ? LIST[i + 1].from : TOTAL_SEC}));
 
 /** per-sentence camera: every sentence gets a new framing (zoom/pan direction) + a short flash, so the picture changes at least every sentence */
@@ -65,9 +80,11 @@ export const St04: React.FC = () => {
       {SCENES.map((sc, i) => (
         <Sequence key={i} from={Math.round(sc.from * FPS)} durationInFrames={Math.max(1, Math.round((sc.to - sc.from) * FPS))} layout="none">
           <sc.C a={sc.from} b={sc.to} />
+          {PLATES[nameOf(sc.C)] && <Plate n={PLATES[nameOf(sc.C)]} dur={sc.to - sc.from} />}
         </Sequence>
       ))}
       </SentCam>
+      <Inserts abs={abs} />
       <Vignette />
       <Logo />
       <Captions abs={abs} />
