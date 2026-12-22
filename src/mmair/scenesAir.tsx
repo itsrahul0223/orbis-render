@@ -16,7 +16,7 @@ export const Clip: React.FC<{file: string; t: number; d: number; start?: number;
           <OffthreadVideo src={staticFile(`mmair/${file}.mp4`)} startFrom={Math.round(start * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.1) saturate(1.1)'}} />
         </Loop>
       </AbsoluteFill>
-      <AbsoluteFill style={{background: `rgba(6,10,18,${dim})`}} />
+      <AbsoluteFill style={{background: `rgba(6,10,18,${dim * 0.65})`}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,26,52,.30), rgba(70,46,10,.2))', mixBlendMode: 'soft-light'}} />
       {side === 'left' && <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,8,14,.88) 0%, rgba(5,8,14,.55) 40%, transparent 72%)'}} />}
       {side === 'bottom' && <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(5,8,14,.9) 0%, rgba(5,8,14,.4) 34%, transparent 62%)'}} />}

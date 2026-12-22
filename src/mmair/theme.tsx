@@ -67,7 +67,7 @@ const Backdrop: React.FC = () => {
   if (!HAVEBG[file]) return null;
   const start = Math.floor((a * 7) % 5) * FPS;
   return (
-    <AbsoluteFill style={{opacity: 0.62, filter: 'blur(2.5px) saturate(1.15) contrast(1.05)', transform: `scale(${1.2 + f * 0.0004})`}}>
+    <AbsoluteFill style={{opacity: 0.8, filter: 'blur(1.2px) saturate(1.15) contrast(1.06) brightness(1.08)', transform: `scale(${1.2 + f * 0.0004})`}}>
       <OffthreadVideo src={staticFile(`mmair/${file}`)} startFrom={start} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
     </AbsoluteFill>
   );
