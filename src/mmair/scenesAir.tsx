@@ -50,7 +50,7 @@ const Node: React.FC<{x: number; y: number; w?: number; h?: number; title: strin
   const k = h < 260 ? 0.5 : h < 360 ? 0.72 : 1;
   return (
     <Panel x={x} y={y} w={w} h={h} t={t} glow={color + '55'}>
-      <div style={{textAlign: 'center'}}><Icon k={icon} size={Math.round(150 * k)} color={color} /><div style={{fontFamily: HG, fontWeight: 800, fontSize: Math.round(76 * Math.max(k, 0.75)), color, marginTop: Math.round(16 * k), letterSpacing: -1.5, lineHeight: 1.05}}>{title}</div>{sub && <div style={{fontFamily: BD, fontWeight: 700, fontSize: Math.round(42 * Math.max(k, 0.85)), color: ICE, marginTop: 8}}>{sub}</div>}</div>
+      <div style={{textAlign: 'center'}}><div style={{transform: `translateY(${Math.sin(t * 2.2 + x) * 6}px) scale(${0.6 + 0.4 * ease(0.15, 0.6, t) + Math.sin(Math.PI * ease(0.15, 0.75, t)) * 0.18})`}}><Icon k={icon} size={Math.round(150 * k)} color={color} /></div><div style={{fontFamily: HG, fontWeight: 800, fontSize: Math.round(76 * Math.max(k, 0.75)), color, marginTop: Math.round(16 * k), letterSpacing: -1.5, lineHeight: 1.05}}>{title}</div>{sub && <div style={{fontFamily: BD, fontWeight: 700, fontSize: Math.round(42 * Math.max(k, 0.85)), color: ICE, marginTop: 8}}>{sub}</div>}</div>
     </Panel>
   );
 };
@@ -58,7 +58,7 @@ const Head: React.FC<{text: string; sub?: string; t: number; at?: number; y?: nu
   const p = ease(at, at + 0.5, t); const size = Math.round(s0 * 1.16); const y = y0 < 400 ? y0 + 70 : y0;
   return (
     <div style={{position: 'absolute', left: x, top: y, opacity: p, transform: `translateX(${(1 - p) * -50}px)`, display: 'flex', gap: 18}}>
-      <div style={{width: 8, background: GOLD, borderRadius: 4, boxShadow: `0 0 24px ${GOLD}`}} />
+      <div style={{width: 8, background: GOLD, borderRadius: 4, boxShadow: `0 0 24px ${GOLD}`, transform: `scaleY(${ease(at, at + 0.7, t)})`, transformOrigin: 'top'}} />
       <div><div style={{fontFamily: HG, fontWeight: 800, fontSize: size, color: WHITE, letterSpacing: -2, lineHeight: 1.04, textShadow: '0 4px 30px rgba(0,0,0,.7)'}}>{text}</div>{sub && <div style={{fontFamily: BD, fontWeight: 500, fontSize: 46, color: ICE, marginTop: 10, textShadow: '0 2px 14px rgba(0,0,0,.8)'}}>{sub}</div>}</div>
     </div>
   );
@@ -165,7 +165,7 @@ export const C2a: React.FC<SP> = ({t}) => {
 export const C2b: React.FC<SP> = ({t}) => (
   <Stage tone="navy">
     <Head text="A hard business" sub="costs that keep rising · thin margins" t={t} at={0.2} y={160} size={80} />
-    {[['Fuel', 'fed'], ['Crews', 'crowd'], ['Airports', 'bank']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={440} w={520} h={400} title={n as string} sub="cost goes up" icon={ic} color={[RED, GOLD, AIRBLUE][i]} t={t - 0.9 - i * 1.4} />)}
+    {[['Fuel', 'fuel'], ['Crews', 'crowd'], ['Airports', 'tower']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={440} w={520} h={400} title={n as string} sub="cost goes up" icon={ic} color={[RED, GOLD, AIRBLUE][i]} t={t - 0.9 - i * 1.4} />)}
     <Chip x={460} y={868} t={t - 5.9} text="ONE BAD YEAR ERASES MANY GOOD ONES" color={RED} size={40} />
   </Stage>
 );
@@ -234,7 +234,7 @@ export const Ill2: React.FC<SP> = ({t, d}) => (
   <Stage tone="navy">
     <Clip file="b1" t={t} d={d} side="left" dim={0.45} />
     <BigStat x={130} y={230} value="$1,000" unit="/ month" label="groceries · fuel · bills" t={t - 0.2} size={190} color={GOLD} w={1300} />
-    {[['Groceries', 'dollar'], ['Fuel', 'fed'], ['Bills', 'key']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={600} w={520} h={230} title={n as string} icon={ic} color={[GREEN, RED, AIRBLUE][i]} t={t - 1.2 - i * 0.7} />)}
+    {[['Groceries', 'cart'], ['Fuel', 'fuel'], ['Bills', 'bill']].map(([n, ic], i) => <Node key={i} x={160 + i * 580} y={600} w={520} h={230} title={n as string} icon={ic} color={[GREEN, RED, AIRBLUE][i]} t={t - 1.2 - i * 0.7} />)}
   </Stage>
 );
 export const Ill3: React.FC<SP> = ({t, d}) => (

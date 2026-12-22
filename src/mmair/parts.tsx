@@ -122,13 +122,13 @@ export const BigStat: React.FC<{x: number; y: number; value: React.ReactNode; un
 // chip pill
 export const Chip: React.FC<{x: number; y: number; text: string; t: number; color?: string; size?: number; icon?: React.ReactNode}> = ({x, y, text, t, color = GOLD, size = 30, icon}) => {
   const p = ease(0, 0.45, t);
-  return <div style={{position: 'absolute', left: x, top: y, opacity: p, transform: `translateY(${(1 - p) * 20}px) scale(${0.92 + 0.08 * p})`, padding: '12px 26px', borderRadius: 999, background: 'rgba(8,14,24,.88)', border: `1.5px solid ${color}`, color, fontFamily: MN, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', boxShadow: `0 0 30px ${color}44`, display: 'flex', alignItems: 'center', gap: 12}}>{icon}{text}</div>;
+  return <div style={{position: 'absolute', left: x, top: y, opacity: p, transform: `translateY(${(1 - p) * 20 + Math.sin(t * 1.6 + x) * 3}px) scale(${0.85 + 0.15 * p + Math.sin(Math.PI * p) * 0.08})`, padding: '12px 26px', borderRadius: 999, background: 'rgba(8,14,24,.88)', border: `1.5px solid ${color}`, color, fontFamily: MN, fontWeight: 700, fontSize: size, letterSpacing: '0.06em', boxShadow: `0 0 30px ${color}44`, display: 'flex', alignItems: 'center', gap: 12}}>{icon}{text}</div>;
 };
 
 // kinetic heading: words reveal on cue times (scene-local seconds)
 export const Kinetic: React.FC<{words: {w: string; at: number; color?: string; serif?: boolean}[]; x: number; y: number; size?: number; t: number; maxW?: number; align?: 'left' | 'center'}> = ({words, x, y, size = 96, t, maxW = 1500, align = 'left'}) => (
   <div style={{position: 'absolute', left: x, top: y, width: maxW, textAlign: align, fontFamily: HG, fontWeight: 800, fontSize: size, lineHeight: 1.04, letterSpacing: -2, color: WHITE, textShadow: '0 6px 40px rgba(0,0,0,.6)'}}>
-    {words.map((o, i) => { const p = ease(o.at, o.at + 0.35, t); return <span key={i} style={{display: 'inline-block', marginRight: size * 0.26, opacity: p, transform: `translateY(${(1 - p) * 38}px) rotate(${(1 - p) * 2}deg)`, color: o.color || WHITE, fontFamily: o.serif ? IS : HG, fontStyle: o.serif ? 'italic' : 'normal', fontWeight: o.serif ? 400 : 800}}>{o.w}</span>; })}
+    {words.map((o, i) => { const p = ease(o.at, o.at + 0.35, t); return <span key={i} style={{display: 'inline-block', marginRight: size * 0.26, opacity: p, transform: `translateY(${(1 - p) * 38}px) rotate(${(1 - p) * 2}deg) scale(${1 + (o.color ? Math.sin(Math.PI * ease(o.at + 0.3, o.at + 0.8, t)) * 0.09 : 0)})`, filter: `blur(${(1 - p) * 10}px)`, color: o.color || WHITE, fontFamily: o.serif ? IS : HG, fontStyle: o.serif ? 'italic' : 'normal', fontWeight: o.serif ? 400 : 800}}>{o.w}</span>; })}
   </div>
 );
 
@@ -136,9 +136,13 @@ export const Kinetic: React.FC<{words: {w: string; at: number; color?: string; s
 export const Source: React.FC<{text: string; t?: number}> = ({text, t = 1}) => <div style={{position: 'absolute', left: 120, bottom: 52, fontFamily: BD, fontWeight: 500, fontSize: 27, color: 'rgba(255,255,255,.7)', opacity: ease(0.4, 1, t)}}>{text}</div>;
 
 // icon helpers (stroke icons)
-export const Icon: React.FC<{k: 'bank' | 'fund' | 'ring' | 'coin' | 'lock' | 'chip' | 'pick' | 'fed' | 'crowd' | 'dollar' | 'peace' | 'key' | 'warn' | 'check' | 'x'; size?: number; color?: string}> = ({k, size = 64, color = GOLD}) => {
+export const Icon: React.FC<{k: 'fuel' | 'tower' | 'cart' | 'bill' | 'bank' | 'fund' | 'ring' | 'coin' | 'lock' | 'chip' | 'pick' | 'fed' | 'crowd' | 'dollar' | 'peace' | 'key' | 'warn' | 'check' | 'x'; size?: number; color?: string}> = ({k, size = 64, color = GOLD}) => {
   const s = {fill: 'none', stroke: color, strokeWidth: 3.2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   const P: Record<string, React.ReactElement> = {
+    fuel: <><path d="M12 56 V12 Q12 8 16 8 H34 Q38 8 38 12 V56 M8 56 H42 M18 16 H32 V28 H18 Z M38 24 H44 Q48 24 48 30 V44 Q48 48 52 48 Q56 48 56 44 V22 L47 13" {...s} /></>,
+    tower: <><path d="M24 56 L28 26 H36 L40 56 M16 56 H48 M20 12 H44 L40 26 H24 Z M32 12 V4" {...s} /></>,
+    cart: <><path d="M6 10 H14 L20 42 H50 L56 20 H16" {...s} /><circle cx="24" cy="52" r="4" {...s} /><circle cx="46" cy="52" r="4" {...s} /></>,
+    bill: <><path d="M16 6 H48 V58 L40 52 L32 58 L24 52 L16 58 Z M24 20 H40 M24 30 H40 M24 40 H34" {...s} /></>,
     bank: <><path d="M6 26 L32 10 L58 26 Z" {...s} /><path d="M12 28 V48 M24 28 V48 M40 28 V48 M52 28 V48" {...s} /><path d="M8 52 H56" {...s} /></>,
     fund: <><path d="M8 52 V12 M8 52 H56" {...s} /><path d="M14 42 L26 30 L36 38 L52 18" {...s} /><path d="M44 18 H52 V26" {...s} /></>,
     ring: <><circle cx="32" cy="38" r="16" {...s} /><path d="M24 18 L32 8 L40 18 L32 24 Z" {...s} /></>,
