@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {Fonts, FPS, Finish, BeatCtx, Brand} from './theme';
+import {Fonts, FPS, Finish, BeatCtx, Brand, SegCtx} from './theme';
 import {BEATS, TOTAL_S} from './beats';
 import {Overlays} from './overlays';
 
@@ -9,8 +9,9 @@ const Scene: React.FC<{k: string; a: number; d: number; o: any}> = ({k, a, d, o}
   const f = useCurrentFrame(); const t = f / FPS;
   const R: any = require('./registry').REG; const C = R[k];
   if (!C) return <AbsoluteFill style={{background: '#300'}} />;
+  const n = Math.max(1, Math.ceil((d - 0.5) / 7)), len = d / n, seg = Math.min(n - 1, Math.floor(t / len)); const st = seg ? (t - seg * len) / 0.55 : 1;
   const c = () => 0; const p = Math.min(1, t / Math.max(d, 1)); const sw = Math.min(1, t / 0.55);
-  return <AbsoluteFill style={{opacity: Math.min(1, 0.35 + t / 0.25), transform: `scale(${1 + 0.045 * p}) translate(${(0.5 - p) * 18}px, ${(0.5 - p) * 8}px)`}}><C t={t} a={a} d={d} c={c} {...o} />{sw < 1 && <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${sw * 160 - 45}%, rgba(242,193,78,${0.38 * (1 - sw)}) ${sw * 160 - 20}%, transparent ${sw * 160}%)`, mixBlendMode: 'screen'}} />}</AbsoluteFill>;
+  return <AbsoluteFill style={{opacity: Math.min(1, 0.35 + t / 0.25), transform: `scale(${1 + 0.045 * p}) translate(${(0.5 - p) * 18}px, ${(0.5 - p) * 8}px)`}}><SegCtx.Provider value={seg}><C t={t} a={a} d={d} c={c} {...o} /></SegCtx.Provider>{st < 1 && <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${st * 160 - 45}%, rgba(242,193,78,${0.38 * (1 - st)}) ${st * 160 - 20}%, transparent ${st * 160}%)`, mixBlendMode: 'screen'}} />}{sw < 1 && <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${sw * 160 - 45}%, rgba(242,193,78,${0.38 * (1 - sw)}) ${sw * 160 - 20}%, transparent ${sw * 160}%)`, mixBlendMode: 'screen'}} />}</AbsoluteFill>;
 };
 const CH: [number, string][] = [[23.96, 'THE LOAN THAT MADE NO SENSE'], [57.44, 'THE PRODUCT IS NOT THE SEAT'], [154.48, 'WHAT AMERICAN EXPRESS IS BUYING'], [210.46, 'WHY THE PLANE IS THE MARKETING'], [289.14, 'WHEN THE PLANES STOPPED'], [323.7, 'THE CATCH'], [397.4, 'WHAT IT MEANS FOR YOU']];
 const Ticker: React.FC = () => {

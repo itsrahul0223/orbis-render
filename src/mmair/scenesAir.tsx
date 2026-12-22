@@ -1,12 +1,14 @@
 import React from 'react';
 import {AbsoluteFill, Loop, OffthreadVideo, staticFile} from 'remotion';
-import {Stage, ease, EO, FPS, NAVY, GOLD, RED, GREEN, ICE, WHITE, HG, BD, MN, IS, TN, Count} from './theme';
+import {Stage, ease, EO, FPS, NAVY, GOLD, RED, GREEN, ICE, WHITE, HG, BD, MN, IS, TN, Count, SegCtx} from './theme';
 import {Panel, Bars, BigStat, Chip, Kinetic, Icon, Source} from './parts';
 import {SP} from './base';
 
 const AIRBLUE = '#6aa6ff';
 // ---------- shared pieces ----------
-export const Clip: React.FC<{file: string; t: number; d: number; start?: number; dim?: number; side?: 'left' | 'bottom' | 'none'; zoom?: number}> = ({file, t, d, start = 0, dim = 0.3, side = 'left', zoom = 1.2}) => {
+const ALT: Record<string, string> = {a1: 'a6', a2: 'b3', a3: 'b8', a4: 'b4', a5: 'b1', a6: 'b7', a7: 'a4', b1: 'a5', b2: 'a6', b3: 'a2', b4: 'a4', b5: 'b7', b6: 'a1', b7: 'b2', b8: 'a3'};
+export const Clip: React.FC<{file: string; t: number; d: number; start?: number; dim?: number; side?: 'left' | 'bottom' | 'none'; zoom?: number}> = ({file: main, t, d, start = 0, dim = 0.3, side = 'left', zoom = 1.2}) => {
+  const file = React.useContext(SegCtx) % 2 ? ALT[main] || main : main;
   const p = Math.min(1, t / Math.max(d, 1));
   const len = Math.max(30, Math.round((8 - start) * FPS) - 3);
   return (
