@@ -300,8 +300,8 @@ export const C3b: React.FC<SP> = ({t, d}) => (
     <Node x={1380} y={440} w={440} title="AIRLINE" sub="cash today" icon="coin" color={GREEN} t={t - 7.0} />
     <Arrow x1={560} y1={570} x2={720} y2={570} t={t} at={3.0} color={AIRBLUE} />
     <Arrow x1={1200} y1={570} x2={1360} y2={570} t={t} at={6.4} color={GREEN} />
-    <Chip x={100} y={905} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
-    <Chip x={780} y={905} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
+    <Chip x={100} y={890} t={t - 4.2} text="BANK GIVES YOU MILES" color={GOLD} size={40} />
+    <Chip x={780} y={890} t={t - 11.0} text="AIRLINE PROMISES TO FLY YOU LATER" color={ICE} size={40} />
   </Stage>
 );
 export const C3c: React.FC<SP> = ({t}) => (
