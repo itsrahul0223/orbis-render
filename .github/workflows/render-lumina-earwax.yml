@@ -8,28 +8,61 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk:
+          - {id: 0, frames: '0-682'}
+          - {id: 1, frames: '683-1365'}
+          - {id: 2, frames: '1366-2048'}
+          - {id: 3, frames: '2049-2729'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - name: Require approved render scores
-        run: python3 src/earwax/render_guard.py src/earwax/gates.json
+      - run: python3 src/earwax/render_guard.py src/earwax/gates.json
       - run: npm ci
-      - name: Render Short and cover
+      - name: Render portrait frames
+        run: npx remotion render src/earwax/build/EarwaxShort.tsx EarwaxShort chunk.mp4 --frames=${{ matrix.chunk.frames }} --muted --concurrency=3 --crf=19 --pixel-format=yuv420p --gl=angle
+      - if: matrix.chunk.id == 0
+        run: npx remotion still src/earwax/build/EarwaxShort.tsx EarwaxCover cover.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earwax-chunk-${{ matrix.chunk.id }}
+          path: |
+            chunk.mp4
+            cover.png
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: earwax-chunk-*
+          path: chunks
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Assemble video and original-speed audio
         run: |
           mkdir -p output
-          npx remotion render src/earwax/build/EarwaxShort.tsx EarwaxShort output/lumina-earwax-short.mp4 --concurrency=3 --crf=19 --pixel-format=yuv420p --gl=angle
-          npx remotion still src/earwax/build/EarwaxShort.tsx EarwaxCover output/cover.png
+          for i in 0 1 2 3; do printf "file 'chunks/earwax-chunk-%s/chunk.mp4'\n" "$i"; done > chunks.txt
+          ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i chunks.txt -i public/earwax/voice.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -af 'volume=0.6dB,alimiter=limit=0.88:level=false:latency=true' -t 91 -movflags +faststart output/lumina-earwax-short.mp4
+          cp chunks/earwax-chunk-0/cover.png output/cover.png
       - name: Check media
         run: |
           ffprobe -v error -show_streams -show_format -of json output/lumina-earwax-short.mp4 > output/probe.json
           ffmpeg -hide_banner -i output/lumina-earwax-short.mp4 -vf 'blackdetect=d=0.25:pix_th=0.04,freezedetect=n=-48dB:d=0.6' -af ebur128=peak=true -f null - 2> output/qc.txt
           ffmpeg -hide_banner -loglevel error -i output/lumina-earwax-short.mp4 -vf 'fps=2/3,scale=108:192,tile=8x8:padding=4:margin=4' -frames:v 1 output/contact-sheet.jpg
+          tail -18 output/qc.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: lumina-earwax-short
           path: output/
+          if-no-files-found: error
           retention-days: 3
