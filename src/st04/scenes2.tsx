@@ -106,7 +106,7 @@ export const ThreeTools: React.FC<SP> = ({a}) => {
   const cards: [string, string, number, string][] = [['GYM', '2 hours a day', tw('gym', a), C.teal], ['PHARMACY', 'Vitamin D, calcium, careful food', tw('pharmacy', a), C.amber], ['PLANNER', 'Strict schedule, no wasted day', tw('planner', a + 1), C.blue]];
   return (
     <AbsoluteFill>
-      <Film clips={['p3_treadmill', 'p8_heart', 'p5_sleep']} />
+      {abs < tw('pharmacy', a) - 0.3 ? <Film clips={['p3_treadmill']} /> : abs < tw('planner', a + 1) - 0.3 ? <Film clips={['p15_food']} /> : <Film clips={['p5_sleep']} />}
       <Sec abs={abs} at={a} title="HOW CREWS PROTECT THEMSELVES" sub="Gym + pharmacy + planner" />
       {cards.map(([h, s, at, col], i) => {
         const p = ez(at, at + 0.6, abs);
