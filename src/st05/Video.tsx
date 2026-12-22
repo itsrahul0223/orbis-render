@@ -10,6 +10,7 @@ const Clip: React.FC<{n: string; t: number; text?: string; z?: number; from?: nu
     <Loop durationInFrames={Math.floor(7.9 * FPS)}>
       <OffthreadVideo src={staticFile(`st05/clips/${n}.mp4`)} muted startFrom={Math.round(from * FPS)} style={{width: 1920, height: 1080, objectFit: 'cover', transform: `scale(${z + t * 0.008})`, transformOrigin: z > 1.2 ? '50% 35%' : '0% 0%'}} />
     </Loop>
+    {text && <AbsoluteFill style={{background: 'linear-gradient(105deg, rgba(4,9,22,0.85) 0%, rgba(4,9,22,0.45) 32%, transparent 52%)'}} />}
     {text && <div style={{position: 'absolute', left: 90, top: 190, maxWidth: 900, fontFamily: HEAD, fontWeight: 700, fontSize: 84, color: C.ice, textShadow: '0 4px 24px #000', opacity: ez(0.3, 0.8, t)}}>{text}</div>}
   </AbsoluteFill>
 );
@@ -57,7 +58,7 @@ const LIST: Sc[] = [
   [81, (t) => <D.Card t={t} img="glint1" top="The ocean swallows the extra heat" big="and hides it" />],
   [83, (t) => <D.Card t={t} img="aus4" top="The whole planet is a bit warmer in" big="July" small="when it is farthest from the Sun" />],
   [84, (t) => <D.Orbit t={t} speed />],
-  [86, (t) => <D.Card t={t} img="moon3" top="Worked out 400 years ago" big="Johannes Kepler" />],
+  [86, (t) => <D.Card t={t} img="sunrise2" top="Worked out 400 years ago" big="Johannes Kepler" />],
   [88, (t) => <D.Card t={t} img="sunrise4" top="Early January speed" big="30+ km/s" small="about 1 km/s faster than July" />],
   [90, (t) => <D.Card t={t} img="aus4" top="Northern spring + summer" big="1 week longer" small="than autumn + winter" />],
   [91, (t) => <D.Cycle t={t} />],
