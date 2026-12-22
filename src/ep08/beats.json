@@ -1,0 +1,557 @@
+[
+{
+"a": 0.0,
+"t": "clip",
+"src": "c1_launch",
+"k": "23 JULY 2026",
+"title": "India\u2019s \u201cDesi S-400\u201d?",
+"e": 5.68
+},
+{
+"a": 5.68,
+"t": "clip",
+"src": "c2_launch",
+"title": "It hit its target.",
+"e": 10.68
+},
+{
+"a": 10.68,
+"t": "stat",
+"k": "WHAT ACTUALLY FLEW",
+"big": "~150 km",
+"sub": "reported range of the version tested",
+"e": 15.18
+},
+{
+"a": 15.18,
+"t": "stat",
+"k": "WHAT HEADLINES CHEER",
+"big": "400 km",
+"sub": "NOT flown yet",
+"red": true,
+"e": 20.68
+},
+{
+"a": 20.68,
+"t": "clip",
+"src": "c3_radar",
+"title": "So what did India really test?",
+"e": 28.06
+},
+{
+"a": 28.06,
+"t": "clip",
+"src": "c10_night_network",
+"k": "ODISHA COAST",
+"title": "Kusha: a new long-range missile",
+"e": 37.9
+},
+{
+"a": 37.9,
+"t": "clip",
+"src": "c7_intercept",
+"k": "THE TEST",
+"title": "Fast, high-flying target. Hit.",
+"e": 43.1
+},
+{
+"a": 43.1,
+"t": "list",
+"k": "DEFENCE MINISTRY",
+"title": "Worked as one system",
+"items": [
+"Missile",
+"Radar",
+"Launcher",
+"Command centre"
+],
+"e": 50.9
+},
+{
+"a": 50.9,
+"t": "quote",
+"title": "\u201cAn important milestone\u201d",
+"sub": "Defence Minister Rajnath Singh: only a handful of nations can build it",
+"e": 58.4
+},
+{
+"a": 58.4,
+"t": "clip",
+"src": "c5_control_room",
+"title": "That part is real.",
+"sub": "Now, the noise.",
+"e": 62.74
+},
+{
+"a": 62.74,
+"t": "floors",
+"step": 0,
+"e": 65.78
+},
+{
+"a": 65.78,
+"t": "floors",
+"step": 1,
+"e": 72.2
+},
+{
+"a": 72.2,
+"t": "floors",
+"step": 2,
+"e": 77.64
+},
+{
+"a": 77.64,
+"t": "clip",
+"src": "c9_road",
+"k": "THE CATCH",
+"title": "Few in number. Bought from abroad.",
+"e": 81.92
+},
+{
+"a": 81.92,
+"t": "floors",
+"step": 3,
+"e": 87.08
+},
+{
+"a": 87.08,
+"t": "clip",
+"src": "c4_layers",
+"k": "REHOOK",
+"title": "A copy of the S-400?",
+"sub": "Not quite.",
+"e": 92.6
+},
+{
+"a": 92.6,
+"t": "title",
+"k": "HOW IT WORKS",
+"title": "Stopping a jet in three steps",
+"e": 97.62
+},
+{
+"a": 97.62,
+"t": "steps",
+"step": 1,
+"e": 101.42
+},
+{
+"a": 101.42,
+"t": "steps",
+"step": 2,
+"e": 108.76
+},
+{
+"a": 108.76,
+"t": "steps",
+"step": 3,
+"e": 117.8
+},
+{
+"a": 117.8,
+"t": "clip",
+"src": "c7_intercept",
+"title": "Faster and higher = harder",
+"e": 121.8
+},
+{
+"a": 121.8,
+"t": "clip",
+"src": "c2_launch",
+"title": "One test is only the beginning",
+"start": 2,
+"e": 129.04
+},
+{
+"a": 129.04,
+"t": "title",
+"k": "THE FAMILY",
+"title": "Not one missile. Three.",
+"e": 132.34
+},
+{
+"a": 132.34,
+"t": "bars",
+"step": 3,
+"e": 142.2
+},
+{
+"a": 142.2,
+"t": "bars",
+"step": 3,
+"note": "Reported figures, not official",
+"e": 145.62
+},
+{
+"a": 145.62,
+"t": "bars",
+"step": 1,
+"note": "Only M1 is understood to have flown",
+"e": 149.56
+},
+{
+"a": 149.56,
+"t": "timeline",
+"step": 2,
+"e": 154.3
+},
+{
+"a": 154.3,
+"t": "timeline",
+"step": 3,
+"e": 158.4
+},
+{
+"a": 158.4,
+"t": "clip",
+"src": "c1_launch",
+"title": "Ask: which Kusha?",
+"sub": "Today: the shortest one",
+"start": 3,
+"e": 169.32
+},
+{
+"a": 169.32,
+"t": "vs",
+"step": 1,
+"e": 172.06
+},
+{
+"a": 172.06,
+"t": "vs",
+"step": 2,
+"e": 178.48
+},
+{
+"a": 178.48,
+"t": "vs",
+"step": 3,
+"e": 184.54
+},
+{
+"a": 184.54,
+"t": "quote",
+"title": "Not yet a rival. A rival in the making.",
+"sub": "Still a big first test",
+"e": 195.64
+},
+{
+"a": 195.64,
+"t": "clip",
+"src": "c3_radar",
+"k": "SECOND POINT",
+"title": "Range alone does not win",
+"start": 2,
+"e": 199.88
+},
+{
+"a": 199.88,
+"t": "clip",
+"src": "c5_control_room",
+"title": "Radar must see that far",
+"sub": "and tell friend from enemy",
+"start": 1,
+"e": 208.56
+},
+{
+"a": 208.56,
+"t": "list",
+"k": "THE REAL WEAPON",
+"title": "Beyond range",
+"items": [
+"Radar",
+"Software",
+"People"
+],
+"e": 214.4
+},
+{
+"a": 214.4,
+"t": "title",
+"k": "WHY BUILD IT",
+"title": "Why not just buy one?",
+"e": 221.82
+},
+{
+"a": 221.82,
+"t": "list",
+"k": "BUYING ABROAD",
+"title": "What can go wrong",
+"items": [
+"Late deliveries",
+"Spare parts held",
+"Rules change"
+],
+"e": 227.62
+},
+{
+"a": 227.62,
+"t": "clip",
+"src": "c8_factory",
+"title": "Build it, own the decision",
+"e": 233.5
+},
+{
+"a": 233.5,
+"t": "clip",
+"src": "c4_layers",
+"title": "Bigger than any single test",
+"start": 3,
+"e": 239.26
+},
+{
+"a": 239.26,
+"t": "title",
+"k": "THE MONEY",
+"title": "The number bigger than the missile",
+"e": 240.98
+},
+{
+"a": 240.98,
+"t": "stat",
+"k": "APPROVED IN 2023",
+"big": "5",
+"sub": "Indian Air Force squadrons",
+"e": 247.12
+},
+{
+"a": 247.12,
+"t": "stat",
+"k": "COST (REPORTED)",
+"big": "\u20b921,700 cr",
+"sub": "for five squadrons",
+"e": 251.14
+},
+{
+"a": 251.14,
+"t": "list",
+"k": "WHO BUILDS IT",
+"title": "Made in India",
+"items": [
+"Bharat Electronics: system",
+"Bharat Dynamics: missiles"
+],
+"e": 256.08
+},
+{
+"a": 256.08,
+"t": "clip",
+"src": "c8_factory",
+"title": "It must work against real enemies",
+"start": 3,
+"e": 262.54
+},
+{
+"a": 262.54,
+"t": "clip",
+"src": "c9_road",
+"k": "REHOOK",
+"title": "Does one test prove it?",
+"sub": "Not yet.",
+"start": 2,
+"e": 267.9
+},
+{
+"a": 267.9,
+"t": "list",
+"k": "REAL",
+"title": "What is proven",
+"items": [
+"First flight worked",
+"Radar to missile as one unit",
+"Designed in India"
+],
+"e": 275.3
+},
+{
+"a": 275.3,
+"t": "list",
+"k": "NOT PROVEN",
+"title": "Still open",
+"items": [
+"Long-range versions",
+"Many targets at once",
+"Jamming",
+"Ballistic missiles"
+],
+"red": true,
+"e": 284.08
+},
+{
+"a": 284.08,
+"t": "clip",
+"src": "c7_intercept",
+"title": "One simulated target = first step",
+"start": 3,
+"e": 289.68
+},
+{
+"a": 289.68,
+"t": "quote",
+"k": "HYPE",
+"title": "\u201cIndia no longer needs the S-400\u201d",
+"sub": "Kusha works with it, not instead of it",
+"red": true,
+"e": 298.02
+},
+{
+"a": 298.02,
+"t": "title",
+"k": "HEADLINE TEST",
+"title": "Four questions for any missile news",
+"e": 301.4
+},
+{
+"a": 301.4,
+"t": "list",
+"k": "ASK",
+"title": "The 4 questions",
+"items": [
+"Which version?",
+"How many tests?",
+"What target?",
+"When does it join?"
+],
+"e": 308.46
+},
+{
+"a": 308.46,
+"t": "list",
+"k": "KUSHA TODAY",
+"title": "The answers",
+"items": [
+"Shortest version",
+"One test",
+"Simulated target",
+"2028\u20132030"
+],
+"e": 317.38
+},
+{
+"a": 317.38,
+"t": "clip",
+"src": "c2_launch",
+"title": "A good start. Not yet a shield.",
+"start": 4,
+"e": 320.74
+},
+{
+"a": 320.74,
+"t": "shield",
+"step": 1,
+"e": 330.14
+},
+{
+"a": 330.14,
+"t": "shield",
+"step": 2,
+"e": 335.32
+},
+{
+"a": 335.32,
+"t": "clip",
+"src": "c10_night_network",
+"title": "One radar sees. Another launcher fires.",
+"start": 2,
+"e": 339.42
+},
+{
+"a": 339.42,
+"t": "clip",
+"src": "c10_night_network",
+"k": "MISSION SUDARSHAN CHAKRA",
+"title": "A layered air shield",
+"start": 4,
+"e": 345.84
+},
+{
+"a": 345.84,
+"t": "clip",
+"src": "c8_factory",
+"k": "REHOOK",
+"title": "Can India build fast enough?",
+"start": 1,
+"e": 352.0
+},
+{
+"a": 352.0,
+"t": "title",
+"k": "WHAT COULD GO WRONG",
+"title": "Defence programmes rarely run on time",
+"e": 354.52
+},
+{
+"a": 354.52,
+"t": "list",
+"k": "BEFORE THE AIR FORCE ACCEPTS IT",
+"title": "Many tests",
+"items": [
+"Many conditions",
+"Many target types"
+],
+"e": 363.04
+},
+{
+"a": 363.04,
+"t": "list",
+"k": "RISKS",
+"title": "What can fail",
+"items": [
+"Seekers",
+"Rocket motors",
+"Schedules: 2030 can become 2031"
+],
+"red": true,
+"e": 371.56
+},
+{
+"a": 371.56,
+"t": "clip",
+"src": "c9_road",
+"title": "Dates are plans, not promises",
+"start": 4,
+"e": 382.82
+},
+{
+"a": 382.82,
+"t": "title",
+"k": "WHAT TO WATCH",
+"title": "Three signs Kusha is real",
+"e": 385.76
+},
+{
+"a": 385.76,
+"t": "timeline",
+"step": 4,
+"e": 392.68
+},
+{
+"a": 392.68,
+"t": "clip",
+"src": "c4_layers",
+"title": "On time: a very small club",
+"start": 1,
+"e": 401.92
+},
+{
+"a": 401.92,
+"t": "clip",
+"src": "c9_road",
+"title": "Slip: the S-400 stays the backbone",
+"start": 1,
+"e": 403.8
+},
+{
+"a": 403.8,
+"t": "clip",
+"src": "c1_launch",
+"title": "Real test. Real progress. Long road.",
+"e": 406.42
+},
+{
+"a": 406.42,
+"t": "end",
+"e": 420.02
+}
+]
