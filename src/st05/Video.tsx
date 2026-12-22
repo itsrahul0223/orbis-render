@@ -28,6 +28,7 @@ const LIST: Sc[] = [
   [13, (t) => <Clip n="c2_shadow" t={t} text="What really makes summer" />],
   [14, (t) => <D.Orbit t={t} />],
   [18, (t) => <D.Orbit t={t} focus="near" />],
+  [19, (t) => <D.Closer t={t} />],
   [21, (t) => <D.Orbit t={t} />],
   [22, (t) => <D.MoonScale t={t} />],
   [24, (t) => <D.Percent t={t} />],
@@ -62,7 +63,7 @@ const LIST: Sc[] = [
   [88, (t) => <D.Speed t={t} />],
   [90, (t) => <D.Calendar t={t} />],
   [91, (t) => <D.Cycle t={t} />],
-  [93, (t) => <D.Card t={t} img="sunrise4" top="The date slides through the calendar" big="Slowly" />],
+  [93, (t) => <D.Cycle t={t} />],
   [95, (t) => <D.Cycle t={t} past />],
   [97, (t) => <D.Monsoon t={t} />],
   [98, (t) => <D.BigQuestion t={t} top="Once grass. Now sand." big="Orbit, over millennia" img="sahara2" />],
@@ -85,7 +86,8 @@ const SentCam: React.FC<{abs: number; children: React.ReactNode}> = ({abs, child
 };
 const Scene: React.FC<{k: number}> = ({k}) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill>{LIST[k][1](f / FPS)}</AbsoluteFill>;
+  const e = k === 0 ? 1 : ez(0, 0.3, f / FPS);
+  return <AbsoluteFill style={{opacity: e, transform: `scale(${1.08 - 0.08 * e})`, filter: e < 1 ? `blur(${(1 - e) * 14}px)` : undefined}}>{LIST[k][1](f / FPS)}</AbsoluteFill>;
 };
 export const St05: React.FC = () => {
   const f = useCurrentFrame();
@@ -95,6 +97,7 @@ export const St05: React.FC = () => {
       <Fonts />
       <Audio src={staticFile('st05/voice.mp3')} />
       <Audio src={staticFile('st05/music.mp3')} loop volume={0.22} />
+      {starts.slice(1).map((at, i) => <Sequence key={'w' + i} from={Math.max(0, Math.round(at * FPS) - 6)} durationInFrames={20}><Audio src={staticFile('st05/whoosh.mp3')} volume={0.16} /></Sequence>)}
       {['bm', 'sun0'].map((n) => <Img key={n} src={D.na(n)} style={{position: 'absolute', width: 1, height: 1, opacity: 0}} />)}
       <SentCam abs={abs}>
         {LIST.map((_, k) => {
@@ -102,6 +105,9 @@ export const St05: React.FC = () => {
           return <Sequence key={k} from={from} durationInFrames={Math.max(1, to - from)}><Scene k={k} /></Sequence>;
         })}
       </SentCam>
+      <AbsoluteFill style={{pointerEvents: 'none'}}>
+        {Array.from({length: 26}, (_, i) => <div key={i} style={{position: 'absolute', left: (i * 397 + abs * (8 + (i % 5) * 4)) % 1920, top: (i * 233 + 1080 - ((abs * (10 + (i % 4) * 5)) % 1080)) % 1080, width: 3 + (i % 3) * 2, height: 3 + (i % 3) * 2, borderRadius: 8, background: '#dbe9ff', opacity: 0.22}} />)}
+      </AbsoluteFill>
       <Vignette />
       <Logo />
       <Captions abs={abs} />

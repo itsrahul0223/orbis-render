@@ -128,7 +128,8 @@ export const DayLength: React.FC<{t: number; energy?: boolean}> = ({t, energy = 
           <div style={{position: 'absolute', left: 420, top: 330 + i * 260, height: 130, width: (v / max) * 1100 * p, borderRadius: 24, background: `linear-gradient(90deg, ${col}55, ${col})`}} />
           <Label x={440 + (v / max) * 1100 * p} y={362 + i * 260} t={t} at={1.2 + i * 0.9} size={52}>{s}</Label>
         </React.Fragment>); })}
-      {energy && <Label x={130} y={900} t={t} at={2.6} size={30} color={C.dim}>Watts per square metre, averaged over 24 hours, top of atmosphere</Label>}
+      {energy && <div style={{position: 'absolute', left: 1180, top: 560, fontFamily: HEAD, fontWeight: 700, fontSize: 170, color: C.amber, opacity: ez(5, 5.4, t), transform: `scale(${0.6 + 0.4 * pop(t, 5) + 0.02 * Math.sin(t * 4)})`, textShadow: '0 6px 30px #000'}}>almost 2x</div>}
+      {energy && <Label x={130} y={820} t={t} at={2.6} size={30} color={C.dim}>Watts per square metre, averaged over 24 hours, top of atmosphere</Label>}
     </AbsoluteFill>
   );
 };
