@@ -1,1 +1,1 @@
-DrugLong ep/lumina-drugalert 4084 350
+LabelLong ep/lumina-labels 6180 350
