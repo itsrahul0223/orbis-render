@@ -26,7 +26,7 @@ export const Clip: React.FC<{n: string; from?: number; scale?: number; fallback:
 };
 
 /** full-scene 3D footage: a new framing (or clip) every 5.5 s, left scrim for text */
-const FRAMES: [number, string, number][] = [[1.14, '0% 0%', 0], [1.5, '62% 45%', 2.4], [1.24, '30% 40%', 1.2], [1.7, '55% 55%', 2.0]];
+const FRAMES: [number, string, number][] = [[1.14, '20% 20%', 0], [1.5, '62% 45%', 2.4], [1.24, '30% 40%', 1.2], [1.7, '55% 55%', 2.0]];
 export const Film: React.FC<{clips: string[]}> = ({clips}) => {
   const f = useCurrentFrame();
   const SEG = 132, k = Math.floor(f / SEG), local = f - k * SEG;

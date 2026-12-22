@@ -17,7 +17,7 @@ export const FoodSkin: React.FC<SP> = ({a}) => {
   const peel = ez(tw('soles', a), tw('soles', a) + 1.5, abs);
   return (
     <AbsoluteFill>
-      <Film clips={['p2_float', 'p5_sleep', 'p2_float']} />
+      {abs < tw('soles', a) - 0.3 ? <Film clips={['p15_food']} /> : <Film clips={['p16_feet']} />}
       <Sec abs={abs} at={a} title="MORE ODDITIES" sub="Boring food. Peeling feet." />
       <Label x={110} y={420} text="Nose slightly blocked, like a cold" at={tw('blocks', a)} abs={abs} size={52} />
       <Label x={110} y={520} text="Strong flavours win" at={tw('blocks', a) + 1.6} abs={abs} size={52} color={C.amber} />
@@ -56,7 +56,7 @@ export const Smell: React.FC<SP> = ({a}) => {
   const t = useLocal(), abs = a + t;
   return (
     <AbsoluteFill>
-      <Film clips={['p1_splash', 'p13_radiation']} />
+      <Film clips={['p17_airlock']} />
       <Sec abs={abs} at={a} title="AFTER A SPACEWALK" sub="A burnt, metallic smell" />
       <Glass x={1000} y={420} w={800} h={380}>
         <div style={{padding: 40, fontFamily: BODY, color: C.ice}}>

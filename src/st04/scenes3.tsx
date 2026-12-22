@@ -18,7 +18,7 @@ export const Landing: React.FC<SP> = ({a}) => {
   const prog = ez(tw('weeks', a), tw('weeks', a) + 4, abs);
   return (
     <AbsoluteFill>
-      <Film clips={['p6_recovery', 'p1_splash', 'p6_recovery']} />
+      {abs < tw('weeks', a) - 0.5 ? <Film clips={['p6_recovery', 'p1_splash']} /> : <Film clips={['p18_rehab']} />}
       <Sec abs={abs} at={a} title="LANDING DAY" sub="Gravity came back all at once" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1="320" y1="760" x2="1600" y2="760" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
@@ -38,7 +38,7 @@ export const Brain: React.FC<SP> = ({a}) => {
   const drop = ez(tw('drop', a), tw('drop', a) + 1.1, abs, Easing.in(Easing.quad));
   return (
     <AbsoluteFill>
-      <Film clips={['p2_float', 'p6_recovery', 'p5_sleep']} />
+      <Film clips={['p19_pen', 'p19_pen', 'p6_recovery']} />
       <Sec abs={abs} at={a} title="THE PART PEOPLE MISS" sub="The brain has to relearn too" />
       <Glass x={1000} y={420} w={800} h={380}>
         <div style={{padding: 40, fontFamily: BODY, color: C.ice}}>
@@ -88,7 +88,7 @@ export const Future: React.FC<SP> = ({a}) => {
   const p = ez(tw('months', a), tw('months', a) + 4, abs);
   return (
     <AbsoluteFill>
-      <Film clips={['p14_centrifuge', 'p4_sunrise', 'p1_splash']} />
+      <Film clips={['p20_india', 'p21_walk', 'p20_india']} />
       <Sec abs={abs} at={a} title="ONE DAY" sub="Indians will go for months" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1="320" y1="560" x2="1600" y2="560" stroke="rgba(255,255,255,0.2)" strokeWidth="12" strokeLinecap="round" />

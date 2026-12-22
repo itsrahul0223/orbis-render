@@ -18,7 +18,7 @@ const L: Ins[] = [
   ['Without that', 'UP TO 20%', 'muscle can shrink', 'p3_treadmill', 5, 1.8, '55% 55%'],
   ['That is why astronauts feel', 'DIZZY', 'on day one', 'p8_heart', 4, 1.4, '45% 40%'],
   ['Back pain', 'BACK PAIN', 'from stretching', 'p11_spine', 3, 1.6, '50% 50%'],
-  ['Another oddity', 'BORING FOOD', 'blocked nose', 'p2_float', 5, 1.5, '30% 40%'],
+  ['Another oddity', 'BORING FOOD', 'blocked nose', 'p15_food', 4, 1.5, '30% 40%'],
   ['The body is reorganizing', 'NO FLOOR', 'the body adapts', 'p4_sunrise', 1, 1.2, '50% 50%'],
   ['Imagine crying', 'THE TEAR STAYS', '', 'p12_tear', 4, 1.7, '45% 45%'],
   ['But it shows', 'STRANGE SENSES', '', 'p12_tear', 3, 1.35, '65% 45%'],
@@ -27,11 +27,11 @@ const L: Ins[] = [
   ['Without all three', 'ALL THREE', 'gym, pharmacy, planner', 'p3_treadmill', 1, 1.4, '50% 40%'],
   ['Many astronauts take', 'READING GLASSES', 'packed for orbit', 'p9_eye', 4, 1.55, '50% 30%'],
   ['The crew were checked', 'BACK ON EARTH', 'checked by doctors', 'p1_splash', 3, 1.45, '45% 55%'],
-  ['Because for nine months', 'LET GO', 'and it floats', 'p5_sleep', 5, 1.55, '55% 40%'],
-  ['So India has time', 'TIME TO PREPARE', 'for long missions', 'p4_sunrise', 4, 1.3, '40% 50%'],
+  ['Because for nine months', 'LET GO', 'and it floats', 'p19_pen', 4, 1.55, '55% 40%'],
+  ['So India has time', 'TIME TO PREPARE', 'for long missions', 'p20_india', 4, 1.3, '40% 50%'],
   ['The aim is simple', 'STAY CALM', 'body and mind', 'p3_treadmill', 6, 1.5, '45% 40%'],
-  ['The science you just heard', 'USER MANUAL', 'for the next crew', 'p2_float', 0, 1.2, '50% 50%'],
-  ['It was not weakness', 'NOT WEAKNESS', 'the bill for adapting', 'p6_recovery', 0, 1.3, '50% 40%'],
+  ['The science you just heard', 'USER MANUAL', 'for the next crew', 'p20_india', 0, 1.2, '50% 50%'],
+  ['It was not weakness', 'NOT WEAKNESS', 'the bill for adapting', 'p21_walk', 0, 1.3, '50% 40%'],
 ];
 const DUR = 2.6;
 
