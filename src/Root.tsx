@@ -1,3 +1,4 @@
+import {Fsu05, FSU5_TOTAL, FsuThumb5} from './fsu05/Fsu05';
 import {Fsu04, FSU4_TOTAL, FsuThumb4} from './fsu04/Fsu04';
 import React from 'react';
 import {Composition, AbsoluteFill} from 'remotion';
@@ -25,6 +26,8 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 };
 export const Root: React.FC = () => (
   <>
+    <Composition id="FsuThumb5" component={FsuThumb5} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="Fsu05" component={Fsu05} width={1080} height={1920} fps={30} durationInFrames={FSU5_TOTAL} />
     <Composition id="FsuThumb4" component={FsuThumb4} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="Fsu04" component={Fsu04} width={1080} height={1920} fps={30} durationInFrames={FSU4_TOTAL} />
     <Composition id="Gfx" component={Gfx as any} width={W} height={H} fps={FPS} durationInFrames={FPS * 14} defaultProps={{name: 'StraitMap', p: {}}} />
