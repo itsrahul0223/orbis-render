@@ -1,3 +1,4 @@
+import {Fsu10, FSU10_TOTAL, FsuThumb10} from './fsu10/Fsu10';
 import {Fsu09, FSU9_TOTAL, FsuThumb9} from './fsu09/Fsu09';
 import {Fsu08, FSU8_TOTAL, FsuThumb8} from './fsu08/Fsu08';
 import {Fsu07, FSU7_TOTAL, FsuThumb7} from './fsu07/Fsu07';
@@ -30,6 +31,8 @@ const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
 };
 export const Root: React.FC = () => (
   <>
+    <Composition id="FsuThumb10" component={FsuThumb10} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="Fsu10" component={Fsu10} width={1080} height={1920} fps={30} durationInFrames={FSU10_TOTAL} />
     <Composition id="FsuThumb9" component={FsuThumb9} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="Fsu09" component={Fsu09} width={1080} height={1920} fps={30} durationInFrames={FSU9_TOTAL} />
     <Composition id="FsuThumb8" component={FsuThumb8} width={1080} height={1920} fps={30} durationInFrames={1} />
