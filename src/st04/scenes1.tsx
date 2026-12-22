@@ -160,12 +160,12 @@ export const Bones: React.FC<SP> = ({a}) => {
       <Sec abs={abs} at={a} title="CHANGE #2" sub="Bones need gravity's push" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
                 {Array.from({length: 9}, (_, i) => {
-          const hh = 44 + i * 26; const on = m > i; return <g key={i}><rect x={130 + i * 100} y={900 - (on ? 40 + i * 14 : 8)} width="68" height={on ? 40 + i * 14 : 8} rx="10" fill={on ? C.amber : 'rgba(255,255,255,0.12)'} />
+          const hh = 44 + i * 26; const on = m > i; return <g key={i}><rect x={130 + i * 100} y={840 - (on ? 40 + i * 14 : 8)} width="68" height={on ? 40 + i * 14 : 8} rx="10" fill={on ? C.amber : 'rgba(255,255,255,0.12)'} />
             <text x={164 + i * 100} y={950} fill={C.dim} fontSize="30" textAnchor="middle" fontFamily="Inter, sans-serif">{i + 1}</text></g>;
         })}
       </svg>
       <div style={{position: 'absolute', left: 110, top: 330, fontFamily: HEAD, fontWeight: 700, color: C.amber, fontSize: 130, opacity: m >= 0.5 ? 1 : 0}}>-{m.toFixed(0)}%<span style={{fontSize: 44, color: C.ice}}> density by month {Math.round(m)}</span></div>
-      <Label x={130} y={970} text="Months in orbit" at={a + 1} abs={abs} size={30} color={C.dim} />
+      <Label x={130} y={910} text="Months in orbit" at={a + 1} abs={abs} size={30} color={C.dim} />
       <Chip x={520} y={620} text="About 1% lost every month" at={tw('one', a + 3)} abs={abs} color={C.amber} size={38} />
     </AbsoluteFill>
   );

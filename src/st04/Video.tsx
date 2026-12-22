@@ -95,7 +95,7 @@ export const St04: React.FC = () => {
       <SubPill abs={abs} at={290} kind="save" dur={4} />
       <SubPill abs={abs} at={ss('If this changed')} kind="subscribe" dur={5} />
       <QrAd abs={abs} at={200} dur={8} />
-      <QrAd abs={abs} at={340} dur={8} />
+      <QrAd abs={abs} at={236} dur={8} />
     </AbsoluteFill>
   );
 };

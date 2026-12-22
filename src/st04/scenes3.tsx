@@ -91,9 +91,9 @@ export const Future: React.FC<SP> = ({a}) => {
       <Film clips={['p14_centrifuge', 'p4_sunrise', 'p1_splash']} />
       <Sec abs={abs} at={a} title="ONE DAY" sub="Indians will go for months" />
       <svg width={W} height={H} style={{position: 'absolute'}}>
-        <line x1="160" y1="560" x2="1760" y2="560" stroke="rgba(255,255,255,0.2)" strokeWidth="12" strokeLinecap="round" />
-        <line x1="160" y1="560" x2={160 + 1600 * p} y2="560" stroke={C.amber} strokeWidth="12" strokeLinecap="round" />
-        {['Days', 'Weeks', 'Months'].map((m, i) => <g key={m}><circle cx={160 + i * 800} cy="560" r="22" fill={p >= i / 2 ? C.teal : '#27395f'} stroke="#fff" strokeWidth="3" /><text x={160 + i * 800} y="630" textAnchor="middle" fill={C.ice} fontSize="40" fontFamily="Inter" fontWeight="700">{m}</text></g>)}
+        <line x1="320" y1="560" x2="1600" y2="560" stroke="rgba(255,255,255,0.2)" strokeWidth="12" strokeLinecap="round" />
+        <line x1="320" y1="560" x2={320 + 1280 * p} y2="560" stroke={C.amber} strokeWidth="12" strokeLinecap="round" />
+        {['Days', 'Weeks', 'Months'].map((m, i) => <g key={m}><circle cx={320 + i * 640} cy="560" r="22" fill={p >= i / 2 ? C.teal : '#27395f'} stroke="#fff" strokeWidth="3" /><text x={320 + i * 640} y="630" textAnchor="middle" fill={C.ice} fontSize="40" fontFamily="Inter" fontWeight="700">{m}</text></g>)}
       </svg>
       <Glass x={160} y={720} w={780} h={230}><div style={{padding: 30, fontFamily: HEAD, fontSize: 46, fontWeight: 700, color: C.teal}}>Exercise + medicine<div style={{fontSize: 34, color: C.ice, fontFamily: BODY, fontWeight: 500, marginTop: 10}}>decide who walks out</div></div></Glass>
       <Glass x={980} y={720} w={780} h={230}><div style={{padding: 30, fontFamily: HEAD, fontSize: 46, fontWeight: 700, color: C.amber}}>The science you just heard<div style={{fontSize: 34, color: C.ice, fontFamily: BODY, fontWeight: 500, marginTop: 10}}>is the user manual</div></div></Glass>
