@@ -7,10 +7,23 @@ export type SP = {a: number; b: number};
 /** Flow clips that exist in public/st04/clips (names without .mp4). Missing ones fall back to a code scene. */
 import clipsList from './clips.json';
 export const CLIPS: string[] = clipsList as string[];
-export const Clip: React.FC<{n: string; from?: number; scale?: number; fallback: React.ReactNode}> = ({n, from = 0, scale = 1.04, fallback}) =>
-  CLIPS.includes(n)
-    ? <OffthreadVideo src={staticFile(`st04/clips/${n}.mp4`)} startFrom={Math.round(from * 30)} muted style={{width: W, height: H, objectFit: 'cover', transform: `scale(${scale})`}} />
-    : <>{fallback}</>;
+export const Clip: React.FC<{n: string; from?: number; scale?: number; fallback: React.ReactNode}> = ({n, from = 0, scale = 1.04, fallback}) => {
+  const t = useLocal();
+  const has = CLIPS.includes(n);
+  // Flow clips are 8 s: show them for 7.4 s with a soft fade, the code scene continues beneath. Zoom 1.12 anchored top-left pushes the corner watermark out of frame.
+  const o = has ? 1 - ez(6.6, 7.4, t) : 0;
+  return (
+    <AbsoluteFill>
+      {fallback}
+      {has && o > 0 && (
+        <AbsoluteFill style={{opacity: o}}>
+          <OffthreadVideo src={staticFile(`st04/clips/${n}.mp4`)} startFrom={Math.round(from * 24)} muted style={{width: W, height: H, objectFit: 'cover', transform: `scale(${scale * 1.12})`, transformOrigin: '0% 0%'}} />
+          <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,40,70,0.18), rgba(5,10,24,0.22))', mixBlendMode: 'multiply'}} />
+        </AbsoluteFill>
+      )}
+    </AbsoluteFill>
+  );
+};
 
 /** shared human silhouette (front view) drawn in SVG; parts can be scaled for effects */
 export const Body: React.FC<{x: number; y: number; s?: number; head?: number; legs?: number; glow?: string; skin?: string}> = ({x, y, s = 1, head = 1, legs = 1, glow = C.teal, skin = '#d9a37a'}) => (
