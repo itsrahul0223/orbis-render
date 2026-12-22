@@ -128,7 +128,7 @@ export const DayLength: React.FC<{t: number; energy?: boolean}> = ({t, energy = 
           <div style={{position: 'absolute', left: 420, top: 330 + i * 260, height: 130, width: (v / max) * 1100 * p, borderRadius: 24, background: `linear-gradient(90deg, ${col}55, ${col})`}} />
           <Label x={440 + (v / max) * 1100 * p} y={362 + i * 260} t={t} at={1.2 + i * 0.9} size={52}>{s}</Label>
         </React.Fragment>); })}
-      {energy && <div style={{position: 'absolute', left: 420, top: 660, whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 700, fontSize: 120, color: C.amber, opacity: ez(5, 5.4, t), transform: `scale(${0.6 + 0.4 * pop(t, 5) + 0.02 * Math.sin(t * 4)})`, textShadow: '0 6px 30px #000'}}>almost 2x</div>}
+      {energy && <div style={{position: 'absolute', left: 700, top: 465, whiteSpace: 'nowrap', fontFamily: HEAD, fontWeight: 700, fontSize: 100, color: C.amber, opacity: ez(5, 5.4, t), transform: `scale(${0.6 + 0.4 * pop(t, 5) + 0.02 * Math.sin(t * 4)})`, textShadow: '0 6px 30px #000'}}>almost 2x</div>}
       {energy && <Label x={130} y={820} t={t} at={2.6} size={30} color={C.dim}>Watts per square metre, averaged over 24 hours, top of atmosphere</Label>}
     </AbsoluteFill>
   );
@@ -151,9 +151,9 @@ export const Cycle: React.FC<{t: number; past?: boolean}> = ({t, past = false}) 
   return (
     <AbsoluteFill><Photo n={past ? 'aus4' : 'sunrise4'} t={t} dim={0.6} />
       <svg width={W} height={H} style={{position: 'absolute'}}>
-        <circle cx={960} cy={525} r={330} fill="none" stroke={C.line} strokeWidth={60} />
-        {m.map((n, i) => { const a = (i / 12) * 2 * Math.PI - Math.PI / 2; return <text key={n} x={960 + Math.cos(a) * 410} y={540 + Math.sin(a) * 410} textAnchor="middle" fontSize={40} fill={C.ice} fontFamily={BODY}>{n}</text>; })}
-        <circle cx={960 + Math.cos(ang - Math.PI / 2) * 330} cy={525 + Math.sin(ang - Math.PI / 2) * 330} r={42} fill={C.amber} />
+        <circle cx={960} cy={500} r={320} fill="none" stroke={C.line} strokeWidth={60} />
+        {m.map((n, i) => { const a = (i / 12) * 2 * Math.PI - Math.PI / 2; return <text key={n} x={960 + Math.cos(a) * 410} y={515 + Math.sin(a) * 395} textAnchor="middle" fontSize={40} fill={C.ice} fontFamily={BODY}>{n}</text>; })}
+        <circle cx={960 + Math.cos(ang - Math.PI / 2) * 330} cy={500 + Math.sin(ang - Math.PI / 2) * 320} r={42} fill={C.amber} />
       </svg>
       <Label x={790} y={465} t={t} at={0.2} size={58}>Closest day</Label>
       <Label x={800} y={545} t={t} at={0.6} size={40} color={C.dim}>{past ? '~11,000 years ago' : '~21,000-year cycle'}</Label>
