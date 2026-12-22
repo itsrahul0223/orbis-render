@@ -122,7 +122,7 @@ export const Bars: React.FC<{items: {label: string; v: number; color?: string; s
               </svg>
             );
           })()}
-          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), ...TN}}>{it.shown}</div>
+          <div style={{position: 'absolute', left: cx - 150, width: 300, bottom: 60 + ((h - 140) * it.v / max) + 40, textAlign: 'center', fontFamily: MN, fontWeight: 700, fontSize: 56, color: c, opacity: ease(it.at + 0.4, it.at + 0.9, t), textShadow: "0 3px 6px #000, 0 0 18px #000, 0 0 30px #000", ...TN}}>{it.shown}</div>
           <div style={{position: 'absolute', left: cx - 230, width: 460, bottom: -26, textAlign: 'center', fontFamily: BD, fontWeight: 700, fontSize: 36, lineHeight: 1.1, color: WHITE, padding: '8px 12px', borderRadius: 14, background: 'rgba(8,14,24,.82)', opacity: ease(it.at, it.at + 0.4, t)}}>{it.label}</div>
         </div>
       );
