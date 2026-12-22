@@ -161,7 +161,7 @@ export const Bones: React.FC<SP> = ({a}) => {
       <svg width={W} height={H} style={{position: 'absolute'}}>
                 {Array.from({length: 9}, (_, i) => {
           const hh = 44 + i * 26; const on = m > i; return <g key={i}><rect x={130 + i * 100} y={840 - (on ? 40 + i * 14 : 8)} width="68" height={on ? 40 + i * 14 : 8} rx="10" fill={on ? C.amber : 'rgba(255,255,255,0.12)'} />
-            <text x={164 + i * 100} y={950} fill={C.dim} fontSize="30" textAnchor="middle" fontFamily="Inter, sans-serif">{i + 1}</text></g>;
+            <text x={164 + i * 100} y={950} fill={C.dim} fontSize="30" textAnchor="middle" fontFamily={BODY}>{i + 1}</text></g>;
         })}
       </svg>
       <div style={{position: 'absolute', left: 110, top: 330, fontFamily: HEAD, fontWeight: 700, color: C.amber, fontSize: 130, opacity: m >= 0.5 ? 1 : 0}}>-{m.toFixed(0)}%<span style={{fontSize: 44, color: C.ice}}> density by month {Math.round(m)}</span></div>

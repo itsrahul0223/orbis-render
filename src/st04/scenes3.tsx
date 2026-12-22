@@ -24,7 +24,7 @@ export const Landing: React.FC<SP> = ({a}) => {
         <line x1="320" y1="760" x2="1600" y2="760" stroke="rgba(255,255,255,0.2)" strokeWidth="10" strokeLinecap="round" />
         <line x1="320" y1="760" x2={320 + 1280 * prog} y2="760" stroke={C.teal} strokeWidth="10" strokeLinecap="round" />
         {steps.map((s, i) => <g key={s}><circle cx={320 + i * 320} cy="760" r="22" fill={prog >= i / 4 ? C.amber : '#27395f'} stroke="#fff" strokeWidth="3" />
-          <text x={320 + i * 320} y="830" fill={C.ice} fontSize="34" textAnchor="middle" fontFamily="Inter" fontWeight="600">{s}</text></g>)}
+          <text x={320 + i * 320} y="830" fill={C.ice} fontSize="34" textAnchor="middle" fontFamily={BODY} fontWeight="600">{s}</text></g>)}
       </svg>
       <Chip x={960} y={500} text="NASA: in good health, recovering" at={tw('NASA', a)} abs={abs} color={C.teal} size={44} />
       <Chip x={960} y={640} text="Weeks of rehab, not days" at={tw('weeks', a)} abs={abs} color={C.amber} size={44} />
@@ -93,7 +93,7 @@ export const Future: React.FC<SP> = ({a}) => {
       <svg width={W} height={H} style={{position: 'absolute'}}>
         <line x1="320" y1="560" x2="1600" y2="560" stroke="rgba(255,255,255,0.2)" strokeWidth="12" strokeLinecap="round" />
         <line x1="320" y1="560" x2={320 + 1280 * p} y2="560" stroke={C.amber} strokeWidth="12" strokeLinecap="round" />
-        {['Days', 'Weeks', 'Months'].map((m, i) => <g key={m}><circle cx={320 + i * 640} cy="560" r="22" fill={p >= i / 2 ? C.teal : '#27395f'} stroke="#fff" strokeWidth="3" /><text x={320 + i * 640} y="630" textAnchor="middle" fill={C.ice} fontSize="40" fontFamily="Inter" fontWeight="700">{m}</text></g>)}
+        {['Days', 'Weeks', 'Months'].map((m, i) => <g key={m}><circle cx={320 + i * 640} cy="560" r="22" fill={p >= i / 2 ? C.teal : '#27395f'} stroke="#fff" strokeWidth="3" /><text x={320 + i * 640} y="630" textAnchor="middle" fill={C.ice} fontSize="40" fontFamily={BODY} fontWeight="700">{m}</text></g>)}
       </svg>
       <Glass x={160} y={720} w={780} h={230}><div style={{padding: 30, fontFamily: HEAD, fontSize: 46, fontWeight: 700, color: C.teal}}>Exercise + medicine<div style={{fontSize: 34, color: C.ice, fontFamily: BODY, fontWeight: 500, marginTop: 10}}>decide who walks out</div></div></Glass>
       <Glass x={980} y={720} w={780} h={230}><div style={{padding: 30, fontFamily: HEAD, fontSize: 46, fontWeight: 700, color: C.amber}}>The science you just heard<div style={{fontSize: 34, color: C.ice, fontFamily: BODY, fontWeight: 500, marginTop: 10}}>is the user manual</div></div></Glass>
