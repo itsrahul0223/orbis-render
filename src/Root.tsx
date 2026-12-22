@@ -18,6 +18,7 @@ import {AntShort2} from './ant2/AntShort2';
 import {AntThumbA, AntThumbB, AntThumbC} from './ant2/Thumbnails';
 import {Gold, GOLD_TOTAL} from './mmgold/Gold';
 import {Air, AIR_TOTAL} from './mmair/Air';
+import {Ret, RET_TOTAL} from './mmret/Ret';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -51,6 +52,7 @@ export const Root: React.FC = () => (
     <Composition id="AntThumbB" component={AntThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AntThumbC" component={AntThumbC} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Air" component={Air} durationInFrames={AIR_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="Ret" component={Ret} durationInFrames={RET_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Gold" component={Gold} durationInFrames={GOLD_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
   </>
