@@ -63,7 +63,7 @@ const T_RES = at('those', T_TEST, 15.2) - 0.12;
 const T_MEAN = at('so', T_RES + 3, 22.8) - 0.12;
 const T_SMALL = at('it', T_MEAN + 4, 27.9) - 0.1;
 const T_OUT = at('follow', T_SMALL, 30.1) - 0.15;
-const Credit: React.FC<{top?: number}> = ({top = 1140}) => <div style={{position: 'absolute', left: 54, top, fontFamily: F, fontWeight: 600, fontSize: 28, color: '#fff', background: '#000b', borderRadius: 14, padding: '5px 18px'}}>Clip: 柴犬たまと愉快な仲間たち · YouTube</div>;
+const Credit: React.FC<{top?: number}> = ({top = 1140}) => <div style={{position: 'absolute', left: 54, top, fontFamily: F, fontWeight: 600, fontSize: 28, color: '#fff', background: '#000b', borderRadius: 14, padding: '5px 18px'}}>Clip: Shiba Inu Tama and friends · YouTube</div>;
 // cut: show point (p,q) of the 16:9 source, at zoom z, from second `from`
 type Cut = {t: number; from: number; p: number; q: number; z: number; rate?: number};
 const CutView: React.FC<{file: string; c: Cut; d: number; w: number; h: number}> = ({file, c, d, w, h}) => { const fr = useCurrentFrame(); const z = c.z * (1 + 0.07 * fr / d); const bh = Math.max(h, w * 9 / 16), bw = bh * 16 / 9;
