@@ -1,4 +1,5 @@
 import {Ep08, Ep08Thumb, EP8} from './ep08/Ep08';
+import {Ep09, Ep09Thumb, EP9} from './ep09/Ep09';
 import {Ep07Thumb} from './ep07/Thumb';
 import React from 'react';
 import {Composition, Still, AbsoluteFill} from 'remotion';
@@ -48,7 +49,9 @@ export const Root: React.FC = () => (
     <Composition id="ShortB" component={ShortB as any} width={1080} height={1920} fps={30} durationInFrames={SBDUR} />
     <Composition id="ShortC" component={ShortC as any} width={1080} height={1920} fps={30} durationInFrames={SCDUR} />
     <Composition id="ShortD" component={ShortD as any} width={1080} height={1920} fps={30} durationInFrames={SDDUR} />
-    <Composition id="Ep08En" component={Ep08 as any} width={1920} height={1080} fps={30} durationInFrames={EP8} />
+    <Composition id="Ep09En" component={Ep09} width={1920} height={1080} fps={30} durationInFrames={EP9} />
+      <Still id="Ep09Thumb" component={Ep09Thumb} width={1280} height={720} />
+      <Composition id="Ep08En" component={Ep08 as any} width={1920} height={1080} fps={30} durationInFrames={EP8} />
     <Still id="Ep08Thumb" component={Ep08Thumb as any} width={1280} height={720} />
     <Still id="Ep07Thumb" component={Ep07Thumb as any} width={1280} height={720} />
     <Composition id="Ep07V2" component={Ep07v2 as any} width={1920} height={1080} fps={30} durationInFrames={durV2} />

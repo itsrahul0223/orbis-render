@@ -1,0 +1,1087 @@
+[
+{
+"a": 0.0,
+"t": "clip",
+"src": "e1",
+"k": "NO STEALTH JET YET",
+"title": "India has none in service",
+"e": 2.9
+},
+{
+"a": 2.9,
+"t": "clip",
+"src": "e2",
+"title": "Russia: \u201cTake ours.\u201d",
+"e": 7.3
+},
+{
+"a": 7.3,
+"t": "clip",
+"src": "e3",
+"k": "BUT",
+"title": "India walked away once",
+"e": 11.34
+},
+{
+"a": 11.34,
+"t": "clip",
+"src": "e11",
+"title": "And recently signalled no",
+"e": 15.96
+},
+{
+"a": 15.96,
+"t": "clip",
+"src": "e1",
+"title": "So why is Moscow back?",
+"e": 18.16
+},
+{
+"a": 18.16,
+"t": "list",
+"k": "THE PITCH",
+"title": "An upgraded Su-57",
+"items": [
+"Better sensors",
+"New cockpit",
+"Two-seat version",
+"Newer engine"
+],
+"clips": [
+"e4",
+"e13",
+"e3",
+"e10"
+],
+"e": 28.32
+},
+{
+"a": 28.32,
+"t": "title",
+"k": "THE CATCH",
+"title": "One number explains the temptation",
+"src": "e5",
+"e": 32.78
+},
+{
+"a": 32.78,
+"t": "title",
+"k": "THE CATCH",
+"title": "Another explains the \u201cno\u201d",
+"src": "e14",
+"e": 35.7
+},
+{
+"a": 35.7,
+"t": "title",
+"k": "STAY TILL THE END",
+"title": "A 4-question hype test",
+"src": "e13",
+"e": 40.2
+},
+{
+"a": 40.2,
+"t": "clip",
+"src": "e2",
+"title": "What is real. What is hype.",
+"e": 43.160000000000004
+},
+{
+"a": 43.160000000000004,
+"t": "stat",
+"k": "INDIAN AIR FORCE",
+"big": "29",
+"sub": "fighter squadrons today (reported)",
+"src": "e5",
+"e": 51.86
+},
+{
+"a": 51.86,
+"t": "stat",
+"k": "APPROVED STRENGTH",
+"big": "42",
+"sub": "squadrons",
+"src": "e14",
+"e": 54.3
+},
+{
+"a": 54.3,
+"t": "stat",
+"k": "THE GAP",
+"big": "200+",
+"sub": "fighters short (about 18 per squadron)",
+"src": "e12",
+"red": true,
+"e": 59.02
+},
+{
+"a": 59.02,
+"t": "clip",
+"src": "e12",
+"k": "ACROSS THE BORDER",
+"title": "China keeps its numbers secret",
+"e": 63.04
+},
+{
+"a": 63.04,
+"t": "stat",
+"k": "J-20 STEALTH FLEET",
+"big": "~300",
+"sub": "British estimate, mid-2025",
+"src": "e3",
+"red": true,
+"e": 70.28
+},
+{
+"a": 70.28,
+"t": "clip",
+"src": "e12",
+"title": "Newer designs in test flights",
+"e": 73.62
+},
+{
+"a": 73.62,
+"t": "stat",
+"k": "INDIA",
+"big": "0",
+"sub": "stealth fighters in service",
+"src": "e5",
+"red": true,
+"e": 79.66
+},
+{
+"a": 79.66,
+"t": "title",
+"k": "EXPLAINER",
+"title": "What does stealth mean?",
+"src": "e4",
+"e": 82.6
+},
+{
+"a": 82.6,
+"t": "echo",
+"step": 1,
+"e": 84.7
+},
+{
+"a": 84.7,
+"t": "echo",
+"step": 2,
+"e": 92.22
+},
+{
+"a": 92.22,
+"t": "echo",
+"step": 3,
+"e": 97.38
+},
+{
+"a": 97.38,
+"t": "clip",
+"src": "e14",
+"title": "Torch on: seen far away",
+"e": 100.52
+},
+{
+"a": 100.52,
+"t": "clip",
+"src": "e1",
+"title": "Torch off: seen only up close",
+"e": 106.66
+},
+{
+"a": 106.66,
+"t": "clip",
+"src": "e12",
+"k": "PAKISTAN",
+"title": "And then there is Pakistan",
+"e": 108.42
+},
+{
+"a": 108.42,
+"t": "stat",
+"k": "OFFERED, SAYS PAKISTAN",
+"big": "40",
+"sub": "Chinese J-35 stealth jets",
+"src": "e3",
+"red": true,
+"e": 113.82
+},
+{
+"a": 113.82,
+"t": "list",
+"k": "THE HONEST PART",
+"title": "Not confirmed yet",
+"items": [
+"No delivery",
+"No final contract",
+"Ask for proof"
+],
+"clips": [
+"e5",
+"e13",
+"e4"
+],
+"red": true,
+"e": 124.94
+},
+{
+"a": 124.94,
+"t": "clip",
+"src": "e2",
+"k": "THE PRESSURE",
+"title": "The clock is real",
+"e": 130.42
+},
+{
+"a": 130.42,
+"t": "clip",
+"src": "e11",
+"k": "REHOOK",
+"title": "India has been here before",
+"e": 136.54
+},
+{
+"a": 136.54,
+"t": "timeline",
+"step": 0,
+"head": "A joint fighter",
+"items": [
+[
+"2010",
+"Design contract signed"
+],
+[
+"2018",
+"India walks away"
+],
+[
+"2026",
+"Russia pitches again"
+]
+],
+"clips": [
+"e11",
+"e1",
+"e2"
+],
+"e": 146.38
+},
+{
+"a": 146.38,
+"t": "clip",
+"src": "e3",
+"title": "The base of today\u2019s Su-57",
+"sub": "India was to share work and technology",
+"e": 153.98
+},
+{
+"a": 153.98,
+"t": "timeline",
+"step": 1,
+"head": "A joint fighter",
+"items": [
+[
+"2010",
+"Design contract signed"
+],
+[
+"2018",
+"India walks away"
+],
+[
+"2026",
+"Russia pitches again"
+]
+],
+"clips": [
+"e11",
+"e1",
+"e2"
+],
+"e": 158.3
+},
+{
+"a": 158.3,
+"t": "list",
+"k": "WHY INDIA LEFT (REPORTED)",
+"title": "Four doubts",
+"items": [
+"Stealth",
+"Sensors",
+"Rising cost",
+"Work share"
+],
+"clips": [
+"e3",
+"e4",
+"e11",
+"e6"
+],
+"red": true,
+"e": 168.66
+},
+{
+"a": 168.66,
+"t": "clip",
+"src": "e1",
+"k": "THE OTHER STORY",
+"title": "It can also work",
+"e": 170.96
+},
+{
+"a": 170.96,
+"t": "clip",
+"src": "e6",
+"title": "Su-30: bought, then built at Nashik",
+"sub": "Today the backbone of the Air Force",
+"e": 181.42
+},
+{
+"a": 181.42,
+"t": "list",
+"k": "BOTH ARE TRUE",
+"title": "A partnership cuts both ways",
+"items": [
+"Years to mature",
+"Spares",
+"Upgrades"
+],
+"clips": [
+"e6",
+"e13",
+"e10"
+],
+"e": 188.94
+},
+{
+"a": 188.94,
+"t": "title",
+"k": "THE REAL QUESTION",
+"title": "What changed since 2018?",
+"src": "e1",
+"e": 198.38
+},
+{
+"a": 198.38,
+"t": "list",
+"k": "RUSSIA SAYS",
+"title": "What is new",
+"items": [
+"New configuration",
+"New engine: product 177",
+"Build it in India"
+],
+"clips": [
+"e3",
+"e10",
+"e6"
+],
+"e": 212.82
+},
+{
+"a": 212.82,
+"t": "clip",
+"src": "e11",
+"k": "WHAT WE CAN CHECK",
+"title": "The Su-57 is real and in service",
+"e": 218.9
+},
+{
+"a": 218.9,
+"t": "clip",
+"src": "e2",
+"title": "Algeria: first known foreign buyer",
+"e": 221.48
+},
+{
+"a": 221.48,
+"t": "bars",
+"head": "Fleet size (estimates)",
+"rows": [
+[
+"Su-57 (all built)",
+44,
+"~44"
+],
+[
+"China J-20",
+300,
+"~300"
+]
+],
+"src": "e12",
+"note": "Public estimates, includes test aircraft",
+"e": 230.24
+},
+{
+"a": 230.24,
+"t": "clip",
+"src": "e10",
+"title": "New engine: still in testing",
+"sub": "Not yet an engine in your hangar",
+"e": 235.9
+},
+{
+"a": 235.9,
+"t": "title",
+"k": "FOR FANS ON BOTH SIDES",
+"title": "Shape is only one part",
+"src": "e3",
+"e": 242.56
+},
+{
+"a": 242.56,
+"t": "list",
+"k": "WHAT DECIDES",
+"title": "Beyond the shape",
+"items": [
+"Sensors",
+"Software",
+"Engines",
+"Weapons"
+],
+"clips": [
+"e4",
+"e13",
+"e10",
+"e14"
+],
+"e": 247.56
+},
+{
+"a": 247.56,
+"t": "clip",
+"src": "e3",
+"title": "Stealth from some angles? Disputed",
+"sub": "No independent data",
+"e": 261.74
+},
+{
+"a": 261.74,
+"t": "clip",
+"src": "e4",
+"title": "Beware anyone who is very sure",
+"e": 266.76
+},
+{
+"a": 266.76,
+"t": "title",
+"k": "REHOOK",
+"title": "Building it at home",
+"src": "e6",
+"e": 273.68
+},
+{
+"a": 273.68,
+"t": "list",
+"k": "IT SOUNDS WONDERFUL",
+"title": "Made in India?",
+"items": [
+"Indian jobs",
+"Indian factory",
+"Indian control"
+],
+"clips": [
+"e6",
+"e9",
+"e11"
+],
+"e": 277.54
+},
+{
+"a": 277.54,
+"t": "title",
+"k": "THE DETAIL",
+"title": "Assembly is not control",
+"src": "e6",
+"e": 280.14
+},
+{
+"a": 280.14,
+"t": "list",
+"k": "YOU MAY STILL NEED PERMISSION",
+"title": "Who holds the keys?",
+"items": [
+"Change software",
+"Fit own missiles",
+"Repair core systems"
+],
+"clips": [
+"e13",
+"e14",
+"e10"
+],
+"red": true,
+"e": 289.6
+},
+{
+"a": 289.6,
+"t": "clip",
+"src": "e11",
+"title": "Read the deal, not the headline",
+"e": 293.98
+},
+{
+"a": 293.98,
+"t": "stat",
+"k": "A LOCAL LINE NEEDS",
+"big": "~100",
+"sub": "jets, say analysts",
+"src": "e6",
+"e": 300.44
+},
+{
+"a": 300.44,
+"t": "clip",
+"src": "e9",
+"title": "That is a second air force programme",
+"e": 304.92
+},
+{
+"a": 304.92,
+"t": "title",
+"k": "ONE MORE RISK",
+"title": "Politics",
+"src": "e11",
+"e": 308.08
+},
+{
+"a": 308.08,
+"t": "list",
+"k": "SUPPLY RISK",
+"title": "War and sanctions",
+"items": [
+"Parts",
+"Engines",
+"Deliveries"
+],
+"clips": [
+"e6",
+"e10",
+"e2"
+],
+"red": true,
+"e": 314.46
+},
+{
+"a": 314.46,
+"t": "clip",
+"src": "e11",
+"title": "US law can penalise big Russian buys",
+"sub": "India has handled this pressure before",
+"e": 325.16
+},
+{
+"a": 325.16,
+"t": "title",
+"k": "THE BIG BET",
+"title": "One year India is betting on",
+"src": "e9",
+"e": 330.21999999999997
+},
+{
+"a": 330.21999999999997,
+"t": "stat",
+"k": "APPROXIMATELY",
+"big": "2035",
+"sub": "India\u2019s own stealth fighter",
+"src": "e8",
+"e": 332.94
+},
+{
+"a": 332.94,
+"t": "clip",
+"src": "e9",
+"k": "AMCA",
+"title": "India\u2019s own stealth fighter",
+"e": 336.98
+},
+{
+"a": 336.98,
+"t": "timeline",
+"step": 0,
+"head": "AMCA road",
+"items": [
+[
+"2024",
+"Design cleared"
+],
+[
+"2026",
+"Builder picked (reported)"
+],
+[
+"+30 months",
+"First prototype"
+],
+[
+"mid-2030s",
+"Service"
+]
+],
+"clips": [
+"e7",
+"e9",
+"e8",
+"e8"
+],
+"e": 340.28
+},
+{
+"a": 340.28,
+"t": "timeline",
+"step": 1,
+"head": "AMCA road",
+"items": [
+[
+"2024",
+"Design cleared"
+],
+[
+"2026",
+"Builder picked (reported)"
+],
+[
+"+30 months",
+"First prototype"
+],
+[
+"mid-2030s",
+"Service"
+]
+],
+"clips": [
+"e7",
+"e9",
+"e8",
+"e8"
+],
+"e": 346.22
+},
+{
+"a": 346.22,
+"t": "clip",
+"src": "e7",
+"title": "About \u20b915,000 crore, 5 prototypes",
+"e": 349.3
+},
+{
+"a": 349.3,
+"t": "timeline",
+"step": 2,
+"head": "AMCA road",
+"items": [
+[
+"2024",
+"Design cleared"
+],
+[
+"2026",
+"Builder picked (reported)"
+],
+[
+"+30 months",
+"First prototype"
+],
+[
+"mid-2030s",
+"Service"
+]
+],
+"clips": [
+"e7",
+"e9",
+"e8",
+"e8"
+],
+"e": 353.86
+},
+{
+"a": 353.86,
+"t": "timeline",
+"step": 3,
+"head": "AMCA road",
+"items": [
+[
+"2024",
+"Design cleared"
+],
+[
+"2026",
+"Builder picked (reported)"
+],
+[
+"+30 months",
+"First prototype"
+],
+[
+"mid-2030s",
+"Service"
+]
+],
+"clips": [
+"e7",
+"e9",
+"e8",
+"e8"
+],
+"e": 358.02
+},
+{
+"a": 358.02,
+"t": "title",
+"k": "THE GAP",
+"title": "Mid-2030s. That is the argument.",
+"src": "e5",
+"e": 365.62
+},
+{
+"a": 365.62,
+"t": "clip",
+"src": "e7",
+"k": "HONEST CHECK",
+"title": "Is AMCA guaranteed? No.",
+"e": 370.28
+},
+{
+"a": 370.28,
+"t": "list",
+"k": "HARD PARTS",
+"title": "What AMCA still needs",
+"items": [
+"A new company",
+"A new production line",
+"US engine first: F414",
+"Own engine later"
+],
+"clips": [
+"e9",
+"e6",
+"e10",
+"e10"
+],
+"red": true,
+"e": 382.56
+},
+{
+"a": 382.56,
+"t": "title",
+"k": "TWO RISKS",
+"title": "Not sure thing vs dream",
+"src": "e1",
+"e": 392.3
+},
+{
+"a": 392.3,
+"t": "vs",
+"step": 1,
+"sides": [
+[
+"BUY",
+[
+"Stealth now, not in 10 years",
+"Train crews early",
+"Keeps rivals guessing"
+],
+"e2"
+],
+[
+"DON\u2019T BUY",
+[
+"Money and engineers are limited",
+"Takes from AMCA",
+"One more type, sanction risk"
+],
+"e9"
+]
+],
+"e": 403.98
+},
+{
+"a": 403.98,
+"t": "vs",
+"step": 3,
+"sides": [
+[
+"BUY",
+[
+"Stealth now, not in 10 years",
+"Train crews early",
+"Keeps rivals guessing"
+],
+"e2"
+],
+[
+"DON\u2019T BUY",
+[
+"Money and engineers are limited",
+"Takes from AMCA",
+"One more type, sanction risk"
+],
+"e9"
+]
+],
+"e": 418.68
+},
+{
+"a": 418.68,
+"t": "clip",
+"src": "e11",
+"title": "And India walked away once",
+"e": 423.24
+},
+{
+"a": 423.24,
+"t": "title",
+"k": "TWIST",
+"title": "It is not Su-57 or nothing",
+"src": "e12",
+"e": 428.08
+},
+{
+"a": 428.08,
+"t": "list",
+"k": "OTHER OPTIONS",
+"title": "Sooner than stealth",
+"items": [
+"~114 more Rafales",
+"Upgrade ~260 Su-30s",
+"A dozen more Su-30s"
+],
+"clips": [
+"e2",
+"e6",
+"e1"
+],
+"e": 442.46
+},
+{
+"a": 442.46,
+"t": "list",
+"k": "NOT STEALTH, BUT SOONER",
+"title": "What fills the gap",
+"items": [
+"Better missiles",
+"Better radar",
+"Early warning aircraft"
+],
+"clips": [
+"e14",
+"e4",
+"e12"
+],
+"e": 451.92
+},
+{
+"a": 451.92,
+"t": "clip",
+"src": "e3",
+"title": "Stealth is not the only thing",
+"e": 457.0
+},
+{
+"a": 457.0,
+"t": "list",
+"k": "STEALTH HAS A PRICE",
+"title": "Costly to keep",
+"items": [
+"Buy and run",
+"Coatings",
+"Spare parts"
+],
+"clips": [
+"e5",
+"e6",
+"e13"
+],
+"red": true,
+"e": 467.26
+},
+{
+"a": 467.26,
+"t": "clip",
+"src": "e1",
+"title": "A small fleet can become a showpiece",
+"e": 471.34
+},
+{
+"a": 471.34,
+"t": "list",
+"k": "IT NEEDS A SYSTEM",
+"title": "A jet is not enough",
+"items": [
+"Trained crews",
+"Data links",
+"Radar planes"
+],
+"clips": [
+"e5",
+"e13",
+"e4"
+],
+"e": 480.42
+},
+{
+"a": 480.42,
+"t": "answers",
+"rows": [
+[
+"Is the offer real?",
+"YES"
+],
+[
+"Is a deal real?",
+"NO"
+],
+[
+"Ready today?",
+"NOT PROVEN"
+],
+[
+"Is India desperate?",
+"HEADLINE WORD"
+]
+],
+"src": "e1",
+"e": 499.22
+},
+{
+"a": 499.22,
+"t": "clip",
+"src": "e11",
+"k": "A MIDDLE PATH?",
+"title": "Buy a few, keep AMCA first?",
+"e": 507.58
+},
+{
+"a": 507.58,
+"t": "clip",
+"src": "e9",
+"title": "Or does even a small buy drain it?",
+"e": 512.76
+},
+{
+"a": 512.76,
+"t": "clip",
+"src": "e13",
+"title": "Decide on dates, control and cost",
+"sub": "Not on airshow videos",
+"e": 519.84
+},
+{
+"a": 519.84,
+"t": "title",
+"k": "THE HYPE TEST",
+"title": "Ask four questions",
+"src": "e13",
+"e": 524.02
+},
+{
+"a": 524.02,
+"t": "list",
+"k": "QUESTION 1",
+"title": "Offer or signed contract?",
+"items": [
+"Offer",
+"Signed contract"
+],
+"clips": [
+"e11",
+"e6"
+],
+"e": 527.16
+},
+{
+"a": 527.16,
+"t": "list",
+"k": "QUESTION 2",
+"title": "Flying now or promised?",
+"items": [
+"Flying now",
+"Promised later"
+],
+"clips": [
+"e2",
+"e7"
+],
+"e": 530.66
+},
+{
+"a": 530.66,
+"t": "list",
+"k": "QUESTION 3",
+"title": "Who controls it?",
+"items": [
+"Software",
+"Weapons"
+],
+"clips": [
+"e13",
+"e14"
+],
+"e": 534.42
+},
+{
+"a": 534.42,
+"t": "title",
+"k": "QUESTION 4",
+"title": "What does India give up?",
+"src": "e9",
+"e": 537.82
+},
+{
+"a": 537.82,
+"t": "clip",
+"src": "e4",
+"title": "Most hype falls apart",
+"e": 541.8599999999999
+},
+{
+"a": 541.8599999999999,
+"t": "title",
+"k": "MY JUDGEMENT, NOT A FACT",
+"title": "A big Su-57 deal looks unlikely",
+"src": "e1",
+"sub": "Unless AMCA slips badly or the threat jumps",
+"e": 551.98
+},
+{
+"a": 551.98,
+"t": "list",
+"k": "WATCH",
+"title": "Three signals",
+"items": [
+"AMCA prototype contract",
+"Su-57 at Aero India 2027",
+"Pakistan gets a Chinese stealth jet"
+],
+"clips": [
+"e9",
+"e2",
+"e12"
+],
+"e": 565.68
+},
+{
+"a": 565.68,
+"t": "clip",
+"src": "e12",
+"title": "Any one changes the debate",
+"e": 569.12
+},
+{
+"a": 569.12,
+"t": "title",
+"k": "YOUR CALL",
+"title": "Buy 20 Su-57s, or fund AMCA?",
+"src": "e8",
+"sub": "Write your answer and reason",
+"e": 581.3
+},
+{
+"a": 581.3,
+"t": "end",
+"e": 591.68
+}
+]
