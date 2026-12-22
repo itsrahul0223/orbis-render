@@ -1,0 +1,35 @@
+name: Lumina Earwax Short
+on:
+  push:
+    branches: [render-lumina-earwax-20261222]
+    paths: [".github/workflows/render-lumina-earwax.yml"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Require approved render scores
+        run: python3 src/earwax/render_guard.py src/earwax/gates.json
+      - run: npm ci
+      - name: Render Short and cover
+        run: |
+          mkdir -p output
+          npx remotion render EarwaxShort output/lumina-earwax-short.mp4 --concurrency=2 --crf=19 --pixel-format=yuv420p --gl=angle
+          npx remotion still EarwaxCover output/cover.png
+      - name: Check media
+        run: |
+          ffprobe -v error -show_streams -show_format -of json output/lumina-earwax-short.mp4 > output/probe.json
+          ffmpeg -hide_banner -i output/lumina-earwax-short.mp4 -vf 'blackdetect=d=0.25:pix_th=0.04,freezedetect=n=-48dB:d=0.6' -af ebur128=peak=true -f null - 2> output/qc.txt
+          ffmpeg -hide_banner -loglevel error -i output/lumina-earwax-short.mp4 -vf 'fps=2/3,scale=108:192,tile=8x8:padding=4:margin=4' -frames:v 1 output/contact-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumina-earwax-short
+          path: output/
+          retention-days: 3

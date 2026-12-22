@@ -1,187 +1,186 @@
 [
   {
-    "start": 0,
-    "end": 1.978,
+    "start": 0.0,
+    "end": 1.84,
     "line": "Cotton bud पर थोड़ा wax दिखा?",
     "title": "Wax on the tip?",
     "scene": "hook",
     "visual": "Cutaway + close-up bud"
   },
   {
-    "start": 2.409,
-    "end": 5.677,
+    "start": 2.24,
+    "end": 5.28,
     "line": "बाकी wax कान में और अंदर चला गया हो सकता है।",
     "title": "Wax can move deeper",
     "scene": "push",
     "visual": "Swab slides inward; wax shifts"
   },
   {
-    "start": 6.108,
-    "end": 8.172,
+    "start": 5.68,
+    "end": 7.6,
     "line": "ये कैसे होता है, ज़रा देखिए।",
     "title": "Look inside the ear",
     "scene": "canal",
     "visual": "Pull back to establish anatomy"
   },
   {
-    "start": 8.602,
-    "end": 12.215,
+    "start": 8.0,
+    "end": 11.36,
     "line": "कान के अंदर जाने वाला रास्ता हल्का मुड़ा होता है।",
     "title": "The ear canal curves",
     "scene": "canal",
     "visual": "Track along curved passage"
   },
   {
-    "start": 12.258,
-    "end": 15.742,
+    "start": 11.4,
+    "end": 14.64,
     "line": "Cotton bud की नोक थोड़े से wax को पकड़ सकती है।",
     "title": "Some wax sticks",
     "scene": "hook",
     "visual": "Macro fleck follows swab tip"
   },
   {
-    "start": 15.771,
-    "end": 21.161,
+    "start": 14.667,
+    "end": 19.68,
     "line": "लेकिन आगे बढ़ते हुए वही नोक कुछ wax को और गहरा धकेल सकती है।",
     "title": "Some can go deeper",
     "scene": "push",
     "visual": "Larger deposit moves inward"
   },
   {
-    "start": 21.247,
-    "end": 25.892,
+    "start": 19.76,
+    "end": 24.08,
     "line": "बार बार ऐसा करने से wax जमा होकर रास्ता रोक सकता है।",
     "title": "Repeated pushing can block it",
     "scene": "block",
     "visual": "Deposit thickens in narrowing"
   },
   {
-    "start": 25.978,
-    "end": 31.57,
+    "start": 24.16,
+    "end": 29.36,
     "line": "और bud से कान के अंदर की नाज़ुक त्वचा या पर्दे को चोट भी लग सकती है।",
     "title": "The canal and eardrum can be injured",
     "scene": "drum",
     "visual": "Spotlight canal and eardrum"
   },
   {
-    "start": 31.613,
-    "end": 36.043,
+    "start": 29.4,
+    "end": 33.52,
     "line": "अब सवाल है, अगर साफ़ न करें तो wax कहाँ जाएगा?",
     "title": "Where does the wax go?",
     "scene": "flow",
     "visual": "Reverse movement direction"
   },
   {
-    "start": 36.086,
-    "end": 38.366,
+    "start": 33.56,
+    "end": 35.68,
     "line": "थोड़ा wax बनना सामान्य है।",
     "title": "A little wax is normal",
     "scene": "normal",
     "visual": "Normal layer on outer canal"
   },
   {
-    "start": 38.409,
-    "end": 43.269,
+    "start": 35.72,
+    "end": 40.24,
     "line": "यह कान की त्वचा की रक्षा करता है और धूल रोकने में मदद करता है।",
     "title": "Wax helps protect the canal",
     "scene": "protect",
     "visual": "Particle motes stop at wax"
   },
   {
-    "start": 43.355,
-    "end": 50.667,
+    "start": 40.32,
+    "end": 47.12,
     "line": "ज़्यादातर लोगों में पुराना wax धीरे धीरे बाहर की ओर आता है, जहाँ उसे मुलायम कपड़े से पोंछ सकते हैं।",
     "title": "Old wax moves outward",
     "scene": "flow",
     "visual": "Trace outward wax migration"
   },
   {
-    "start": 50.753,
-    "end": 53.161,
+    "start": 47.2,
+    "end": 49.44,
     "line": "बस कपड़ा कान के बाहर रखें।",
     "title": "Wipe the outer ear only",
     "scene": "wipe",
     "visual": "Cloth stops at outer ear"
   },
   {
-    "start": 53.204,
-    "end": 59.441,
+    "start": 49.48,
+    "end": 55.28,
     "line": "लेकिन अगर कान भरा लगे या कम सुनाई दे, तो कैसे पता चलेगा कि वजह wax है?",
     "title": "A blocked feeling?",
     "scene": "symptom",
     "visual": "Muted sound wave and question"
   },
   {
-    "start": 59.527,
-    "end": 63.226,
+    "start": 55.36,
+    "end": 58.8,
     "line": "घर पर इसका अंदाज़ा लगाने की बजाय जाँच कराएँ।",
     "title": "Get your ear checked",
     "scene": "check",
     "visual": "Otoscope inspection outside ear"
   },
   {
-    "start": 63.269,
-    "end": 66.495,
+    "start": 58.84,
+    "end": 61.84,
     "line": "कान भरा लगने की दूसरी वजहें भी हो सकती हैं।",
     "title": "Fullness has other causes",
     "scene": "symptom",
     "visual": "Separate wax from symptoms"
   },
   {
-    "start": 66.581,
-    "end": 70.624,
+    "start": 61.92,
+    "end": 65.68,
     "line": "और अगर अचानक कम सुनाई देने लगे, तो जल्दी चिकित्सा लें।",
     "title": "Sudden hearing loss needs urgent care",
     "scene": "urgent",
     "visual": "Sound wave drops; urgent guidance"
   },
   {
-    "start": 70.71,
-    "end": 75.011,
+    "start": 65.76,
+    "end": 69.76,
     "line": "अगर दर्द हो, पानी या ख़ून निकले, तो भी जाँच कराएँ।",
     "title": "Pain, fluid or bleeding? Get checked",
     "scene": "check",
     "visual": "Clear evaluation prompt"
   },
   {
-    "start": 75.054,
-    "end": 78.538,
+    "start": 69.8,
+    "end": 73.04,
     "line": "अगली बार cotton bud उठाने से पहले याद रखिए।",
     "title": "Pause before reaching for a bud",
     "scene": "hook",
     "visual": "Bud pauses before ear"
   },
   {
-    "start": 78.581,
-    "end": 80.86,
+    "start": 73.08,
+    "end": 75.2,
     "line": "कान का बाहरी हिस्सा पोंछें।",
     "title": "Wipe the outside",
     "scene": "wipe",
     "visual": "Cloth and teal outer boundary"
   },
   {
-    "start": 80.903,
-    "end": 82.667,
+    "start": 75.24,
+    "end": 76.88,
     "line": "अंदर कुछ न डालें।",
     "title": "Keep objects out of the canal",
     "scene": "canal",
     "visual": "Teal route ends at canal opening"
   },
   {
-    "start": 82.71,
-    "end": 87.398,
+    "start": 76.92,
+    "end": 81.28,
     "line": "घर में जो भी cotton bud से कान साफ़ करता है, उसे ये वीडियो भेजें।",
     "title": "Share this with your family",
     "scene": "share",
     "visual": "Share prompt on a clean recap"
   },
   {
-    "start": 87.484,
-    "end": 91.441,
+    "start": 81.36,
+    "end": 85.04,
     "line": "ऐसी और जानकारी के लिए Lumina को follow and share करें।",
     "title": "Follow & Share",
     "scene": "end",
     "visual": "Lumina app and WhatsApp links"
   }
 ]
-

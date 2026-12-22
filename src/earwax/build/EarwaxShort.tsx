@@ -15,6 +15,24 @@ const motion = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1
 const canal = 'M152 363 C260 343 320 423 455 398 S 645 289 794 325';
 const pinna = 'M240 317 C181 270 256 237 251 149 C246 42 106 29 51 110 C-8 196 50 245 58 325 C66 404 28 503 101 552 C171 601 235 535 201 464 C182 426 115 432 124 376 C131 337 163 343 186 371';
 
+const camera: Record<string, {zoom: number; x: number; y: number}> = {
+  hook: {zoom: 1.17, x: 15, y: 82},
+  push: {zoom: 1.39, x: -22, y: 35},
+  block: {zoom: 1.64, x: -125, y: 25},
+  drum: {zoom: 1.62, x: -203, y: 38},
+  normal: {zoom: 1.25, x: 36, y: -15},
+  protect: {zoom: 1.37, x: 34, y: -38},
+  wipe: {zoom: 1.34, x: 135, y: -34},
+  check: {zoom: 1.28, x: 66, y: 56},
+};
+
+const label: Record<string, [string, number, number]> = {
+  block: ['Wax build-up', 574, 350],
+  drum: ['Eardrum', 782, 312],
+  protect: ['Protective wax', 365, 415],
+  wipe: ['Outer ear', 140, 277],
+};
+
 function Ear({scene, f, p}: {scene: string; f: number; p: number}) {
   const insertion = scene === 'push';
   const cover = scene === 'cover';
@@ -79,6 +97,17 @@ function Ear({scene, f, p}: {scene: string; f: number; p: number}) {
       })}
       {outward && <path d="M574 398 Q426 471 245 386 M245 386 L278 383 M245 386 L267 414" fill="none" stroke="#26C6B8" strokeWidth="5" opacity={.49 + .45 * p} strokeLinecap="round"/>}
     </g>
+    {label[scene] && (() => {
+      const [name, x, y] = label[scene];
+      const left = x > 520;
+      const landing = left ? x - 100 : x + 84;
+      return <g opacity={motion(f, 9, 21)}>
+        <circle cx={x} cy={y} r={15 + Math.sin(f / 12) * 6} fill="none" stroke={emphasis} strokeOpacity=".4" strokeWidth="2"/>
+        <circle cx={x} cy={y} r="4" fill={emphasis}/>
+        <path d={`M${x} ${y - 12} L${landing} ${y - 103} h${left ? -85 : 76}`} fill="none" stroke={emphasis} strokeWidth="2"/>
+        <text x={landing + (left ? -85 : 76)} y={y - 119} textAnchor={left ? 'start' : 'end'} fill="#F6F3EC" fontSize="20" fontWeight="700">{name}</text>
+      </g>;
+    })()}
     {swab && <g transform={`translate(${location} ${waxY - 3}) rotate(${insertion ? -5 : 11})`}>
       <rect x="-474" y="-10" width="448" height="20" rx="10" fill="url(#shaft)" stroke="#B6C9C8" strokeWidth="2"/>
       <path d="M-68 -11 C-48 -29 -11 -28 8 -15 C22 -6 21 9 8 16 C-11 27 -49 27 -68 12Z" fill="url(#cotton)" stroke="#EAEDE8" strokeWidth="2"/>
@@ -115,10 +144,12 @@ const App: React.FC<{cover?: boolean}> = ({cover = false}) => {
   const p = Math.min(1, Math.max(0, f / span));
   const enter = motion(f, 0, 10);
   const keyColor = ['push','block','drum','urgent'].includes(beat.scene) ? C.coral : C.teal;
-  const qr = !cover && seconds >= 38.4 && seconds < 49.7;
+  const qr = !cover && seconds >= beats[10].start && seconds < beats[12].start;
   const ending = !cover && index === beats.length - 1;
-  const zoom = cover ? 1.04 : 1 + p * .082 + (beat.scene === 'hook' ? .08 : 0);
-  const title = cover ? 'Cotton buds?' : beat.title;
+  const shot = camera[beat.scene] ?? {zoom: 1, x: 0, y: 0};
+  const zoom = cover ? 1.04 : shot.zoom + p * .102;
+  const pan = cover ? '0px, 0px' : `${shot.x - 36*p}px, ${shot.y + Math.sin(frame/39)*12}px`;
+  const title = cover ? 'Cotton buds?' : ending && seconds >= 85.6 ? 'Wipe the outside' : beat.title;
   return <AbsoluteFill style={{background: C.bg, color: C.ivory, overflow: 'hidden', fontFamily: C.sans}}>
     <AmbientStage accent={keyColor === C.coral ? 'coral' : 'teal'}/>
     {!cover && <Audio src={asset('voice.mp3')}/>}
@@ -133,7 +164,7 @@ const App: React.FC<{cover?: boolean}> = ({cover = false}) => {
       </div>
       {cover && <div style={{marginTop:33, fontSize:43, lineHeight:1.1, color:'#D9ADA0'}}>Wax can move deeper</div>}
     </div>
-    <div style={{position:'absolute', width:987, height:685, left:42, top:cover ? 670 : 657, transform:`translate(${cover ? 0 : -18*p}px,${cover ? 0 : Math.sin(frame/39)*12}px) scale(${zoom})`, transformOrigin:'52% 59%'}}>
+    <div style={{position:'absolute', width:987, height:685, left:42, top:cover ? 670 : 657, transform:`translate(${pan}) scale(${zoom})`, transformOrigin:'52% 59%'}}>
       <Ear scene={cover ? 'cover' : beat.scene} f={f} p={p}/>
     </div>
     {!cover && <div style={{position:'absolute', left:90, top:1310, width:810, height:2, background:'#26343A'}}>
@@ -143,19 +174,19 @@ const App: React.FC<{cover?: boolean}> = ({cover = false}) => {
       <Img src={asset('qr.png')} style={{height:151, width:151, background:'#FFF', borderRadius:7, padding:6}}/>
       <div><div style={{fontSize:27, color:C.teal, marginBottom:11}}>Follow & share</div>
         <div style={{fontSize:29, fontWeight:700}}>Lumina Care on WhatsApp</div>
-        <div style={{fontSize:21, marginTop:10}}>whatsapp.com/channel/0029Vb9PHDi7IUYOCbDnuX0P</div>
+        <div style={{fontSize:27, marginTop:10}}>whatsapp.com/channel/<br/>0029Vb9PHDi7IUYOCbDnuX0P</div>
       </div>
     </div>}
     {ending && <div style={{position:'absolute', left:90, top:1360, width:815, display:'flex', gap:24, alignItems:'center', transform:`translateY(${(1-enter)*24}px)`}}>
       <Img src={asset('qr.png')} style={{height:146, width:146, background:'#FFF', borderRadius:7, padding:6}}/>
-      <div><div style={{fontSize:39, color:C.teal, marginBottom:12}}>app.luminamedical.in</div><div style={{fontSize:21}}>whatsapp.com/channel/0029Vb9PHDi7IUYOCbDnuX0P</div></div>
+      <div><div style={{fontSize:29, marginBottom:7}}>Follow & share</div><div style={{fontSize:37, color:C.teal, marginBottom:8}}>app.luminamedical.in</div><div style={{fontSize:27}}>whatsapp.com/channel/<br/>0029Vb9PHDi7IUYOCbDnuX0P</div></div>
     </div>}
   </AbsoluteFill>;
 };
 
 export const EarwaxShort = App;
 export const EarwaxCover = () => <App cover/>;
-export const EARWAX_FRAMES = 2810;
+export const EARWAX_FRAMES = 2730;
 const Root = () => <>
   <Composition id="EarwaxShort" component={EarwaxShort} durationInFrames={EARWAX_FRAMES} fps={30} width={1080} height={1920}/>
   <Composition id="EarwaxCover" component={EarwaxCover} durationInFrames={1} fps={30} width={1080} height={1920}/>
