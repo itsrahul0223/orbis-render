@@ -13,13 +13,14 @@ export const Clip: React.FC<{file: string; t: number; d: number; start?: number;
   const len = Math.max(30, Math.round((8 - start) * FPS) - 3);
   return (
     <AbsoluteFill style={{background: NAVY}}>
-      <AbsoluteFill style={{transform: `scale(${zoom + 0.06 * p}) translate(${(p - 0.5) * -26}px, ${(p - 0.5) * -10}px)`}}>
+      <AbsoluteFill style={{transform: `scale(${zoom + 0.1 * p}) translate(${(p - 0.5) * -48}px, ${(p - 0.5) * -18}px)`}}>
         <Loop durationInFrames={len}>
           <OffthreadVideo src={staticFile(`mmair/${file}.mp4`)} startFrom={Math.round(start * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.1) saturate(1.1)'}} />
         </Loop>
       </AbsoluteFill>
       <AbsoluteFill style={{background: `rgba(6,10,18,${dim * 0.65})`}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(12,26,52,.30), rgba(70,46,10,.2))', mixBlendMode: 'soft-light'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,8,14,.72) 0%, rgba(5,8,14,.35) 26%, transparent 46%)'}} />
       {side === 'left' && <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,8,14,.88) 0%, rgba(5,8,14,.55) 40%, transparent 72%)'}} />}
       {side === 'bottom' && <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(5,8,14,.9) 0%, rgba(5,8,14,.4) 34%, transparent 62%)'}} />}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0,0,0,.5) 100%)'}} />
@@ -407,7 +408,7 @@ export const C5a: React.FC<SP> = ({t}) => {
         {[0, 1, 2, 3].map((i) => <line key={i} x1="280" x2="1380" y1={560 + i * 100} y2={560 + i * 100} stroke="rgba(255,255,255,.14)" strokeWidth="2" />)}
         <circle cx={X(prog)} cy={560 + (1 - flights(prog)) * h * 0.8} r={16 * pop(t - 0.6)} fill={RED} />
         <circle cx={X(prog)} cy={560 + (1 - cards(prog)) * h * 0.8} r={16 * pop(t - 0.6)} fill={GREEN} />
-        <g clipPath="url(#c5)"><polyline points={mk(flights)} fill="none" stroke={RED} strokeWidth="8" strokeLinejoin="round" /><polyline points={mk(cards)} fill="none" stroke={GREEN} strokeWidth="8" strokeLinejoin="round" /></g>
+        <g clipPath="url(#c5)"><polyline points={mk(flights)} fill="none" stroke={RED} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" style={{filter: `drop-shadow(0 0 18px ${RED})`}} /><polyline points={mk(cards)} fill="none" stroke={GREEN} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" style={{filter: `drop-shadow(0 0 18px ${GREEN})`}} /></g>
         <text x="1400" y="725" fill={RED} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(2.5, 3, t)}>flying</text>
         <text x="1400" y="610" fill={GREEN} fontFamily="HG" fontWeight={800} fontSize="40" opacity={ease(4, 4.5, t)}>card spending</text>
       </svg>
