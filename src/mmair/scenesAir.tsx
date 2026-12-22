@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Loop, OffthreadVideo, staticFile} from 'remotion';
-import {Stage, ease, EO, FPS, NAVY, GOLD, RED, GREEN, ICE, WHITE, HG, BD, MN, IS, TN, Count, SegCtx} from './theme';
+import {Stage, ease, EO, FPS, NAVY, GOLD, RED, GREEN, ICE, WHITE, HG, BD, MN, IS, TN, Count, SegCtx, pop} from './theme';
 import {Panel, Bars, BigStat, Chip, Kinetic, Icon, Source} from './parts';
 import {SP} from './base';
 
@@ -214,6 +214,10 @@ export const C2f: React.FC<SP> = ({t}) => (
     <Head text="Now compare it with this" t={t} at={0.2} y={150} size={70} />
     <Bars items={[{label: 'Paid by American Express', v: 8.2, shown: '$8.2B', at: 1.0, color: GOLD}, {label: 'Cash made by all Delta operations', v: 8.3, shown: '$8.3B', at: 2.8, color: AIRBLUE}]} max={9} x={300} y={400} w={1100} h={540} t={t} bw={250} />
     <Panel x={1440} y={400} w={400} h={300} t={t - 5.8} glow="rgba(255,59,48,.4)"><div style={{fontFamily: HG, fontWeight: 800, fontSize: 54, color: RED, lineHeight: 1.1}}>Almost the same size.</div><div style={{fontFamily: BD, fontWeight: 700, fontSize: 40, color: ICE, marginTop: 14}}>one partner vs the whole airline</div></Panel>
+    <svg width="1920" height="1080" style={{position: 'absolute', left: 0, top: 0, opacity: ease(5.0, 5.2, t)}}>
+      <path d="M575 372 V340 H1125 V372" fill="none" stroke={WHITE} strokeWidth="6" strokeLinecap="round" strokeDasharray="620" strokeDashoffset={620 * (1 - ease(5.0, 5.8, t))} />
+      <g transform={`translate(850,340) scale(${pop(t - 5.7, 9)})`}><circle r="46" fill={RED} /><text y="20" textAnchor="middle" fontSize="62" fontWeight={800} fill="#fff">≈</text></g>
+    </svg>
     <Source text="Source: Delta 2025 10-K (operating cash flow $8.3B)" t={t} />
   </Stage>
 );
