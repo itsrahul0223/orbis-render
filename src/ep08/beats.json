@@ -103,7 +103,7 @@
 {
 "a": 77.64,
 "t": "clip",
-"src": "c9_road",
+"src": "d4_dock",
 "k": "THE CATCH",
 "title": "Few in number. Bought from abroad.",
 "e": 81.92
@@ -151,16 +151,17 @@
 {
 "a": 117.8,
 "t": "clip",
-"src": "c7_intercept",
+"src": "c2_launch",
 "title": "Faster and higher = harder",
+"start": 3,
 "e": 121.8
 },
 {
 "a": 121.8,
 "t": "clip",
-"src": "c2_launch",
+"src": "d5_motor",
 "title": "One test is only the beginning",
-"start": 2,
+"start": 3,
 "e": 129.04
 },
 {
@@ -205,10 +206,9 @@
 {
 "a": 158.4,
 "t": "clip",
-"src": "c1_launch",
+"src": "d2_lids",
 "title": "Ask: which Kusha?",
 "sub": "Today: the shortest one",
-"start": 3,
 "e": 169.32
 },
 {
@@ -248,10 +248,9 @@
 {
 "a": 199.88,
 "t": "clip",
-"src": "c5_control_room",
+"src": "d1_hands",
 "title": "Radar must see that far",
 "sub": "and tell friend from enemy",
-"start": 1,
 "e": 208.56
 },
 {
@@ -295,7 +294,7 @@
 {
 "a": 233.5,
 "t": "clip",
-"src": "c4_layers",
+"src": "d8_runway",
 "title": "Bigger than any single test",
 "start": 3,
 "e": 239.26
@@ -337,19 +336,17 @@
 {
 "a": 256.08,
 "t": "clip",
-"src": "c8_factory",
+"src": "d6_drones",
 "title": "It must work against real enemies",
-"start": 3,
 "e": 262.54
 },
 {
 "a": 262.54,
 "t": "clip",
-"src": "c9_road",
+"src": "d7_tent",
 "k": "REHOOK",
 "title": "Does one test prove it?",
 "sub": "Not yet.",
-"start": 2,
 "e": 267.9
 },
 {
@@ -431,9 +428,9 @@
 {
 "a": 317.38,
 "t": "clip",
-"src": "c2_launch",
+"src": "d2_lids",
 "title": "A good start. Not yet a shield.",
-"start": 4,
+"start": 3,
 "e": 320.74
 },
 {
@@ -459,19 +456,17 @@
 {
 "a": 339.42,
 "t": "clip",
-"src": "c10_night_network",
+"src": "d8_runway",
 "k": "MISSION SUDARSHAN CHAKRA",
 "title": "A layered air shield",
-"start": 4,
 "e": 345.84
 },
 {
 "a": 345.84,
 "t": "clip",
-"src": "c8_factory",
+"src": "d5_motor",
 "k": "REHOOK",
 "title": "Can India build fast enough?",
-"start": 1,
 "e": 352.0
 },
 {
@@ -508,9 +503,9 @@
 {
 "a": 371.56,
 "t": "clip",
-"src": "c9_road",
+"src": "d7_tent",
 "title": "Dates are plans, not promises",
-"start": 4,
+"start": 2,
 "e": 382.82
 },
 {
