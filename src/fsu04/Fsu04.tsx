@@ -54,11 +54,11 @@ const ShotView: React.FC<{file: string; s: Shot; d: number; y: number; h: number
 const Pill: React.FC<{text: string; x: number; y: number; c?: string; fg?: string; size?: number; d?: number; rot?: number}> = ({text, x, y, c = Y, fg = INK, size = 64, d = 0, rot = -3}) => { const fr = useCurrentFrame(); return <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${pop(fr, d)}) rotate(${rot + Math.sin((fr - d) / 12) * 1.2}deg)`, fontFamily: F, fontWeight: 800, fontSize: size, color: fg, background: c, borderRadius: 28, padding: '6px 34px', boxShadow: '0 10px 0 #0007', whiteSpace: 'nowrap'}}>{text}</div>; };
 
 const Hook: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS;
-  const n = Math.round(interpolate(t, [0, 0.9], [120, 333], {extrapolateRight: 'clamp'}));
+  const n = Math.round(interpolate(t, [0, 0.9], [60, 223], {extrapolateRight: 'clamp'}));
   const sh = t > 1.3 && t < 1.55 ? Math.sin(fr * 3) * 9 : 0;
   return (<AbsoluteFill><Bg c="#5a1b8f" /><Clip file="cat.mp4" start={0} end={T_HOOK} y={520} h={820} shots={[{t: 0, from: 0.1, z: 1.1, x: 250}, {t: 1.9, from: 0.3, z: 1.55, x: 250, rate: 0.6}, {t: at('heres', 0, 3.7) - 0.1, from: 2.55, z: 1.25, x: 30}]} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: F, fontWeight: 800, color: Y, fontSize: 210, lineHeight: 1, textShadow: '0 14px 0 #000a', transform: `translateX(${sh}px)`}}>{n}M</div>
-    <Pill text="PEOPLE WATCHED THIS" x={540} y={430} c={P} fg="#fff" size={62} d={-20} />
+    <Pill text="PEOPLE WATCHED THIS CAT" x={540} y={430} c={P} fg="#fff" size={62} d={-20} />
     <HookTags />
   </AbsoluteFill>); };
 
@@ -76,32 +76,32 @@ const Callout: React.FC<{text: string; x: number; y: number; ax: number; ay: num
 const Confetti: React.FC = () => { const fr = useCurrentFrame(); return <AbsoluteFill>{Array.from({length: 40}).map((_, i) => { const a = random('a' + i) * Math.PI * 2, v = 14 + random('v' + i) * 30; const x = 540 + Math.cos(a) * v * fr * 0.9, y = 1000 + Math.sin(a) * v * fr * 0.9 + fr * fr * 0.9; return <div key={i} style={{position: 'absolute', left: x, top: y, width: 18, height: 30, background: [Y, P, V, G][i % 4], transform: `rotate(${fr * 14 + i * 40}deg)`, opacity: interpolate(fr, [14, 28], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />; })}</AbsoluteFill>; };
 const CatScene: React.FC = () => { const a = T_HOOK, b = T_NOW; const m = at('mails', a, a + 5), j = at('joke', a, b - 2);
   return (<AbsoluteFill><Bg c="#2b5aa8" /><Clip file="cat.mp4" start={a} end={b} y={290} h={900} shots={[
-      {t: a, from: 0.2, z: 1.15, x: 220}, {t: at('pays', a, a + 1) - 0.1, from: 2.6, z: 1.15, x: 30}, {t: at('bill', a, a + 1.4) - 0.1, from: 3.5, z: 1.05, x: 0},
+      {t: a, from: 0.2, z: 1.15, x: 220}, {t: at('pays', a, a + 1) - 0.1, from: 3.45, z: 1.05, x: 0, rate: 0.6},
       {t: at('mails', a, a + 2) - 0.1, from: 4.7, z: 1.1, x: 40}, {t: at('gray', a, a + 3.2) - 0.1, from: 5.0, z: 1.7, x: 40, rate: 0.6}, {t: j - 0.1, from: 2.6, z: 1.6, x: 30, rate: 0.3}]} />
     <Pill text="A CAT. DOING YOUR MONDAY." x={540} y={215} size={50} d={f(at('gray', a, a + 4) - a)} />
     <Sequence from={0}><Todo start={a} /></Sequence>
-    <Sequence from={f(at('bill', a, a + 1.4) - a)} durationInFrames={f(0.75)}><Pill text="$1 MILLIONZ?!" x={540} y={1120} c="#FF0033" fg="#fff" size={84} rot={-6} /></Sequence>
+    <Sequence from={f(at('pays', a, a + 1) - a)} durationInFrames={f(0.75)}><Pill text="$1 MILLIONZ?!" x={540} y={1120} c="#FF0033" fg="#fff" size={84} rot={-6} /></Sequence>
     <Credit who="Aaron's Animals" />
     <Sequence from={f(j - a)} durationInFrames={f(1.9)}><Callout text="DEAD SERIOUS" x={780} y={430} ax={560} ay={640} /></Sequence>
   </AbsoluteFill>); };
 
 const Credit: React.FC<{who: string}> = ({who}) => <div style={{position: 'absolute', left: 54, top: 1150, fontFamily: F, fontWeight: 600, fontSize: 28, color: '#fff', background: '#000b', borderRadius: 14, padding: '5px 18px'}}>Clip: {who} · YouTube</div>;
 
-const Stealth: React.FC<{start: number}> = ({start}) => { const fr = useCurrentFrame(); const t = start + fr / FPS; const v = interpolate(t, [start + 0.5, at('creeping', start, start + 4), at('knows', start, start + 5) + 0.6], [5, 62, 98], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}); const red = v > 80;
-  return (<div style={{position: 'absolute', left: 60, top: 1270, width: 960, background: '#0009', borderRadius: 34, padding: '20px 36px 28px', border: `5px solid ${red ? P : Y}`, fontFamily: F, fontWeight: 800, color: '#fff', transform: `scale(${pop(fr, 4)})`}}>
-    <div style={{display: 'flex', justifyContent: 'space-between', fontSize: 44}}><span>GUILT LEVEL</span><span style={{color: red ? P : Y}}>{Math.round(v)}%</span></div>
-    <div style={{height: 50, background: '#fff2', borderRadius: 99, marginTop: 12, overflow: 'hidden'}}><div style={{width: `${v}%`, height: '100%', background: `linear-gradient(90deg, ${G}, ${Y}, ${P})`}} /></div></div>); };
+const Shift: React.FC<{start: number}> = ({start}) => { const fr = useCurrentFrame(); const t = start + fr / FPS; const s = spring({frame: fr - 3, fps: FPS, config: {damping: 13}});
+  const items: [string, number][] = [['Alarm off', at('alarm', start, start + 2)], ['Coffee on', at('coffee', start, start + 3)], ['Breakfast', at('breakfast', start, start + 4)], ['Towel service', at('towel', start, start + 6)]];
+  return (<div style={{position: 'absolute', left: 90, top: 1215, width: 900, background: '#FFF8E1', borderRadius: 34, padding: '12px 40px 16px', transform: `translateY(${(1 - s) * 600}px) rotate(1.5deg)`, boxShadow: '0 16px 0 #0007', fontFamily: F, color: INK}}>
+    <div style={{fontWeight: 800, fontSize: 34, color: V, letterSpacing: 3}}>THE DOG'S MORNING SHIFT</div>
+    {items.map(([n, a]) => { const on = t >= a; const q = on ? spring({frame: fr - f(a - start), fps: FPS, config: {damping: 8, stiffness: 220}}) : 0;
+      return <div key={n} style={{display: 'flex', alignItems: 'center', gap: 22, fontSize: 46, fontWeight: 800, lineHeight: 1.35}}><span style={{width: 46, height: 46, borderRadius: 14, border: `6px solid ${INK}`, background: on ? G : 'transparent', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 36, transform: `scale(${on ? 0.7 + 0.3 * q : 1})`}}>{on ? '✓' : ''}</span><span style={{opacity: on ? 1 : 0.5}}>{n}</span></div>; })}
+  </div>); };
 
-const DogScene: React.FC = () => { const a = T_NOW, b = T_TWO; const fl = at('belly', a, a + 4), k = at('knows', a, a + 6);
-  return (<AbsoluteFill><Bg c="#a8402b" /><Clip file="dog.mp4" start={a} end={b} y={290} h={900} shots={[
-      {t: a, from: 0.85, z: 1.15, x: 0, rate: 0.2}, {t: at('heist', a, a + 2) - 0.1, from: 5.0, z: 1.0, x: 150, rate: 0.5},
-      {t: at('bandage', a, a + 2.5) - 0.1, from: 0.85, z: 1.7, x: 20, rate: 0.15}, {t: fl - 0.1, from: 0.9, z: 1.15, x: 0, rate: 0.25},
-      {t: at('creeping', a, a + 4.5) - 0.1, from: 3.45, z: 1.15, x: 40, rate: 0.2}, {t: k - 0.1, from: 3.6, z: 1.55, x: 40, rate: 0.12},
-      {t: at('thats', k, k + 1.3) - 0.1, from: 5.4, z: 1.0, x: 120, rate: 0.5}]} />
-    <Pill text="LAUNDRY HEIST" x={540} y={215} size={82} c={P} fg="#fff" d={f(at('heist', a, a + 2) - a)} />
-    <Stealth start={a} /><Credit who="Doxie Din" />
-    <Sequence from={f(at('creeping', a, a + 4.5) - a)} durationInFrames={f(1.5)}><Callout text="SHHH..." x={790} y={440} ax={520} ay={760} /></Sequence>
-    <Sequence from={f(k - a + 0.2)} durationInFrames={f(1.1)}><Callout text="HE KNOWS." x={760} y={430} ax={560} ay={640} c={P} /></Sequence>
+const DogScene: React.FC = () => { const a = T_NOW, b = T_TWO; const al = at('alarm', a, a + 2), co = at('coffee', a, a + 3), br = at('breakfast', a, a + 4), tw = at('towel', a, a + 6), bu = at('butler', a, a + 9);
+  return (<AbsoluteFill><Bg c="#a8402b" /><Clip file="dog.mp4" start={a} end={b} y={290} h={870} shots={[
+      {t: a, from: 3.1, z: 1.08, x: 0, rate: 0.8}, {t: al - 0.1, from: 4.2, z: 1.35, x: -80, rate: 0.6}, {t: co - 0.1, from: 8.5, z: 1.0, x: -170, rate: 0.5},
+      {t: br - 0.1, from: 15.0, z: 1.15, x: 100, rate: 0.7}, {t: tw - 0.1, from: 24.4, z: 1.2, x: 0, rate: 0.55}, {t: bu - 0.1, from: 10.6, z: 1.15, x: 0, rate: 0.6}, {t: at('thats', bu, bu + 1.4) - 0.1, from: 13.1, z: 1.2, x: -260, rate: 0.3}]} />
+    <Pill text="NOW: DOG, THE BUTLER" x={540} y={215} size={62} c={P} fg="#fff" />
+    <Shift start={a} /><Credit who="JustJesse197" />
+    <Sequence from={f(bu - a)} durationInFrames={f(1.5)}><Callout text="5-STAR SERVICE" x={750} y={420} ax={560} ay={640} /></Sequence>
   </AbsoluteFill>); };
 
 const Score: React.FC = () => { const fr = useCurrentFrame(); const a = T_TWO; const t = a + fr / FPS;
@@ -109,7 +109,7 @@ const Score: React.FC = () => { const fr = useCurrentFrame(); const a = T_TWO; c
   const th = (file: string, from: number, x: number, shift: number, d: number) => <div style={{position: 'absolute', left: x, top: 330, width: 480, height: 420, borderRadius: 34, overflow: 'hidden', border: `7px solid ${Y}`, transform: `scale(${pop(fr, d)}) rotate(${x < 500 ? -3 : 3}deg)`, boxShadow: '0 20px 40px #000a'}}><div style={{position: 'absolute', left: (480 - 747) / 2 + shift, width: 747, height: 420, transform: 'scale(1.15)'}}><OffthreadVideo src={A(file)} startFrom={f(from)} playbackRate={0.05} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>;
   return (<AbsoluteFill><Bg c="#4a1b8f" />
     <Pill text={t < at('pets', a, a + 2) ? 'THE HIDDEN PATTERN?' : 'THE VIRAL RECIPE'} x={540} y={220} size={70} />
-    {th('cat.mp4', 2.6, 40, 0, 2)}{th('dog.mp4', 0.9, 560, 0, 8)}
+    {th('cat.mp4', 2.6, 40, 0, 2)}{th('dog.mp4', 15.2, 560, 80, 8)}
     {rows.map(([n, when, c], i) => { const on = t >= when; const q = on ? spring({frame: fr - f(when - a), fps: FPS, config: {damping: 9, stiffness: 200}}) : 0; const fill = on ? interpolate(t, [when, when + 0.7], [0, 1], {extrapolateRight: 'clamp'}) : 0;
       return <div key={n} style={{position: 'absolute', left: 60, top: 820 + i * 180, width: 960, height: 150, borderRadius: 34, background: '#ffffff18', overflow: 'hidden', transform: `scale(${on ? 0.92 + 0.08 * q : 0.92})`, border: `5px solid ${on ? Y : '#ffffff33'}`}}>
         <div style={{position: 'absolute', inset: 0, width: `${fill * 100}%`, background: c}} />
@@ -121,16 +121,16 @@ const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS
     <Pill text="WHY CLIPS GO VIRAL" x={540} y={260} size={72} />
     <div style={{position: 'absolute', left: 540, top: 520, transform: `translate(-50%,-50%) scale(${pop(fr, 4) * (press ? 0.9 : 1)})`, background: '#FF0033', color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 108, padding: '24px 70px', whiteSpace: 'nowrap', borderRadius: 100, boxShadow: '0 16px 0 #8a001c'}}>{t > 1.2 ? 'FOLLOWING ✓' : 'FOLLOW'}</div>
     <div style={{position: 'absolute', left: 540, top: 760, transform: `translate(-50%,-50%) scale(${pop(fr, f(1.6)) * heart})`, background: Y, color: INK, fontFamily: F, fontWeight: 800, fontSize: 80, padding: '18px 76px', borderRadius: 100, boxShadow: '0 12px 0 #0007'}}>SHARE ➜</div>
-    {[['cat.mp4', 2.6, 50, -3], ['dog.mp4', 5.3, 560, 3]].map(([file, from, x, rot], i) => <div key={i} style={{position: 'absolute', left: x as number, top: 1400, width: 470, height: 300, overflow: 'hidden', borderRadius: 30, border: `7px solid ${Y}`, transform: `scale(${pop(fr, 12 + i * 5)}) rotate(${rot}deg)`, boxShadow: '0 20px 40px #000a'}}><div style={{position: 'absolute', left: -30, width: 533, height: 300}}><OffthreadVideo src={A(file as string)} startFrom={f(from as number)} playbackRate={0.35} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>)}
-    <Pill text="TAG THE LAUNDRY AVOIDER" x={540} y={960} c="#fff" size={52} d={f(at('someone', T_FOLLOW, T_FOLLOW + 2.5) - T_FOLLOW)} rot={2} />
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1760, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 30, color: '#ffffffcc'}}>Clips: Aaron's Animals · Doxie Din</div>
+    {[['cat.mp4', 2.6, 50, -3], ['dog.mp4', 15.2, 560, 3]].map(([file, from, x, rot], i) => <div key={i} style={{position: 'absolute', left: x as number, top: 1400, width: 470, height: 300, overflow: 'hidden', borderRadius: 30, border: `7px solid ${Y}`, transform: `scale(${pop(fr, 12 + i * 5)}) rotate(${rot}deg)`, boxShadow: '0 20px 40px #000a'}}><div style={{position: 'absolute', left: -30, width: 533, height: 300}}><OffthreadVideo src={A(file as string)} startFrom={f(from as number)} playbackRate={0.35} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>)}
+    <Pill text="SEND TO SOMEONE WHO NEEDS HIM" x={540} y={960} c="#fff" size={52} d={f(at('someone', T_FOLLOW, T_FOLLOW + 2.5) - T_FOLLOW)} rot={2} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1760, textAlign: 'center', fontFamily: F, fontWeight: 600, fontSize: 30, color: '#ffffffcc'}}>Clips: Aaron's Animals · JustJesse197</div>
   </AbsoluteFill>); };
 
 const GROUPS: number[][] = (() => { const g: number[][] = []; let c: number[] = []; W.forEach((w, i) => { c.push(i); if (/[.,?!]$/.test(w.w) || c.length >= 3) { g.push(c); c = []; } }); if (c.length) g.push(c); return g; })();
 const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS;
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
-  const top = t >= T_FOLLOW ? 1170 : t >= T_TWO ? 1420 : t < T_HOOK ? 1420 : t < T_NOW ? 1600 : 1530;
+  const top = t >= T_FOLLOW ? 1170 : t >= T_TWO ? 1420 : t < T_HOOK ? 1420 : t < T_NOW ? 1600 : 1640;
   return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 30, fontFamily: F, fontWeight: 800, fontSize: 86, lineHeight: 1.1, color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
@@ -138,7 +138,7 @@ const Logo: React.FC = () => (<div style={{position: 'absolute', left: 36, top: 
   <svg width={80} height={80} viewBox="0 0 84 84"><circle cx={42} cy={42} r={40} fill={Y} stroke={INK} strokeWidth={5} /><circle cx={30} cy={34} r={6} fill={INK} /><circle cx={54} cy={34} r={6} fill={INK} /><path d="M24 50 Q42 72 60 50" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" /></svg>Funny Side Up</div>);
 const Mid: React.FC = () => { const fr = useCurrentFrame(); const s = pop(fr, 2); const press = fr > 40 && fr < 48;
   return (<div style={{position: 'absolute', right: 30, top: 48, display: 'flex', gap: 10, transform: `scale(${s * (press ? 0.9 : 1)})`, transformOrigin: 'right center'}}><div style={{background: '#FF0033', color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 36, padding: '12px 28px', borderRadius: 60, boxShadow: '0 6px 0 #8a001c'}}>{fr > 45 ? 'FOLLOWING ✓' : '+ FOLLOW'}</div><div style={{background: Y, color: INK, fontFamily: F, fontWeight: 800, fontSize: 36, padding: '12px 24px', borderRadius: 60}}>SHARE</div></div>); };
-const Qr: React.FC = () => { const fr = useCurrentFrame(); return (<div style={{position: 'absolute', right: 30, top: 1700, transform: `translateX(${(1 - pop(fr, 2)) * 500}px)`, background: '#fff', borderRadius: 22, padding: 10, display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 0 #0006'}}><Img src={A('qr.png')} style={{width: 140, height: 140}} /><div style={{fontFamily: F, fontWeight: 800, fontSize: 26, color: INK, lineHeight: 1.15, width: 200}}>Lumina Care<br /><span style={{fontWeight: 600, fontSize: 21}}>free health tips on WhatsApp</span></div></div>); };
+const Qr: React.FC = () => { const fr = useCurrentFrame(); return (<div style={{position: 'absolute', right: 30, top: 1760, transform: `translateX(${(1 - pop(fr, 2)) * 500}px)`, background: '#fff', borderRadius: 22, padding: 10, display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 0 #0006'}}><Img src={A('qr.png')} style={{width: 140, height: 140}} /><div style={{fontFamily: F, fontWeight: 800, fontSize: 26, color: INK, lineHeight: 1.15, width: 200}}>Lumina Care<br /><span style={{fontWeight: 600, fontSize: 21}}>free health tips on WhatsApp</span></div></div>); };
 const Punch: React.FC<{times: number[]; children: React.ReactNode}> = ({times, children}) => { const fr = useCurrentFrame(); const k = times.reduce((m, x) => { const d = fr - f(x); return d >= 0 && d < 9 ? Math.max(m, 1 - d / 9) : m; }, 0);
   return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * k}) translate(${Math.sin(fr * 2.6) * 14 * k}px, ${Math.cos(fr * 3.1) * 10 * k}px)`}}>{children}</AbsoluteFill>; };
 const Burst: React.FC<{kind: string}> = ({kind}) => { const fr = useCurrentFrame(); return <AbsoluteFill>{[0, 1, 2, 3, 4].map(i => { const s2 = pop(fr, i * 2); const x = 130 + i * 205 + Math.sin((fr + i * 9) / 5) * 24; const y = 1780 - fr * (9 + i * 2); return <div key={i} style={{position: 'absolute', left: x - 50, top: y, fontFamily: F, fontWeight: 800, fontSize: 96 + (i % 2) * 30, color: [Y, P, '#fff', G, Y][i], WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', transform: `scale(${s2}) rotate(${(i - 2) * 9 + Math.sin(fr / 4 + i) * 10}deg)`, opacity: interpolate(fr, [18, 30], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{kind}</div>; })}</AbsoluteFill>; };
@@ -149,20 +149,20 @@ export const Fsu04: React.FC = () => {
   const S = (a: number, b: number, C: React.FC) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}><C /></Sequence>;
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[at('grocery', 0, 2.7), at('pays', 0, 7), at('mails', 0, 8), at('serious', 0, 12), at('heist', 0, 15), at('knows', T_NOW, 20), at('pets', T_TWO, 26), at('serious', T_TWO, 28), at('story', T_TWO, 29)]}>{S(0, T_HOOK, Hook)}{S(T_HOOK, T_NOW, CatScene)}{S(T_NOW, T_TWO, DogScene)}{S(T_TWO, T_FOLLOW, Score)}{S(T_FOLLOW, END, Outro)}</Punch>
+    <Punch times={[at('grocery', 0, 2.7), at('pays', 0, 7), at('mails', 0, 8), at('serious', 0, 12), at('butler', T_NOW, 20), at('pets', T_TWO, 26), at('serious', T_TWO, 28), at('story', T_TWO, 29)]}>{S(0, T_HOOK, Hook)}{S(T_HOOK, T_NOW, CatScene)}{S(T_NOW, T_TWO, DogScene)}{S(T_TWO, T_FOLLOW, Score)}{S(T_FOLLOW, END, Outro)}</Punch>
     {[T_HOOK, T_NOW, T_TWO, T_FOLLOW].map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
     <Sequence from={f(T_NOW + 0.3)} durationInFrames={f(3)}><Mid /></Sequence>
     <Sequence from={f(T_NOW - 3)} durationInFrames={f(9)}><Qr /></Sequence>
     {[at('pets', T_TWO, T_TWO + 2), at('story', T_TWO, T_TWO + 4)].map(x => <Sequence key={x} from={f(x)} durationInFrames={28}><Confetti /></Sequence>)}
-    {([['!', at('serious', 0, 12)], ['?!', at('heist', 0, 15)], ['HA', at('funny', T_NOW, 22)]] as const).map(([k, x]) => <Sequence key={k} from={f(x)} durationInFrames={30}><Burst kind={k} /></Sequence>)}
+    {([['!', at('serious', 0, 12)], ['HA', at('funny', T_NOW, 22)]] as const).map(([k, x]) => <Sequence key={k} from={f(x)} durationInFrames={30}><Burst kind={k} /></Sequence>)}
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU4_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);
 };
 
 export const FsuThumb4: React.FC = () => (<AbsoluteFill style={{background: INK}}><Bg c="#ff4d8d" />
-  {[['cat.mp4', 2.7, 250, -20, -3], ['dog.mp4', 1.0, 1010, -10, 3]].map(([file, from, y, x, rot], i) => <div key={i} style={{position: 'absolute', left: 40, top: y as number, width: 1000, height: 700, overflow: 'hidden', borderRadius: 46, border: `14px solid ${i ? '#fff' : Y}`, transform: `rotate(${rot}deg)`, boxShadow: '0 30px 60px #000c'}}><div style={{position: 'absolute', left: (1000 - 1244) / 2 + (x as number), width: 1244, height: 700, transform: 'scale(1.18)'}}><OffthreadVideo src={A(file as string)} startFrom={f(from as number)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>)}
+  {[['cat.mp4', 2.7, 250, -20, -3], ['dog.mp4', 15.4, 1010, 60, 3]].map(([file, from, y, x, rot], i) => <div key={i} style={{position: 'absolute', left: 40, top: y as number, width: 1000, height: 700, overflow: 'hidden', borderRadius: 46, border: `14px solid ${i ? '#fff' : Y}`, transform: `rotate(${rot}deg)`, boxShadow: '0 30px 60px #000c'}}><div style={{position: 'absolute', left: (1000 - 1244) / 2 + (x as number), width: 1244, height: 700, transform: 'scale(1.18)'}}><OffthreadVideo src={A(file as string)} startFrom={f(from as number)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>)}
   <div style={{position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 150, color: Y, WebkitTextStroke: '18px #12062B', paintOrder: 'stroke fill'}}>PETS WITH</div>
   <div style={{position: 'absolute', left: 540, top: 975, transform: 'translate(-50%,-50%) rotate(-4deg)', fontFamily: F, fontWeight: 800, fontSize: 190, color: '#fff', background: '#FF0033', borderRadius: 44, padding: '0 56px', border: '10px solid #fff', whiteSpace: 'nowrap'}}>JOBS?!</div>
-  <div style={{position: 'absolute', left: 540, top: 1810, transform: 'translate(-50%,-50%)', fontFamily: F, fontWeight: 800, fontSize: 80, color: INK, background: Y, borderRadius: 34, padding: '4px 44px', whiteSpace: 'nowrap'}}>333M WATCHED</div>
+  <div style={{position: 'absolute', left: 540, top: 1810, transform: 'translate(-50%,-50%)', fontFamily: F, fontWeight: 800, fontSize: 80, color: INK, background: Y, borderRadius: 34, padding: '4px 44px', whiteSpace: 'nowrap'}}>223M WATCHED</div>
 </AbsoluteFill>);
