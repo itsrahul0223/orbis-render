@@ -37,8 +37,10 @@ export const IngotStack: React.FC<{cx: number; base: number; rows: number; w?: n
 // ---------- glass panel ----------
 export const Panel: React.FC<{x: number; y: number; w: number; h: number; t?: number; children?: React.ReactNode; glow?: string; pad?: number}> = ({x, y, w, h, t = 1, children, glow = 'rgba(242,193,78,.25)', pad = 28}) => {
   const p = ease(0, 0.5, t);
+  const fl = Math.sin(t * 1.1 + x * 0.01) * 6;
+  const sh = ((t + x * 0.0009) % 4.5) / 0.9;
   return (
-    <div style={{position: 'absolute', left: x, top: y + (1 - p) * 26, width: w, height: h, opacity: p, borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `0 30px 80px rgba(0,0,0,.5), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}</div>
+    <div style={{position: 'absolute', left: x, top: y + (1 - p) * 26 + fl, width: w, height: h, opacity: p, borderRadius: 26, padding: pad, boxSizing: 'border-box', background: 'linear-gradient(160deg, rgba(30,46,76,.82), rgba(12,20,34,.9))', border: '1.5px solid rgba(255,255,255,.14)', boxShadow: `0 30px 80px rgba(0,0,0,.5), 0 0 60px ${glow}, inset 0 1px 0 rgba(255,255,255,.12)`, backdropFilter: 'blur(6px)'}}>{children}{t > 0.8 && sh < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: 26, pointerEvents: 'none', background: `linear-gradient(105deg, transparent ${sh * 150 - 40}%, rgba(255,255,255,.09) ${sh * 150 - 20}%, transparent ${sh * 150}%)`}} />}</div>
   );
 };
 
