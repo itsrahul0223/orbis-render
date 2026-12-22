@@ -14,6 +14,8 @@ jobs:
         with: {python-version: '3.11'}
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
         run: python tts/voice_fsu.py
       - run: pip install -q faster-whisper && python tts/words.py
       - if: always()
