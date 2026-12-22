@@ -58,7 +58,8 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS;
   const sh = t > 1.3 && t < 1.55 ? Math.sin(fr * 3) * 9 : 0;
   return (<AbsoluteFill><Bg c="#5a1b8f" /><Clip file="cat.mp4" start={0} end={T_HOOK} y={520} h={820} shots={[{t: 0, from: 0.1, z: 1.1, x: 250}, {t: 1.9, from: 0.3, z: 1.55, x: 250, rate: 0.6}, {t: at('heres', 0, 3.7) - 0.1, from: 2.55, z: 1.25, x: 30}]} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: F, fontWeight: 800, color: Y, fontSize: 210, lineHeight: 1, textShadow: '0 14px 0 #000a', transform: `translateX(${sh}px)`}}>{n}M</div>
-    <Pill text="PEOPLE WATCHED THIS" x={540} y={430} c={P} fg="#fff" size={62} d={f(0.6)} />
+    <Pill text="PEOPLE WATCHED THIS" x={540} y={430} c={P} fg="#fff" size={62} d={-20} />
+    <HookTags />
   </AbsoluteFill>); };
 
 const Todo: React.FC<{start: number}> = ({start}) => { const fr = useCurrentFrame(); const t = start + fr / FPS;
@@ -130,7 +131,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = t >= T_FOLLOW ? 1170 : t >= T_TWO ? 1420 : t < T_HOOK ? 1420 : t < T_NOW ? 1600 : 1530;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 30, fontFamily: F, fontWeight: 800, fontSize: 72, lineHeight: 1.12, color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 30, fontFamily: F, fontWeight: 800, fontSize: 86, lineHeight: 1.1, color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 const Logo: React.FC = () => (<div style={{position: 'absolute', left: 36, top: 50, display: 'flex', alignItems: 'center', gap: 14, fontFamily: F, fontWeight: 800, color: '#fff', fontSize: 38, textShadow: '0 4px 0 #000a'}}>
@@ -138,18 +139,30 @@ const Logo: React.FC = () => (<div style={{position: 'absolute', left: 36, top: 
 const Mid: React.FC = () => { const fr = useCurrentFrame(); const s = pop(fr, 2); const press = fr > 40 && fr < 48;
   return (<div style={{position: 'absolute', right: 30, top: 48, display: 'flex', gap: 10, transform: `scale(${s * (press ? 0.9 : 1)})`, transformOrigin: 'right center'}}><div style={{background: '#FF0033', color: '#fff', fontFamily: F, fontWeight: 800, fontSize: 36, padding: '12px 28px', borderRadius: 60, boxShadow: '0 6px 0 #8a001c'}}>{fr > 45 ? 'FOLLOWING ✓' : '+ FOLLOW'}</div><div style={{background: Y, color: INK, fontFamily: F, fontWeight: 800, fontSize: 36, padding: '12px 24px', borderRadius: 60}}>SHARE</div></div>); };
 const Qr: React.FC = () => { const fr = useCurrentFrame(); return (<div style={{position: 'absolute', right: 30, top: 1700, transform: `translateX(${(1 - pop(fr, 2)) * 500}px)`, background: '#fff', borderRadius: 22, padding: 10, display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 0 #0006'}}><Img src={A('qr.png')} style={{width: 140, height: 140}} /><div style={{fontFamily: F, fontWeight: 800, fontSize: 26, color: INK, lineHeight: 1.15, width: 200}}>Lumina Care<br /><span style={{fontWeight: 600, fontSize: 21}}>free health tips on WhatsApp</span></div></div>); };
+const Punch: React.FC<{times: number[]; children: React.ReactNode}> = ({times, children}) => { const fr = useCurrentFrame(); const k = times.reduce((m, x) => { const d = fr - f(x); return d >= 0 && d < 9 ? Math.max(m, 1 - d / 9) : m; }, 0);
+  return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * k}) translate(${Math.sin(fr * 2.6) * 14 * k}px, ${Math.cos(fr * 3.1) * 10 * k}px)`}}>{children}</AbsoluteFill>; };
+const Burst: React.FC<{kind: string}> = ({kind}) => { const fr = useCurrentFrame(); return <AbsoluteFill>{[0, 1, 2, 3, 4].map(i => { const s2 = pop(fr, i * 2); const x = 130 + i * 205 + Math.sin((fr + i * 9) / 5) * 24; const y = 1780 - fr * (9 + i * 2); return <div key={i} style={{position: 'absolute', left: x - 50, top: y, fontFamily: F, fontWeight: 800, fontSize: 96 + (i % 2) * 30, color: [Y, P, '#fff', G, Y][i], WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', transform: `scale(${s2}) rotate(${(i - 2) * 9 + Math.sin(fr / 4 + i) * 10}deg)`, opacity: interpolate(fr, [18, 30], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>{kind}</div>; })}</AbsoluteFill>; };
+const HookTags: React.FC = () => { const t = useT(); return <>{([['SHOPS?', 0.9, 260], ['PAYS BILLS?', 1.9, 540], ['SENDS MAIL?', 2.9, 820]] as const).map(([x, at0, px], i) => t >= at0 ? <Sequence key={x} from={f(at0)}><Pill text={x} x={px} y={1600 + (i % 2) * 90} size={52} c={[Y, '#fff', P][i]} rot={(i - 1) * 6} /></Sequence> : null)}</>; };
 const Flash: React.FC = () => { const fr = useCurrentFrame(); return <AbsoluteFill style={{background: '#FFF4D6', opacity: interpolate(fr, [0, 2, 8], [0, 0.6, 0], {extrapolateRight: 'clamp'}), mixBlendMode: 'screen'}} />; };
 
 export const Fsu04: React.FC = () => {
   const S = (a: number, b: number, C: React.FC) => <Sequence from={f(a)} durationInFrames={f(b) - f(a)}><C /></Sequence>;
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    {S(0, T_HOOK, Hook)}{S(T_HOOK, T_NOW, CatScene)}{S(T_NOW, T_TWO, DogScene)}{S(T_TWO, T_FOLLOW, Score)}{S(T_FOLLOW, END, Outro)}
+    <Punch times={[at('grocery', 0, 2.7), at('pays', 0, 7), at('mails', 0, 8), at('serious', 0, 12), at('heist', 0, 15), at('knows', T_NOW, 20), at('pets', T_TWO, 26), at('serious', T_TWO, 28), at('story', T_TWO, 29)]}>{S(0, T_HOOK, Hook)}{S(T_HOOK, T_NOW, CatScene)}{S(T_NOW, T_TWO, DogScene)}{S(T_TWO, T_FOLLOW, Score)}{S(T_FOLLOW, END, Outro)}</Punch>
     {[T_HOOK, T_NOW, T_TWO, T_FOLLOW].map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
     <Sequence from={f(T_NOW + 0.3)} durationInFrames={f(3)}><Mid /></Sequence>
     <Sequence from={f(T_NOW - 3)} durationInFrames={f(9)}><Qr /></Sequence>
     {[at('pets', T_TWO, T_TWO + 2), at('story', T_TWO, T_TWO + 4)].map(x => <Sequence key={x} from={f(x)} durationInFrames={28}><Confetti /></Sequence>)}
+    {([['!', at('serious', 0, 12)], ['?!', at('heist', 0, 15)], ['HA', at('funny', T_NOW, 22)]] as const).map(([k, x]) => <Sequence key={k} from={f(x)} durationInFrames={30}><Burst kind={k} /></Sequence>)}
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU4_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);
 };
+
+export const FsuThumb4: React.FC = () => (<AbsoluteFill style={{background: INK}}><Bg c="#ff4d8d" />
+  {[['cat.mp4', 2.7, 250, -20, -3], ['dog.mp4', 1.0, 1010, -10, 3]].map(([file, from, y, x, rot], i) => <div key={i} style={{position: 'absolute', left: 40, top: y as number, width: 1000, height: 700, overflow: 'hidden', borderRadius: 46, border: `14px solid ${i ? '#fff' : Y}`, transform: `rotate(${rot}deg)`, boxShadow: '0 30px 60px #000c'}}><div style={{position: 'absolute', left: (1000 - 1244) / 2 + (x as number), width: 1244, height: 700, transform: 'scale(1.18)'}}><OffthreadVideo src={A(file as string)} startFrom={f(from as number)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></div></div>)}
+  <div style={{position: 'absolute', left: 0, right: 0, top: 40, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 150, color: Y, WebkitTextStroke: '18px #12062B', paintOrder: 'stroke fill'}}>PETS WITH</div>
+  <div style={{position: 'absolute', left: 540, top: 975, transform: 'translate(-50%,-50%) rotate(-4deg)', fontFamily: F, fontWeight: 800, fontSize: 190, color: '#fff', background: '#FF0033', borderRadius: 44, padding: '0 56px', border: '10px solid #fff', whiteSpace: 'nowrap'}}>JOBS?!</div>
+  <div style={{position: 'absolute', left: 540, top: 1810, transform: 'translate(-50%,-50%)', fontFamily: F, fontWeight: 800, fontSize: 80, color: INK, background: Y, borderRadius: 34, padding: '4px 44px', whiteSpace: 'nowrap'}}>333M WATCHED</div>
+</AbsoluteFill>);
