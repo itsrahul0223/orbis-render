@@ -6,14 +6,17 @@ SPEC=("Say the following in a neutral American English documentary voice, fast a
 text=open("tts/script_en.txt").read().strip()
 body={"contents":[{"parts":[{"text":SPEC+text}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":VOICE}}}}}
 os.makedirs("tts/out",exist_ok=True)
-for n in ("GEMINI_API_KEY","GEMINI_API_KEY_2","GEMINI_API_KEY_3"):
-    k=os.environ.get(n)
-    if not k: continue
-    try:
-        r=json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent",data=json.dumps(body).encode(),headers={"x-goog-api-key":k,"Content-Type":"application/json"}),timeout=600));print("used",n);break
-    except urllib.error.HTTPError as e:
-        print(n,e.code,e.read()[:200])
-else: raise SystemExit("quota/error")
+r=None
+for m in (MODEL,"models/gemini-2.5-flash-preview-tts","models/gemini-2.5-pro-preview-tts"):
+    for n in ("GEMINI_API_KEY","GEMINI_API_KEY_2","GEMINI_API_KEY_3"):
+        k=os.environ.get(n)
+        if not k: continue
+        try:
+            r=json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{m}:generateContent",data=json.dumps(body).encode(),headers={"x-goog-api-key":k,"Content-Type":"application/json"}),timeout=600));print("used",m,n);break
+        except urllib.error.HTTPError as e:
+            print(m,n,e.code,e.read()[:200])
+    if r: break
+if not r: raise SystemExit("quota/error")
 pcm=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
 with wave.open("tts/out/voice.wav","wb") as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(24000);w.writeframes(pcm)
 print("OK",len(pcm)/48000,"s")
