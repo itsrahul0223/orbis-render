@@ -1,0 +1,19 @@
+name: img
+on:
+  push:
+    branches: ['img-*']
+permissions:
+  contents: write
+jobs:
+  img:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/img/gem_img.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git add img; git commit -qm "img out" && git push || true
