@@ -2,20 +2,42 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Fonts, FPS, Finish, Brand, ease, pop, GOLD, RED, GREEN, ICE, WHITE, HG, MN, IS, BD, Dust, Logo, Stage, rnd} from '../mmret/theme';
 import {In, Card, Big, Sm, Tag, IK, IconCard, Stamp, Note, count, BLUE} from '../mmret/gfx';
+import POLY from './poly.json';
 import {Slide, SubButton, ShareButton, QrAd} from '../mmret/scenesE';
 
 export const GIFT_TOTAL_S = 438;
 export const GIFT_TOTAL = GIFT_TOTAL_S * FPS;
 const C: Record<string, string> = {g: GOLD, r: RED, n: GREEN, b: BLUE, w: WHITE};
 
+// foreground cut-outs (800x450 coords) that float above the still: 2.5D layer motion
+const Layers: React.FC<{f: string; t: number; base: React.CSSProperties}> = ({f, t, base}) => (
+  <>{((POLY as Record<string, number[][][]>)[f] || []).map((pl, j) => {
+    const cx = pl.reduce((a, q) => a + q[0], 0) / pl.length / 8, cy = pl.reduce((a, q) => a + q[1], 0) / pl.length / 4.5;
+    const up = 1 - Math.pow(1 - Math.min(1, t / 1.4), 3), k = 1 + 0.035 * up + 0.006 * Math.sin(t * 1.6 + j), dy = -9 * up + Math.sin(t * 1.6 + j) * 3;
+    const clip = `polygon(${pl.map((q) => `${q[0] / 8}% ${q[1] / 4.5}%`).join(',')})`;
+    const sweep = ((t * 0.55 + j * 0.4) % 2.2) * 100 - 40;
+    return (
+      <AbsoluteFill key={j} style={base}>
+        <AbsoluteFill style={{transform: `translateY(${dy}px) scale(${k})`, transformOrigin: `${cx}% ${cy}%`, filter: `drop-shadow(0 ${18 * up}px ${22 * up}px rgba(0,0,0,.5))`}}>
+          <AbsoluteFill style={{clipPath: clip}}>
+            <Img src={staticFile(`mmgift/${f}.webp`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            <AbsoluteFill style={{background: `linear-gradient(105deg, transparent ${sweep - 9}%, rgba(255,236,200,.22) ${sweep}%, transparent ${sweep + 9}%)`, mixBlendMode: 'screen'}} />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  })}</>
+);
 // still image with a slow camera move; m picks direction so a reused image reads as a new shot
 const Still: React.FC<{f: string; t: number; d: number; m: number; side: string}> = ({f, t, d, m, side}) => {
   const p = t / Math.max(d, 1);
   const z = m % 3 === 1 ? 1.26 - 0.12 * p : 1.08 + 0.14 * p;
   const x = m % 3 === 2 ? 40 - 80 * p : (m % 2 ? 1 : -1) * 18 * p;
+  const cam: React.CSSProperties = {transform: `perspective(1600px) rotateY(${Math.sin(t * 0.55 + m) * 2.6}deg) rotateX(${Math.cos(t * 0.43 + m) * 1.4}deg) scale(${z + 0.05}) translate(${x}px, ${Math.sin(t * 0.5) * 6}px)`, filter: 'brightness(1.14) contrast(1.06) saturate(1.1)', transformOrigin: m % 2 ? '70% 40%' : '35% 60%'};
   return (
     <AbsoluteFill style={{background: '#0A111C', overflow: 'hidden'}}>
-      <Img src={staticFile(`mmgift/${f}.webp`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `perspective(1600px) rotateY(${Math.sin(t * 0.55 + m) * 2.6}deg) rotateX(${Math.cos(t * 0.43 + m) * 1.4}deg) scale(${z + 0.05}) translate(${x}px, ${Math.sin(t * 0.5) * 6}px)`, filter: 'brightness(1.14) contrast(1.06) saturate(1.1)', transformOrigin: m % 2 ? '70% 40%' : '35% 60%'}} />
+      <Img src={staticFile(`mmgift/${f}.webp`)} style={{width: '100%', height: '100%', objectFit: 'cover', ...cam}} />
+      <Layers f={f} t={t} base={cam} />
       <AbsoluteFill style={{background: side === 'full' ? 'rgba(6,10,18,.55)' : 'rgba(6,10,18,.04)'}} />
       {side === 'left' && <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,8,14,.9) 0%, rgba(5,8,14,.5) 40%, transparent 68%)'}} />}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,8,14,.7) 0%, transparent 28%)'}} />
