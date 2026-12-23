@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, Img, staticFile, useCurrentFrame, interpolate, Easing} from 'remotion';
 import {FontLoader, C, SERIF, SANS} from '../lib';
+import timing from './timing.json';
 
 const F = 30;
-export const EP11 = 299 * F;
+export const EP11 = Math.ceil(timing.total * F);
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const useT = () => useCurrentFrame() / F;
 const ap = (t: number, d = 0, len = 0.5) => interpolate(t, [d, d + len], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
@@ -107,8 +108,8 @@ const SC: any[] = [
   [36.7, Big, {k: 'CAPACITY', big: '60,000+ MW', sub: 'planned'}],
   [39.6, Bars, {head: 'Yearly output, by design', items: [['New Tibet project', 1, RED, '≈ 3×'], ['Three Gorges Dam', 0.33, WATER, '1×']]}],
   [44.2, Big, {k: 'ESTIMATED PRICE', big: '$167 BN', sub: 'about 1.2 trillion yuan'}],
-  [48.1, 'P', P('01', 'Yarlung Tsangpo, Tibet · CC BY-SA 3.0, Wikimedia Commons', 'Why there? One strange bend')],
-  [51.8, 'P', P('04', 'Namcha Barwa, Tibet · CC BY-SA 3.0, Wikimedia Commons', 'The river turns sharply around this mountain', 'NAMCHA BARWA')],
+  [48.1, Chain, {head: 'Why there? One strange bend', mark: [760, 560, 'the bend']}],
+  [51.8, 'P', P('05', 'Gyala Peri and Namcha Barwa · CC BY-SA 3.0, Wikimedia Commons', 'The river turns sharply around this mountain', 'NAMCHA BARWA')],
   [55.0, Drop, {head: 'A steep fall', fall: true}],
   [59.1, Big, {k: 'THAT FALL IS', big: 'ENERGY', sub: ''}],
   [61.5, Drop, {head: 'Tunnel through the mountain and catch the fall', tunnel: true}],
@@ -119,7 +120,7 @@ const SC: any[] = [
   [79.3, 'P', P('07', 'Brahmaputra at Dibrugarh, Assam · CC BY-SA 4.0, Wikimedia Commons', '“China can leave Assam dry”', 'THE CLAIM')],
   [83.0, Big, {k: 'VERDICT', big: 'HYPE', sub: 'China cannot leave Assam dry'}],
   [84.7, Chain, {head: 'The river does begin in Tibet', mark: [200, 395, 'starts here'], note: 'Most of the basin is under Chinese control'}],
-  [89.4, 'P', P('00', 'Yarlung Tsangpo valley, Tibet · CC BY-SA 2.5, Wikimedia Commons', 'But Tibet is high and dry')],
+  [89.4, Big, {k: 'BUT TIBET IS', big: 'HIGH AND DRY', sub: 'about 300 mm of rain a year'}],
   [91.7, Bars, {head: 'Rain in a year', items: [['Northeast India', 1, WATER, '2,300+ mm'], ['Tibet', 0.13, GOLD, '≈ 300 mm']]}],
   [95.4, Chain, {head: 'Most of Assam’s water is added inside India', rain: true, note: 'Monsoon rain and rivers from the hills'}],
   [102.4, 'P', P('14', 'Siang, Arunachal Pradesh · CC BY-SA 4.0, Wikimedia Commons', 'A dam in Tibet cannot switch off this rain', 'ARUNACHAL AND ASSAM')],
@@ -150,7 +151,7 @@ const SC: any[] = [
   [205.5, 'P', P('12', 'Siang river, Arunachal Pradesh · CC BY-SA 4.0, Wikimedia Commons', 'Siang Upper Multipurpose Project', 'INDIA’S PLAN, NOT YET BUILT')],
   [211.2, Surge, {head: '≈ 11,200 MW with a large reservoir', sub: 'it could store water and absorb a surge', store: true}],
   [218.7, Big, {k: 'SOUNDS LIKE', big: 'THE ANSWER?', sub: 'it is not that simple'}],
-  [222.8, 'P', P('16', 'Village in Arunachal Pradesh · CC BY-SA 4.0, Wikimedia Commons', 'Many local people oppose it', undefined, 'Land, homes and sacred places would go under water')],
+  [222.8, Rows, {head: 'Why many local people oppose it', rows: [['Land', 'UNDER WATER', 2], ['Homes', 'UNDER WATER', 2.8], ['Sacred places', 'UNDER WATER', 3.6]]}],
   [228.6, Surge, {head: 'In the same earthquake zone', sub: '', store: true, quake: true}],
   [230.6, Rows, {head: 'Where each dam stands', rows: [['India: Siang project', 'EARLY STAGE', 0.1], ['China: Tibet project', 'ALREADY BUILDING', 2.2], ['India’s debate', 'STILL ON', 4.2]]}],
   [237.3, Rows, {head: 'So, real or hype?', rows: [['China is building the dam', 'REAL', 2.6], ['It is enormous', 'REAL', 5.1], ['China can turn off the Brahmaputra', 'HYPE', 7.4], ['China could affect timing in dry months', 'RISK, NOT PROVEN', 10.3], ['India has a ready shield', 'NOT YET', 16.2]]}],
@@ -165,19 +166,23 @@ const SC: any[] = [
   [291.2, End, {}],
 ];
 
-export const Ep11: React.FC = () => (
-  <AbsoluteFill style={{background: '#050b1a'}}>
+const AT = timing.starts as number[];
+const SCN = SC.filter((s, i) => !(s[1] === End && SC[i - 1]?.[1] === End));
+export const Ep11: React.FC = () => {
+  const from = (i: number) => Math.round(AT[i] * F);
+  const idx = (en: number) => SCN.findIndex((s) => s[0] === en);
+  return (<AbsoluteFill style={{background: '#050b1a'}}>
     <FontLoader />
-    {SC.filter((s, i) => !(s[1] === End && SC[i - 1]?.[1] === End)).map(([a, Comp, p], i, all) => {
-      const e = i + 1 < all.length ? all[i + 1][0] : 299; const from = Math.round(a * F); const dur = Math.round(e * F) - from;
+    {SCN.map(([a, Comp, p], i) => {
+      const dur = (i + 1 < SCN.length ? from(i + 1) : EP11) - from(i);
       const C2 = Comp === 'P' ? p[0] : Comp; const props = Comp === 'P' ? p[1] : p;
-      return <Sequence key={i} from={from} durationInFrames={dur}><C2 {...props} len={dur / F} i={i} /></Sequence>;
+      return <Sequence key={i} from={from(i)} durationInFrames={dur}><C2 {...props} len={dur / F} i={i} /></Sequence>;
     })}
-    {[106.7, 218.7].map((s) => <Sequence key={s} from={Math.round(s * F)} durationInFrames={4 * F}><Nudge /></Sequence>)}
-    {[141, 165].map((s) => <Sequence key={s} from={s * F} durationInFrames={10 * F}><Qr /></Sequence>)}
+    {[106.7, 218.7].map((s) => <Sequence key={s} from={from(idx(s))} durationInFrames={4 * F}><Nudge /></Sequence>)}
+    {[139.6, 164.8].map((s) => <Sequence key={s} from={from(idx(s))} durationInFrames={10 * F}><Qr /></Sequence>)}
     <Img src={staticFile('orbis_icon.png')} style={{position: 'absolute', right: 50, top: 44, width: 110, height: 110, opacity: 0.95}} />
-  </AbsoluteFill>
-);
+  </AbsoluteFill>);
+};
 export const Ep11Thumb: React.FC = () => (
   <AbsoluteFill style={{background: '#050b1a'}}>
     <FontLoader />
