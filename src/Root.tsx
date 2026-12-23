@@ -35,6 +35,8 @@ import {InkEp, INKEP_TOTAL} from './mmink/InkEp';
 import {InkThumb} from './mmink/Thumb';
 import {WarEp, WAREP_TOTAL} from './mmwar/WarEp';
 import {WarThumb} from './mmwar/Thumb';
+import {TixEp, TIXEP_TOTAL} from './mmtix/TixEp';
+import {TixThumb} from './mmtix/Thumb';
 import {BnplThumb} from './mmbnpl/Thumb';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
@@ -77,6 +79,8 @@ export const Root: React.FC = () => (
     <Composition id="Bnpl" component={Bnpl} durationInFrames={BNPL_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Costco" component={Costco} durationInFrames={COSTCO_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="FreeTax" component={FreeTax} durationInFrames={FREETAX_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="TixEp" component={TixEp} durationInFrames={TIXEP_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="TixThumb" component={TixThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="WarEp" component={WarEp} durationInFrames={WAREP_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="WarThumb" component={WarThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="InkEp" component={InkEp} durationInFrames={INKEP_TOTAL} fps={30} width={1920} height={1080} />
