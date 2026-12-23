@@ -1,4 +1,5 @@
 import React from 'react';
+import {HrtLong, DR_FRAMES as HR_FRAMES, HrtThumb} from './lab/HrtLong';
 import {AbxLong, DR_FRAMES as AB_FRAMES, AbxThumb} from './lab/AbxLong';
 import {CoughLong, DR_FRAMES as CG_FRAMES, CoughThumb} from './lab/CoughLong';
 import {StrokeLong, DR_FRAMES as ST_FRAMES, StrokeThumb} from './lab/StrokeLong';
@@ -52,6 +53,8 @@ export const Root: React.FC = () => (
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
     <Composition id="StrokeLong" component={StrokeLong} durationInFrames={ST_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="HrtLong" component={HrtLong} durationInFrames={HR_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="HrtThumb" component={HrtThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AbxLong" component={AbxLong} durationInFrames={AB_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="AbxThumb" component={AbxThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CoughLong" component={CoughLong} durationInFrames={CG_FRAMES} fps={30} width={1920} height={1080} />
