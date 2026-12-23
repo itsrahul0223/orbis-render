@@ -1,1 +1,1 @@
-HrtLong ep/lumina-hrt 3600 350
+NyeLong ep/lumina-ny 4920 350
