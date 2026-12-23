@@ -1,7 +1,6 @@
 import hashlib,urllib.parse,subprocess,os,time,re
 L=[l.split('|') for l in re.search(r"L='''(.*?)'''",open('tools/list.py').read(),re.S).group(1).split('\n')]
-skip={'konark.jpg','harvest.jpg','snan2.webm','praysun2.webm','kiteC.jpg','manjha.jpg','pongal2.jpg'}
-L=[l for l in L if l[0] not in skip]; L.sort(key=lambda l:l[0].endswith('.jpg') and l[0]!='jantar.jpg')
+L.sort(key=lambda l:l[0].endswith(".jpg"))
 for k in range(3):
     for o,n in L:
         if os.path.exists(o): continue
