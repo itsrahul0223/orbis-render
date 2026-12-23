@@ -39,6 +39,8 @@ import {TixEp, TIXEP_TOTAL} from './mmtix/TixEp';
 import {McdEp, MCDEP_TOTAL} from './mmmcd/McdEp';
 import {TipsEp, TIPSEP_TOTAL} from './mmtips/TipsEp';
 import {TipsThumb} from './mmtips/Thumb';
+import {FoodEp, FOODEP_TOTAL} from './mmair2/FoodEp';
+import {FoodThumb} from './mmair2/Thumb';
 import {McdThumb} from './mmmcd/Thumb';
 import {TixThumb} from './mmtix/Thumb';
 import {BnplThumb} from './mmbnpl/Thumb';
@@ -84,6 +86,8 @@ export const Root: React.FC = () => (
     <Composition id="Costco" component={Costco} durationInFrames={COSTCO_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="FreeTax" component={FreeTax} durationInFrames={FREETAX_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="TipsEp" component={TipsEp} durationInFrames={TIPSEP_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="FoodEp" component={FoodEp} durationInFrames={FOODEP_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="FoodThumb" component={FoodThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="TipsThumb" component={TipsThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="McdEp" component={McdEp} durationInFrames={MCDEP_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="McdThumb" component={McdThumb} durationInFrames={1} fps={30} width={1280} height={720} />
