@@ -15,44 +15,44 @@ type Shot = {a: number; b: number; src: string; ss: number; ov: Ov; t?: string; 
 // src: L1..L10 Flow clips from one reference image (8 s), X animated backdrop
 export const SHOTS: Shot[] = [
   {a: 0, b: 3.2, ov: 'title', ss: 0, src: 'K1', t: 'A cold morning', t2: 'a cup of tea'},
-  {a: 3.2, b: 6.1, ov: 'big', ss: 0, src: 'K1', t: 'The cup slips from his hand'},
+  {a: 3.2, b: 6.1, ov: 'big', ss: 0, src: 'V:7231138', t: 'The cup slips from his hand'},
   {a: 6.1, b: 11, ov: 'chips', ss: 0, src: 'K1', t: 'Just the cold?', t2: 'That guess can cost dearly'},
   {a: 11, b: 16, ov: 'hook', ss: 0, src: 'D:artery', t: 'BRAIN STROKE', t2: 'the first signal'},
   {a: 16, b: 21, ov: 'big', ss: 0, src: 'K4', t: 'Stay for the 20-second home test'},
-  {a: 21, b: 26, ov: 'count', ss: 0, src: 'X', bg: 'K2', t: '12.5 lakh+', t2: 'new strokes every year in India'},
-  {a: 26, b: 33, ov: 'title', ss: 0, src: 'K2', t: 'What happens inside?', t2: 'in the brain'},
+  {a: 21, b: 26, ov: 'count', ss: 0, src: 'V:5724101', t: '12.5 lakh+', t2: 'new strokes every year in India'},
+  {a: 26, b: 33, ov: 'title', ss: 0, src: 'V:7088941', t: 'What happens inside?', t2: 'in the brain'},
   {a: 33, b: 41, ov: 'note', ss: 0, src: 'D:artery', t: 'A vessel is blocked or bursts', t2: 'Cells without blood start dying'},
-  {a: 41, b: 43.4, ov: 'big', ss: 0, src: 'K2', t: 'Every minute counts'},
+  {a: 41, b: 43.4, ov: 'big', ss: 0, src: 'V:6520254', t: 'Every minute counts'},
   {a: 43.4, b: 50.6, ov: 'title', ss: 0, src: 'D:bp', t: 'Reason 1: cold', t2: 'vessels narrow, BP rises'},
-  {a: 50.6, b: 54, ov: 'note', ss: 0, src: 'K6', t: 'Many do not know', t2: 'that their BP is high'},
+  {a: 50.6, b: 54, ov: 'note', ss: 0, src: 'V:8088981', t: 'Many do not know', t2: 'that their BP is high'},
   {a: 54, b: 59.2, ov: 'title', ss: 0, src: 'D:blood', t: 'Reason 2: less water', t2: 'blood can get thicker'},
-  {a: 59.2, b: 63.3, ov: 'title', ss: 0, src: 'K7', t: 'Reason 3', t2: 'less walking, more salt and fried food'},
-  {a: 63.3, b: 66.3, ov: 'big', ss: 0, src: 'K1', t: 'Cold mornings are the risky time'},
+  {a: 59.2, b: 63.3, ov: 'title', ss: 0, src: 'V:2922562', t: 'Reason 3', t2: 'less walking, more salt and fried food'},
+  {a: 63.3, b: 66.3, ov: 'big', ss: 0, src: 'V:19638763', t: 'Cold mornings are the risky time'},
   {a: 66.3, b: 72.6, ov: 'chips', ss: 0, src: 'K6', t: 'High BP or sugar', t2: 'Irregular heartbeat'},
-  {a: 72.6, b: 78.3, ov: 'chips', ss: 0, src: 'K6', t: 'Smoking', t2: 'A past stroke or similar signs'},
-  {a: 78.3, b: 84, ov: 'note', ss: 0, src: 'K6', t: 'Before winter deepens', t2: 'get BP and medicines checked', sub: true},
-  {a: 84, b: 90.8, ov: 'title', ss: 0, src: 'D:artery', t: 'No old illness?', t2: 'a stroke can still happen'},
+  {a: 72.6, b: 78.3, ov: 'chips', ss: 0, src: 'V:5019823', t: 'Smoking', t2: 'A past stroke or similar signs'},
+  {a: 78.3, b: 84, ov: 'note', ss: 0, src: 'V:7475250', t: 'Before winter deepens', t2: 'get BP and medicines checked', sub: true},
+  {a: 84, b: 90.8, ov: 'title', ss: 0, src: 'V:31246051', t: 'No old illness?', t2: 'a stroke can still happen'},
   {a: 90.8, b: 93.9, ov: 'fast', ss: 0, src: 'X', bg: 'K3', n: 0, t: 'FAST'},
   {a: 93.9, b: 98.2, ov: 'fast', ss: 0, src: 'K3', n: 1, t: 'FACE', t2: 'Smile. Is one side drooping?'},
   {a: 98.2, b: 103.1, ov: 'fast', ss: 0, src: 'K4', n: 2, t: 'ARM', t2: 'Raise both. Does one drift down?'},
   {a: 103.1, b: 106, ov: 'fast', ss: 0, src: 'K3', n: 3, t: 'SPEECH', t2: 'Is it slurred or strange?'},
   {a: 106, b: 110.9, ov: 'fast', ss: 0, src: 'K5', n: 4, t: 'TIME', t2: 'Call 108 at once', qr: true},
-  {a: 110.9, b: 115.1, ov: 'chips', ss: 0, src: 'K3', t: 'Sudden loss of vision', t2: 'Severe dizziness or headache'},
-  {a: 115.1, b: 119, ov: 'note', ss: 0, src: 'K5', t: 'Signs gone in minutes?', t2: 'Still go to hospital'},
-  {a: 119, b: 125, ov: 'big', ss: 0, src: 'K8', t: 'What NOT to do'},
+  {a: 110.9, b: 115.1, ov: 'chips', ss: 0, src: 'V:7530770', t: 'Sudden loss of vision', t2: 'Severe dizziness or headache'},
+  {a: 115.1, b: 119, ov: 'note', ss: 0, src: 'V:8944419', t: 'Signs gone in minutes?', t2: 'Still go to hospital'},
+  {a: 119, b: 125, ov: 'big', ss: 0, src: 'V:6520230', t: 'What NOT to do'},
   {a: 125, b: 127.8, ov: 'step', ss: 0, src: 'K8', n: 1, lb: 'DO NOT', t: 'Let them sleep it off'},
   {a: 127.8, b: 132.5, ov: 'step', ss: 0, src: 'K8', n: 2, lb: 'DO NOT', t: 'Give aspirin yourself', t2: 'if a vessel burst, bleeding can grow'},
   {a: 132.5, b: 134.1, ov: 'step', ss: 0, src: 'K8', n: 3, lb: 'DO NOT', t: 'Give food or water'},
   {a: 134.1, b: 137, ov: 'title', ss: 0, src: 'K5', t: 'Note the time', t2: 'when signs began'},
   {a: 137, b: 141.3, ov: 'clock', ss: 0, src: 'X', bg: 'K5', t: '4.5 hours', t2: 'usual window for the clot-busting drug'},
-  {a: 141.3, b: 146, ov: 'title', ss: 0, src: 'K6', t: 'Prevention', t2: 'BP, sugar or heart disease at home?'},
-  {a: 146, b: 151, ov: 'chips', ss: 0, src: 'K6', t: 'Check BP regularly', t2: 'Never stop BP medicine yourself', qr: true},
-  {a: 151, b: 155, ov: 'chips', ss: 0, src: 'K7', t: 'Keep head and body warm', t2: 'Drink water unless a doctor limits it'},
-  {a: 155, b: 159, ov: 'chips', ss: 0, src: 'K7', t: 'No sudden move into the cold', t2: 'Quit smoking'},
+  {a: 141.3, b: 146, ov: 'title', ss: 0, src: 'V:29987679', t: 'Prevention', t2: 'BP, sugar or heart disease at home?'},
+  {a: 146, b: 151, ov: 'chips', ss: 0, src: 'V:8088976', t: 'Check BP regularly', t2: 'Never stop BP medicine yourself', qr: true},
+  {a: 151, b: 155, ov: 'chips', ss: 0, src: 'V:10943538', t: 'Keep head and body warm', t2: 'Drink water unless a doctor limits it'},
+  {a: 155, b: 159, ov: 'chips', ss: 0, src: 'V:10943539', t: 'No sudden move into the cold', t2: 'Quit smoking'},
   {a: 159, b: 162.6, ov: 'step', ss: 0, src: 'K3', n: 1, lb: '20-SEC TEST', t: 'Smile'},
   {a: 162.6, b: 165, ov: 'step', ss: 0, src: 'K4', n: 2, lb: '20-SEC TEST', t: 'Raise both arms'},
   {a: 165, b: 170.4, ov: 'step', ss: 0, src: 'K7', n: 3, lb: '20-SEC TEST', t: 'Say: It is very cold today', t2: 'remember what normal looks like'},
-  {a: 170.4, b: 175, ov: 'end', ss: 0, src: 'K4'},
+  {a: 170.4, b: 175, ov: 'end', ss: 0, src: 'V:5798592'},
   {a: 175, b: 180, ov: 'end2', ss: 0, src: 'K7'},
 ];
 
@@ -361,6 +361,21 @@ const Calc: React.FC<{f: number; s: Shot}> = ({f, s}) => {
 
 const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const f = useCurrentFrame(); const e = Easing.inOut(Easing.sin)(Math.min(1, f / Math.max(1, len)));
+  if (s.src.startsWith('V:')) {
+    const file = staticFile(`st/v${s.src.slice(2)}.mp4`);
+    const tall = ['19638763', '29987679', '7475250', '10943538', '6520230', '8088976', '10943539', '5798592'].includes(s.src.slice(2));
+    const z = 1.02 + 0.06 * e;
+    const vid = (st: React.CSSProperties) => <OffthreadVideo src={file} muted style={st} />;
+    return (
+      <AbsoluteFill style={{background: '#0b0c0f', overflow: 'hidden'}}>
+        {tall ? <>
+          <AbsoluteFill>{vid({width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(30px) brightness(.5)', transform: 'scale(1.15)'})}</AbsoluteFill>
+          <div style={{position: 'absolute', right: 240, top: 0, width: 660, height: 1080, overflow: 'hidden', boxShadow: '0 0 80px rgba(0,0,0,.6)'}}>{vid({width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`})}</div>
+        </> : <AbsoluteFill style={{transform: `scale(${z})`}}>{vid({width: '100%', height: '100%', objectFit: 'cover'})}</AbsoluteFill>}
+        <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,12,15,.82) 0%, rgba(11,12,15,.45) 45%, rgba(11,12,15,0) 72%)'}} />
+      </AbsoluteFill>
+    );
+  }
   if (s.src.startsWith('D:')) return <Diagram kind={s.src.slice(2)} f={f} />;
   if (s.src === 'X') return (
     <AbsoluteFill>
@@ -382,6 +397,16 @@ const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   );
 };
 
+const Fx: React.FC<{src: string}> = ({src}) => {
+  const f = useCurrentFrame();
+  const r = (n: number) => { const x = Math.sin(n * 78.233) * 43758.5453; return x - Math.floor(x); };
+  if (src.startsWith('D:') || src.startsWith('V:') || src === 'X') return null;
+  return (<svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
+    {Array.from({length: 46}).map((_, i) => { const y = ((r(i + 1) * 1080 - f * (0.5 + r(i) * 1.1)) % 1080 + 1080) % 1080; return <circle key={i} cx={r(i + 4) * 1920 + Math.sin(f / 30 + i) * 22} cy={y} r={1.5 + r(i + 8) * 3.5} fill="#ffe9c4" opacity={0.1 + 0.28 * r(i + 2)} />; })}
+    {src === 'K5' && [0, 1, 2].map((i) => { const t = ((f + i * 14) % 42) / 42; return <circle key={i} cx="1370" cy="330" r={60 + 170 * t} fill="none" stroke="#7be3a0" strokeWidth="7" opacity={1 - t} />; })}
+    <ellipse cx={(f * 9) % 2600 - 340} cy="420" rx="230" ry="760" fill="#fff1d0" opacity="0.06" transform={`rotate(18 ${(f * 9) % 2600 - 340} 420)`} />
+  </svg>);
+};
 const ShotView: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const f = useCurrentFrame();
   const fade = interpolate(f, [0, 6], [0, 1], clamp);
@@ -389,6 +414,7 @@ const ShotView: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   return (
     <AbsoluteFill style={{opacity: fade, filter: `blur(${k * 6}px)`, transform: `scale(${1 + k * 0.05})`}}>
       <Footage s={s} len={len} />
+      <Fx src={s.src} />
       <Overlay s={s} f={f} />
       {s.qr && <QrAd f={f} />}
       {s.sub && <div style={{position: 'absolute', right: 70, top: 110, display: 'flex', gap: 16}}><Pill label="Subscribe" icon="🔔" f={f} d={20} hot /><Pill label="Share" icon="↗" f={f} d={30} /></div>}
@@ -406,7 +432,7 @@ const Frame: React.FC<{s?: Shot}> = ({s}) => {
       <div style={{position: 'absolute', left: 128, top: 58, fontFamily: IS, fontSize: 28, letterSpacing: 6, color: GOLD2, textShadow: '0 3px 14px rgba(0,0,0,.7)'}}>LUMINA MEDICAL</div>
       <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(f / DR_FRAMES) * 100}%`, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
       <div style={{position: 'absolute', left: 40, bottom: 22, fontFamily: SG, fontWeight: 500, fontSize: 22, color: 'rgba(246,241,228,.85)'}}>Educational only, not medical advice · Sources: NHS, NICE NG128, The News Mill (Dec 2026)</div>
-      <div style={{position: 'absolute', right: 40, bottom: 22, fontFamily: SG, fontWeight: 600, fontSize: 22, color: GOLD2, textShadow: '0 2px 10px #000'}}>{s && s.src !== 'X' && !s.src.startsWith('D:') ? 'AI-generated visuals' : 'AI visuals and animation'}</div>
+      <div style={{position: 'absolute', right: 40, bottom: 22, fontFamily: SG, fontWeight: 600, fontSize: 22, color: GOLD2, textShadow: '0 2px 10px #000'}}>{s && s.src !== 'X' && !s.src.startsWith('D:') ? (s.src.startsWith('V:') ? 'Stock footage: Pexels' : 'AI-generated visuals') : 'AI visuals and animation'}</div>
     </>
   );
 };
