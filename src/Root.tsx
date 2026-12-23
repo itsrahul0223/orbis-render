@@ -1,4 +1,5 @@
 import React from 'react';
+import {CoughLong, DR_FRAMES as CG_FRAMES, CoughThumb} from './lab/CoughLong';
 import {StrokeLong, DR_FRAMES as ST_FRAMES, StrokeThumb} from './lab/StrokeLong';
 import {Composition, AbsoluteFill} from 'remotion';
 import {PcosShort, PCOS_FRAMES} from './pcos/PcosShort';
@@ -50,6 +51,8 @@ export const Root: React.FC = () => (
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
     <Composition id="StrokeLong" component={StrokeLong} durationInFrames={ST_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="CoughLong" component={CoughLong} durationInFrames={CG_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="CoughThumb" component={CoughThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="COLong" component={COLong} durationInFrames={CO_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="COThumb" component={COThumb} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="LabelLong" component={LabelLong} width={1920} height={1080} fps={30} durationInFrames={DR_FRAMES} />
