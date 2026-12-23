@@ -93,7 +93,7 @@ const gull: C16[] = [
   {t: T1, file: 'g.mp4', from: 0.1, rate: 0.7, p: 0.5, q: 0.5, z: 1.2, label: '👀 The suspect'},
   {t: 6.2, file: 'g.mp4', from: 1.85, rate: 0.6, p: 0.54, q: 0.52, z: 2.0, label: '😇 Looks innocent'},
   {t: 7.42, file: 'g.mp4', from: 4.9, rate: 1, p: 0.5, q: 0.5, z: 1.6, label: '🚪 In it goes'},
-  {t: 8.36, file: 'g.mp4', from: 6.3, rate: 0.6, p: 0.5, q: 0.52, z: 1.6, label: '🏃 And out'},
+  {t: 8.36, file: 'g.mp4', from: 6.55, rate: 0.46, p: 0.5, q: 0.52, z: 1.6, label: '🏃 And out'},
   {t: 9.95, file: 'g.mp4', from: 7.3, rate: 0.95, p: 0.52, q: 0.53, z: 1.7, label: '🍟 Bag of chips'},
   {t: 10.95, file: 's1.jpg', img: true, from: 0, p: 0.57, q: 0.5, z: 2.2, label: '💸 Did not pay'}];
 const beagle: C16[] = [
