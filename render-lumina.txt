@@ -1,1 +1,1 @@
-NyeLong ep/lumina-ny 4920 350
+VitdLong ep/lumina-vd 4980 350
