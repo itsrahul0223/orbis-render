@@ -23,6 +23,7 @@ import {ThumbSt04} from './st04/Thumb';
 import {St05, ST05_FRAMES} from './st05/Video';
 import {St06, ST06_FRAMES} from './st06/Video';
 import {St07, ST07_FRAMES} from './st07/Video';
+import {St08, ST08_FRAMES} from './st08/Video';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -35,6 +36,7 @@ export const Root: React.FC = () => (
     <Composition id="St04" component={St04} width={1920} height={1080} fps={30} durationInFrames={ST04_FRAMES} />
       <Composition id="St06" component={St06} width={1920} height={1080} fps={30} durationInFrames={ST06_FRAMES} />
       <Composition id="St07" component={St07} width={1920} height={1080} fps={30} durationInFrames={ST07_FRAMES} />
+      <Composition id="St08" component={St08} width={1920} height={1080} fps={30} durationInFrames={ST08_FRAMES} />
       <Composition id="St05" component={St05} width={1920} height={1080} fps={30} durationInFrames={ST05_FRAMES} />
     <Composition id="St03" component={St03} width={1920} height={1080} fps={30} durationInFrames={ST03_FRAMES} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />
