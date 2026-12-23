@@ -113,7 +113,7 @@ const SC: any[] = [
   [Tall, {img: 'longmarch2d', k: 'CHINA: 500+', title: 'Start with the big one', note: 'Photo: a Chinese Long March 2D rocket, 2012', credit: 'Cristóbal Alvarado Minic · CC BY 2.0, Wikimedia Commons'}],
   [Rows, {head: '2026 report', rows: [['US Defense Intelligence Agency', 'CHALLENGES TO SPACE SECURITY', 0.6]]}],
   [Fleet, {head: 'Watching, tracking, scouting', n: 200, label: ['510+', 'in orbit by July 2026'], foot: 'Source: US Defense Intelligence Agency, 2026. Illustration.'}],
-  [Bars, {head: 'China’s surveillance satellites', items: [['2018', 0.276, C.blue, '≈ 141'], ['July 2026', 1, RED, '510+']], foot: 'Sources: Breaking Defense, AEI (2018), DIA (2026)'}],
+  [Bars, {head: 'China’s surveillance satellites', items: [['2018', 0.33, C.blue, 'about a third'], ['July 2026', 1, RED, '510+']], foot: 'Source: US Defense Intelligence Agency 2026 report, via Breaking Defense'}],
   [Fleet, {head: 'The count includes commercial ones', n: 130, n2: 45, label: ['MILITARY', 'and government'], label2: ['PRIVATE', 'commercial firms'], foot: 'Illustration. The report gives no exact split here.'}],
   [Big, {k: 'AT THE TOP', big: 'NOT ALONE', sub: 'China has company'}],
   [Rows, {head: 'A separate count', rows: [['American Enterprise Institute', 'THINK TANK', 0.5]]}],
