@@ -1,0 +1,22 @@
+name: lumina-hrt-align
+on:
+  push:
+    branches: ['lumina-hrt']
+    paths: ['ep/lumina-hrt/voice_raw.mp3', 'tools/lumina/seg_hi.py']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - run: python3 tools/lumina/seg_hi.py ep/lumina-hrt/voice_raw.mp3 ep/lumina-hrt/seg_hi.json
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-hrt/seg_hi.json
+          git commit -qm "cough seg [skip ci]" || echo nothing
+          git pull --rebase origin lumina-hrt || true
+          git push origin HEAD:lumina-hrt
