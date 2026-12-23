@@ -4,6 +4,7 @@ import {Fonts, FPS, Finish, Brand, ease, pop, Dust, Logo, GOLD, RED, GREEN, ICE,
 import {In, Big, Sm, count} from '../mmret/gfx';
 import {Slide, SubButton, ShareButton, QrAd} from '../mmret/scenesE';
 import timing from './timing.json';
+import {DRAW, DRAW_HEAD} from './Scenes';
 
 export const XMAS_TOTAL_S = 305;
 export const XMAS_TOTAL = XMAS_TOTAL_S * FPS;
@@ -107,7 +108,7 @@ const Line: React.FC<{i: number}> = ({i}) => {
   const t = useCurrentFrame() / FPS;
   return (
     <AbsoluteFill style={{transform: `scale(${1 + 0.02 * Math.min(1, t / 8)})`}}>
-      {S[i](t)}
+      {DRAW[i + 1] ? <><AbsoluteFill style={{background: 'radial-gradient(circle at 62% 60%, #14264a 0%, #080d18 70%)'}} /><svg width="1920" height="1080" style={{position: "absolute"}}>{DRAW[i + 1](t)}</svg><Head t={t}>{DRAW_HEAD[i + 1].split('|').map((x) => <div key={x}>{x}</div>)}</Head></> : S[i](t)}
       {t < 0.45 && i > 0 && i % 4 === 1 && <div style={{position: 'absolute', top: -200, bottom: -200, width: 260, left: -500 + 2800 * ease(0, 0.45, t), transform: 'skewX(-16deg)', background: 'linear-gradient(90deg, transparent, rgba(242,193,78,.28), rgba(255,255,255,.32), transparent)'}} />}
       {t < 0.35 && i > 0 && i % 4 === 3 && <AbsoluteFill style={{background: '#fff', opacity: 0.25 * (1 - ease(0, 0.35, t))}} />}
     </AbsoluteFill>
