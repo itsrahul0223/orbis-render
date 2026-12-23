@@ -3,7 +3,7 @@
 # Keys: GEMINI_API_KEY_2 first, then GEMINI_API_KEY. When a key is rejected (quota) the next key takes over the SAME chunk.
 # Finished parts (tts/out/<lang>/partNN.wav) are kept and skipped on re-run, so a later re-run only fills the gaps.
 import os, json, base64, wave, time, urllib.request, urllib.error
-KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
+KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_3", "GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
 MODEL = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
 CH = int(os.environ.get("CHUNK", "1800"))
 STYLE = {
