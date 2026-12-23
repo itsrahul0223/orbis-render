@@ -29,6 +29,8 @@ import {XmasThumb} from './mmxmas/Thumb';
 import {Bnpl, BNPL_TOTAL} from './mmbnpl/Bnpl';
 import {Costco, COSTCO_TOTAL} from './mmcostco/Costco';
 import {CostcoThumb} from './mmcostco/Thumb';
+import {FreeTax, FREETAX_TOTAL} from './mmfreetax/FreeTax';
+import {FreeTaxThumb} from './mmfreetax/Thumb';
 import {BnplThumb} from './mmbnpl/Thumb';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
@@ -70,11 +72,13 @@ export const Root: React.FC = () => (
     <Composition id="Xmas" component={Xmas} durationInFrames={XMAS_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Bnpl" component={Bnpl} durationInFrames={BNPL_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Costco" component={Costco} durationInFrames={COSTCO_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="FreeTax" component={FreeTax} durationInFrames={FREETAX_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="GiftThumb" component={GiftThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="GymThumb" component={GymThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="XmasThumb" component={XmasThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="BnplThumb" component={BnplThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CostcoThumb" component={CostcoThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="FreeTaxThumb" component={FreeTaxThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Gold" component={Gold} durationInFrames={GOLD_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
   </>
