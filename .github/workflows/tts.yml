@@ -18,12 +18,12 @@ jobs:
       - name: voice (Gemini Charon, en + hi)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LANGS: en
+          LANGS: "en hi"
           CHUNK: "1800"
         timeout-minutes: 120
         run: python tts/voice_st.py
       - name: trim + join
-        run: pip install -q faster-whisper && export LANGS=en && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
+        run: pip install -q faster-whisper && export LANGS="en hi" && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
       - name: commit outputs (also after a quota stop, so finished parts are kept)
         if: always()
         run: |
