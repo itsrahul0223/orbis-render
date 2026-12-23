@@ -225,7 +225,7 @@ const LIST: [number, (t: number) => React.ReactNode][] = [
   [7, (t) => <Ask t={t} q="Why the worry?" icon="worry" />],
   [8, (t) => <Ask t={t} q="Where do you look?" icon="where" />],
   [9, (t) => <Big t={t} top="Stay till the end" big="13 April 2029" />],
-  [10, (t) => <V n="moving" t={t} text="Meet the rock" credit="NASA's Goddard Space Flight Center" />],
+  [10, (t) => <Space t={t} svg={<Rock x={960} y={600} r={260 + t * 14} rot={t * 3} />}><Label x={0} y={180} align="center" text="Meet the rock" at={0.1} abs={t} size={90} font={HEAD} /><Label x={960} y={890} align="center" text="Artist's impression: ESA" at={0.2} abs={t} size={26} color={C.dim} /></Space>],
   [11, (t) => <P n="kitt" t={t} text="Discovered June 2004" sub="Kitt Peak, Arizona" credit="Photo: NOIRLab/NSF/AURA (CC BY 4.0)" />],
   [12, (t) => <V n="sizeB" t={t} lift credit="NASA's Goddard Space Flight Center" />],
   [14, (t) => <Peanut t={t} />],
