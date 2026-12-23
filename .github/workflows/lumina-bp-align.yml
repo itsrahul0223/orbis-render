@@ -14,10 +14,10 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install faster-whisper
       - run: |
-          python3 tools/lumina/seg_parts.py ep/lumina-bp/voice_raw.mp3 ep/lumina-bp/seg_parts.json
+          python3 tools/lumina/seg_parts.py ep/lumina-bp/voice_raw.mp3 ep/lumina-bp/seg_gap.json 131.5 144 6
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add ep/lumina-bp/seg_hi.json ep/lumina-bp/seg_parts.json
+          git add ep/lumina-bp/*.json
           git commit -qm "bp seg [skip ci]" || echo nothing
           git pull --rebase origin lumina-bp || true
           git push origin HEAD:lumina-bp
