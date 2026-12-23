@@ -29,7 +29,7 @@ export const SHOTS: Shot[] = [
   {a: 55, b: 61, ov: 'note', ss: 0, src: 'V:12750790', t: 'Sleepy is not better', t2: 'the illness is still there'},
   {a: 61, b: 66, ov: 'big', ss: 0, src: 'P2', t: 'Common home mistakes'},
   {a: 66, b: 69, ov: 'step', ss: 0, src: 'V:31587329', t: 'Half an adult dose', n: 1, lb: 'MISTAKE'},
-  {a: 69, b: 72.2, ov: 'step', ss: 0, src: 'V:6666519', t: 'Reusing an old bottle', n: 2, lb: 'MISTAKE'},
+  {a: 69, b: 72.2, ov: 'step', ss: 0, src: 'P7', t: 'Reusing an old bottle', n: 2, lb: 'MISTAKE'},
   {a: 72.2, b: 75.4, ov: 'step', ss: 0, src: 'V:8666766', t: 'Asking the chemist', n: 3, lb: 'MISTAKE'},
   {a: 75.4, b: 78, ov: 'step', ss: 0, src: 'V:3958689', t: 'A kitchen spoon', n: 4, lb: 'MISTAKE'},
   {a: 78, b: 83, ov: 'title', ss: 0, src: 'P3', t: 'Only on a doctor\'s advice', t2: 'with the measuring cup'},
