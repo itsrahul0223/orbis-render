@@ -1,4 +1,5 @@
 import React from 'react';
+import {CreamLong, DR_FRAMES as CR_FRAMES, CreamThumb} from './lab/CreamLong';
 import {VitdLong, DR_FRAMES as VD_FRAMES, VitdThumb} from './lab/VitdLong';
 import {NyeLong, DR_FRAMES as NY_FRAMES, NyeThumb} from './lab/NyeLong';
 import {HrtLong, DR_FRAMES as HR_FRAMES, HrtThumb} from './lab/HrtLong';
@@ -55,6 +56,8 @@ export const Root: React.FC = () => (
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
     <Composition id="StrokeLong" component={StrokeLong} durationInFrames={ST_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="CreamLong" component={CreamLong} durationInFrames={CR_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CreamThumb" component={CreamThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="VitdLong" component={VitdLong} durationInFrames={VD_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="VitdThumb" component={VitdThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="NyeLong" component={NyeLong} durationInFrames={NY_FRAMES} fps={30} width={1920} height={1080} />
