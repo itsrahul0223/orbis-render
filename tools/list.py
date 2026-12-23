@@ -1,2 +1,6 @@
-L='''brit1.jpg|Men of the Mine- Life at the Coal Face, Britain, 1942 D8268.jpg
-brit2.jpg|Men of the Mine- Life at the Coal Face, Britain, 1942 D8263.jpg'''
+L='''thales.jpg|Thales 1825 at Alex. Onasis Foundation.jpg
+thales2.jpg|Palazzo medici riccardi, cortile, lato O, nicchia 02 su dis. del foggini, con di s. barnaba di giovanni d'ambrogio (1395-96) e testa nn pert. di talete (II sec.) 3.jpg
+amber.jpg|Baltic amber inclusions - Caddisflies (Amphiesmenoptera, Trichoptera).JPG
+amber2.jpg|A piece of raw Baltic amber 2.jpg
+hairb.jpg|Attractive-electric-force-between-hair-and-balloon.jpg
+strap.jpg|Antistatic wrist strap.jpg'''
