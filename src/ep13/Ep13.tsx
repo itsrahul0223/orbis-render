@@ -91,7 +91,7 @@ const SC: any[] = [
   [Num, {img: 'crowd', credit: 'fraboof · Hyderabad · CC BY-SA 2.0', k: 'SPREAD ACROSS THE COUNTRY', to: 30, pre: '~$', sub: 'for every single Indian'}],
   P('rupee', 'Monito · CC BY 2.0', 'You may not have seen that bill'),
   [Multi, {title: 'You saw it here', credit: 'ReDHumus.Org, Nishant113, Bernard Gagnon · CC BY-SA', items: [['busin', 'BUS FARE', 0.7], ['thali', 'PLATE OF FOOD', 1.7], ['market', 'PRICES', 3]]}],
-  P('n_iss063e002679', N + ' · the Omani side of Hormuz', 'And it is not over'),
+  [Clip, {clip: 'heli', title: 'And it is not over', note: 'Shown: a US helicopter over the Strait of Hormuz, 2021', credit: 'US Marine Corps / DVIDS, public domain'}],
   [Ships, {head: 'Ships checked passing through Hormuz', foot: 'Week to 16 December 2026. Source: UKMTO via Al Jazeera'}],
   [Clip, {clip: 'tanker', k: 'UNDER GUARD', title: 'Oil is flowing better, at a price', note: 'Shown: a tanker in the Strait of Hormuz, 2023', credit: 'US Navy, public domain'}],
   [Num, {img: 'rask', credit: 'Ras Laffan gas port, Qatar, 2006 · public domain, ' + W, k: 'QATAR, 2027', to: 33, pre: '−', suf: '%', sub: 'contracted gas for India: about a third less', c: RED}],
