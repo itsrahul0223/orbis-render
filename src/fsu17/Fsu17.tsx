@@ -166,7 +166,7 @@ export const Fsu17: React.FC = () => {
 };
 export const FsuThumb17: React.FC = () => (<AbsoluteFill style={{background: INK}}><Bg c="#6b4a00" />
   <div style={{position: 'absolute', left: 40, top: 520, width: 1000, height: 1130, borderRadius: 46, overflow: 'hidden', border: `14px solid ${Y}`, boxShadow: '0 30px 60px #000c'}}><Img src={A('i5.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 50%', transformOrigin: '50% 72%', transform: 'scale(1.75)', filter: 'contrast(1.08) saturate(1.15)'}} /></div>
-  <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 160, color: Y, WebkitTextStroke: '20px #12062B', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>HE IS FINE</div>
+  <div style={{position: 'absolute', left: 0, right: 0, top: 90, textAlign: 'center', fontFamily: F, fontWeight: 800, fontSize: 136, color: Y, WebkitTextStroke: '20px #12062B', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>SO DRAMATIC</div>
   <div style={{position: 'absolute', left: 540, top: 420, transform: 'translate(-50%,-50%) rotate(-4deg)', fontFamily: F, fontWeight: 800, fontSize: 108, color: '#fff', background: R, borderRadius: 44, padding: '0 44px', border: '10px solid #fff', whiteSpace: 'nowrap'}}>JUST ACTING 🎭</div>
   <div style={{position: 'absolute', left: 540, top: 1735, transform: 'translate(-50%,-50%)', fontFamily: F, fontWeight: 800, fontSize: 66, color: INK, background: Y, borderRadius: 34, padding: '4px 44px', whiteSpace: 'nowrap'}}>4 ANIMAL ACTORS 🏆</div>
 </AbsoluteFill>);
