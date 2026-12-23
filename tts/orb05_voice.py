@@ -4,7 +4,7 @@
 # Finished parts (tts/out/<lang>/partNN.wav) are kept and skipped on re-run, so a later re-run only fills the gaps.
 import os, json, base64, wave, time, urllib.request, urllib.error
 KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_3", "GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
-MODEL = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
+MODEL = os.environ.get("TTS_MODEL", "models/gemini-2.5-flash-preview-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
 CH = int(os.environ.get("CHUNK", "1800"))
 STYLE = {
  "en": "VOICE SPEC (locked, same for every part): voice Charon. Accent: Indian English, North-Indian educated newsreader accent, consistent throughout. "
