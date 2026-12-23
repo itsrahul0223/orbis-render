@@ -293,6 +293,7 @@ const Calc: React.FC<{f: number; s: Shot}> = ({f, s}) => {
   );
 };
 
+const CLIPS: Record<string, string> = {S1: 'V1', S2: 'V2', S3: 'V3', S5: 'V5', S7: 'V7', S8: 'V8'};
 const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const f = useCurrentFrame(); const e = Easing.inOut(Easing.sin)(Math.min(1, f / Math.max(1, len)));
   if (s.src === 'X') return (
@@ -301,6 +302,18 @@ const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
       <Backdrop f={f} transparent />
     </AbsoluteFill>
   );
+  const clip = CLIPS[s.src];
+  if (clip) {
+    const nth = SHOTS.filter((x) => x.src === s.src && x.a < s.a).length;
+    const start = Math.max(0, Math.min((clip === "V2" ? [0, 0.3, 0, 0] : [0, 4, 2, 5])[nth % 4], 8 - len / DR_FPS - 0.1));
+    const zv = (nth % 2 ? 1.24 - 0.08 * e : 1.12 + 0.08 * e);
+    return (
+      <AbsoluteFill style={{background: '#0b0c0f', overflow: 'hidden'}}>
+        <AbsoluteFill style={{transform: `scale(${zv})`, transformOrigin: '30% 30%'}}><OffthreadVideo src={staticFile(`co/${clip}.mp4`)} startFrom={Math.round(start * DR_FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.06) saturate(1.05)'}} /></AbsoluteFill>
+        <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,12,15,.78) 0%, rgba(11,12,15,.36) 45%, rgba(11,12,15,0) 70%)'}} />
+      </AbsoluteFill>
+    );
+  }
   const k = Math.round(s.a * 10) % 4; // vary the camera move shot to shot
   const punch = len > 4.2 * DR_FPS && f >= len / 2 ? 0.14 : 0;
   const left = ['S7','S6','S3'].includes(s.src);

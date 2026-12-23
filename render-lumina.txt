@@ -1,1 +1,1 @@
-LabelLong ep/lumina-labels 6179 350
+COLong ep/lumina-co 5580 350
