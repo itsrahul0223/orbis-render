@@ -1,1 +1,1 @@
-StrokeLong ep/lumina-stroke 5400 350
+CoughLong ep/lumina-cough 5220 350
