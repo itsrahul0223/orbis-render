@@ -5,7 +5,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir m && cp -r tools m/ && cd m && python3 tools/dl.py; ls -la m
+      - run: mkdir m && cp -r tools m/ && cd m && timeout 720 python3 tools/dl.py; ls -la
       - run: |
           (which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)) >/dev/null
           mkdir o; cd m
