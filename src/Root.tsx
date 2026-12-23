@@ -1,4 +1,5 @@
 import React from 'react';
+import {PkLong, DR_FRAMES as PK_FRAMES, PkThumb} from './lab/PkLong';
 import {AcidLong, DR_FRAMES as AC_FRAMES, AcidThumb} from './lab/AcidLong';
 import {CreamLong, DR_FRAMES as CR_FRAMES, CreamThumb} from './lab/CreamLong';
 import {VitdLong, DR_FRAMES as VD_FRAMES, VitdThumb} from './lab/VitdLong';
@@ -57,6 +58,8 @@ export const Root: React.FC = () => (
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
     <Composition id="StrokeLong" component={StrokeLong} durationInFrames={ST_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="PkLong" component={PkLong} durationInFrames={PK_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="PkThumb" component={PkThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="AcidLong" component={AcidLong} durationInFrames={AC_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="AcidThumb" component={AcidThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="CreamLong" component={CreamLong} durationInFrames={CR_FRAMES} fps={30} width={1920} height={1080} />
