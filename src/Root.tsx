@@ -21,6 +21,7 @@ import {Air, AIR_TOTAL} from './mmair/Air';
 import {Ret, RET_TOTAL} from './mmret/Ret';
 import {Gift, GIFT_TOTAL} from './mmgift/Gift';
 import {RetThumb} from './mmret/Thumb';
+import {GiftThumb} from './mmgift/Thumb';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (
     <Composition id="Ret" component={Ret} durationInFrames={RET_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="RetThumb" component={RetThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Gift" component={Gift} durationInFrames={GIFT_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="GiftThumb" component={GiftThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Gold" component={Gold} durationInFrames={GOLD_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
   </>
