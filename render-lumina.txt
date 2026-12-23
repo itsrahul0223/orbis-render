@@ -1,1 +1,1 @@
-COLong ep/lumina-co 5580 350
+StrokeLong ep/lumina-stroke 5400 350
