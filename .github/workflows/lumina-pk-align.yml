@@ -1,0 +1,22 @@
+name: lumina-pk-align
+on:
+  push:
+    branches: ['lumina-pk']
+    paths: ['ep/lumina-pk/voice_raw.mp3', 'tools/lumina/seg_hi.py']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install faster-whisper
+      - run: python3 tools/lumina/seg_hi.py ep/lumina-pk/voice_raw.mp3 ep/lumina-pk/seg_hi.json
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add ep/lumina-pk/seg_hi.json
+          git commit -qm "pk seg [skip ci]" || echo nothing
+          git pull --rebase origin lumina-pk || true
+          git push origin HEAD:lumina-pk
