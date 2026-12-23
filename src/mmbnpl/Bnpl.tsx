@@ -64,7 +64,7 @@ const L: Sc[] = [
   {h: 'APR 0%: you pay|the price', d: (t) => <Bars3 t={t} extra={false} />},
   {h: 'APR above 0%:|the price and more', d: (t) => <Bars3 t={t} extra />},
   {h: 'Answer three.|It looks harmless.', d: (t) => <><Slot t={t} x={520} n={1} on label="the shop" /><Slot t={t} x={970} n={2} on label="interest" /><Slot t={t} x={1420} n={3} on={t > 0.3} label="?" /></>},
-  {h: 'Average loan:|about $135', d: (t) => <><Tile t={t} at={2.6} x={1150} y={640} v="$135" sub="average loan" w={520} h={330} s={150} /><T x={1150} y={950} s={38} c={ICE}>US consumer regulator (CFPB), six large lenders, 2023 data</T></>},
+  {h: 'Average loan:|about $135', d: (t) => <>{[0, 1, 2, 3, 4, 5].map((i) => <Pop key={i} t={t} at={0.1 + i * 0.22} x={420 + (i % 2) * 230} y={470 + Math.floor(i / 2) * 190}><Lender s={0.55} /></Pop>)}<Arrow t={t} at={1.7} x1={780} y1={660} x2={900} y2={660} /><Tile t={t} at={2.6} x={1250} y={640} v="$135" sub="average loan" w={520} h={330} s={150} /><T x={960} y={1025} s={38} c={ICE}>US consumer regulator (CFPB), six large lenders, 2023 data</T></>},
   {h: 'Small. Harmless.|So you take another.', d: (t) => <><Tile t={t} at={0} x={700} y={660} v="$135" sub="loan 1" w={320} h={240} /><Tile t={t} at={1.5} x={1100} y={660} v="$135" sub="loan 2" w={320} h={240} /></>},
   {h: 'And another.', d: (t) => <><Tile t={t} at={-1} x={600} y={660} v="$135" sub="loan 1" w={320} h={240} /><Tile t={t} at={-1} x={960} y={660} v="$135" sub="loan 2" w={320} h={240} /><Tile t={t} at={0} x={1320} y={660} v="$135" sub="loan 3" w={320} h={240} c={RED} /></>},
   {h: 'Most had several|running at once', d: (t) => <><Crowd t={t} lit={63} /><T x={1000} y={1040} s={38} c={ICE}>63 in 100 borrowers, at some point in the year · CFPB, 2022 data</T></>},
