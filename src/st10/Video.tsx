@@ -128,7 +128,7 @@ const Source: React.FC<{t: number; you?: boolean}> = ({t, you}) => (
   </Stage>
 );
 const Fuel: React.FC<{t: number}> = ({t}) => { const D = dur(6), k = D * 0.38, h = D * 0.68; return t < k ? <P n="pump1" t={t} text="At a petrol pump" credit="Petrol pump, Nagpur. Photo: Ganesh Dhamodkar, CC BY 1.0" /> : <Stage t={t} warm svg={<><rect x={0} y={900} width={W} height={180} fill="#2a0d06" /><g transform="translate(720,790) scale(1.55)"><Pump x={0} y={0} /></g><Arc x1={1170} y1={735} x2={1330} y2={720} t={t} o={t < h ? 1 : 0} w={12} />{t > h && [0, 1, 2, 3, 4].map((i) => <Flame key={i} x={1130 + i * 110} y={905} s={(1.7 + (i % 2) * 0.9) * ez(h + i * 0.06, h + 0.5 + i * 0.06, t)} t={t} k={i} />)}</>}><T t={t - k} a={t < h ? 'The same tiny spark' : 'can start a fire'} y={70} /></Stage>; };
-const OnCarpet: React.FC<{t: number}> = ({t}) => <Stage t={t} svg={<><rect x={0} y={800} width={W} height={280} fill="#8c2f3c" />{Array.from({length: 12}, (_, i) => <path key={i} d={`M${((i * 230 - t * 260) % 2760 + 2760) % 2760 - 300} 930 l100 -60 l100 60 l-100 60Z`} fill="#e6b13a" opacity={0.75} />)}<Person x={900} y={850} s={2.7} t={t} walk />{Array.from({length: 12}, (_, i) => { const p = (t * 0.7 + i / 12) % 1; return <El key={i} x={760 + (i * 73) % 330} y={850 - p * 330} r={20} o={Math.sin(p * Math.PI)} />; })}</>}><Label x={90} y={200} text="Shoes on carpet" at={0} abs={t + 0.2} size={82} font={HEAD} /></Stage>;
+const OnCarpet: React.FC<{t: number}> = ({t}) => <Stage t={t} svg={<><rect x={0} y={800} width={W} height={280} fill="#8c2f3c" />{Array.from({length: 12}, (_, i) => <path key={i} d={`M${((i * 230 - t * 260) % 2760 + 2760) % 2760 - 300} 930 l100 -60 l100 60 l-100 60Z`} fill="#e6b13a" opacity={0.75} />)}<Person x={1180} y={850} s={2.7} t={t} walk />{Array.from({length: 12}, (_, i) => { const p = (t * 0.7 + i / 12) % 1; return <El key={i} x={1040 + (i * 73) % 330} y={850 - p * 330} r={20} o={Math.sin(p * Math.PI)} />; })}</>}><Label x={90} y={200} text="Shoes on carpet" at={0} abs={t + 0.2} size={82} font={HEAD} /></Stage>;
 const Watch: React.FC<{t: number}> = ({t}) => { const p = ez(0.4, dur(7) - 0.4, t, (x) => x), a = p * Math.PI * 2; return (
   <Stage t={t} svg={<g transform="translate(560,590)"><rect x={-26} y={-330} width={52} height={60} rx={10} fill="#d7dde8" /><circle r={270} fill="#eef2f8" /><circle r={232} fill="#0b1138" /><path d={`M0 0 L0 -220 A220 220 0 ${a > Math.PI ? 1 : 0} 1 ${Math.sin(a) * 220} ${-Math.cos(a) * 220}Z`} fill={C.amber} opacity={0.9} />{Array.from({length: 10}, (_, i) => <line key={i} x1={0} y1={-220} x2={0} y2={-192} stroke="#fff" strokeWidth={8} transform={`rotate(${i * 36})`} />)}<circle r={104} fill="#0b1138" /><Txt x={0} y={40} s={112} f="CD">10</Txt></g>}>
     <Label x={960} y={400} text="A 10 second trick" at={0.1} abs={t} size={94} font={HEAD} /><Label x={960} y={530} text="that stops the shock" at={0.6} abs={t} size={64} color={C.amber} /><Label x={960} y={630} text="At the end of this video" at={0.9} abs={t} size={44} color={ELEC} /></Stage>); };
@@ -187,7 +187,7 @@ const LIST: [number, (t: number) => React.ReactNode][] = [
   [8, (t) => <Lens t={t} />],
   [9, (t) => <OneAtom t={t} />],
   [10, (t) => <Rub t={t} />],
-  [11, (t) => <AbsoluteFill><P n="sweater" t={t} fit="contain" pos="94% 50%" text="Sweater rubs shirt" credit="Photo: Menswear Market, CC BY 2.0" /><Drift t={t} x={1000} y={760} w={600} /></AbsoluteFill>],
+  [11, (t) => <AbsoluteFill><P n="sweater" t={t} fit="contain" pos="94% 50%" text="Sweater on shirt" credit="Photo: Menswear Market, CC BY 2.0" /><Drift t={t} x={1000} y={760} w={600} /></AbsoluteFill>],
   [12, (t) => <OnCarpet t={t} />],
   [13, (t) => <AbsoluteFill><P n="seat" t={t} z={1.55} pos="48% 36%" text="Clothes on a car seat" credit="Photo: Natalka Ukraine, CC BY 4.0" /><Drift t={t} x={850} y={760} w={600} /></AbsoluteFill>],
   [14, (t) => <Collect t={t} />],
@@ -247,12 +247,12 @@ export const St10: React.FC = () => {
       <AbsoluteFill style={{opacity: 0.45}}><Vignette /></AbsoluteFill>
       <Logo />
       <Captions abs={abs} />
-      <SubPill abs={abs} at={SENT[13][1]} kind="subscribe" dur={4} />
-      <SubPill abs={abs} at={SENT[30][1]} kind="share" dur={4} />
-      <SubPill abs={abs} at={SENT[46][1]} kind="save" dur={3} />
-      <SubPill abs={abs} at={SENT[47][1]} kind="subscribe" dur={4} />
+      <SubPill abs={abs} at={SENT[13][1]} kind="subscribe" dur={4} y={850} />
+      <SubPill abs={abs} at={SENT[30][1]} kind="share" dur={4} y={850} />
+      <SubPill abs={abs} at={SENT[46][1]} kind="save" dur={3} y={850} />
+      <SubPill abs={abs} at={SENT[47][1]} kind="subscribe" dur={4} y={850} />
       <QrAd abs={abs} at={SENT[19][1]} dur={5} />
-      <QrAd abs={abs} at={SENT[34][1]} dur={5} />
+      <QrAd abs={abs} at={SENT[34][1]} dur={4.6} />
     </AbsoluteFill>
   );
 };
