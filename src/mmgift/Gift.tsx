@@ -20,7 +20,7 @@ const Still: React.FC<{f: string; t: number; d: number; m: number; side: string}
       {side === 'left' && <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,8,14,.9) 0%, rgba(5,8,14,.5) 40%, transparent 68%)'}} />}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(5,8,14,.7) 0%, transparent 28%)'}} />
       <AbsoluteFill style={{background: `linear-gradient(112deg, transparent ${((t * 0.32 + m * 0.3) % 1.6) * 100 - 30}%, rgba(255,222,160,.16) ${((t * 0.32 + m * 0.3) % 1.6) * 100 - 12}%, transparent ${((t * 0.32 + m * 0.3) % 1.6) * 100 + 6}%)`, mixBlendMode: 'screen'}} />
-      {Array.from({length: 14}).map((_, i) => { const sp = 40 + rnd(i + m) * 90, y = 1120 - ((t * sp + rnd(i * 3 + m) * 1100) % 1180), x0 = 1050 + rnd(i * 7 + m) * 830, sz = 22 + rnd(i + 2) * 34; return <div key={i} style={{position: 'absolute', left: x0 + Math.sin(t * 1.3 + i) * 26, top: y, width: sz, height: sz, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #ffe9a8, #c99a2e)', opacity: 0.55, transform: `scaleX(${Math.abs(Math.cos(t * 2.4 + i)) * 0.85 + 0.15})`, filter: sz > 44 ? 'blur(3px)' : undefined}} />; })}
+      {['s4', 's6', 's7'].includes(f) && Array.from({length: 7}).map((_, i) => { const sp = 40 + rnd(i + m) * 90, y = 1120 - ((t * sp + rnd(i * 3 + m) * 1100) % 1180), x0 = 1050 + rnd(i * 7 + m) * 830, sz = 22 + rnd(i + 2) * 34; return <div key={i} style={{position: 'absolute', left: x0 + Math.sin(t * 1.3 + i) * 26, top: y, width: sz, height: sz, borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #ffe9a8, #c99a2e)', opacity: 0.4, transform: `scaleX(${Math.abs(Math.cos(t * 2.4 + i)) * 0.85 + 0.15})`, filter: sz > 44 ? 'blur(3px)' : undefined}} />; })}
     </AbsoluteFill>
   );
 };
@@ -36,7 +36,9 @@ type E =
   | ['count', number, number, number, number, string, string, number?, string?]
   | ['bar', number, number, string, number, string, string]
   | ['ring', number, number, number, number, string]
-  | ['note', number, string];
+  | ['note', number, string]
+  | ['fly', number, number, [number, number, number, number, number][]]
+  | ['steps', number, number];
 type B = {a: number; img: string; side?: 'left' | 'full'; title?: React.ReactNode; ty?: number; ts?: number; ta?: number; ch?: [number, string]; e?: E[]};
 
 const Link: React.FC<{t: number; d: string; color: string}> = ({t, d, color}) => {
@@ -48,12 +50,36 @@ const Link: React.FC<{t: number; d: string; color: string}> = ({t, d, color}) =>
     </AbsoluteFill>
   );
 };
+// hero card flying between keyframes [time, x, y, scale, spinDeg]
+const Fly: React.FC<{T: number; a: number; z: number; k: [number, number, number, number, number][]}> = ({T, a, z, k}) => {
+  if (T < a || T > z) return null;
+  let i = 0; while (i < k.length - 2 && T > k[i + 1][0]) i++;
+  const p = ease(k[i][0], k[i + 1][0], T); const L = (j: number) => k[i][j] + (k[i + 1][j] - k[i][j]) * p;
+  const ry = L(4) + Math.sin(T * 1.7) * 14, rx = Math.cos(T * 1.3) * 9, back = Math.cos((ry * Math.PI) / 180) < 0;
+  return (
+    <div style={{position: 'absolute', left: L(1), top: L(2) + Math.sin(T * 2.1) * 10, width: 520, height: 328, opacity: ease(a, a + 0.3, T) * (1 - ease(z - 0.3, z, T)), transform: `perspective(1400px) rotateY(${ry}deg) rotateX(${rx}deg) rotate(-6deg) scale(${L(3)})`}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 30, position: 'relative', overflow: 'hidden', background: 'linear-gradient(135deg,#d92f3b,#a3121f 55%,#6e0a14)', boxShadow: '0 50px 80px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.35)'}}>
+        {!back && <><div style={{position: 'absolute', left: 60, top: 0, width: 34, height: '100%', background: 'linear-gradient(90deg,#0d1f4a,#2a4486,#0d1f4a)'}} /><div style={{position: 'absolute', left: 130, top: 118, width: 82, height: 66, borderRadius: 12, background: 'linear-gradient(135deg,#ffe9a8,#c99a2e)'}} /><svg width="180" height="130" style={{position: 'absolute', left: 0, top: 6}}><path d="M77 55 C20 0 0 60 77 62 C154 60 134 0 77 55 M77 62 L45 122 M77 62 L112 118" fill="none" stroke="#2a4486" strokeWidth="15" strokeLinecap="round" /></svg></>}
+        {back && <div style={{position: 'absolute', left: 0, top: 60, width: '100%', height: 66, background: '#16121a'}} />}
+        <div style={{position: 'absolute', inset: 0, background: `linear-gradient(115deg, transparent ${((T * 45) % 180) - 40}%, rgba(255,255,255,.28) ${((T * 45) % 180) - 25}%, transparent ${((T * 45) % 180) - 10}%)`}} />
+      </div>
+    </div>
+  );
+};
+const MOVES: [number, string, string][] = [[379.8, 'Open the drawer', 'find every card you own'], [385, 'Write the balance', 'on each one'], [389, 'Spend small ones first', 'pay the rest another way'], [397, 'Would they go there?', 'ask before you buy a card']];
+const Steps: React.FC<{T: number; cur: number}> = ({T, cur}) => (
+  <>{MOVES.map(([at, h, sub], i) => { if (T < at) return null; const on = i === cur, p = pop(T - at, 12); return (
+    <div key={i} style={{position: 'absolute', left: 120, top: 320 + i * 165, width: 900, height: 145, borderRadius: 24, display: 'flex', alignItems: 'center', gap: 28, padding: '0 30px', background: 'rgba(10,17,30,.92)', border: `3px solid ${on ? GOLD : 'rgba(255,255,255,.2)'}`, boxShadow: on ? `0 0 44px ${GOLD}66` : 'none', transform: `translateX(${(1 - p) * -200 + (on ? 26 : 0)}px)`, opacity: on ? 1 : 0.75}}>
+      <div style={{width: 92, height: 92, borderRadius: 46, background: on ? GOLD : '#22304c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HG, fontWeight: 800, fontSize: 56, color: on ? '#0A111C' : WHITE}}>{i + 1}</div>
+      <div><div style={{fontFamily: HG, fontWeight: 800, fontSize: 54, color: WHITE}}>{h}</div><div style={{fontFamily: BD, fontWeight: 500, fontSize: 32, color: ICE}}>{sub}</div></div>
+    </div>); })}</>
+);
 const R = (s: string) => <span style={{color: RED}}>{s}</span>;
 const G = (s: string) => <span style={{color: GOLD}}>{s}</span>;
 
 const BEATS: B[] = [
   {a: 0, img: 's1', title: <>{G('$200 million')}<br />of coffee nobody ordered</>, ts: 96, ty: 240, e: [['stamp', 3.4, 130, 640, 'NO CUP'], ['stamp', 4.6, 470, 660, 'NO BARISTA'], ['stamp', 5.8, 930, 640, 'NOT ONE BEAN']]},
-  {a: 10.6, img: 's3', title: <>Money loaded.<br />Never expected to be spent.</>, ty: 200, e: [['tag', 14, 130, 500, 'GIFT CARD MONEY', 'g']]},
+  {a: 10.6, img: 's3', title: <>Money loaded.<br />Never expected to be spent.</>, ty: 200, e: [['tag', 14, 130, 500, 'GIFT CARD MONEY', 'g'], ['bar', 11.4, 640, 'Loaded on the card', 0.8, '$50', 'g'], ['bar', 13.6, 800, 'Spent so far', 0.02, '$0', 'r']]},
   {a: 17.6, img: 's2', title: <>This week, millions<br />unwrapped one</>, ty: 200, e: [['tag', 22.9, 130, 500, 'MAYBE YOU TOO', 'n'], ['big', 25, 130, 640, 'Who really gets your gift?', 84, 'g']]},
   {a: 27.2, img: 's7', ch: [1, 'The pile'], title: 'A very big habit', e: [['count', 32, 130, 360, 29, '$', 'B', 0, 'g'], ['sm', 33.5, 140, 650, 'expected US gift card spending, holiday 2025'], ['note', 30, 'Source: National Retail Federation, 2025']]},
   {a: 37.2, img: 's7', side: 'full', title: 'More than 4 in 10 shoppers', e: [['ring', 37.6, 180, 330, 0.43, 'g'], ['big', 38.5, 800, 500, 'planned to buy one', 70], ['note', 38, 'NRF: 43% of shoppers plan to buy at least one gift card']]},
@@ -61,20 +87,20 @@ const BEATS: B[] = [
   {a: 47.5, img: 's4', side: 'full', title: 'Look at the till', e: [['icon', 50.6, 200, 400, 'person', 'You', 'hand over $50', 'b'], ['icon', 52.3, 1300, 400, 'shop', 'The shop', 'hands you plastic', 'g'], ['link', 50.8, 'M660 520 C 860 400 1060 400 1280 520', 'n'], ['link', 52.5, 'M1280 680 C 1060 800 860 800 660 680', 'r'], ['tag', 54.4, 540, 900, 'THEY GET MONEY · YOU GET A PROMISE', 'g']]},
   {a: 58.6, img: 's6', title: <>On the books,<br />it is {R('a debt')}</>, ty: 200, e: [['sm', 61, 130, 440, 'not income yet'], ['stamp', 64.1, 140, 600, 'SOME ARE NEVER COLLECTED']]},
   {a: 67.6, img: 's4', ch: [2, 'Follow one card'], title: 'Follow one card', e: [['tag', 69.8, 120, 340, 'MADE-UP NUMBERS · TO SHOW THE LOGIC', 'r'], ['icon', 72.7, 120, 450, 'tag', '$50', 'coffee card', 'g', 440, 430]]},
-  {a: 76.2, img: 's1', side: 'full', title: 'A few drinks later', e: [['card', 76.5, 160, 380, 700, '- $46 gone', 'spent', 'n'], ['card', 78.4, 1040, 380, 700, '$4 left', 'not enough for your usual', 'r'], ['count', 78.6, 790, 660, 4, '$', ' left', 0, 'r']]},
+  {a: 76.2, img: 's1', side: 'full', title: 'A few drinks later', e: [['card', 76.5, 160, 380, 700, '- $46 gone', 'spent', 'n'], ['card', 78.4, 1040, 380, 700, '$4 left', 'not enough for your usual', 'r']]},
   {a: 81.4, img: 's3', title: <>Into the {R('drawer')}</>, e: [['card', 83.2, 120, 380, 800, 'Spend more of your own money', 'to get the $4 out', 'g'], ['card', 87.3, 120, 610, 800, 'Or remember it exists', undefined, 'b']]},
   {a: 89.2, img: 's3', side: 'full', title: 'Now picture millions of drawers', e: [['card', 92, 160, 420, 500, 'Spend it all', 'ending 1', 'g'], ['card', 95.8, 710, 420, 500, 'Spend more', 'the shop loves this', 'n'], ['card', 98.6, 1260, 420, 500, 'Some stays', 'ending 3', 'r']]},
-  {a: 101, img: 's6', ch: [3, 'The word for it'], title: 'Accountants have a word', e: [['big', 103.5, 120, 360, 'BREAKAGE', 220, 'r'], ['sm', 105, 130, 640, 'prepaid money a company does not expect anyone to use']]},
+  {a: 101, img: 's6', ch: [3, 'The word for it'], title: 'Accountants have a word', e: [['big', 103.5, 120, 360, 'BREAKAGE', 220, 'r'], ['sm', 105, 130, 640, 'prepaid money a company does not expect anyone to use'], ['tag', 107, 130, 780, 'PAID · NEVER USED · KEPT', 'g']]},
   {a: 109.8, img: 's5', title: 'Sounds like broken plates', e: [['stamp', 111.6, 130, 420, 'REALLY: FORGOTTEN MONEY'], ['tag', 114.4, 130, 640, 'CANNOT BE TAKEN ON DAY ONE', 'g']]},
   {a: 116.6, img: 's6', side: 'full', title: 'First they study the past', e: [['icon', 117.2, 200, 400, 'eye', 'How fast', 'cards are used', 'b', 560], ['icon', 121.4, 1160, 400, 'box', 'How much', 'gets left behind', 'r', 560]]},
   {a: 123.4, img: 's6', title: <>Then a slice moves<br />into {G('revenue')}</>, ty: 190, e: [['card', 124.5, 130, 520, 420, 'Forgotten money', undefined, 'r'], ['link', 125.5, 'M560 640 C 760 560 900 560 1090 640', 'g'], ['card', 126.3, 1100, 520, 420, 'Sales line', 'goes up', 'n'], ['stamp', 128.5, 130, 820, 'NO PRODUCT LEAVES THE SHELF']]},
-  {a: 131.8, img: 's3', title: <>How big can<br />leftovers get?</>, ty: 220, ts: 100, e: [['tag', 135, 130, 540, 'ONE COMPANY TELLS US EVERY YEAR', 'g']]},
+  {a: 131.8, img: 's3', title: <>How big can<br />leftovers get?</>, ty: 220, ts: 100, e: [['tag', 135, 130, 540, 'ONE COMPANY TELLS US EVERY YEAR', 'g'], ['card', 133.2, 130, 640, 820, 'Paid for', 'never collected', 'r']]},
   {a: 137.3, img: 's4', side: 'full', ch: [4, 'The Starbucks number'], title: 'Starbucks, year to Sept 2025', e: [['count', 141.5, 320, 380, 222, '$', 'M', 0, 'g'], ['sm', 143, 330, 680, 'recorded as breakage'], ['note', 138, 'Starbucks fiscal 2025 annual report: $200.4M company-operated + $22.0M licensed stores']]},
   {a: 145.3, img: 's1', side: 'full', title: 'Not a lucky year', e: [['bar', 145.6, 300, 'Fiscal 2023', 215 / 222.4, '$215M', 'g'], ['bar', 147.9, 500, 'Fiscal 2024', 207.6 / 222.4, '$208M', 'g'], ['bar', 141.5, 700, 'Fiscal 2025', 1, '$222M', 'r'], ['stamp', 153, 1300, 180, 'AGAIN AND AGAIN'], ['note', 146, 'Source: Starbucks fiscal 2025 annual report']]},
   {a: 154.9, img: 's6', side: 'full', title: 'The pile behind it', e: [['count', 159.4, 130, 340, 1.75, '$', 'B', 2, 'g'], ['sm', 161, 140, 640, 'card balances + reward points not yet used'], ['tag', 168, 140, 780, 'PAID IN ADVANCE', 'r'], ['tag', 172.2, 640, 780, 'COFFEE LATER… OR NEVER', 'g'], ['note', 156, 'Stored value cards and loyalty program balance at 28 Sep 2025: $1,751.7M']]},
   {a: 174.6, img: 's4', title: 'To be fair', e: [['card', 177.8, 120, 380, 760, 'Most is used within a year', undefined, 'n'], ['card', 181.4, 120, 560, 760, 'US cards: no expiry', undefined, 'n'], ['card', 183.4, 120, 740, 760, 'No fees', undefined, 'n']]},
-  {a: 185.8, img: 's5', side: 'full', title: <>A small slice of<br />a very large pile</>, ty: 200, ts: 100, e: [['big', 189, 130, 520, 'is still a very large number', 80, 'g']]},
-  {a: 192.2, img: 's2', title: <>Forgetting is not<br />even the best part</>, ty: 220, ts: 92},
+  {a: 185.8, img: 's5', side: 'full', title: <>A small slice of<br />a very large pile</>, ty: 200, ts: 100, e: [['big', 189, 130, 520, 'is still a very large number', 80, 'g'], ['card', 187, 130, 660, 660, 'Small slice', undefined, 'r'], ['card', 188, 830, 660, 660, 'Very large pile', undefined, 'g']]},
+  {a: 192.2, img: 's2', title: <>Forgetting is not<br />even the best part</>, ty: 220, ts: 92, e: [['icon', 193.2, 130, 520, 'calendar', 'First', 'your money waits with them', 'g', 560, 400]]},
   {a: 196.7, img: 's4', ch: [5, 'The free loan'], title: 'Load today, drink later', e: [['icon', 197, 120, 420, 'calendar', 'Today', 'you pay', 'g', 360, 380], ['link', 198.5, 'M500 610 C 650 520 800 520 940 610', 'g'], ['icon', 199.8, 960, 420, 'shop', 'Later', 'you drink', 'b', 360, 380], ['tag', 202.2, 130, 870, 'CASH HELD, NOT YET EARNED', 'r'], ['big', 205, 800, 860, 'no interest for you', 62]]},
   {a: 206.4, img: 's6', side: 'full', title: 'This is not a bank', e: [['icon', 206.8, 250, 380, 'factory', 'Bank', 'pays you, follows strict rules', 'b', 600, 440], ['icon', 211.9, 1070, 380, 'tag', 'Gift card', 'not a bank account', 'r', 600, 440], ['big', 214.3, 420, 880, 'you lend to a shop, for free', 70, 'g']]},
   {a: 217.8, img: 's7', title: <>A loan with a {R('lock')}</>, e: [['card', 219.6, 120, 400, 820, 'Spend it in one place only', undefined, 'r'], ['card', 222.8, 120, 580, 820, 'Not at the rival next door', undefined, 'r']]},
@@ -88,16 +114,16 @@ const BEATS: B[] = [
   {a: 290, img: 's2', title: 'A new customer', e: [['icon', 290.4, 120, 380, 'person', 'Never visited', undefined, 'b', 380, 400], ['link', 292.6, 'M520 580 C 700 460 800 700 960 580', 'g'], ['icon', 293.3, 980, 380, 'shop', 'At the door', 'first visit prepaid', 'g', 420, 400]]},
   {a: 297.6, img: 's7', title: <>Why they stand<br />beside the till</>, ty: 200, e: [['stamp', 304.7, 130, 540, 'ONE OF THE BEST THINGS TO SELL', 'g']]},
   {a: 308.5, img: 's5', title: <>One risk almost<br />nobody thinks about</>, ty: 220, e: [['big', 312.8, 130, 540, 'What if the shop disappears?', 72, 'r']]},
-  {a: 316, img: 's5', side: 'full', ch: [8, 'When the shop falls'], title: 'A promise from one company', e: [['card', 321.1, 260, 420, 640, 'Company goes bankrupt', undefined, 'r'], ['card', 323, 1020, 420, 640, 'Your promise in trouble', undefined, 'r'], ['note', 322, 'General rule; the outcome depends on the country and the case']]},
-  {a: 325, img: 's5', title: <>Card holders can<br />wait at the back</>, ty: 190, e: [['sm', 326, 130, 420, 'in many cases, treated like others the company owes']].concat([0, 1, 2, 3].map((i) => ['icon', 329.8 + i * 0.3, 120 + i * 260, 600, 'person', i === 3 ? 'You' : '·', undefined, i === 3 ? 'r' : 'w', 230, 260])) as E[]},
+  {a: 316, img: 's5', side: 'full', ch: [8, 'When the shop falls'], title: 'A promise from one company', e: [['card', 321.1, 260, 420, 640, 'Company goes bankrupt', undefined, 'r'], ['card', 323, 1020, 420, 640, 'Your promise in trouble', undefined, 'r'], ['note', 322, 'General rule; the outcome depends on the country and the case'], ['icon', 316.4, 130, 690, 'shop', 'One company', undefined, 'b', 420, 300]]},
+  {a: 325, img: 's5', title: <>Card holders can<br />wait at the back</>, ty: 190, e: [['sm', 326, 130, 420, 'in many cases, treated like others the company owes']].concat([0, 1, 2, 3].map((i) => ['icon', 329.8 + i * 0.3, 120 + i * 260, 600, 'person', i === 3 ? 'You' : 'Owed', undefined, i === 3 ? 'r' : 'w', 230, 260])) as E[]},
   {a: 333.4, img: 's5', title: 'Do not count on it', e: [['card', 333.8, 120, 380, 860, 'Some failing shops honour cards briefly', undefined, 'g'], ['card', 337.6, 120, 560, 860, 'Some stop', undefined, 'r']]},
   {a: 340.6, img: 's2', title: <>A card is never<br />as safe as cash</>, ty: 200, e: [['sm', 344.3, 130, 440, 'cash does not depend on anyone staying in business'], ['stamp', 349, 140, 620, 'SHOP IN TROUBLE? SPEND IT FIRST']]},
   {a: 353.6, img: 's6', side: 'full', ch: [9, 'Your rights'], title: 'US federal law', e: [['count', 358, 180, 360, 5, '', ' years', 0, 'g'], ['sm', 360, 190, 660, 'most gift cards cannot expire for at least this long'], ['card', 363.3, 1080, 340, 660, 'Inactivity fees', 'only after 12 months, and disclosed', 'r'], ['note', 355, 'US Credit CARD Act of 2009 / Regulation E']]},
   {a: 370.6, img: 's6', title: 'Rules differ', e: [['card', 371, 120, 400, 800, 'Some states go further', undefined, 'g'], ['card', 374.4, 120, 580, 800, 'Outside the US? Check your country', undefined, 'b']]},
-  {a: 377.8, img: 's3', ch: [10, 'What to do tonight'], title: 'Four simple moves', e: [['big', 379.8, 120, 360, '1  Open the drawer', 76, 'g'], ['sm', 381.5, 210, 470, 'find every card you own']]},
-  {a: 384.5, img: 's6', title: 'Move 2', e: [['big', 385, 120, 380, 'Write the balance on each', 76, 'g']]},
-  {a: 388.5, img: 's4', title: 'Move 3', e: [['big', 389, 120, 380, 'Spend the small ones first', 76, 'g'], ['sm', 392, 130, 520, 'pay part with the card, the rest another way']]},
-  {a: 396.4, img: 's2', title: 'Move 4', e: [['big', 397, 120, 380, 'Would they really go', 76, 'g'], ['big', 398.4, 120, 480, 'to that shop?', 76, 'g']]},
+  {a: 377.8, img: 's3', ch: [10, 'What to do tonight'], title: 'Four simple moves', e: [['steps', 377.8, 0]]},
+  {a: 384.5, img: 's6', title: 'Move 2', e: [['steps', 384.5, 1]]},
+  {a: 388.5, img: 's4', title: 'Move 3', e: [['steps', 388.5, 2]]},
+  {a: 396.4, img: 's2', title: 'Move 4', e: [['steps', 396.4, 3]]},
   {a: 402.7, img: 's6', side: 'full', title: 'Not financial advice', ty: 320, e: [['sm', 406.5, 140, 500, 'A company that earns breakage is not automatically a good stock']]},
   {a: 410.3, img: 'ref', title: 'You thought you gave $50', ty: 190, e: [['big', 413.4, 130, 360, 'The shop got $50 today.', 72, 'g'], ['big', 415.6, 130, 470, 'Your friend got a promise.', 72, 'r'], ['stamp', 418.6, 150, 660, 'THE COMPANY IS PAID EITHER WAY']]},
   {a: 420.8, img: 's3', side: 'full', e: [['big', 421, 420, 230, 'Card in your drawer?', 100, 'w'], ['big', 423.5, 520, 380, 'Follow and share', 100, 'g'], ['sm', 425, 640, 520, 'send it to whoever gave it to you']]},
@@ -107,6 +133,8 @@ const BEATS: B[] = [
 
 const El: React.FC<{e: E; T: number}> = ({e, T}) => {
   const k = e[0];
+  if (k === 'fly') return <Fly T={T} a={e[1]} z={e[2]} k={e[3]} />;
+  if (k === 'steps') return <Steps T={T} cur={e[2]} />;
   if (k === 'note') return <Note t={T - e[1]} text={e[2]} />;
   if (k === 'link') return <Link t={T - e[1]} d={e[2]} color={C[e[3] || 'g']} />;
   const t = T - (e[1] as number);
