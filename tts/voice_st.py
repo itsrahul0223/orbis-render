@@ -31,15 +31,27 @@ if __name__ == "__main__":
             if os.path.exists(out): continue
             body = {"contents": [{"parts": [{"text": STYLE[lang] + "\n\n" + c}]}], "generationConfig": {"responseModalities": ["AUDIO"],
                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
-            for attempt in range(2):  # at most one retry: every started request counts against the daily quota
-                try:
-                    r = json.load(urllib.request.urlopen(urllib.request.Request(
-                        f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent",
-                        data=json.dumps(body).encode(), headers=H), timeout=600)); break
-                except urllib.error.HTTPError as e:
-                    print("retry", lang, i, e.code, e.read()[:200]); time.sleep(60)
-            else:
-                raise SystemExit(f"STOPPED at {lang} chunk {i}: quota/error. Finished parts are committed; re-run after the reset.")
+            r = None; dead = globals().setdefault("DEAD", set())
+            keys = [k for k in (os.environ.get("K1"), os.environ.get("K2"), os.environ.get("K3")) if k]
+            for attempt in range(14):  # rotate keys and models; a per-minute 429 clears after a wait, a per-day one is skipped
+                for m in os.environ.get("TTS_MODELS", MODEL).split():
+                    for n, k in enumerate(keys):
+                        if (m, n) in dead: continue
+                        try:
+                            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                                f"https://generativelanguage.googleapis.com/v1beta/{m}:generateContent",
+                                data=json.dumps(body).encode(), headers={"x-goog-api-key": k, "Content-Type": "application/json"}), timeout=600))
+                            r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]; print("model", m, "key", n + 1, flush=True); break
+                        except urllib.error.HTTPError as e:
+                            t = e.read().decode("utf8", "ignore"); day = "PerDay" in t; r = None
+                            print(lang, i, m, "key", n + 1, e.code, "PerDay" if day else "PerMinute", flush=True)
+                            if day: dead.add((m, n))
+                        except Exception as e: r = None; print(lang, i, m, type(e).__name__, flush=True)
+                    if r: break
+                if r: break
+                if len(dead) >= len(keys) * len(os.environ.get("TTS_MODELS", MODEL).split()): break
+                time.sleep(45)
+            if not r: raise SystemExit(f"STOPPED at {lang} chunk {i}: quota/error. Finished parts are committed; re-run after the reset.")
             pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
             print("OK", lang, i, f"{len(pcm)/48000:.0f}s"); time.sleep(25)  # 3 requests/minute
