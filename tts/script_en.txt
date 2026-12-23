@@ -1,56 +1,71 @@
-Right now, more than five hundred Chinese satellites can watch the Earth. Some of them pass over India every single day.
-India's answer is a plan for fifty two military satellites. Five hundred against fifty two. It sounds like the game is already over.
-It isn't that simple. And the most important number in this story is neither of those two.
+India's emergency oil reserve can hold enough crude for about eight days.
+For cooking gas, the big underground caverns hold about two.
+In 2026, one narrow strip of sea was choked, and India had to find out what happens next.
+It kept the lights on. But it paid about forty one billion dollars extra. And the reason it survived is not the reserve.
 
-Start with the big one. In a 2026 report, the US Defense Intelligence Agency said China had more than five hundred and ten intelligence, surveillance and reconnaissance satellites in orbit by July.
-That is more than three times what it had in 2018.
-One catch: the count includes Chinese commercial satellites, not only military ones.
-And China is not alone at the top. A separate count by the American Enterprise Institute puts the US surveillance and weather fleet at six hundred and forty three, against China's five hundred and forty one.
+Look at the map of the Gulf. Between Iran and Oman, the sea narrows to about thirty three kilometres. This is the Strait of Hormuz.
+Before the crisis, forty to forty five percent of India's crude oil came through this gap.
+Cooking gas was even more exposed. India imported about sixty percent of its LPG, and around ninety percent of those imports came the same way.
+Do that sum slowly. More than half of the gas in Indian kitchens depended on one strip of water.
 
-First, why should an ordinary Indian care? Because these eyes decide whether a surprise is still possible. A new road near the border, more tents in a valley, a ship leaving port: each of these is a warning, but only if somebody sees it in time.
+On the twenty eighth of February 2026, the United States and Israel struck Iran. Iran hit back across the region, and shipping through Hormuz nearly stopped.
+Oil jumped from the low seventies to more than one hundred and twenty dollars a barrel.
+In India, the first shock was not at the petrol pump. It was in the kitchen.
+Families rushed to book cylinders. At the peak, there were eighty nine lakh bookings in a single day.
 
-So what can a spy satellite really do? Think of two kinds of eyes.
-The first is a camera. It takes sharp pictures, but clouds and darkness can blind it.
-The second is radar. It sends its own signal down and reads the echo, so it can see at night and through cloud. In the monsoon, that matters.
-But one satellite cannot stare at one place. In low orbit it races past in minutes and is gone. To look again soon, you need many satellites, one behind the other. That is why numbers matter.
+So why not just open the emergency reserve? Because it is small.
+India stores its strategic crude in giant caves cut into rock, at Visakhapatnam, Mangaluru and Padur. Together they can hold about five point three million tonnes.
+The rock itself is the tank. Water in the rock around the cave presses inward, and that pressure keeps the oil from leaking out.
+That sounds huge. But India burns through that much crude in roughly eight days. Some estimates say nine and a half.
+And when this crisis began, the caves were not even full. One study in April put Mangaluru at only about half.
+Now, the fair part. This is not all the oil in the country. Refineries and oil companies keep their own stocks. Add those, and the total is a little over seventy days.
+But company stocks are working stocks. They are already moving through pipes, tanks and ships. The reserve is the part you keep for the worst day.
+Cooking gas is weaker still. The two underground caverns hold about two days of use. Count every tank in the country, and it is about twenty two days.
 
-Picture a simple case. A satellite in low orbit circles the Earth in roughly an hour and a half to two hours. Meanwhile the Earth turns underneath it. So on its next round, it is looking at a different strip of ground.
-It may be many hours, or even days, before the same camera gets the same view again. A convoy needs far less than that to move and hide.
-With a few satellites you get snapshots. With many, the snapshots start to look like a film.
-And pictures alone are not enough. Somebody, or some software, has to study thousands of images, spot what changed, and send it to a commander while it still matters. A sharp photo that arrives a day late is history, not intelligence.
+Now imagine day nine, with no new ships at all. Nothing explodes. Petrol pumps still open in the morning.
+But refineries would likely run slower to stretch what is left. Diesel would go first to trucks, trains, farms and hospitals. Queues would grow, and every price that travels by road would start to climb.
+India never reached that day in 2026. So the useful question is, how did it stay away from it?
 
-Now to May 2025, and Operation Sindoor.
-In July that year, India's Deputy Army Chief, Lieutenant General Rahul Singh, said Pakistan had been getting live inputs from China.
-Days later, the Chief of Defence Staff, General Anil Chauhan, was more careful. He said the level of that support was very difficult to define, and that commercial imagery firms could also be a source.
-China has played down the claim. So treat it as serious, and not as fully settled.
+It fought for time.
+First, the kitchen. On the eighth of March, the government ordered refineries to squeeze out as much cooking gas as possible. Daily output climbed from thirty five thousand tonnes to around fifty four thousand.
+Homes and hospitals came first. Restaurants and factories were cut back.
+Families in cities had to wait twenty five days between refills. In villages, forty five.
+Natural gas was rationed too. Fertiliser plants could get only up to seventy percent of their usual supply. That is a kitchen problem as well, only one harvest later.
 
-Either way, the lesson was clear. In a modern fight, whoever sees first, moves first.
+Second, the price. The government cut the tax on petrol and diesel by ten rupees a litre, and held pump prices for more than two months.
+Then the increase came anyway. By June, petrol and diesel were up by about seven and a half rupees.
 
-India is not starting from zero. The first phase of this surveillance programme was approved in 2001, and the second in 2013. They put up satellites such as the Cartosat camera series and the RISAT radar series. Phase three is the big jump.
+Third, and this is what really saved India: it changed the map.
+Tankers came from Russia, America, Brazil, Algeria and more. India bought from about forty countries.
+In June, Russian oil alone reached about two point seven million barrels a day, more than half of everything India imported.
+That was not simply friendship. A temporary American waiver had allowed stranded Russian cargoes to be sold. In other words, India's escape route depended partly on someone else's permission.
+The share of crude that avoided Hormuz rose from fifty five percent to about seventy.
+The Gulf changed its map too. Saudi Arabia pushed seven million barrels a day across the desert, through a pipeline to the Red Sea.
 
-This is where India's fifty two come in. The plan is called Space Based Surveillance, phase three.
-The Cabinet Committee on Security cleared it in October 2024. The budget is about twenty seven thousand crore rupees.
-ISRO is to build twenty one satellites. Private Indian companies are to build thirty one. That second number is new. A large share of India's military eyes will come from private factories.
-The satellites will carry both cameras and radar. The original target to finish is the end of 2029.
+So India did not run dry. But look at the bill.
+From March to November, India paid about thirty eight billion dollars more for the same amount of oil. Add about three billion more for gas. That is forty one billion dollars.
+Spread across the country, it is nearly thirty dollars for every single Indian.
+You may not have seen that bill. You saw it as a bus fare, a plate of food, or a price that never came back down.
 
-Who are these private builders? Reports name Ananth Technologies for fifteen satellites, and Centum Electronics and Alpha Design Technologies for eight each.
-Reports also say the schedule was squeezed hard after Operation Sindoor. The first satellite had been expected around April 2026. As of now, we have found no public confirmation that it was delivered. Keep that in mind when you hear a confident date.
+And it is not over. In one week of December, the number of ships checked passing through Hormuz was still about eighty percent below normal.
+Oil itself is flowing far better than that, but it moves under guard, and at a price.
+Qatar has also said it will cut its contracted gas for India in 2027 by about a third.
 
-In November 2026, the current Chief of Defence Staff, General Raja Subramani, warned that Pakistan is gaining Chinese space capabilities, and said the programme has begun.
+Now compare India with China. In January 2026, China was estimated to hold more than one point two billion barrels of crude on land.
+India's government storage is about thirty nine million. That is around thirty times less.
+The world's energy agency advises its members to keep ninety days of imports ready.
 
-And here is the uncomfortable part. A satellite is useless until it reaches orbit.
-India's workhorse rocket, the PSLV, failed in May 2025. It failed again in January 2026. The first of those lost an Earth observation satellite that could see through cloud.
-So the number to watch is not five hundred, and not fifty two. It is how many India can launch every year.
+Can India catch up? The plan exists.
+A new site at Chandikhol in Odisha. A bigger Padur. A new cavern at Mangaluru. And two more proposed, at Bina and at Bikaner, where oil could be stored inside salt.
+If all of it is built, the reserve could rise from about nine days to as many as forty.
+But here is the uncomfortable part. In one year, more than five thousand eight hundred crore rupees was set aside for this work. Only about one thousand crore was used.
+Rock takes years to dig. A crisis takes one night.
 
-There is one more problem. Satellites can be targets. China destroyed one of its own old weather satellites with a missile in 2007. India showed it could do the same in March 2019, in Mission Shakti.
-But a war in orbit does not need a missile. A satellite's signal can be jammed, and its camera can be dazzled. And an army on the ground can learn when a satellite is due overhead, and move when the sky is empty, or put out decoys.
-A large group of small satellites helps here too. Knock out one, and the others keep watching.
+And oil in a cave is only half of the answer. Every electric bus, every solar panel, every kitchen that moves to piped gas or electric cooking is oil and gas India does not have to ship in.
+That is a reserve too. It just doesn't look like one.
 
-Does India need five hundred? Probably not. India is not trying to watch the whole planet. Its first job is its own borders and the seas around it.
-What it needs is short gaps: enough passes that a moving column, a new airstrip or a warship cannot hide for long.
-Fifty two well placed satellites can shrink those gaps a lot. They cannot erase them. And China, with many more, will still be able to look more often.
+So the real question is not whether India can survive eight days. It did far more than that.
+The question is how much the next closed strait will cost, and whether India will still be digging when it happens.
 
-So is the game over? No. But the clock is running to 2029, and every launch counts.
-
-If this helped you see the real picture, follow Orbis Report and share it with one friend who thinks numbers tell the whole story.
-And tell me in the comments: should India trust private companies to build its eyes in space?
+If this helped you see what is behind your gas cylinder, follow Orbis Report, and share it with one person who pays the bills at home.
+And tell me in the comments: what should India build first, bigger oil caves, or a life that needs less oil?
