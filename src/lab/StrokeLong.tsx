@@ -1,0 +1,439 @@
+import React from 'react';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, spring, interpolate, useCurrentFrame, Easing} from 'remotion';
+import {FontLoader, GOLD, GOLD2, INK, TEAL, RED} from '../lumina/kit';
+import {FontLoader2} from '../hba1c/kit';
+const IS = 'IS', SG = 'SG';
+export const DR_FPS = 30;
+export const DR_DUR = 180;
+export const DR_FRAMES = Math.round(DR_DUR * DR_FPS);
+const AMB = '#ffb347';
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const sp = (f: number, d = 0, cfg = {damping: 14, stiffness: 120, mass: 0.8}) => spring({frame: f - d, fps: DR_FPS, config: cfg});
+
+type Ov = 'hex' | 'hex3' | 'list' | 'calc' | 'none' | 'hook' | 'title' | 'big' | 'chips' | 'count' | 'dots' | 'chain' | 'dates' | 'check' | 'incub' | 'levels' | 'step' | 'end' | 'end2' | 'note';
+type Shot = {a: number; b: number; src: string; ss: number; ov: Ov; t?: string; t2?: string; n?: number; qr?: boolean; sub?: boolean; bg?: string; vir?: boolean; lb?: string};
+// src: L1..L10 Flow clips from one reference image (8 s), X animated backdrop
+export const SHOTS: Shot[] = [
+  {a: 0, b: 3.2, ov: 'title', ss: 0, src: 'K1', t: 'A cold morning', t2: 'a cup of tea'},
+  {a: 3.2, b: 6.1, ov: 'big', ss: 0, src: 'K1', t: 'The cup slips from his hand'},
+  {a: 6.1, b: 11, ov: 'chips', ss: 0, src: 'K1', t: 'Just the cold?', t2: 'That guess can cost dearly'},
+  {a: 11, b: 16, ov: 'hook', ss: 0, src: 'D:artery', t: 'BRAIN STROKE', t2: 'the first signal'},
+  {a: 16, b: 21, ov: 'big', ss: 0, src: 'K4', t: 'Stay for the 20-second home test'},
+  {a: 21, b: 26, ov: 'count', ss: 0, src: 'X', bg: 'K2', t: '12.5 lakh+', t2: 'new strokes every year in India'},
+  {a: 26, b: 33, ov: 'title', ss: 0, src: 'K2', t: 'What happens inside?', t2: 'in the brain'},
+  {a: 33, b: 41, ov: 'note', ss: 0, src: 'D:artery', t: 'A vessel is blocked or bursts', t2: 'Cells without blood start dying'},
+  {a: 41, b: 43.4, ov: 'big', ss: 0, src: 'K2', t: 'Every minute counts'},
+  {a: 43.4, b: 50.6, ov: 'title', ss: 0, src: 'D:bp', t: 'Reason 1: cold', t2: 'vessels narrow, BP rises'},
+  {a: 50.6, b: 54, ov: 'note', ss: 0, src: 'K6', t: 'Many do not know', t2: 'that their BP is high'},
+  {a: 54, b: 59.2, ov: 'title', ss: 0, src: 'D:blood', t: 'Reason 2: less water', t2: 'blood can get thicker'},
+  {a: 59.2, b: 63.3, ov: 'title', ss: 0, src: 'K7', t: 'Reason 3', t2: 'less walking, more salt and fried food'},
+  {a: 63.3, b: 66.3, ov: 'big', ss: 0, src: 'K1', t: 'Cold mornings are the risky time'},
+  {a: 66.3, b: 72.6, ov: 'chips', ss: 0, src: 'K6', t: 'High BP or sugar', t2: 'Irregular heartbeat'},
+  {a: 72.6, b: 78.3, ov: 'chips', ss: 0, src: 'K6', t: 'Smoking', t2: 'A past stroke or similar signs'},
+  {a: 78.3, b: 84, ov: 'note', ss: 0, src: 'K6', t: 'Before winter deepens', t2: 'get BP and medicines checked', sub: true},
+  {a: 84, b: 90.8, ov: 'title', ss: 0, src: 'D:artery', t: 'No old illness?', t2: 'a stroke can still happen'},
+  {a: 90.8, b: 93.9, ov: 'fast', ss: 0, src: 'X', bg: 'K3', n: 0, t: 'FAST'},
+  {a: 93.9, b: 98.2, ov: 'fast', ss: 0, src: 'K3', n: 1, t: 'FACE', t2: 'Smile. Is one side drooping?'},
+  {a: 98.2, b: 103.1, ov: 'fast', ss: 0, src: 'K4', n: 2, t: 'ARM', t2: 'Raise both. Does one drift down?'},
+  {a: 103.1, b: 106, ov: 'fast', ss: 0, src: 'K3', n: 3, t: 'SPEECH', t2: 'Is it slurred or strange?'},
+  {a: 106, b: 110.9, ov: 'fast', ss: 0, src: 'K5', n: 4, t: 'TIME', t2: 'Call 108 at once', qr: true},
+  {a: 110.9, b: 115.1, ov: 'chips', ss: 0, src: 'K3', t: 'Sudden loss of vision', t2: 'Severe dizziness or headache'},
+  {a: 115.1, b: 119, ov: 'note', ss: 0, src: 'K5', t: 'Signs gone in minutes?', t2: 'Still go to hospital'},
+  {a: 119, b: 125, ov: 'big', ss: 0, src: 'K8', t: 'What NOT to do'},
+  {a: 125, b: 127.8, ov: 'step', ss: 0, src: 'K8', n: 1, lb: 'DO NOT', t: 'Let them sleep it off'},
+  {a: 127.8, b: 132.5, ov: 'step', ss: 0, src: 'K8', n: 2, lb: 'DO NOT', t: 'Give aspirin yourself', t2: 'if a vessel burst, bleeding can grow'},
+  {a: 132.5, b: 134.1, ov: 'step', ss: 0, src: 'K8', n: 3, lb: 'DO NOT', t: 'Give food or water'},
+  {a: 134.1, b: 137, ov: 'title', ss: 0, src: 'K5', t: 'Note the time', t2: 'when signs began'},
+  {a: 137, b: 141.3, ov: 'clock', ss: 0, src: 'X', bg: 'K5', t: '4.5 hours', t2: 'usual window for the clot-busting drug'},
+  {a: 141.3, b: 146, ov: 'title', ss: 0, src: 'K6', t: 'Prevention', t2: 'BP, sugar or heart disease at home?'},
+  {a: 146, b: 151, ov: 'chips', ss: 0, src: 'K6', t: 'Check BP regularly', t2: 'Never stop BP medicine yourself', qr: true},
+  {a: 151, b: 155, ov: 'chips', ss: 0, src: 'K7', t: 'Keep head and body warm', t2: 'Drink water unless a doctor limits it'},
+  {a: 155, b: 159, ov: 'chips', ss: 0, src: 'K7', t: 'No sudden move into the cold', t2: 'Quit smoking'},
+  {a: 159, b: 162.6, ov: 'step', ss: 0, src: 'K3', n: 1, lb: '20-SEC TEST', t: 'Smile'},
+  {a: 162.6, b: 165, ov: 'step', ss: 0, src: 'K4', n: 2, lb: '20-SEC TEST', t: 'Raise both arms'},
+  {a: 165, b: 170.4, ov: 'step', ss: 0, src: 'K7', n: 3, lb: '20-SEC TEST', t: 'Say: It is very cold today', t2: 'remember what normal looks like'},
+  {a: 170.4, b: 175, ov: 'end', ss: 0, src: 'K4'},
+  {a: 175, b: 180, ov: 'end2', ss: 0, src: 'K7'},
+];
+
+const Glass: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
+  <div style={{background: 'linear-gradient(160deg, rgba(34,36,44,.84), rgba(14,15,20,.9))', border: '1.5px solid rgba(255,255,255,.16)', borderRadius: 28, boxShadow: '0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12)', ...style}}>{children}</div>
+);
+const txt: React.CSSProperties = {fontFamily: IS, fontWeight: 400, color: INK, textShadow: '0 4px 0 rgba(0,0,0,.5), 0 8px 40px rgba(0,0,0,.85)'};
+
+const Title: React.FC<{f: number; t?: string; t2?: string; size?: number; red?: boolean}> = ({f, t, t2, size = 120, red}) => (
+  <div style={{position: 'absolute', left: 90, top: 230, width: 900, lineHeight: 1.02}}>
+    {[t, t2].filter(Boolean).map((s, i) => {
+      const a = sp(f, 3 + i * 6);
+      return <div key={i} style={{...txt, fontSize: i ? size * 0.7 : size, color: i ? (red ? '#ff6b6b' : GOLD2) : INK, opacity: a, transform: `translateY(${(1 - a) * 50}px) rotate(${(1 - a) * -2}deg)`}}>{s}</div>;
+    })}
+  </div>
+);
+const Big: React.FC<{f: number; t: string}> = ({f, t}) => {
+  const a = sp(f, 2);
+  return <div style={{position: 'absolute', left: 90, top: 140, width: 1000, ...txt, fontSize: 90, lineHeight: 1.05, color: GOLD2, opacity: a, transform: `translateX(${(1 - a) * -80}px)`}}>{t}</div>;
+};
+const Chips: React.FC<{f: number; t?: string; t2?: string; red?: boolean}> = ({f, t, t2, red}) => (
+  <div style={{position: 'absolute', left: 90, top: 250, display: 'flex', flexDirection: 'column', gap: 22}}>
+    {[t, t2].filter(Boolean).map((s, i) => {
+      const a = sp(f, 4 + i * 10);
+      return <Glass key={i} style={{padding: '22px 40px', borderRadius: 60, opacity: a, transform: `translateX(${(1 - a) * -120}px)`, fontFamily: IS, fontSize: 66, color: INK, width: 'fit-content'}}><span style={{color: red || i === 0 ? '#ff6b6b' : AMB}}>● </span>{s}</Glass>;
+    })}
+  </div>
+);
+const Count: React.FC<{f: number; t?: string; t2?: string; size?: number}> = ({f, t, t2, size = 260}) => {
+  const a = sp(f, 2);
+  return (
+    <div style={{position: 'absolute', left: 90, top: 230, opacity: a, transform: `scale(${0.9 + 0.1 * a})`, transformOrigin: 'left top', width: 1500}}>
+      <div style={{fontFamily: IS, fontSize: size, lineHeight: 0.95, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 16px 36px rgba(0,0,0,.6))'}}>{t}</div>
+      <div style={{...txt, fontSize: 62}}>{t2}</div>
+    </div>
+  );
+};
+const Dots: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => (
+  <div style={{position: 'absolute', left: 90, top: 200}}>
+    <div style={{display: 'flex', gap: 22}}>
+      {Array.from({length: 7}).map((_, i) => {
+        const a = sp(f, i * 5); const dead = i < 5 && f > 60 + i * 8;
+        return <div key={i} style={{width: 120, height: 120, borderRadius: '50%', transform: `scale(${a})`, background: dead ? `radial-gradient(circle at 35% 30%, #ff8a8a, ${RED})` : `radial-gradient(circle at 35% 30%, #ffe9b0, ${AMB})`, boxShadow: dead ? '0 0 40px rgba(238,59,82,.7)' : '0 10px 30px rgba(0,0,0,.5)'}} />;
+      })}
+    </div>
+    <div style={{...txt, fontSize: 130, marginTop: 28}}>{t}</div>
+    <div style={{...txt, fontSize: 62, color: '#ff6b6b'}}>{t2}</div>
+  </div>
+);
+const Dates: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => (
+  <div style={{position: 'absolute', left: 90, top: 190}}>
+    <div style={{...txt, fontSize: 180, color: GOLD2, opacity: sp(f, 2)}}>{t}</div>
+    <div style={{...txt, fontSize: 70, opacity: sp(f, 10)}}>{t2}</div>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 20, marginTop: 40}}>
+      {['Jagtial', 'Karimnagar'].map((s, i) => { const a = sp(f, 24 + i * 12, {damping: 11, stiffness: 150, mass: 0.7}); return <Glass key={s} style={{padding: '20px 40px', borderRadius: 60, fontFamily: SG, fontWeight: 700, fontSize: 52, color: INK, transform: `scale(${a})`, opacity: a}}><span style={{color: '#ff6b6b'}}>📍 </span>{s}, Telangana</Glass>; })}
+    </div>
+  </div>
+);
+const Chain: React.FC<{f: number}> = ({f}) => {
+  const items = [['🦇', 'Fruit bat'], ['🏺', 'Palm sap'], ['🧍', 'Person']];
+  return (
+    <div style={{position: 'absolute', left: 90, top: 190, display: 'flex', alignItems: 'center', gap: 28}}>
+      {items.map(([ic, l], i) => {
+        const a = sp(f, 8 + i * 40, {damping: 12, stiffness: 140, mass: 0.7});
+        return <React.Fragment key={l}>
+          <Glass style={{padding: '30px 44px', textAlign: 'center', opacity: a, transform: `scale(${0.8 + 0.2 * a})`}}><div style={{fontSize: 110}}>{ic}</div><div style={{fontFamily: SG, fontWeight: 700, fontSize: 40, color: INK}}>{l}</div></Glass>
+          {i < 2 && <div style={{fontFamily: SG, fontSize: 90, color: AMB, opacity: sp(f, 30 + i * 40)}}>→</div>}
+        </React.Fragment>;
+      })}
+    </div>
+  );
+};
+const Check: React.FC<{f: number}> = ({f}) => (
+  <Glass style={{position: 'absolute', left: 90, top: 190, padding: '30px 50px', width: 800}}>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 6, color: GOLD2, marginBottom: 6}}>EARLY SIGNS</div>
+    {['High fever', 'Headache', 'Confusion'].map((s, i) => { const a = sp(f, 6 + i * 22); return <div key={s} style={{display: 'flex', alignItems: 'center', gap: 22, margin: '18px 0', opacity: a, transform: `translateX(${(1 - a) * -60}px)`}}><div style={{width: 54, height: 54, borderRadius: 14, border: `4px solid ${GOLD2}`, display: 'grid', placeItems: 'center', fontSize: 38, color: '#ff6b6b'}}>✓</div><div style={{fontFamily: SG, fontWeight: 600, fontSize: 56, color: INK}}>{s}</div></div>; })}
+  </Glass>
+);
+const Incub: React.FC<{f: number}> = ({f}) => {
+  const x = interpolate(f, [10, 90], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', left: 90, top: 210, width: 1300}}>
+      <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: GOLD2}}>SYMPTOMS START AFTER</div>
+      <div style={{fontFamily: IS, fontSize: 220, lineHeight: 1, background: `linear-gradient(180deg, ${GOLD2}, ${GOLD})`, WebkitBackgroundClip: 'text', color: 'transparent'}}>3 to 14 days</div>
+      <div style={{position: 'relative', height: 14, borderRadius: 7, background: 'rgba(255,255,255,.18)', marginTop: 20, width: 1100}}><div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${x * 100}%`, borderRadius: 7, background: `linear-gradient(90deg, ${TEAL}, ${AMB})`}} /><div style={{position: 'absolute', top: -18, left: `${x * 100}%`, width: 50, height: 50, borderRadius: '50%', background: AMB, boxShadow: `0 0 30px ${AMB}`, marginLeft: -25}} /></div>
+      <div style={{display: 'flex', justifyContent: 'space-between', width: 1100, fontFamily: SG, fontWeight: 600, fontSize: 34, color: INK, marginTop: 30}}><span>Day 0 · infection</span><span>Day 14</span></div>
+    </div>
+  );
+};
+const Levels: React.FC<{f: number}> = ({f}) => (
+  <div style={{position: 'absolute', left: 90, top: 170}}>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: GOLD2}}>WHO RISK ASSESSMENT</div>
+    <div style={{display: 'flex', gap: 30, marginTop: 30}}>
+      {['National', 'Regional', 'Global'].map((s, i) => { const a = sp(f, 8 + i * 22, {damping: 11, stiffness: 150, mass: 0.7}); return <Glass key={s} style={{padding: '34px 50px', textAlign: 'center', transform: `scale(${a})`, opacity: a}}><div style={{fontFamily: SG, fontWeight: 600, fontSize: 40, color: INK}}>{s}</div><div style={{fontFamily: IS, fontSize: 130, color: '#7be3a0'}}>LOW</div></Glass>; })}
+    </div>
+  </div>
+);
+const Step: React.FC<{f: number; n?: number; t?: string; t2?: string; lb?: string}> = ({f, n, t, t2, lb}) => {
+  const a = sp(f, 0, {damping: 11, stiffness: 150, mass: 0.7});
+  return (
+    <div style={{position: 'absolute', left: 90, top: 190}}>
+      <div style={{display: 'inline-flex', alignItems: 'center', gap: 22, opacity: a, transform: `translateY(${(1 - a) * -40}px)`}}>
+        <div style={{width: 120, height: 120, borderRadius: '50%', background: `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, color: '#14151a', fontFamily: IS, fontSize: 84, display: 'grid', placeItems: 'center', boxShadow: '0 12px 40px rgba(0,0,0,.5)'}}>{n}</div>
+        <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: GOLD2}}>{lb} {n}</div>
+      </div>
+      <div style={{...txt, fontSize: 96, marginTop: 20, width: 1000, opacity: sp(f, 8)}}>{t}</div>
+      <div style={{...txt, fontSize: 70, color: GOLD2, width: 1100, opacity: sp(f, 14)}}>{t2}</div>
+    </div>
+  );
+};
+const Note: React.FC<{f: number; t?: string; t2?: string}> = ({f, t, t2}) => (
+  <Glass style={{position: 'absolute', left: 90, top: 220, padding: '34px 54px', width: 1000, opacity: sp(f, 2)}}>
+    <div style={{fontFamily: SG, fontWeight: 700, fontSize: 28, letterSpacing: 6, color: GOLD2}}>NOTE</div>
+    <div style={{...txt, fontSize: 80, textShadow: 'none', lineHeight: 1.05}}>{t}</div>
+    <div style={{fontFamily: SG, fontWeight: 600, fontSize: 44, color: AMB, marginTop: 12}}>{t2}</div>
+  </Glass>
+);
+const Pill: React.FC<{label: string; icon: string; f: number; d: number; hot?: boolean}> = ({label, icon, f, d, hot}) => {
+  const a = sp(f, d, {damping: 11, stiffness: 150, mass: 0.7});
+  return <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, padding: '18px 34px', borderRadius: 60, fontFamily: SG, fontWeight: 700, fontSize: 46, color: hot ? '#fff' : '#17181d', background: hot ? 'linear-gradient(160deg, #ff4b5c, #c3202f)' : `linear-gradient(160deg, ${GOLD2}, ${GOLD})`, boxShadow: '0 14px 40px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35)', transform: `scale(${a}) translateY(${(1 - a) * 40}px)`, opacity: a}}><span>{icon}</span>{label}</div>;
+};
+const QrAd: React.FC<{f: number}> = ({f}) => {
+  const a = sp(f, 0, {damping: 13, stiffness: 110, mass: 0.9});
+  return (
+    <div style={{position: 'absolute', right: 50, top: 110, opacity: a, transform: `translateX(${(1 - a) * 260}px)`}}>
+      <Glass style={{padding: 14, display: 'flex', alignItems: 'center', gap: 18, borderRadius: 26, zoom: 1.5}}>
+        <Img src={staticFile('co/qr.png')} style={{width: 150, height: 150, borderRadius: 12}} />
+        <div style={{fontFamily: SG, fontWeight: 700, fontSize: 30, color: INK, lineHeight: 1.2}}><span style={{color: '#7be3a0'}}>Follow Lumina Care</span><br />on WhatsApp<br />cheap-medicine tips</div>
+      </Glass>
+    </div>
+  );
+};
+const End: React.FC<{f: number; two?: boolean}> = ({f, two}) => (
+  <>
+    <div style={{position: 'absolute', left: 90, top: 160, ...txt, fontSize: 80, width: 900, opacity: sp(f, 0)}}>{two ? 'Follow the Lumina Care WhatsApp channel' : 'Send this to your family group'}</div>
+    <div style={{position: 'absolute', left: 90, top: 520, display: 'flex', gap: 22, width: 1100}}>
+      <Pill label="Subscribe" icon="🔔" f={f} d={14} hot /><Pill label="Save" icon="🔖" f={f} d={24} /><Pill label="Share" icon="↗" f={f} d={34} />
+    </div>
+    {two && <div style={{position: 'absolute', right: 70, top: 420, opacity: sp(f, 10)}}><Glass style={{padding: 22}}><Img src={staticFile('co/qr.png')} style={{width: 290, height: 290, borderRadius: 14}} /><div style={{fontFamily: SG, fontWeight: 700, fontSize: 34, color: INK, textAlign: 'center', marginTop: 10}}>Scan to follow</div></Glass></div>}
+  </>
+);
+
+const Diagram: React.FC<{kind: string; f: number}> = ({kind, f}) => {
+  const r = (n: number) => { const x = Math.sin(n * 91.7) * 43758.5453; return x - Math.floor(x); };
+  if (kind === 'bp') {
+    const k = interpolate(f, [8, 90], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+    const ang = Math.PI * (1 - (0.35 + 0.5 * k)); const half = 130 - 62 * k;
+    return (<svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+      <rect width="1920" height="1080" fill="#071018" />
+      <path d={`M760,${700 - half} C1100,${700 - half} 1500,${700 - half} 1920,${700 - half}`} stroke="#c9434f" strokeWidth="34" fill="none" />
+      <path d={`M760,${700 + half} C1100,${700 + half} 1500,${700 + half} 1920,${700 + half}`} stroke="#c9434f" strokeWidth="34" fill="none" />
+      {Array.from({length: 26}).map((_, i) => <ellipse key={i} cx={760 + ((r(i) * 1200 + f * (7 + 9 * k)) % 1200)} cy={700 + (r(i + 7) - 0.5) * (half * 1.5)} rx="24" ry="16" fill="#e8525f" opacity=".9" />)}
+      <path d="M1100,400 A260,260 0 0 1 1620,400" stroke="#24333d" strokeWidth="40" fill="none" />
+      <path d="M1100,400 A260,260 0 0 1 1620,400" stroke="#ff6b5a" strokeWidth="40" fill="none" strokeDasharray={`${817 * (0.35 + 0.5 * k)} 900`} />
+      <line x1="1360" y1="400" x2={1360 + Math.cos(ang) * 210} y2={400 - Math.sin(ang) * 210} stroke="#fff" strokeWidth="14" strokeLinecap="round" />
+      <text x="1360" y="470" textAnchor="middle" fill="#ffd36e" fontSize="56" fontWeight="700" fontFamily="sans-serif">BP ▲</text>
+    </svg>);
+  }
+  if (kind === 'blood') {
+    const k = interpolate(f, [10, 100], [0, 1], clamp);
+    return (<svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+      <rect width="1920" height="1080" fill="#071018" />
+      <rect x="0" y="560" width="1920" height="330" fill="#5a1520" />
+      <rect x="0" y="540" width="1920" height="24" fill="#c9434f" /><rect x="0" y="886" width="1920" height="24" fill="#c9434f" />
+      {Array.from({length: 90}).map((_, i) => <ellipse key={i} cx={(r(i) * 2000 + f * (11 - 8 * k) * (0.6 + r(i + 2))) % 2000 - 40} cy={590 + r(i + 5) * 270} rx="30" ry="19" fill={i % 3 ? '#e8525f' : '#b82f3e'} opacity={i < 40 ? 0.95 : k} />)}
+      <path d="M1500,120 C1500,120 1400,260 1400,330 a100,100 0 0 0 200,0 C1600,260 1500,120 1500,120Z" fill="#48b8e8" opacity={1 - 0.75 * k} />
+      <text x="1500" y="500" textAnchor="middle" fill="#ffd36e" fontSize="52" fontWeight="700" fontFamily="sans-serif">water ▼</text>
+    </svg>);
+  }
+  const grow = interpolate(f, [30, 60], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const dead = interpolate(f, [60, 140], [0, 1], clamp);
+  return (<svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+    <rect width="1920" height="1080" fill="#061019" />
+    <g transform={`translate(1330 560) scale(${1.02 + 0.05 * Math.sin(f / 18)})`}>
+      <path d="M-420,40 C-470,-190 -280,-330 -110,-300 C-20,-400 230,-370 300,-250 C450,-220 490,-20 390,90 C420,230 260,310 140,270 C80,350 -80,340 -120,270 C-270,330 -440,200 -420,40Z" fill="#12313f" stroke="#7fe3d6" strokeWidth="6" />
+      {['M-300,-60 C-200,-180 -80,-60 20,-160', 'M-260,120 C-120,40 -40,180 90,110', 'M60,-280 C40,-180 180,-170 170,-80', 'M150,200 C220,120 300,160 350,60'].map((d) => <path key={d} d={d} stroke="#2b6274" strokeWidth="14" fill="none" strokeLinecap="round" />)}
+      <circle cx="200" cy="-90" r={190 * dead} fill="#6b7079" opacity=".75" />
+      <path d="M-200,330 C-140,190 -110,80 10,10 C90,-40 160,-80 270,-130 M10,10 C90,40 180,70 300,40 M-110,110 C-180,30 -260,0 -330,-20" stroke="#e8525f" strokeWidth="26" fill="none" strokeLinecap="round" />
+      {Array.from({length: 18}).map((_, i) => { const t = ((i / 18) + f / 90) % 1; const x = -200 + 210 * t; const y = 330 - 320 * t; return <circle key={i} cx={x} cy={y} r="8" fill="#ffd0d4" />; })}
+      <circle cx="80" cy="-33" r={34 * grow} fill="#3b0a10" stroke="#ffd36e" strokeWidth="6" />
+    </g>
+  </svg>);
+};
+
+const Fast: React.FC<{f: number; s: Shot}> = ({f, s}) => {
+  const L = ['F', 'A', 'S', 'T'];
+  return (<div style={{position: 'absolute', left: 100, top: s.n ? 250 : 380}}>
+    <div style={{display: 'flex', gap: 26, marginLeft: s.n ? 0 : 340}}>{L.map((c, i) => { const on = !s.n || s.n === i + 1; const a = sp(f, i * 5); return <div key={c} style={{width: s.n ? 110 : 220, height: s.n ? 110 : 250, borderRadius: 26, display: 'grid', placeItems: 'center', fontFamily: SG, fontWeight: 800, fontSize: s.n ? 70 : 170, background: on ? '#d61f30' : 'rgba(255,255,255,.12)', color: '#fff', transform: `scale(${a * (on && s.n ? 1.12 : 1)})`, boxShadow: '0 14px 40px rgba(0,0,0,.5)'}}>{c}</div>; })}</div>
+    {s.n ? <><div style={{...txt, fontSize: 190, marginTop: 40, opacity: sp(f, 8)}}>{s.t}</div><div style={{...txt, fontSize: 62, color: GOLD2, maxWidth: 900, opacity: sp(f, 16)}}>{s.t2}</div></> : null}
+  </div>);
+};
+
+const Clock: React.FC<{f: number; s: Shot}> = ({f, s}) => {
+  const k = interpolate(f, [6, 100], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return (<div style={{position: 'absolute', inset: 0, textAlign: 'center'}}>
+    <svg width="460" height="460" viewBox="0 0 460 460" style={{position: 'absolute', left: 730, top: 170}}>
+      <circle cx="230" cy="230" r="200" fill="rgba(5,9,12,.7)" stroke="#24333d" strokeWidth="30" />
+      <circle cx="230" cy="230" r="200" fill="none" stroke="#ff6b5a" strokeWidth="30" strokeDasharray={`${1256 * 0.375 * k} 1300`} transform="rotate(-90 230 230)" />
+      <line x1="230" y1="230" x2={230 + Math.sin(k * 0.375 * Math.PI * 2) * 160} y2={230 - Math.cos(k * 0.375 * Math.PI * 2) * 160} stroke="#fff" strokeWidth="12" strokeLinecap="round" />
+    </svg>
+    <div style={{...txt, position: 'absolute', width: '100%', top: 660, fontSize: 150}}>{s.t}</div>
+    <div style={{...txt, position: 'absolute', width: '100%', top: 850, fontSize: 56, color: GOLD2}}>{s.t2}</div>
+  </div>);
+};
+
+const Overlay: React.FC<{s: Shot; f: number}> = ({s, f}) => {
+  switch (s.ov) {
+    case 'hex': case 'hex3': return <HexOv f={f} s={s} />;
+    case 'list': return <ListOv f={f} hot={s.t === 'hot'} />;
+    case 'calc': return <Calc f={f} s={s} />;
+    case 'hook': return <Title f={f} t={s.t} t2={s.t2} size={190} red />;
+    case 'title': return <Title f={f} t={s.t} t2={s.t2} size={110} />;
+    case 'big': return <Big f={f} t={s.t ?? ''} />;
+    case 'chips': return <Chips f={f} t={s.t} t2={s.t2} />;
+    case 'count': return <Count f={f} t={s.t} t2={s.t2} size={200} />;
+    case 'dots': return <Dots f={f} t={s.t} t2={s.t2} />;
+    case 'dates': return <Dates f={f} t={s.t} t2={s.t2} />;
+    case 'chain': return <Chain f={f} />;
+    case 'check': return <Check f={f} />;
+    case 'incub': return <Incub f={f} />;
+    case 'levels': return <Levels f={f} />;
+    case 'step': return <Step f={f} n={s.n} t={s.t} t2={s.t2} lb={s.lb} />;
+    case 'note': return <Note f={f} t={s.t} t2={s.t2} />;
+    case 'fast': return <Fast f={f} s={s} />;
+    case 'clock': return <Clock f={f} s={s} />;
+    case 'end': return <End f={f} />;
+    case 'end2': return <End f={f} two />;
+    default: return null;
+  }
+};
+
+const Virion: React.FC<{f: number}> = ({f}) => {
+  const n = 46; const rot = f * 0.25; const pulse = 1 + 0.025 * Math.sin(f / 14);
+  return (
+    <svg width="640" height="640" viewBox="-380 -380 760 760" style={{position: 'absolute', right: 50, top: 300, filter: 'drop-shadow(0 0 60px rgba(255,120,90,.35))', transform: `scale(${pulse})`}}>
+      <defs>
+        <radialGradient id="vg" cx="38%" cy="32%" r="75%"><stop offset="0" stopColor="#ffd6a8" /><stop offset=".45" stopColor="#ff7a59" /><stop offset="1" stopColor="#7a1730" /></radialGradient>
+        <radialGradient id="vh" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ff9a6a" stopOpacity=".35" /><stop offset="1" stopColor="#ff9a6a" stopOpacity="0" /></radialGradient>
+      </defs>
+      <circle r="370" fill="url(#vh)" />
+      {Array.from({length: n}).map((_, i) => { const a = (i / n) * Math.PI * 2 + (rot * Math.PI) / 180; const r1 = 170, r2 = 250 + 14 * Math.sin(f / 10 + i); return <g key={i}><line x1={Math.cos(a) * r1} y1={Math.sin(a) * r1} x2={Math.cos(a) * r2} y2={Math.sin(a) * r2} stroke="#ffb347" strokeWidth="9" strokeLinecap="round" opacity=".9" /><circle cx={Math.cos(a) * (r2 + 8)} cy={Math.sin(a) * (r2 + 8)} r="16" fill="#ffd36e" /></g>; })}
+      <circle r="190" fill="url(#vg)" stroke="rgba(255,255,255,.35)" strokeWidth="3" />
+      {Array.from({length: 9}).map((_, i) => <circle key={'b' + i} cx={Math.cos(i * 2.4 + f / 60) * 90} cy={Math.sin(i * 1.7 + f / 70) * 90} r={14 + (i % 3) * 8} fill="rgba(122,23,48,.55)" />)}
+    </svg>
+  );
+};
+const Backdrop: React.FC<{f: number; vir?: boolean; transparent?: boolean}> = ({f, vir, transparent}) => {
+  const r = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  return (
+    <AbsoluteFill style={{background: transparent ? 'transparent' : 'radial-gradient(ellipse at 72% 45%, #123a42 0%, #08181e 60%, #05090c 100%)'}}>
+      <svg width="1920" height="1080" viewBox="0 0 1920 1080">
+        {Array.from({length: 70}).map((_, i) => { const y = ((r(i + 3) * 1080 - f * (0.4 + r(i) * 0.9)) % 1080 + 1080) % 1080; return <circle key={i} cx={650 + r(i + 9) * 1250} cy={y} r={2 + r(i + 5) * 5} fill={i % 7 === 0 ? AMB : '#7fe3d6'} opacity={0.12 + 0.25 * r(i + 1)} />; })}
+        {[260, 420, 600, 800].map((rad, i) => <circle key={rad} cx="1400" cy="540" r={rad + 8 * Math.sin(f / 22 + i)} fill="none" stroke="#5ad1c7" strokeOpacity=".16" strokeWidth="2" />)}
+      </svg>
+      {(vir || !transparent) && <Virion f={f} />}
+    </AbsoluteFill>
+  );
+};
+
+const Tally: React.FC<{f: number; n: number}> = ({f, n}) => {
+  const big = n < 10; const cols = big ? n : 9; const w = big ? 92 : 62; const h = big ? 250 : 34;
+  return (
+    <div style={{position: 'absolute', right: 110, top: big ? 420 : 620, display: 'grid', gridTemplateColumns: `repeat(${cols}, ${w}px)`, gap: big ? 28 : 24}}>
+      {Array.from({length: n}).map((_, i) => {
+        const k = interpolate(f, [8 + i * (big ? 7 : 1.6), 16 + i * (big ? 7 : 1.6)], [0, 1], clamp);
+        return <div key={i} style={{width: w, height: h, borderRadius: 60, opacity: k, transform: `scale(${0.4 + 0.6 * k}) translateY(${Math.sin((f + i * 9) / 14) * 4}px)`, background: 'linear-gradient(180deg,#ff6b6b 0 50%,#f4ead2 50% 100%)', boxShadow: '0 0 26px rgba(255,90,90,.45)'}} />;
+      })}
+    </div>
+  );
+};
+
+const Hex: React.FC<{f: number; d: number; label: string; size: number}> = ({f, d, label, size}) => {
+  const k = interpolate(f, [d, d + 10], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.8))});
+  return (
+    <div style={{width: size, height: size * 1.1, clipPath: 'polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)', background: 'linear-gradient(160deg,#ff5a5a,#b3121f)', opacity: Math.min(1, k * 1.5), transform: `scale(${k}) rotate(${(1 - k) * -18}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', color: '#fff', fontFamily: SG, fontWeight: 800, fontSize: size * 0.19, lineHeight: 1.05, padding: size * 0.08}}>{label}</div>
+  );
+};
+const HexOv: React.FC<{f: number; s: Shot}> = ({f, s}) => {
+  const seq = s.t === 'seq'; const single = s.ov === 'hex';
+  if (single) return (<><div style={{position: 'absolute', left: 90, top: 250, fontFamily: IS, fontSize: 110, color: INK, textShadow: '0 6px 30px #000'}}>{s.t}<div style={{fontSize: 62, color: GOLD2}}>{s.t2}</div></div><div style={{position: 'absolute', right: 140, top: 190}}><Hex f={f} d={14} size={330} label="HIGH SUGAR" /></div></>);
+  return (<div style={{position: 'absolute', left: 0, right: 0, top: 320, display: 'flex', gap: 80, justifyContent: 'center'}}>{['HIGH SUGAR', 'HIGH SALT', 'HIGH FAT'].map((l, i) => <Hex key={l} f={f} d={seq ? 40 + i * 48 : 4 + i * 22} size={360} label={l} />)}</div>);
+};
+const ListOv: React.FC<{f: number; hot: boolean}> = ({f, hot}) => (
+  <div style={{position: 'absolute', left: 90, top: 190, width: 820, background: 'rgba(250,246,235,.96)', borderRadius: 26, padding: '34px 46px', color: '#14151a', fontFamily: SG, boxShadow: '0 30px 70px rgba(0,0,0,.55)'}}>
+    <div style={{fontWeight: 800, fontSize: 40, letterSpacing: 3}}>INGREDIENTS</div>
+    <div style={{fontSize: 28, opacity: 0.65, marginBottom: 14}}>Listed by weight, biggest first (example)</div>
+    {['Refined wheat flour', 'Sugar', 'Glucose syrup', 'Edible oil', 'Salt', 'Maltodextrin'].map((x, i) => {
+      const k = interpolate(f, [6 + i * 9, 14 + i * 9], [0, 1], clamp);
+      const red = hot && /Sugar|Glucose|Malto/.test(x) && f > 60 + i * 6;
+      return <div key={x} style={{fontSize: 46, fontWeight: 700, opacity: k, transform: `translateX(${(1 - k) * -40}px)`, padding: '8px 18px', borderRadius: 14, background: red ? '#ff5a5a' : 'transparent', color: red ? '#fff' : '#14151a'}}>{i + 1}. {x}</div>;
+    })}
+  </div>
+);
+const Calc: React.FC<{f: number; s: Shot}> = ({f, s}) => {
+  const k = (d: number) => interpolate(f, [d, d + 10], [0, 1], clamp);
+  const num = s.n ? Math.round(interpolate(f, [70, 110], [0, s.n], clamp)) : null;
+  return (
+    <div style={{position: 'absolute', left: 110, right: 110, top: s.qr ? 430 : 300, textAlign: 'center', color: INK, fontFamily: IS, textShadow: '0 6px 30px #000'}}>
+      <div style={{fontSize: 110, opacity: k(4), transform: `translateY(${(1 - k(4)) * 40}px)`}}>{s.t}</div>
+      <div style={{margin: '26px auto', height: 8, width: 700 * k(24), background: 'linear-gradient(90deg,#ff5a5a,#ffd36e)', borderRadius: 8}} />
+      <div style={{fontSize: 74, color: GOLD2, opacity: k(34), transform: `translateY(${(1 - k(34)) * 40}px)`}}>{s.t2}</div>
+      {num !== null ? <div style={{fontSize: 190, color: '#ff5a5a', opacity: k(68)}}>= {num} g sugar</div> : null}
+    </div>
+  );
+};
+
+const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
+  const f = useCurrentFrame(); const e = Easing.inOut(Easing.sin)(Math.min(1, f / Math.max(1, len)));
+  if (s.src.startsWith('D:')) return <Diagram kind={s.src.slice(2)} f={f} />;
+  if (s.src === 'X') return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{overflow: 'hidden', background: '#05090c'}}><Img src={staticFile(`st/${s.bg}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.22 + 0.08 * e})`, filter: 'blur(5px) brightness(.45) saturate(1.1)'}} /></AbsoluteFill>
+      <Backdrop f={f} transparent />
+    </AbsoluteFill>
+  );
+  const k = Math.round(s.a * 10) % 4; // vary the camera move shot to shot
+  const punch = len > 4.2 * DR_FPS && f >= len / 2 ? 0.14 : 0;
+  const left = false;
+  const z = (left ? 0.16 : 0) + (k === 1 ? 1.34 - 0.13 * e : 1.2 + 0.13 * e) + punch;
+  const x = left ? 0 : k === 2 ? 30 - 60 * e : k === 3 ? -30 + 60 * e : 0;
+  return (
+    <AbsoluteFill style={{background: '#0b0c0f', overflow: 'hidden'}}>
+      <Img src={staticFile(`st/${s.src}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `translateX(${x}px) scale(${z})`, transformOrigin: left ? '0% 25%' : '55% 30%', filter: 'contrast(1.06) saturate(1.05)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(135deg, rgba(255,170,90,.12), rgba(40,150,160,.16))', mixBlendMode: 'soft-light'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,12,15,.8) 0%, rgba(11,12,15,.4) 45%, rgba(11,12,15,0) 70%)'}} />
+    </AbsoluteFill>
+  );
+};
+
+const ShotView: React.FC<{s: Shot; len: number}> = ({s, len}) => {
+  const f = useCurrentFrame();
+  const fade = interpolate(f, [0, 6], [0, 1], clamp);
+  const k = interpolate(f, [0, 8], [1, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <AbsoluteFill style={{opacity: fade, filter: `blur(${k * 6}px)`, transform: `scale(${1 + k * 0.05})`}}>
+      <Footage s={s} len={len} />
+      <Overlay s={s} f={f} />
+      {s.qr && <QrAd f={f} />}
+      {s.sub && <div style={{position: 'absolute', right: 70, top: 110, display: 'flex', gap: 16}}><Pill label="Subscribe" icon="🔔" f={f} d={20} hot /><Pill label="Share" icon="↗" f={f} d={30} /></div>}
+    </AbsoluteFill>
+  );
+};
+
+const Frame: React.FC<{s?: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,12,15,.6) 0%, rgba(11,12,15,0) 18%, rgba(11,12,15,0) 70%, rgba(11,12,15,.85) 100%)'}} />
+      <AbsoluteFill style={{boxShadow: 'inset 0 0 240px rgba(0,0,0,.5)'}} />
+      <Img src={staticFile('emblem.png')} style={{position: 'absolute', left: 60, top: 34, width: 54, height: 76, filter: 'drop-shadow(0 4px 14px rgba(0,0,0,.6))'}} />
+      <div style={{position: 'absolute', left: 128, top: 58, fontFamily: IS, fontSize: 28, letterSpacing: 6, color: GOLD2, textShadow: '0 3px 14px rgba(0,0,0,.7)'}}>LUMINA MEDICAL</div>
+      <div style={{position: 'absolute', left: 0, bottom: 0, height: 6, width: `${(f / DR_FRAMES) * 100}%`, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD})`}} />
+      <div style={{position: 'absolute', left: 40, bottom: 22, fontFamily: SG, fontWeight: 500, fontSize: 22, color: 'rgba(246,241,228,.85)'}}>Educational only, not medical advice · Sources: NHS, NICE NG128, The News Mill (Dec 2026)</div>
+      <div style={{position: 'absolute', right: 40, bottom: 22, fontFamily: SG, fontWeight: 600, fontSize: 22, color: GOLD2, textShadow: '0 2px 10px #000'}}>{s && s.src !== 'X' && !s.src.startsWith('D:') ? 'AI-generated visuals' : 'AI visuals and animation'}</div>
+    </>
+  );
+};
+
+export const StrokeLong: React.FC = () => {
+  const f = useCurrentFrame();
+  const cur = SHOTS.find((s) => f >= Math.round(s.a * DR_FPS) && f < Math.round(s.b * DR_FPS)) ?? SHOTS[SHOTS.length - 1];
+  return (
+    <AbsoluteFill style={{background: '#0b0c0f'}}>
+      <FontLoader /><FontLoader2 />
+      {SHOTS.map((s, i) => {
+        const from = Math.round(s.a * DR_FPS); const len = Math.round((s.b - s.a) * DR_FPS) + 6;
+        return <Sequence key={i} from={from} durationInFrames={len} layout="none"><ShotView s={s} len={len} /></Sequence>;
+      })}
+      <Frame s={cur} />
+    </AbsoluteFill>
+  );
+};
+
+export const StrokeThumb: React.FC = () => (
+  <AbsoluteFill style={{background: '#05090c', overflow: 'hidden'}}>
+    <FontLoader /><FontLoader2 />
+    <Img src={staticFile('st/K3.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'translateX(260px) scale(1.3)', transformOrigin: '45% 30%', filter: 'contrast(1.14) saturate(1.15)'}} />
+    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,9,12,.96) 0%, rgba(5,9,12,.8) 40%, rgba(5,9,12,0) 66%)'}} />
+    <div style={{position: 'absolute', left: 45, top: 55, fontFamily: SG, fontWeight: 800, fontSize: 56, color: '#fff', background: '#d61f30', padding: '8px 26px', borderRadius: 14}}>BRAIN STROKE</div>
+    <div style={{position: 'absolute', left: 45, top: 175, fontFamily: SG, fontWeight: 800, fontSize: 150, lineHeight: 1.0, color: '#fff', textShadow: '0 8px 0 rgba(0,0,0,.6)'}}>CUP<br />FELL?</div>
+    <div style={{position: 'absolute', left: 45, top: 505, fontFamily: SG, fontWeight: 800, fontSize: 80, color: '#ffd36e', textShadow: '0 6px 0 rgba(0,0,0,.6)'}}>20-SEC TEST</div>
+    <Img src={staticFile('emblem.png')} style={{position: 'absolute', right: 30, bottom: 26, width: 72, height: 101}} />
+  </AbsoluteFill>
+);

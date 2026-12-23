@@ -1,4 +1,5 @@
 import React from 'react';
+import {StrokeLong, DR_FRAMES as ST_FRAMES, StrokeThumb} from './lab/StrokeLong';
 import {Composition, AbsoluteFill} from 'remotion';
 import {PcosShort, PCOS_FRAMES} from './pcos/PcosShort';
 import {PcosLong, PL_FRAMES} from './pcoslong/PcosLong';
@@ -47,6 +48,8 @@ export const Root: React.FC = () => (
     <Composition id="GtaP2" component={GtaFull as any} width={W} height={H} fps={FPS} durationInFrames={GTA2_TOTAL} defaultProps={{part: 2}} />
     <Composition id="PcosShort" component={PcosShort} width={1080} height={1920} fps={30} durationInFrames={PCOS_FRAMES} />
     <Composition id="NipahThumb" component={NipahThumb} width={1280} height={720} fps={30} durationInFrames={1} />
+    <Composition id="StrokeLong" component={StrokeLong} durationInFrames={ST_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="COLong" component={COLong} durationInFrames={CO_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="COThumb" component={COThumb} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="LabelLong" component={LabelLong} width={1920} height={1080} fps={30} durationInFrames={DR_FRAMES} />
