@@ -20,7 +20,7 @@ jobs:
           K1: ${{ secrets.GEMINI_API_KEY }}
           K2: ${{ secrets.GEMINI_API_KEY_2 }}
           K3: ${{ secrets.GEMINI_API_KEY_3 }}
-          LANGS: "en hi"
+          LANGS: "en"
           CHUNK: "900"
         timeout-minutes: 120
         run: |
