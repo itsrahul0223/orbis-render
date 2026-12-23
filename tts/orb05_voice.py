@@ -32,11 +32,16 @@ if __name__ == "__main__":
             if os.path.exists(out): continue
             body = {"contents": [{"parts": [{"text": STYLE[lang] + "\n\n" + c}]}], "generationConfig": {"responseModalities": ["AUDIO"],
                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}}}
+            empty = 0
             while True:
                 try:
                     r = json.load(urllib.request.urlopen(urllib.request.Request(
                         f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent", data=json.dumps(body).encode(),
-                        headers={"x-goog-api-key": KEYS[k], "Content-Type": "application/json"}), timeout=600)); break
+                        headers={"x-goog-api-key": KEYS[k], "Content-Type": "application/json"}), timeout=600))
+                    if r["candidates"][0].get("content", {}).get("parts"): break
+                    empty += 1; print("EMPTY", r["candidates"][0].get("finishReason"), empty, flush=True)
+                    if empty > 3: raise SystemExit(f"STOPPED at {lang} part {i}: empty answers")
+                    time.sleep(30); continue
                 except urllib.error.HTTPError as e:
                     msg = e.read()[:160]
                     print("HTTP", e.code, "key", k, msg, flush=True)
