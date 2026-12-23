@@ -26,6 +26,8 @@ import {Xmas, XMAS_TOTAL} from './mmxmas/Xmas';
 import {GiftThumb} from './mmgift/Thumb';
 import {GymThumb} from './mmgym/Thumb';
 import {XmasThumb} from './mmxmas/Thumb';
+import {Bnpl, BNPL_TOTAL} from './mmbnpl/Bnpl';
+import {BnplThumb} from './mmbnpl/Thumb';
 import {RoVideo, RO_TOTAL_FRAMES} from './ro/Ro';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
@@ -64,9 +66,11 @@ export const Root: React.FC = () => (
     <Composition id="Gift" component={Gift} durationInFrames={GIFT_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Gym" component={Gym} durationInFrames={GYM_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="Xmas" component={Xmas} durationInFrames={XMAS_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="Bnpl" component={Bnpl} durationInFrames={BNPL_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="GiftThumb" component={GiftThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="GymThumb" component={GymThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="XmasThumb" component={XmasThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="BnplThumb" component={BnplThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Gold" component={Gold} durationInFrames={GOLD_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="RoFull" component={RoVideo} durationInFrames={RO_TOTAL_FRAMES} fps={30} width={1920} height={1080} />
   </>
