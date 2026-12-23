@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Fonts, FPS, Finish, Brand, ease, pop, rnd, Dust, Logo, GOLD, RED, GREEN, ICE, WHITE, HG, BD, IS} from '../mmret/theme';
 import {In, Big, Sm, Stamp, Note, count, BLUE} from '../mmret/gfx';
+import shots from './shots.json';
 import {Slide, SubButton, ShareButton, QrAd} from '../mmret/scenesE';
 
 export const GYM_TOTAL_S = 333;
@@ -14,9 +15,10 @@ const Panel: React.FC<{x: number; y: number; w: number; h: number; c?: string; o
 const Bar: React.FC<{x: number; y: number; w: number; p: number; c: string; label: string; val: string}> = ({x, y, w, p, c, label, val}) => <g><L x={x} y={y - 18} a="start" s={38} c={ICE}>{label}</L><rect x={x} y={y} width={Math.max(14, w * p)} height={90} rx={16} fill={c} /><L x={x + Math.max(14, w * p) + 30} y={y + 68} a="start" s={72} c={c} o={cl(p * 2)}>{val}</L></g>;
 const Treadmill: React.FC<{x: number; y: number; on: boolean; t: number}> = ({x, y, on, t}) => <g transform={`translate(${x} ${y})`} stroke={on ? GOLD : '#41537a'} strokeWidth="9" fill="none" strokeLinecap="round"><path d="M-70 40 H70 L80 60 H-80 Z M50 40 L70 -60 H30" />{on && <><circle cx={-6} cy={-70} r={18} /><path d={`M-10 -50 L-16 -5 M-16 -5 L${-40 + Math.sin(t * 9) * 26} 36 M-16 -5 L${10 - Math.sin(t * 9) * 26} 36 M-12 -35 L40 -40`} /></>}</g>;
 
+const Up: React.FC = () => { const t = useCurrentFrame() / FPS; return <span style={{color: GOLD}}>{Math.round(7200 * ease(0.1, 1.5, t)).toLocaleString('en-US')}</span>; };
 type S = (t: number) => React.ReactNode;
 const crowd = (lit: (i: number, t: number) => string, note?: string): S => (t) => <>
-  {Array.from({length: 144}).map((_, i) => <Person key={i} x={150 + (i % 24) * 70} y={430 + Math.floor(i / 24) * 105} k={0.62 * cl(pop(t - i * 0.01, 14))} c={lit(i, t)} />)}
+  {Array.from({length: 144}).map((_, i) => <Person key={i} x={150 + (i % 24) * 70} y={470 + Math.floor(i / 24) * 100} k={0.62 * cl(pop(t - i * 0.01, 14))} c={lit(i, t)} />)}
   {note && <L x={960} y={1030} s={40} c={ICE}>{note}</L>}
 </>;
 const price: S = (t) => <><Bar x={180} y={420} w={1200} p={ease(0.4, 1.6, t)} c={RED} label="Monthly plan: what each visit cost" val="$17+" /><Bar x={180} y={640} w={1200 * 10 / 17} p={ease(2.6, 3.8, t)} c={GREEN} label="Ten visit pass at the same gyms" val="$10" /></>;
@@ -27,7 +29,7 @@ type B = {a: number; title: React.ReactNode; ts?: number; svg?: S; note?: string
 const R = (s: string) => <span style={{color: RED}}>{s}</span>;
 const G = (s: string) => <span style={{color: GOLD}}>{s}</span>;
 const BEATS: B[] = [
-  {a: 0, title: <>{G('7,200')} members<br />for every club</>, ts: 104, svg: crowd((i, t) => (t > 2.6 + rnd(i) * 3 ? GOLD : '#31466e'), 'Planet Fitness: about 20.8M members ÷ 2,896 clubs (year end 2025)')},
+  {a: 0, title: <><Up /> members<br />for every club</>, ts: 104, svg: (t) => <g opacity={ease(2.4, 3.2, t)}><rect width={1920} height={1080} fill="rgba(6,11,22,.7)" />{crowd((i, u) => (u > 3.4 + rnd(i) * 2.5 ? GOLD : '#31466e'), 'Planet Fitness: about 20.8M members ÷ 2,896 clubs (year end 2025)')(t)}</g>},
   {a: 7.5, title: <>They will {R('not')} all come</>, svg: crowd((i, t) => (i % 9 === 4 ? GOLD : t > 2 + rnd(i) * 2 ? '#1b2742' : GOLD))},
   {a: 14.1, title: <>A new body<br />for the new year?</>, svg: (t) => <><Panel x={1120} y={330} w={620} h={620} c={GOLD} /><L x={1430} y={440} c={GOLD}>JANUARY</L><L x={1430} y={720} s={230}>1</L><g opacity={ease(4.6, 5.2, t)}><Panel x={180} y={600} w={760} h={260} c={RED} /><L x={560} y={710} s={60}>Monthly bill</L><L x={560} y={800} s={60} c={RED}>every month</L></g></>},
   {a: 21.5, title: <>Three things<br />before you sign</>, lines: [[0.8, 'Why you overpay', 'g'], [2.8, 'Why you stay', 'g'], [4.2, 'The one question to ask', 'r']]},
@@ -48,36 +50,44 @@ const BEATS: B[] = [
   {a: 189, title: <>Only {G('you')} changed</>, ts: 110, svg: (t) => <><Person x={1320} y={680} k={4.2} c={GOLD} /><L x={1320} y={960} c={ICE} o={ease(1, 1.6, t)}>same gym, same card</L></>},
   {a: 193.8, title: <>Why January<br />matters</>, lines: [[1.4, 'Expected visits: highest', 'g'], [4.6, 'Real visits: not happened yet', 'r'], [7.6, 'You price an imagined number']]},
   {a: 207.9, title: 'Money in first', svg: (t) => <>{[0, 1, 2].map((i) => <Coin key={i} x={1040 + i * 250} y={420 + 340 * ((t * 0.6 + i / 3) % 1)} r={60} t={t + i} />)}<Panel x={960} y={800} w={760} h={160} c={GOLD} /><L x={1340} y={900} s={60}>Revenue 2025: about $1.3B</L></>, lines: [[5, 'Mostly franchise clubs'], [8, 'Owners pay the company a share']]},
-  {a: 217.2, title: <>To be fair</>, lines: [[1, 'Cheap gym + you go = great deal', 'n'], [5, '$15 of real training is money well spent', 'n'], [7.6, 'Nobody is forced to stay home']], svg: (t) => <Treadmill x={1550} y={800} on t={t} />},
+  {a: 217.2, title: <>To be fair</>, lines: [[1, 'Cheap gym + you go = great deal', 'n'], [5, '$15 of real training is money well spent', 'n'], [7.6, 'Nobody is forced to stay home']], svg: (t) => <g transform="translate(1430 660)"><Panel x={-330} y={-300} w={660} h={600} c={GREEN} /><g transform="scale(2.2) translate(0 30)"><Treadmill x={0} y={0} on t={t} /></g><L x={0} y={-210} s={52} c={GREEN}>Member who goes</L><L x={0} y={268} s={52}>Good value</L></g>},
   {a: 226.8, title: <>It is not<br />only gyms</>, svg: (t) => <>{['Streaming', 'Apps', 'Boxes', 'Cloud'].map((n, i) => <g key={n} opacity={cl(pop(t - 0.6 - i * 0.7, 12))} transform={`translate(${1180 + (i % 2) * 340} ${480 + Math.floor(i / 2) * 270 + Math.sin(t * 2 + i) * 8})`}><Panel x={-150} y={-105} w={300} h={210} c={GOLD} /><L x={0} y={-10}>{n}</L><L x={0} y={60} s={34} c={RED}>auto renews</L></g>)}</>, lines: [[8, 'You pay first', 'g'], [10, 'You decide later whether to use it', 'r']]},
   {a: 242.3, title: <>What about<br />the law?</>, svg: (t) => <><line x1={260} y1={700} x2={260 + 1400 * ease(1, 12, t)} y2={700} stroke={ICE} strokeWidth="10" />{[['Rule written', '“click to cancel”', GOLD, 1.5], ['July 2025', 'court throws it out', RED, 13.3], ['March 2026', 'FTC starts again', GREEN, 17.5]].map(([h, s, c, at], i) => <g key={i} opacity={ease(Number(at), Number(at) + 0.6, t)}><circle cx={330 + i * 630} cy={700} r={34} fill={String(c)} /><L x={330 + i * 630} y={620} s={52} c={String(c)}>{h}</L><L x={330 + i * 630} y={800} s={40} c={ICE}>{s}</L></g>)}</>, note: 'Federal Register, 13 March 2026'},
   {a: 263.5, title: 'Until then', lines: [[0.6, 'Check your state law'], [2, 'Check your contract', 'g'], [3.6, 'Outside the US: check local rules']]},
-  {a: 269.8, title: 'Before January, 1', svg: steps(0), stamp: [3, 'COUNT YOUR REAL VISITS', 1150, 420]},
+  {a: 269.8, title: 'Before January, 1', svg: (t) => <>{steps(0)(t)}<g transform={`translate(1440 760) rotate(${-4 + Math.sin(t * 1.5) * 2})`} opacity={cl(t * 1.5)}><Panel x={-320} y={-200} w={640} h={400} c={GOLD} /><L x={0} y={-90} c={ICE}>TRY FIRST</L><L x={0} y={50} s={120} c={GOLD}>10 visits</L><L x={0} y={140} s={40} c={ICE}>day pass or visit pack</L></g></>, stamp: [3, 'COUNT YOUR REAL VISITS', 1150, 420]},
   {a: 275.5, title: 'Step 2', svg: steps(1), stamp: [4, 'COST ÷ REAL VISITS', 1150, 580]},
   {a: 284.9, title: 'Step 3', svg: steps(2), stamp: [3, 'HOW DO I CANCEL?', 1150, 740]},
   {a: 293.3, title: 'Step 4', svg: steps(3), stamp: [5, 'UNDER 4 VISITS? CANCEL', 1150, 900]},
-  {a: 303.1, title: 'One honest note', lines: [[0.8, 'Not medical or financial advice'], [3, 'Three gyms are not every gym']]},
-  {a: 310.2, title: <>They sell {G('access')}.<br />Your hope does the rest.</>, ts: 96, svg: (t) => <Treadmill x={960} y={800} on={false} t={t} />},
+  {a: 303.1, title: 'One honest note', svg: (t) => <g transform="translate(1450 640)" opacity={cl(t * 1.5)}><circle r={190 + Math.sin(t * 2) * 6} fill="none" stroke={GOLD} strokeWidth="16" /><L x={0} y={90} s={260} c={GOLD}>i</L></g>, lines: [[0.8, 'Not medical or financial advice'], [3, 'Three gyms are not every gym']]},
+  {a: 310.2, title: <>They sell {G('access')}.<br />Your hope does the rest.</>, ts: 96, svg: (t) => <g transform="translate(960 770)"><circle r={210 + Math.sin(t * 2.4) * 8} fill="rgba(12,20,36,.94)" stroke={GOLD} strokeWidth="8" /><g transform="scale(2.3) translate(0 8)"><Treadmill x={0} y={0} on={false} t={t} /></g>{[0, 1, 2].map((i) => <Coin key={i} x={-460 + i * 460 + (i === 1 ? 0 : 0)} y={i === 1 ? -500 : 40 + Math.sin(t * 3 + i) * 20} r={i === 1 ? 0.1 : 56} t={t + i} />)}</g>},
   {a: 314.6, title: <>When did you<br />{G('last go?')}</>, ts: 120, lines: [[1.6, 'Tell us in the comments', 'g'], [3.2, 'Follow Money Machine'], [4.6, 'Share it with a January friend']]},
   {a: 326, title: ''},
 ];
 const C: Record<string, string> = {g: GOLD, r: RED, n: GREEN};
+
+const SOFT = new Set([0, 1, 2, 3, 11, 19, 24, 26, 27, 28]);
+const Clip: React.FC<{file: string; d: number}> = ({file, d}) => { const t = useCurrentFrame() / FPS; return <AbsoluteFill style={{transform: `scale(${1.02 + 0.06 * Math.min(1, t / d)})`}}><OffthreadVideo muted src={staticFile('mmgym/v/' + file)} /></AbsoluteFill>; };
+const Footage: React.FC<{i: number; chart: boolean}> = ({i, chart}) => <>
+  {((shots as unknown as Record<string, [number, number, string][]>)[i] || []).map(([at, d, f]) => <Sequence key={f} from={Math.round(at * FPS)} durationInFrames={Math.round(d * FPS)}><Clip file={f} d={d} /><AbsoluteFill style={{background: chart && !SOFT.has(i) ? 'rgba(6,11,22,.6)' : 'linear-gradient(90deg, rgba(6,11,22,.74) 0%, rgba(6,11,22,.34) 45%, rgba(6,11,22,0) 100%)'}} /></Sequence>)}
+</>;
 
 const Beat: React.FC<{b: B; i: number}> = ({b, i}) => {
   const t = useCurrentFrame() / FPS;
   const en = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);
   const hue = ['#12244a', '#1c1636', '#0f2b33', '#2a1a22'][i % 4];
   return (
-    <AbsoluteFill style={{opacity: Math.min(1, 0.5 + t / 0.2)}}>
+    <AbsoluteFill>
       <AbsoluteFill style={{background: `radial-gradient(circle at ${68 + 8 * Math.sin(t * 0.3 + i)}% ${55 + 8 * Math.cos(t * 0.27)}%, ${hue} 0%, #080d18 68%)`}} />
       <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px)', backgroundSize: '96px 96px', backgroundPosition: `${t * 14}px ${t * 8}px`}} />
+      <Footage i={i} chart={!!b.svg} />
       <AbsoluteFill style={{transform: `translateX(${(1 - en) * (i % 2 ? -110 : 110)}px) scale(${1 + 0.015 * Math.min(1, t / 8)})`}}>
         <svg width="1920" height="1080" style={{fontFamily: BD}}>{b.svg?.(t)}</svg>
         {b.title && <In t={t - 0.1} x={110} y={170} dx={-90} dy={0} s={false}><div style={{display: 'flex', gap: 22}}><div style={{width: 9, borderRadius: 5, background: GOLD, boxShadow: `0 0 24px ${GOLD}`}} /><Big size={b.ts || 82}>{b.title}</Big></div></In>}
-        {(b.lines || []).map(([at, s, c], k) => <In key={k} t={t - at} x={140} y={(b.svg ? 470 : 440) + k * 130} dx={-90} dy={0}><div style={{display: 'inline-block', padding: '18px 34px', borderRadius: 18, background: 'rgba(12,20,36,.94)', borderLeft: `10px solid ${C[c || ''] || ICE}`, fontFamily: HG, fontWeight: 800, fontSize: 46, color: c ? C[c] : WHITE}}>{s}</div></In>)}
+        {(b.lines || []).map(([at, s, c], k) => <In key={k} t={t - at} x={140} y={(b.svg ? 470 : 440) + k * 130} dx={-90} dy={0}><div style={{display: 'inline-block', padding: '18px 34px', borderRadius: 18, background: 'rgba(12,20,36,.94)', borderLeft: `10px solid ${C[c || ''] || ICE}`, fontFamily: HG, fontWeight: 800, fontSize: 46, color: c ? C[c] : WHITE, position: 'relative', overflow: 'hidden', boxShadow: '0 14px 40px rgba(0,0,0,.45)'}}>{s}<div style={{position: 'absolute', left: 0, bottom: 0, height: 4, width: `${100 * ease(at + 0.15, at + 0.9, t)}%`, background: C[c || ''] || ICE}} /></div></In>)}
         {b.stamp && <Stamp t={t - b.stamp[0]} x={b.stamp[2]} y={b.stamp[3]} text={b.stamp[1]} color={GOLD} size={46} />}
         {b.note && <Note t={t - 1} text={b.note} />}
       </AbsoluteFill>
+      {t < 0.55 && i > 0 && <div style={{position: 'absolute', top: -200, bottom: -200, width: 260, left: -500 + 2800 * ease(0, 0.55, t), transform: 'skewX(-16deg)', background: 'linear-gradient(90deg, transparent, rgba(242,193,78,.28), rgba(255,255,255,.34), transparent)'}} />}
       {b.a === 326 && <><div style={{position: 'absolute', left: 0, right: 0, top: 160, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: ease(0, 0.6, t)}}><Logo size={200} /><Big size={104}>Money {R('Machine')}</Big><div style={{fontFamily: IS, fontStyle: 'italic', fontSize: 52, color: GOLD}}>how the money really works</div></div><div style={{position: 'absolute', left: 360, top: 660}}><SubButton t={t} at={0.8} scale={1.1} /></div><div style={{position: 'absolute', left: 1180, top: 656}}><ShareButton t={t} at={1.4} /></div><div style={{position: 'absolute', left: 0, right: 0, top: 890, textAlign: 'center'}}><Sm size={28}>Sources: DellaVigna & Malmendier 2006 · Planet Fitness annual report 2025 · Federal Register. AI-generated voice.</Sm></div></>}
     </AbsoluteFill>
   );
