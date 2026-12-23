@@ -1,24 +1,24 @@
 import React from 'react';
-import {AbsoluteFill, Img, Audio, staticFile, useCurrentFrame, Sequence, OffthreadVideo, Loop} from 'remotion';
+import {AbsoluteFill, Img, Audio, staticFile, useCurrentFrame, Sequence, OffthreadVideo} from 'remotion';
 import {Fonts, Logo, Captions, Vignette, SubPill, QrAd, SENT, FPS, ez, C, HEAD} from './kit';
 import * as D from './diagrams';
 import * as E from './eclipse';
 
 const N = SENT.length;
 export const ST06_FRAMES = Math.ceil((SENT[N - 1][2] + 3) * FPS);
-const Clip: React.FC<{n: string; t: number; text?: string; z?: number; from?: number}> = ({n, t, text, z = 1.1, from = 0}) => (
+// every footage file is used by exactly one scene and never loops (Rahul, 23 Dec)
+const Clip: React.FC<{n: string; t: number; text?: string; z?: number; credit?: string}> = ({n, t, text, z = 1.04, credit}) => (
   <AbsoluteFill style={{background: '#000'}}>
-    <Loop durationInFrames={Math.floor((7.9 - from) * FPS)}>
-      <OffthreadVideo src={staticFile(`st06/clips/${n}.mp4`)} muted startFrom={Math.round(from * FPS)} style={{width: 1920, height: 1080, objectFit: 'cover', transform: `scale(${z + t * 0.008})`, transformOrigin: z > 1.2 ? '50% 35%' : '0% 0%'}} />
-    </Loop>
+    <OffthreadVideo src={staticFile(`st06/clips/${n}.mp4`)} muted style={{width: 1920, height: 1080, objectFit: 'cover', transform: `scale(${z + t * 0.008})`}} />
     {text && <AbsoluteFill style={{background: 'linear-gradient(105deg, rgba(4,9,22,0.85) 0%, rgba(4,9,22,0.45) 32%, transparent 52%)'}} />}
     {text && <div style={{position: 'absolute', left: 90, top: 190, maxWidth: 900, fontFamily: HEAD, fontWeight: 700, fontSize: 84, color: C.ice, textShadow: '0 4px 24px #000', opacity: ez(0.3, 0.8, t)}}>{text}</div>}
+    {credit && <div style={{position: 'absolute', right: 90, top: 56, fontFamily: HEAD, fontSize: 28, color: 'rgba(232,241,255,0.75)', textShadow: '0 2px 8px #000'}}>{credit}</div>}
   </AbsoluteFill>
 );
 const S1 = ['Kanyakumari', 'Thiruvananthapuram'], S2 = [...S1, 'Kochi'], S3 = [...S2, 'Chennai'], S4 = [...S3, 'Mumbai'], S5 = [...S4, 'Bhopal'], S6 = [...S5, 'Delhi'], S7 = [...S6, 'Kolkata'], S8 = [...S7, 'Guwahati'], S9 = [...S8, 'Itanagar'];
 // [first sentence index, scene]
 const LIST: [number, (t: number) => React.ReactNode][] = [
-  [0, (t) => <E.Vanish t={t} />],
+  [0, (t) => <Clip n="n_ring" t={t} text="2 August 2027" credit="Real footage: NASA (2024 eclipse)" />],
   [1, (t) => <E.PathMap t={t} luxor />],
   [2, (t) => <E.BigText t={t} top="The headlines are calling it" big="Eclipse of the century" img="sunrise2" />],
   [3, (t) => <Clip n="c1_shawl" t={t} text="Will India go dark?" />],
@@ -41,12 +41,12 @@ const LIST: [number, (t: number) => React.ReactNode][] = [
   [28, (t) => <E.Distance t={t} step={0} />],
   [32, (t) => <E.Distance t={t} step={1} />],
   [33, (t) => <E.Distance t={t} step={2} />],
-  [34, (t) => <E.Spin t={t} />],
+  [34, (t) => <Clip n="n_epic" t={t} text="The shadow racing across Earth" credit="NASA EPIC, 2017 eclipse" />],
   [36, (t) => <Clip n="c3_torch" t={t} text="Where the headlines get it wrong" />],
   [37, (t) => <E.Bars t={t} record />],
   [39, (t) => <E.Year t={t} top="That eclipse crossed India" a="2009" b="Ask your parents" />],
-  [41, (t) => <Clip n="c1_shawl" t={t} z={1.5} from={2} text="Many watched the morning turn dark" />],
-  [42, (t) => <E.BigText t={t} top="So why the noise?" big="2027" img="sahara1" />],
+  [41, (t) => <E.BigText t={t} top="That morning" big="The sky went dark" img="hima3" />],
+  [42, (t) => <Clip n="n_jet" t={t} text="So why the noise about 2027?" credit="Real footage: NASA (2026 eclipse)" />],
   [44, (t) => <E.PathMap t={t} luxor />],
   [45, (t) => <E.Year t={t} top="Nothing longer on easy land until" a="2114" b="For most of us: the best chance ever" />],
   [48, (t) => <E.BigText t={t} top="Now" big="Your city" img="delhi1" />],
@@ -70,11 +70,11 @@ const LIST: [number, (t: number) => React.ReactNode][] = [
   [71, (t) => <E.NotSafe t={t} n={2} />],
   [72, (t) => <E.NotSafe t={t} n={3} />],
   [73, (t) => <E.Glasses t={t} />],
-  [74, (t) => <Clip n="c2_shadow" t={t} text="Better, and free" />],
+  [74, (t) => <E.BigText t={t} top="Or do something" big="Better, and free" img="thar0" />],
   [75, (t) => <E.Pinhole t={t} />],
   [77, (t) => <E.Pinhole t={t} result />],
   [78, (t) => <E.Leaves t={t} />],
-  [81, (t) => <Clip n="c3_torch" t={t} z={1.3} text="What about the things we hear?" />],
+  [81, (t) => <E.BigText t={t} top="What about" big="Things we hear?" img="bm" />],
   [82, (t) => <E.Myth t={t} items={['Food turns poisonous', 'Harmful new rays come out']} />],
   [84, (t) => <E.Myth t={t} items={['Same sunlight as any day', 'Risk: looking straight at it']} verdict="TRUE" />],
   [86, (t) => <E.Myth t={t} items={['The whole world goes dark', 'Gravity will change']} />],

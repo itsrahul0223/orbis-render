@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, Img} from 'remotion';
 import {Bg, C, HEAD, BODY, ez, pop, W, H} from './kit';
-import {na, Photo, Plate} from './diagrams';
+import {na, Photo} from './diagrams';
 
 const Title: React.FC<{t: number; at?: number; y?: number; size?: number; color?: string; children: React.ReactNode}> = ({t, at = 0.2, y = 70, size = 76, color = C.ice, children}) => (
   <div style={{position: 'absolute', left: 0, width: W, top: y, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: size, color, opacity: ez(at, at + 0.35, t), transform: `translateY(${(1 - pop(t, at)) * 34}px)`, textShadow: '0 4px 24px #000'}}>{children}</div>
@@ -248,7 +248,7 @@ export const IndiaMap: React.FC<{t: number; show: string[]; focus: string}> = ({
 
 /** eye cross-section with light focused on the retina */
 export const Retina: React.FC<{t: number; nopain?: boolean}> = ({t, nopain = false}) => (
-  <AbsoluteFill><Plate n="c3_torch" t={t} blur={18} dim={0.7} />
+  <AbsoluteFill><Photo n="moon3" t={t} dim={0.75} />
     <svg width={W} height={H} style={{position: 'absolute'}}>
       <Bite cx={260} cy={560} r={130} f={0.6} t={t} />
       <circle cx={1150} cy={580} r={300} fill="#f3e9e4" /><circle cx={1150} cy={580} r={270} fill="#8c3b4a" />
@@ -280,7 +280,7 @@ export const NotSafe: React.FC<{t: number; n: number}> = ({t, n}) => (
 );
 
 export const Glasses: React.FC<{t: number}> = ({t}) => (
-  <AbsoluteFill><Plate n="c1_shawl" t={t} blur={14} dim={0.6} />
+  <AbsoluteFill><Photo n="sunrise4" t={t} dim={0.5} />
     <svg width={W} height={H} style={{position: 'absolute'}}>
       <g transform={`translate(960 560) scale(${pop(t, 0.3)}) rotate(${Math.sin(t) * 2})`}>
         <path d="M -520 -150 H 520 V 130 H 110 Q 60 40 0 40 Q -60 40 -110 130 H -520 Z" fill="#f2f4f8" />
@@ -295,7 +295,7 @@ export const Glasses: React.FC<{t: number}> = ({t}) => (
 );
 
 export const Pinhole: React.FC<{t: number; result?: boolean}> = ({t, result = false}) => (
-  <AbsoluteFill><Plate n="c2_shadow" t={t} blur={12} dim={0.6} />
+  <AbsoluteFill><Photo n="delhi1" t={t} dim={0.65} />
     <svg width={W} height={H} style={{position: 'absolute'}}>
       <Bite cx={260} cy={330} r={110} f={0.45} t={t} />
       <g opacity={ez(0.3, 0.8, t)}><polygon points="760,330 850,370 850,830 760,790" fill="#b8884f" /><circle cx={806} cy={570} r={9} fill="#1a1206" /></g>
@@ -323,7 +323,7 @@ export const Leaves: React.FC<{t: number}> = ({t}) => (
 );
 
 export const Myth: React.FC<{t: number; items: string[]; verdict?: string}> = ({t, items, verdict = 'FALSE'}) => (
-  <AbsoluteFill><Plate n="c1_shawl" t={t} blur={10} dim={0.55} />
+  <AbsoluteFill><Photo n="hima0" t={t} dim={0.65} />
     <Title t={t} y={120} size={64}>Heard at home</Title>
     {items.map((s, i) => (
       <div key={s} style={{position: 'absolute', left: 260, top: 300 + i * 220, width: 1400, height: 170, borderRadius: 30, background: 'rgba(8,16,36,0.88)', border: `3px solid ${C.line}`, opacity: ez(0.2 + i * 1.4, 0.5 + i * 1.4, t), transform: `translateX(${(1 - pop(t, 0.2 + i * 1.4)) * -200}px)`}}>

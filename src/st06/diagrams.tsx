@@ -11,7 +11,7 @@ export const Photo: React.FC<{n: string; t: number; dim?: number; credit?: boole
   <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
     <Img src={na(n)} style={{width: W, height: H, objectFit: 'cover', transform: `scale(${1.06 + t * 0.012}) translateX(${-t * 4}px)`}} />
     <AbsoluteFill style={{background: `rgba(4,9,22,${dim})`}} />
-    {credit && <div style={{position: 'absolute', right: 24, top: 20, fontFamily: BODY, fontSize: 24, color: 'rgba(232,241,255,0.6)'}}>Photo: NASA</div>}
+    {credit && <div style={{position: 'absolute', right: 90, top: 56, fontFamily: BODY, fontSize: 24, color: 'rgba(232,241,255,0.6)'}}>Photo: NASA</div>}
   </AbsoluteFill>
 );
 // real SDO Sun photo, black sky removed by screen blend
