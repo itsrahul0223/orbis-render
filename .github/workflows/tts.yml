@@ -17,7 +17,7 @@ jobs:
         timeout-minutes: 10
       - name: voice (Gemini Charon, en + hi)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LANGS: "en hi"
           CHUNK: "900"
         timeout-minutes: 120
