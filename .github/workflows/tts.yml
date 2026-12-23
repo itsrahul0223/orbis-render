@@ -17,9 +17,9 @@ jobs:
         timeout-minutes: 10
       - name: voice (Gemini Charon, en + hi)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 }}
           LANGS: "en hi"
-          CHUNK: "1800"
+          CHUNK: "900"
         timeout-minutes: 120
         run: python tts/voice_st.py
       - name: trim + join
