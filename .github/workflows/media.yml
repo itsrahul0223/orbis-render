@@ -1,4 +1,4 @@
-on: {push: {branches: [st09-media2]}}
+on: {push: {branches: [st12-media]}}
 jobs:
   get:
     runs-on: ubuntu-latest
