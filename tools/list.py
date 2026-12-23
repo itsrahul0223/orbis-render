@@ -1,25 +1,29 @@
-L='''door.jpg|Persons hand touching a door handle in an indoor setting with low light.jpg
-pump1.jpg|Petrol pump, Nagpur, India.jpg
-pump2.jpg|Shankar Nagar Petrol Pump, Nagpur 2.jpg
-sweater.jpg|Dale of Norway sweater.jpg
-shoes.jpg|Supra Skytop Red Carpet shoes.jpeg
-seat.jpg|ZAZ-1103 Slavuta car rear passenger seat and upholstery.jpg
-balloon.jpg|Attractive-electric-force-between-hair-and-balloon.jpg
-fog.jpg|On a foggy winter morning.jpg
-fog2.jpg|Foggy JC Bose marg.jpg
-drops.jpg|Condensation on a window at sunset.jpg
-socket.jpg|Railway coaches of India manufactured in Aug 2019 IMG 20200103 064238 01.jpg
-spark1.jpg|Large Discharge Spheres on Quadruple Bonetti Machine.jpg
-spark2.jpg|Spark With New Winquist Neutralizers (49693486901).jpg
-key.jpg|Closeup of a man's hand inserting a key into the door lock of a gate.jpg
-carout.jpg|Two law enforcement explorers get out of a car.jpg
-cardoor.jpg|Close-up of a car door handle.jpg
-cream.jpg|Woman applying cream to hand.jpg
-room.jpg|Nice living Room with homemade carpet.jpg
-summer.jpg|Summer Heat - panoramio.jpg
-door2.jpg|Köln, Hohe Domkirche St. Petrus, Türgriff -- 2010 -- 2983.jpg
-bolt.jpg|Cloud to ground lightning bangalore.jpg
-storm.webm|Cumulonimbus Lightning 2017-08-29 seen from Rende, Italy.webm
-fill.webm|Llenando el tanque de gasolina.webm
-lego.webm|Lego Wimshurst Sparking 11mm.webm
-demo.webm|Static electricity demonstration.webm'''
+L='''embers.jpg|Hot embers 2.jpg
+glut.webm|Glut2007-10-16.ogv
+redcoal.webm|Red charcoal.ogv
+briq.webm|BurningOgatan(JapaneseBriquetteCharcoal).theora.ogv
+aiims.jpg|AIIMS DELHI Building.jpg
+aiims2.jpg|AIIMS -New Delhi's Ward Block.jpg
+coal.jpg|Coal lumps.jpg
+coal1.jpg|Lump of coal.jpg
+rbc.jpg|Red Blood Cells Under Microscope.jpg
+rbctem.jpg|A red blood cell in a capillary, pancreatic tissue - TEM.jpg
+rbcflow.webm|Statistical-Dynamics-of-Flowing-Red-Blood-Cells-by-Morphological-Image-Processing-pcbi.1000288.s005.ogv
+geyser.jpg|Warmwatergeiser.jpg
+geyser2.jpg|Eurogas EURO 5000 chauffe-eau a gaz vue de face.jpg
+bath.jpg|Rooms on new Moscow houses 03.jpg
+coalarm.jpg|FA370 Carbon monoxide detector, The Hague (2019) 03.jpg
+smoke.jpg|Smoke detector, Russia (11).jpg
+ambul.jpg|Ambulance in India.jpg
+taxi.jpg|Yellow taxi of Kolkata.jpg
+taxidrv.jpg|Taxi driver in Kolkata, Yellow taxi, India.jpg
+glow.jpg|Gluehende Kohle (CloseUp) 001.JPG
+fog.jpg|Fog in Koil Pulwama.jpg
+hook.jpg|Door hook.jpg
+latch.jpg|Window Latch (16520414219).jpg
+brain.jpg|Model of a human brain, Europe, 1801-1850 Wellcome L0057095.jpg
+heart.jpg|Human heart model (cropped).jpg
+lung.jpg|Lung dissection model 1.jpg
+moon.jpg|Night moon with clouds.jpg
+wood.jpg|Wood logs stacked in a wheelbarrow near a fire pit in a rural outdoor setting.jpg
+mri.webm|Real-time MRI - Thorax.ogv'''
