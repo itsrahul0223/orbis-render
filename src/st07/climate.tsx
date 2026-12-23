@@ -1,7 +1,14 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, staticFile, random} from 'remotion';
-import {Bg, ez, pop, C, HEAD, BODY, W, H} from './kit';
+import {Bg as Plain, ez, pop, C, HEAD, BODY, W, H} from './kit';
 import {na} from './diagrams';
+
+// real orbit photo behind a graphic scene (one photo per scene, never reused)
+export const Back = React.createContext<string | null>(null);
+const Bg: React.FC<{t: number}> = ({t}) => {
+  const n = React.useContext(Back);
+  return n ? <Still n={n} t={t} dim={0.66} /> : <Plain t={t} />;
+};
 
 // text block; x is the centre unless left
 const T: React.FC<{x?: number; y: number; t: number; at?: number; size?: number; color?: string; left?: boolean; font?: string; children: React.ReactNode}> = ({x = 960, y, t, at = 0, size = 56, color = C.ice, left, font = HEAD, children}) => {
