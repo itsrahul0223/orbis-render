@@ -48,6 +48,8 @@ import {DollarEp, DOLLAREP_TOTAL} from './mmdol/DollarEp';
 import {DollarThumb} from './mmdol/Thumb';
 import {PopcornEp, POPCORNEP_TOTAL} from './mmpop/PopcornEp';
 import {PopcornThumb} from './mmpop/Thumb';
+import {SuperEp, SUPEREP_TOTAL} from './mmsup/SuperEp';
+import {SuperThumb} from './mmsup/Thumb';
 import {GlassThumb} from './mmgls/Thumb';
 import {McdThumb} from './mmmcd/Thumb';
 import {TixThumb} from './mmtix/Thumb';
@@ -103,6 +105,8 @@ export const Root: React.FC = () => (
     <Composition id="DollarThumb" component={DollarThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="PopcornEp" component={PopcornEp} durationInFrames={POPCORNEP_TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="PopcornThumb" component={PopcornThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="SuperEp" component={SuperEp} durationInFrames={SUPEREP_TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="SuperThumb" component={SuperThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="GlassThumb" component={GlassThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="TipsThumb" component={TipsThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="McdEp" component={McdEp} durationInFrames={MCDEP_TOTAL} fps={30} width={1920} height={1080} />
