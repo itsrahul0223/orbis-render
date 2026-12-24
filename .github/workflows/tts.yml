@@ -16,8 +16,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-        run: python tts/voice_fsu.py
-      - run: pip install -q faster-whisper && python tts/words.py
+        run: pip install -q faster-whisper && python tts/voice_batch.py
       - if: always()
         run: |
           git config user.name bot && git config user.email bot@users.noreply.github.com
