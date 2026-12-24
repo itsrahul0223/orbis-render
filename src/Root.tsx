@@ -1,6 +1,7 @@
 import {Ep08, Ep08Thumb, EP8} from './ep08/Ep08';
 import {Ep12, Ep12Thumb, EP12} from './ep12/Ep12';
 import {Ep13, Ep13Thumb, EP13} from './ep13/Ep13';
+import {Ep14, EP14} from './ep14/Ep14';
 import {Ep11, Ep11Thumb, EP11} from './ep11/Ep11';
 import {Ep09, Ep09Thumb, EP9} from './ep09/Ep09';
 import {Ep10, Ep10Thumb, EP10} from './ep10/Ep10';
@@ -58,6 +59,7 @@ export const Root: React.FC = () => (
       <Composition id="Ep12En" component={Ep12} durationInFrames={EP12} fps={30} width={1920} height={1080} />
       <Still id="Ep12Thumb" component={Ep12Thumb} width={1280} height={720} />
       <Composition id="Ep13En" component={Ep13} durationInFrames={EP13} fps={30} width={1920} height={1080} />
+      <Composition id="Ep14En" component={Ep14} durationInFrames={EP14} fps={30} width={1920} height={1080} />
       <Still id="Ep13Thumb" component={Ep13Thumb} width={1280} height={720} />
       <Composition id="Ep11En" component={Ep11} durationInFrames={EP11} fps={30} width={1920} height={1080} />
       <Still id="Ep11Thumb" component={Ep11Thumb} width={1280} height={720} />
