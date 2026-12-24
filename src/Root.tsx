@@ -1,5 +1,6 @@
 import React from 'react';
 import {MfLong, DR_FRAMES as MF_FRAMES, MfThumb} from './lab/MfLong';
+import {EdLong, DR_FRAMES as ED_FRAMES, EdThumb} from './lab/EdLong';
 import {BpLong, DR_FRAMES as BP_FRAMES, BpThumb} from './lab/BpLong';
 import {PkLong, DR_FRAMES as PK_FRAMES, PkThumb} from './lab/PkLong';
 import {AcidLong, DR_FRAMES as AC_FRAMES, AcidThumb} from './lab/AcidLong';
@@ -62,6 +63,8 @@ export const Root: React.FC = () => (
       <Composition id="StrokeThumb" component={StrokeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="MfLong" component={MfLong} durationInFrames={MF_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="MfThumb" component={MfThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="EdLong" component={EdLong} durationInFrames={ED_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="EdThumb" component={EdThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="BpLong" component={BpLong} durationInFrames={BP_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="BpThumb" component={BpThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="PkLong" component={PkLong} durationInFrames={PK_FRAMES} fps={30} width={1920} height={1080} />
