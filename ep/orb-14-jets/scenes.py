@@ -43,7 +43,7 @@ S=[
 ('In 2021, the government','2021 में सरकार',D('Paper',('a23b',50),head='The order',lines=['February 2021','83 Tejas Mark 1A','for the Indian Air Force'],foot='Summary, not the original document')),
 ('for about thirty six','कीमत करीब छत्तीस',Nu('te15','2nd Lt Andrea Valencia, USAF / DVIDS',k='PRICE OF THE ORDER',to=36000,pre='₹',sub='crore, about',c=GO,pos='70% 20%')),
 ('The first one was due','पहला jet 2024',P('te2','SrA Sabrina Fuller-Judd, USAF / DVIDS','The first jet: due in early 2024',k='THE PROMISE',z=1.55,pos='20% 60%')),
-('That date passed','वह तारीख निकल',D('Years',('gw',2),head='The date passed. Then another year. Then another.',**{'from':2023.5,'to':2027.2},ticks=[2024,2025,2026,2027],marks=[[2024.15,'DUE',G,0]],span=[2024.15,2026.95,R,.3,4.2],foot='Source: ThePrint')),
+('That date passed','वह तारीख निकल',D('Years',('gw',5),head='The date passed. Then another year. Then another.',**{'from':2023.5,'to':2027.2},ticks=[2024,2025,2026,2027],marks=[[2024.15,'DUE',G,0]],span=[2024.15,2026.95,R,.3,4.2],foot='Source: ThePrint')),
 ('And here is the strange','और अजीब बात',P('hang2','SSgt Angel Heraldez, USAF / DVIDS','The factory did not stop','THE STRANGE PART','Shown: a Tejas hangar in Bengaluru, February 2026')),
 ('It kept building','वह jet बनाती रही',D('Parked',('mir',1),head='Build. Park. Repeat.',n=25,step=.1,foot='Illustration')),
 ('Now look at the back','अब विमान के पिछले',C('bls',237.9,'Look at the back of the aircraft',note='Shown: a US fighter engine')),
