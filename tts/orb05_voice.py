@@ -1,9 +1,9 @@
 # Orbis Report ep05 voice (HOUSE-STANDARD VOICE RULE): ONE locked spec per language, pasted verbatim in every call.
 # en = Indian English narrator, hi = Devanagari Hindi (same narrator character), both Gemini TTS, free tier.
-# Keys: GEMINI_API_KEY_2 first, then GEMINI_API_KEY. When a key is rejected (quota) the next key takes over the SAME chunk.
+# Keys: GEMINI_API_KEY first, then _2, then _3. When a key is rejected (quota) the next key takes over the SAME chunk.
 # Finished parts (tts/out/<lang>/partNN.wav) are kept and skipped on re-run, so a later re-run only fills the gaps.
 import os, json, base64, wave, time, urllib.request, urllib.error
-KEYS = [os.environ[n] for n in ("GEMINI_API_KEY_3", "GEMINI_API_KEY_2", "GEMINI_API_KEY") if os.environ.get(n)]
+KEYS = [os.environ[n] for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(n)]
 MODEL = os.environ.get("TTS_MODEL", "models/gemini-2.5-flash-preview-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
 CH = int(os.environ.get("CHUNK", "1800"))
 STYLE = {
@@ -11,7 +11,7 @@ STYLE = {
        "Pace: measured, about 150 words per minute, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
        "Pronounce every number and place name the same way each time. Continue in exactly the same accent, pace and tone as every other part. "
        "Do not read this spec aloud. Read only the narration text that follows:",
- "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English words (India, Hormuz, refinery, barrel, dollar, LPG, cylinder, pipeline) pronounced exactly the way Indians say them, "
+ "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English words (India, Tejas, Kaveri, squadron, fighter jet, engine, radar, stealth, kilonewton) pronounced exactly the way Indians say them, "
        "same narrator character as the English track, educated newsreader tone, consistent throughout. Pace: measured, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
        "Continue in exactly the same accent, pace and tone as every other part. Do not read this spec aloud. Read only the narration text that follows:",
 }

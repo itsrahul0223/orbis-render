@@ -1,71 +1,73 @@
-India's emergency oil reserve can hold enough crude for about eight days.
-For cooking gas, the big underground caverns hold about two.
-In 2026, one narrow strip of sea was choked, and India had to find out what happens next.
-It kept the lights on. But it paid about forty one billion dollars extra. And the reason it survived is not the reserve.
+About twenty five new Indian fighter jets were built, and then parked. In the third week of December 2026, the Air Force still had not received even one of them.
+Many of them were waiting for one part. A part India has been trying to make for almost forty years.
+And while they waited, India's fighter fleet shrank to its smallest size in six decades.
+How does a country build the whole jet, and then get stuck on the engine?
 
-Look at the map of the Gulf. Between Iran and Oman, the sea narrows to about thirty three kilometres. This is the Strait of Hormuz.
-Before the crisis, forty to forty five percent of India's crude oil came through this gap.
-Cooking gas was even more exposed. India imported about sixty percent of its LPG, and around ninety percent of those imports came the same way.
-Do that sum slowly. More than half of the gas in Indian kitchens depended on one strip of water.
+Start with one number. Forty two. That is how many fighter squadrons India says it needs, in case it ever has to face China and Pakistan at the same time.
+One squadron is sixteen to eighteen jets.
+Today, India has twenty nine. Thirteen squadrons are missing. That is more than two hundred jets that exist on paper, but not in the sky.
+Pakistan is a far smaller country, and it has around twenty five.
 
-On the twenty eighth of February 2026, the United States and Israel struck Iran. Iran hit back across the region, and shipping through Hormuz nearly stopped.
-Oil jumped from the low seventies to more than one hundred and twenty dollars a barrel.
-In India, the first shock was not at the petrol pump. It was in the kitchen.
-Families rushed to book cylinders. At the peak, there were eighty nine lakh bookings in a single day.
+How did this happen? Part of the answer is this aircraft, the MiG twenty one.
+It joined India in 1963, and it fought in war after war.
+It should have retired long ago. But its replacement was always late. So young pilots kept flying a design older than their own parents.
+In September 2025, the last ones finally landed. And two more squadrons were gone.
 
-So why not just open the emergency reserve? Because it is small.
-India stores its strategic crude in giant caves cut into rock, at Visakhapatnam, Mangaluru and Padur. Together they can hold about five point three million tonnes.
-The rock itself is the tank. Water in the rock around the cave presses inward, and that pressure keeps the oil from leaking out.
-That sounds huge. But India burns through that much crude in roughly eight days. Some estimates say nine and a half.
-And when this crisis began, the caves were not even full. One study in April put Mangaluru at only about half.
-Now, the fair part. This is not all the oil in the country. Refineries and oil companies keep their own stocks. Add those, and the total is a little over seventy days.
-But company stocks are working stocks. They are already moving through pipes, tanks and ships. The reserve is the part you keep for the worst day.
-Cooking gas is weaker still. The two underground caverns hold about two days of use. Count every tank in the country, and it is about twenty two days.
+The replacement is called Tejas. It is small, it is light, and it was designed in India.
+In 2021, the government ordered eighty three of the improved version, the Mark One A, for about thirty six thousand crore rupees.
+The first one was due in early 2024. That date passed. Then 2025 passed. Then almost all of 2026.
+And here is the strange part. The factory did not stop. It kept building jets, and parking them.
 
-Now imagine day nine, with no new ships at all. Nothing explodes. Petrol pumps still open in the morning.
-But refineries would likely run slower to stretch what is left. Diesel would go first to trucks, trains, farms and hospitals. Queues would grow, and every price that travels by road would start to climb.
-India never reached that day in 2026. So the useful question is, how did it stay away from it?
+Now look at the back of the aircraft. This is the heart of the problem.
+The Tejas flies on an American engine, made by a company called GE. For this order, India bought ninety nine of them.
+The first engine arrived in March 2025. That is a year after the first jet was supposed to be ready.
+By December 2026, sixteen had been sent. Sixteen engines, for eighty three jets.
+To be fair, the engine is not the only reason. The radar comes from Israel, the electronic shield is Indian, and the software that makes them talk to each other was still being finished.
+But software can be fixed at home. An engine has to come from someone else's factory, in someone else's queue.
 
-It fought for time.
-First, the kitchen. On the eighth of March, the government ordered refineries to squeeze out as much cooking gas as possible. Daily output climbed from thirty five thousand tonnes to around fifty four thousand.
-Homes and hospitals came first. Restaurants and factories were cut back.
-Families in cities had to wait twenty five days between refills. In villages, forty five.
-Natural gas was rationed too. Fertiliser plants could get only up to seventy percent of their usual supply. That is a kitchen problem as well, only one harvest later.
+So why doesn't India just make its own?
+It tried. The engine is called Kaveri, after the river. The work was approved in 1986, and it was supposed to be ready by the end of 1996.
+A jet engine sounds simple. Pull in air, squeeze it, burn fuel, and throw it out of the back.
+But the gas inside can be hotter than the melting point of the metal it touches. And in that heat, small blades spin up to ten thousand times a minute.
+Each blade feels a pull as heavy as a double decker bus hanging from it.
+So why doesn't it melt? Because the blade is hollow. Cool air runs through it and leaks out of tiny holes, and a thin ceramic coat protects the skin. In the best engines, each blade is grown as one single crystal.
+Only a handful of countries can do this well. They will sell you the engine. They will not sell you the secret.
+Kaveri did run. But it was too heavy, and too weak. The Tejas needs about eighty five kilonewtons of push. In its older tests, Kaveri gave about seventy.
+In 2008, it was separated from the Tejas programme. The Indian jet went ahead with a foreign heart.
 
-Second, the price. The government cut the tax on petrol and diesel by ten rupees a litre, and held pump prices for more than two months.
-Then the increase came anyway. By June, petrol and diesel were up by about seven and a half rupees.
+If this is helping you, follow Orbis Report. Because the next part is what worries the Air Force most.
 
-Third, and this is what really saved India: it changed the map.
-Tankers came from Russia, America, Brazil, Algeria and more. India bought from about forty countries.
-In June, Russian oil alone reached about two point seven million barrels a day, more than half of everything India imported.
-That was not simply friendship. A temporary American waiver had allowed stranded Russian cargoes to be sold. In other words, India's escape route depended partly on someone else's permission.
-The share of crude that avoided Hormuz rose from fifty five percent to about seventy.
-The Gulf changed its map too. Saudi Arabia pushed seven million barrels a day across the desert, through a pipeline to the Red Sea.
+The number is not going to stay at twenty nine.
+Six squadrons of Jaguars are getting old. So are three squadrons of MiG twenty nines. They are due to start leaving towards the end of this decade. That is nine more squadrons.
+Just to stop the fall, and then climb, the Air Chief says India needs thirty six to forty new fighters every year.
+The Tejas factory is planning for about twenty.
+Do that sum. Even if everything goes right from tomorrow, Tejas alone gives India about half of what it needs.
 
-So India did not run dry. But look at the bill.
-From March to November, India paid about thirty eight billion dollars more for the same amount of oil. Add about three billion more for gas. That is forty one billion dollars.
-Spread across the country, it is nearly thirty dollars for every single Indian.
-You may not have seen that bill. You saw it as a bus fare, a plate of food, or a price that never came back down.
+Now look across the border.
+China's J twenty is a stealth fighter. It is shaped so that radar struggles to see it. One London research institute estimates that China builds about one hundred and twenty of them in a year.
+In other words, China may build in three months what India hopes to build in a year and a half.
+And there are reports that Pakistan wants a Chinese stealth jet too, and has sent pilots to China to train. India's Air Chief called that a cause for worry.
+India's own stealth fighter is planned to fly for the first time in 2029.
 
-And it is not over. In one week of December, the number of ships checked passing through Hormuz was still about eighty percent below normal.
-Oil itself is flowing far better than that, but it moves under guard, and at a price.
-Qatar has also said it will cut its contracted gas for India in 2027 by about a third.
+So is India defenceless? No. And this is where many videos stop being honest.
+India has more than two hundred and sixty Sukhois. It has the Rafale. And it has long range missiles on the ground that can hit an aircraft far away.
+The Air Chief put it this way. We have less numbers, but we are not weak.
+But numbers still matter, for one reason. Time. In a long war, jets need repair, pilots need sleep, and two borders need cover on the same night.
+A small fleet can win the first day. The real test is day ten.
 
-Now compare India with China. In January 2026, China was estimated to hold more than one point two billion barrels of crude on land.
-India's government storage is about thirty nine million. That is around thirty times less.
-The world's energy agency advises its members to keep ninety days of imports ready.
+So what is the plan? There are three parts.
+One. Get the Tejas moving. The engine maker is expected to send about twenty a year from 2027. In December 2026, the Air Force cleared the first five jets for handover, even though some work on them was still left. It wants a full squadron by the end of March.
+Two. Buy time with money. India is negotiating for one hundred and fourteen more Rafales, and ninety four of them would be built in India. The price is about three and a quarter lakh crore rupees. In December, the deal was still not signed.
+Three. Build the heart at home. India wants to develop a new, much stronger engine with a foreign partner. But in one of the offers, production would begin only in 2036.
+And Kaveri is not dead. A version without the afterburner has passed its tests, and it is meant for a drone.
 
-Can India catch up? The plan exists.
-A new site at Chandikhol in Odisha. A bigger Padur. A new cavern at Mangaluru. And two more proposed, at Bina and at Bikaner, where oil could be stored inside salt.
-If all of it is built, the reserve could rise from about nine days to as many as forty.
-But here is the uncomfortable part. In one year, more than five thousand eight hundred crore rupees was set aside for this work. Only about one thousand crore was used.
-Rock takes years to dig. A crisis takes one night.
+Now look at that list again. The first part depends on America. The second depends on France. And the third could take ten years.
+That is the real lesson of those jets waiting in a factory. You can build the body in a few years. The heart takes a generation.
+China learned this too. For years, its fighters flew on Russian engines, and its own early engines were unreliable. It kept spending, kept failing, and kept going. Today, its stealth jets fly on Chinese engines.
+India's engine never got that kind of money, or that kind of patience.
 
-And oil in a cave is only half of the answer. Every electric bus, every solar panel, every kitchen that moves to piped gas or electric cooking is oil and gas India does not have to ship in.
-That is a reserve too. It just doesn't look like one.
+So the next time a Tejas roars over your head, enjoy it. It deserves the applause.
+Then ask one question. Whose engine is making that sound?
 
-So the real question is not whether India can survive eight days. It did far more than that.
-The question is how much the next closed strait will cost, and whether India will still be digging when it happens.
-
-If this helped you see what is behind your gas cylinder, follow Orbis Report, and share it with one person who pays the bills at home.
-And tell me in the comments: what should India build first, bigger oil caves, or a life that needs less oil?
+If this made you look at the sky differently, follow Orbis Report, and share it with one person who loves fighter jets.
+And tell me in the comments. Should India buy more jets now, or spend that money on its own engine?
