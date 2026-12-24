@@ -24,9 +24,9 @@ def chunks(lang):
     if cur: out.append(cur)
     return out
 if __name__ == "__main__":
-    assert KEYS, "no Gemini key secret set"; k = 0
+    assert KEYS, "no Gemini key secret set"; k = 0; left = []
     for lang in os.environ.get("LANGS", "en hi").split():
-        k = 0; MODEL = MODELS[0]; cs = chunks(lang); d = f"tts/out/{lang}"; os.makedirs(d, exist_ok=True); print(lang, "chunks:", [len(c) for c in cs], flush=True)
+        k = 0; MODEL = MODELS[0]; cs = chunks(lang); d = f"tts/out/{lang}"; os.makedirs(d, exist_ok=True); mf = f"{d}/model.txt"; MODEL = open(mf).read().strip() if os.path.exists(mf) else MODEL; print(lang, "chunks:", [len(c) for c in cs], flush=True)
         for i, c in enumerate(cs):
             out = f"{d}/part{i:02d}.wav"
             if os.path.exists(out): continue
@@ -48,9 +48,12 @@ if __name__ == "__main__":
                     if k + 1 < len(KEYS): k += 1; print("switching to key", k, flush=True); continue
                     # One model per language, so the voice does not change inside a video.
                     if i == 0 and MODELS.index(MODEL) + 1 < len(MODELS): MODEL = MODELS[MODELS.index(MODEL) + 1]; k = 0; print("switching to", MODEL, flush=True); continue
-                    raise SystemExit(f"STOPPED at {lang} part {i}: all keys out of quota/error. Finished parts are committed; re-run after the daily reset.")
+                    print(f"STOPPED at {lang} part {i}: all keys out of quota/error. Finished parts are committed; re-run after the daily reset.", flush=True); left.append(lang); break
                 except Exception as e:
                     print("ERR", repr(e)[:160], flush=True); time.sleep(20); continue
+            if lang in left: break
+            open(mf, "w").write(MODEL)
             pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
             print("OK", lang, i, f"{len(pcm)/48000:.0f}s key{k} {MODEL}", flush=True); time.sleep(25)
+    if left: raise SystemExit(f"unfinished: {left}")
