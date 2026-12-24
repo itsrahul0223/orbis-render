@@ -30,7 +30,8 @@ export const Years: React.FC<any> = ({head, foot, from, to, marks, ticks, bg, cr
 // jet engine from the side. stage 1 air in, 2 squeeze, 3 burn, 4 out of the back; 5 all
 export const Engine: React.FC<any> = ({head, foot, times = [0.2, 1, 2, 3], hot, bg, cr, len, weak}) => { const t = useT(); const on = times.map((d: number) => ap(t, d, 0.4)); const spin = t * (weak ? 300 : 620); const L = ['PULL IN', 'SQUEEZE', 'BURN', 'THROW OUT']; const LX = [370, 720, 1080, 1520];
   const blades = (x: number, h: number, n: number, k: number, c: string) => Array.from({length: n}).map((_, i) => { const y = Math.sin(((spin + i * (360 / n)) * Math.PI) / 180) * h; return <line key={k + '-' + i} x1={x - 8} x2={x + 8} y1={590} y2={590 + y} stroke={c} strokeWidth={9} strokeLinecap="round" opacity={0.92} />; });
-  return <Frame head={head} foot={foot} bg={bg} cr={cr} len={len} dim={0.25}><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stopColor="#fff3b0" /><stop offset="0.3" stopColor="#ff9a3c" /><stop offset="1" stopColor="#ff4a2a" stopOpacity="0" /></linearGradient><linearGradient id="cs" x1="0" x2="1"><stop offset="0" stopColor="#8ea2bf" /><stop offset="0.55" stopColor="#6f7f97" /><stop offset="1" stopColor="#a86a4b" /></linearGradient></defs>
+  const zm = hot ? io(t, 0.3, 2.2) : 0; const heat = io(t, 2.2, 1.6); return <Frame head={head} foot={foot} bg={bg} cr={cr} len={len} dim={0.25}><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stopColor="#fff3b0" /><stop offset="0.3" stopColor="#ff9a3c" /><stop offset="1" stopColor="#ff4a2a" stopOpacity="0" /></linearGradient><linearGradient id="cs" x1="0" x2="1"><stop offset="0" stopColor="#8ea2bf" /><stop offset="0.55" stopColor="#6f7f97" /><stop offset="1" stopColor="#a86a4b" /></linearGradient></defs>
+    <g transform={`translate(${mix(960, 960, zm)} ${mix(590, 495, zm)}) scale(${mix(1, 1.75, zm)}) translate(${-mix(960, 1120, zm)} -590)`}>
     <path d="M 270 390 C 520 380 700 420 900 440 L 1180 430 C 1290 420 1340 450 1400 470 L 1400 710 C 1340 730 1290 760 1180 750 L 900 740 C 700 760 520 800 270 790 Z" fill="#0c1526" stroke="url(#cs)" strokeWidth={22} />
     <g opacity={on[0]}>{Array.from({length: 14}).map((_, i) => { const u = (t * 0.9 + i / 14) % 1; const y = 430 + ((i * 53) % 320); return <path key={i} d={`M ${70 + u * 230} ${y} h 60 m -18 -12 l 18 12 l -18 12`} stroke={WATER} strokeWidth={7} fill="none" strokeLinecap="round" opacity={1 - u} />; })}</g>
     {[330, 385].map((x, k) => <g key={x}>{blades(x, 185, 14, k, '#b9cbe6')}</g>)}
@@ -39,7 +40,9 @@ export const Engine: React.FC<any> = ({head, foot, times = [0.2, 1, 2, 3], hot, 
     {[1180, 1245].map((x, k) => <g key={x}>{blades(x, 135, 12, 30 + k, hot ? '#ff7a3c' : '#d9a066')}</g>)}
     <rect x={250} y={570} width={1060} height={40} rx={20} fill="#c5d0e2" /><path d="M 250 570 L 200 590 L 250 610 Z" fill="#e8eefb" />
     <g opacity={on[3]}><path d={`M 1400 480 L ${1860 + 30 * Math.sin(t * 25)} ${520 + 10 * Math.sin(t * 13)} L ${1880 + 25 * Math.sin(t * 31)} 660 L 1400 700 Z`} fill="url(#fl)" opacity={weak ? 0.45 : 0.95} /></g>
-    {L.map((l, i) => <T key={l} x={LX[i]} y={900} s={48} c={[WATER, '#8fb4e8', '#ff9a3c', RED][i]} o={on[i]}>{l}</T>)}</Frame>; };
+    {hot && <ellipse cx={1190} cy={590} rx={150} ry={170} fill="#ff5a2a" opacity={zm * (0.16 + 0.07 * Math.sin(t * 7))} />}</g>
+    {hot && <g opacity={ap(t, 1.9)}><rect x={300} y={895} width={1320} height={56} rx={28} fill="#0d1c36" stroke="#8ea2bf" strokeWidth={4} /><rect x={300} y={895} width={mix(60, 1290, heat)} height={56} rx={28} fill="#ff7a3c" /><line x1={1130} x2={1130} y1={872} y2={972} stroke="#fff" strokeWidth={8} /><T x={1130} y={855} s={42}>METAL MELTS</T><T x={330} y={860} a="start" s={42} c="#ff9a3c">GAS TEMPERATURE</T></g>}
+    {!hot && L.map((l, i) => <T key={l} x={LX[i]} y={900} s={48} c={[WATER, '#8fb4e8', '#ff9a3c', RED][i]} o={on[i]}>{l}</T>)}</Frame>; };
 
 // one turbine blade. mode: bus (the pull), hollow (cooling), crystal (grown as one)
 const BL = 'M -90 -250 C 10 -290 110 -250 120 -200 L 105 190 L -105 190 Z';
