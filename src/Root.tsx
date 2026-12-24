@@ -1,3 +1,4 @@
+import {Fsu30, FSU30_TOTAL, FsuThumb30} from './fsu30/Fsu30';
 import {Fsu29, FSU29_TOTAL, FsuThumb29} from './fsu29/Fsu29';
 import {Fsu28, FSU28_TOTAL, FsuThumb28} from './fsu28/Fsu28';
 import {Fsu27, FSU27_TOTAL, FsuThumb27} from './fsu27/Fsu27';
@@ -62,6 +63,8 @@ export const Root: React.FC = () => (
     <Composition id="Fsu28" component={Fsu28} width={1080} height={1920} fps={30} durationInFrames={FSU28_TOTAL} />
     <Composition id="FsuThumb29" component={FsuThumb29} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="Fsu29" component={Fsu29} width={1080} height={1920} fps={30} durationInFrames={FSU29_TOTAL} />
+    <Composition id="FsuThumb30" component={FsuThumb30} width={1080} height={1920} fps={30} durationInFrames={1} />
+    <Composition id="Fsu30" component={Fsu30} width={1080} height={1920} fps={30} durationInFrames={FSU30_TOTAL} />
     <Composition id="FsuThumb24" component={FsuThumb24} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="Fsu24" component={Fsu24} width={1080} height={1920} fps={30} durationInFrames={FSU24_TOTAL} />
     <Composition id="FsuThumb23" component={FsuThumb23} width={1080} height={1920} fps={30} durationInFrames={1} />
