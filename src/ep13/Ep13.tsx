@@ -38,7 +38,7 @@ const SC: any[] = [
   [Cave, {cam: [1, 1.04, 960, 600], head: 'Water pressure keeps the oil in', lvl: 0.85, water: true, foot: 'Simplified diagram'}],
   [Clip, {clip: 'tanks', title: 'That sounds huge', note: 'Shown: fuel tanks above ground', credit: 'Toàn BDS · Pexels'}],
   [Clip, {clip: 'highway', head: 'India burns through it in', big: 'about 8 days', credit: 'aksinfo7 universe · Pexels'}],
-  [Days, {head: 'Some estimates say', n: 9.5, half: true, step: 0.06, sub: '9½ days', bg: 'n_iss074e0343241'}],
+  [Days, {head: 'Some estimates say', n: 9.5, half: true, step: 0.06, sub: '9½ days', bg: 'clip:b28', cr: 'Toàn BDS · Pexels'}],
   [Cave, {cam: [1.5, 1.7, 1300, 720], head: 'And the caves were not even full', lvl0: 1, lvl: 0.6, foot: 'Illustration'}],
   [Cave, {cam: [1.15, 1.25, 960, 780], head: 'One study, April 2026', lvl0: 0.6, lvl: 0.5, name: 'MANGALURU', pct: 'about half full', foot: 'Source: Carnegie Endowment'}],
   P('essar', 'Abhisek Sarda · Vadinar refinery, Gujarat · CC BY 2.0', 'This is not all the oil in the country', 'NOW, THE FAIR PART'),
@@ -62,7 +62,7 @@ const SC: any[] = [
   [Clip, {clip: 'light', k: 'ONE', title: 'First, the kitchen', credit: 'Iman Gholamiyan · Pexels'}],
   [Paper, {head: 'The order to refineries', bg: 'clip:b50', cr: 'Tom Fisk · Pexels', lines: ['8 March 2026', 'LPG Control Order', 'Make as much cooking gas', 'as you can'], foot: 'Summary, not the original document'}],
   [Bars, {head: 'Cooking gas made every day', bg: 'clip:b51', cr: 'Tom Fisk · Pexels', items: [['Before', 0.62, WATER, '35,000 t'], ['After', 0.955, GREEN, '54,000 t']], foot: 'Source: Business Standard'}],
-  [Taps, {head: 'Who got gas first', bg: 'clip:b52', cr: 'astory sid · Pexels', items: [['Homes', 1, 0.1], ['Hospitals', 1, 0.6]], foot: 'Illustration'}],
+  [Taps, {head: 'Who got gas first', bg: 'clip:b52', cr: 'Salim Da · Pexels', items: [['Homes', 1, 0.1], ['Hospitals', 1, 0.6]], foot: 'Illustration'}],
   [Taps, {head: 'Who was cut back', bg: 'clip:b53', cr: 'Deep Pandey · Pexels', items: [['Restaurants', 0.3, 0.1], ['Factories', 0.3, 0.8]], foot: 'Illustration'}],
   [Num, {img: 'crowd', credit: 'fraboof · Hyderabad · CC BY-SA 2.0', k: 'CITIES: WAIT BETWEEN REFILLS', to: 25, suf: ' DAYS', sub: 'before the next cylinder'}],
   [Num, {img: 'chulha', credit: 'Vipingoyal · CC BY-SA 3.0', k: 'VILLAGES', from: 25, to: 45, suf: ' DAYS', sub: 'before the next cylinder'}],
@@ -116,7 +116,7 @@ const SC: any[] = [
   [Clip, {clip: 'freight', k: 'INDIA KEPT MOVING', title: 'It did far more than that', credit: 'Aakash Bhavsar · Pexels'}],
   [Clip, {clip: 'boats', title: 'What will the next closed strait cost?', note: 'Shown: Iranian boats surround a tanker in Hormuz, 2023', credit: 'US Navy, public domain'}],
   [Clip, {clip: 'quarry', title: 'Will India still be digging?', note: 'Shown: an excavator cutting rock', credit: 'Val А · Pexels'}],
-  [End, {bg: 'clip:b106', cr: 'astory sid · Pexels', }],
+  [End, {bg: 'clip:b106', cr: 'Iman Gholamiyan · Pexels', }],
   [End, {bg: 'clip:b107', cr: 'Kelly · Pexels', q: true}],
 ];
 const AT = timing.starts as number[];
