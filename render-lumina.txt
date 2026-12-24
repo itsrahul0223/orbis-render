@@ -1,1 +1,1 @@
-VitdLong ep/lumina-vd 4980 350
+AcidLong ep/lumina-acid 5385 350
