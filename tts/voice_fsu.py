@@ -11,10 +11,15 @@ for m in (MODEL,"models/gemini-2.5-flash-preview-tts","models/gemini-2.5-pro-pre
     for n in ("GEMINI_API_KEY","GEMINI_API_KEY_2","GEMINI_API_KEY_3"):
         k=os.environ.get(n)
         if not k: continue
-        try:
+        for a in range(4):
+          try:
+            if a: body["contents"][0]["parts"][0]["text"]="Read this aloud in a fast, playful, commanding voice:\n\n"+text
             r=json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{m}:generateContent",data=json.dumps(body).encode(),headers={"x-goog-api-key":k,"Content-Type":"application/json"}),timeout=600));print("used",m,n);break
-        except urllib.error.HTTPError as e:
+          except urllib.error.HTTPError as e:
             print(m,n,e.code,e.read()[:200])
+            if e.code!=400: break
+            time.sleep(4)
+        if r: break
     if r: break
 if not r: raise SystemExit("quota/error")
 pcm=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
