@@ -11,9 +11,8 @@ STYLE = {
        "Pace: measured, about 150 words per minute, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
        "Pronounce every number and place name the same way each time. Continue in exactly the same accent, pace and tone as every other part. "
        "Do not read this spec aloud. Read only the narration text that follows:",
- "hi": "VOICE SPEC (locked, same for every part): voice Charon. Natural spoken Hindi as in Delhi, with English words (India, Tejas, Kaveri, squadron, fighter jet, engine, radar, stealth, kilonewton) pronounced exactly the way Indians say them, "
-       "same narrator character as the English track, educated newsreader tone, consistent throughout. Pace: measured, a short pause before key numbers. Tone: calm, sharp, curious documentary narrator. "
-       "Continue in exactly the same accent, pace and tone as every other part. Do not read this spec aloud. Read only the narration text that follows:",
+ "hi": "Narrate the following in natural Delhi Hindi, as a calm, sharp, curious documentary narrator with an educated newsreader tone and a measured pace. "
+       "Say English words (Tejas, Kaveri, squadron, engine, kilonewton) the way Indians say them:",
 }
 def chunks(lang):
     paras = [p.strip() for p in open(f"tts/script_{lang}.txt", encoding="utf-8").read().split("\n\n") if p.strip()]
