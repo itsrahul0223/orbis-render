@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 5.04, T2 = 21.35, T3 = 37.38, T4 = 51.14, T_OUT = 67.93;
+const T1 = 3.77, T2 = 15.9, T3 = 28.45, T4 = 38.27, T_OUT = 52.49;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,48 +89,48 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'WATER ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const air: C16[] = [
-  {t: 5.04, file: 'dair.mp4', from: 0.0, rate: 1.25, p: 0.55, q: 0.45, z: 1.1, label: '🐩 A little white dog'},
-  {t: 6.13, file: 'dair.mp4', from: 1.5, rate: 1.067, p: 0.5, q: 0.5, z: 1.35, label: '🏊 A great swimmer'},
-  {t: 8.66, file: 'dair.mp4', from: 4.3, rate: 1.25, p: 0.5, q: 0.4, z: 1.7, label: '🐾 Paddle paddle'},
-  {t: 10.48, file: 'dair.mp4', from: 6.7, rate: 1.15, p: 0.5, q: 0.42, z: 1.3, label: '🤨 One problem'},
-  {t: 11.61, file: 'dair.mp4', from: 8.1, rate: 0.909, p: 0.5, q: 0.5, z: 1.35, label: '💧 Not in the water'},
-  {t: 13.59, file: 'dair.mp4', from: 10.0, rate: 0.943, p: 0.5, q: 0.52, z: 1.5, label: '✈️ Swimming in the AIR'},
-  {t: 15.71, file: 'dair.mp4', from: 12.7, rate: 0.486, p: 0.6, q: 0.75, z: 1.3, label: '⬇️ Pool is down there'},
-  {t: 17.56, file: 'dair.mp4', from: 13.7, rate: 0.736, p: 0.55, q: 0.55, z: 1.2, label: '🚕 Human taxi'},
-  {t: 20.14, file: 'dair.mp4', from: 15.7, rate: 1.25, p: 0.55, q: 0.5, z: 1.1, label: '😎 Easy swimming'}];
+  {t: 3.77, file: 'dair.mp4', from: 0.0, rate: 1.25, p: 0.55, q: 0.45, z: 1.1, label: '🐩 A little white dog'},
+  {t: 4.54, file: 'dair.mp4', from: 1.5, rate: 1.25, p: 0.5, q: 0.5, z: 1.35, label: '🏊 A great swimmer'},
+  {t: 6.29, file: 'dair.mp4', from: 4.3, rate: 1.25, p: 0.5, q: 0.4, z: 1.7, label: '🐾 Paddle paddle'},
+  {t: 7.5, file: 'dair.mp4', from: 6.7, rate: 1.238, p: 0.5, q: 0.42, z: 1.3, label: '🤨 One problem'},
+  {t: 8.55, file: 'dair.mp4', from: 8.1, rate: 1.25, p: 0.5, q: 0.5, z: 1.35, label: '💧 Not in the water'},
+  {t: 9.67, file: 'dair.mp4', from: 10.0, rate: 1.156, p: 0.5, q: 0.52, z: 1.5, label: '✈️ Swimming in the AIR'},
+  {t: 11.4, file: 'dair.mp4', from: 12.7, rate: 0.978, p: 0.6, q: 0.75, z: 1.3, label: '⬇️ Pool is down there'},
+  {t: 12.32, file: 'dair.mp4', from: 13.7, rate: 0.918, p: 0.55, q: 0.55, z: 1.2, label: '🚕 Human taxi'},
+  {t: 14.39, file: 'dair.mp4', from: 15.7, rate: 1.06, p: 0.55, q: 0.5, z: 1.1, label: '😎 Easy swimming'}];
 const lara: C16[] = [
-  {t: 21.35, file: 'dlara.mp4', from: 0, rate: 0.426, p: 0.4, q: 0.6, z: 1.1, label: '🐶 This is Lara'},
-  {t: 23.7, file: 'dlara.mp4', from: 1.1, rate: 0.989, p: 0.4, q: 0.6, z: 1.05, label: '🍼 Nine weeks old'},
-  {t: 25.52, file: 'dlara.mp4', from: 3.0, rate: 0.792, p: 0.4, q: 0.75, z: 1.4, label: '🥣 Her drinking water'},
-  {t: 27.54, file: 'dlara.mp4', from: 4.7, rate: 0.806, p: 0.42, q: 0.7, z: 1.25, label: '🌱 A garden?'},
-  {t: 29.65, file: 'dlara.mp4', from: 6.4, rate: 1.25, p: 0.42, q: 0.75, z: 1.4, label: '⛏️ Dig'},
-  {t: 30.66, file: 'dlara.mp4', from: 8.0, rate: 1.25, p: 0.42, q: 0.75, z: 1.55, label: '⛏️ Dig dig dig'},
-  {t: 31.92, file: 'dlara.mp4', from: 9.9, rate: 1.25, p: 0.45, q: 0.7, z: 1.2, label: '💦 Water everywhere'},
-  {t: 33.55, file: 'dlara.mp4', from: 16.5, rate: 0.897, p: 0.5, q: 0.4, z: 1.2, label: '👀 She looks up'},
-  {t: 35.11, file: 'dlara.mp4', from: 18.0, rate: 0.714, p: 0.5, q: 0.4, z: 1.4, label: '🕵️ Who did this?'},
-  {t: 36.37, file: 'dlara.mp4', from: 18.95, rate: 1.04, p: 0.5, q: 0.4, z: 1.25, label: '😇 Not Lara'}];
+  {t: 15.9, file: 'dlara.mp4', from: 0, rate: 0.806, p: 0.4, q: 0.6, z: 1.1, label: '🐶 This is Lara'},
+  {t: 17.14, file: 'dlara.mp4', from: 1.1, rate: 1.071, p: 0.4, q: 0.6, z: 1.05, label: '🍼 Nine weeks old'},
+  {t: 18.82, file: 'dlara.mp4', from: 3.0, rate: 1.25, p: 0.4, q: 0.75, z: 1.4, label: '🥣 Her drinking water'},
+  {t: 19.64, file: 'dlara.mp4', from: 4.7, rate: 0.859, p: 0.42, q: 0.7, z: 1.25, label: '🌱 A garden?'},
+  {t: 21.62, file: 'dlara.mp4', from: 6.4, rate: 1.25, p: 0.42, q: 0.75, z: 1.4, label: '⛏️ Dig'},
+  {t: 22.4, file: 'dlara.mp4', from: 8.0, rate: 1.25, p: 0.42, q: 0.75, z: 1.55, label: '⛏️ Dig dig dig'},
+  {t: 23.34, file: 'dlara.mp4', from: 9.9, rate: 1.25, p: 0.45, q: 0.7, z: 1.2, label: '💦 Water everywhere'},
+  {t: 24.94, file: 'dlara.mp4', from: 16.5, rate: 1.069, p: 0.5, q: 0.4, z: 1.2, label: '👀 She looks up'},
+  {t: 26.25, file: 'dlara.mp4', from: 18.0, rate: 0.841, p: 0.5, q: 0.4, z: 1.4, label: '🕵️ Who did this?'},
+  {t: 27.32, file: 'dlara.mp4', from: 18.95, rate: 0.929, p: 0.5, q: 0.4, z: 1.25, label: '😇 Not Lara'}];
 const show: C16[] = [
-  {t: 37.38, file: 'dshow.mp4', from: 24.4, rate: 1.111, p: 0.55, q: 0.4, z: 1.1, label: '🐱 Meet cat number 3'},
-  {t: 38.55, file: 'dshow.mp4', from: 22.6, rate: 0.428, p: 0.65, q: 0.45, z: 1.1, label: '🙅 Cats hate water?'},
-  {t: 40.42, file: 'dshow.mp4', from: 23.45, rate: 0.714, p: 0.6, q: 0.45, z: 1.15, label: '😼 Not this cat'},
-  {t: 41.68, file: 'dshow.mp4', from: 2.0, rate: 1.25, p: 0.6, q: 0.5, z: 1.05, label: '🚰 Head under the tap'},
-  {t: 44.05, file: 'dshow.mp4', from: 5.1, rate: 1.187, p: 0.6, q: 0.55, z: 1.15, label: '🚫 Not drinking'},
-  {t: 45.65, file: 'dshow.mp4', from: 7.1, rate: 1.25, p: 0.6, q: 0.55, z: 1.1, label: '🚿 Taking a shower'},
-  {t: 47.47, file: 'dshow.mp4', from: 9.7, rate: 1.111, p: 0.65, q: 0.45, z: 1.25, label: '💧 Drip drip drip'},
-  {t: 49.54, file: 'dshow.mp4', from: 12.1, rate: 1.25, p: 0.6, q: 0.5, z: 1.1, label: '🧘 And he stays'}];
+  {t: 28.45, file: 'dshow.mp4', from: 24.4, rate: 1.25, p: 0.55, q: 0.4, z: 1.1, label: '🐱 Meet cat number 3'},
+  {t: 29.37, file: 'dshow.mp4', from: 22.6, rate: 0.602, p: 0.65, q: 0.45, z: 1.1, label: '🙅 Cats hate water?'},
+  {t: 30.7, file: 'dshow.mp4', from: 23.45, rate: 1.125, p: 0.6, q: 0.45, z: 1.15, label: '😼 Not this cat'},
+  {t: 31.5, file: 'dshow.mp4', from: 2.0, rate: 1.25, p: 0.6, q: 0.5, z: 1.05, label: '🚰 Head under the tap'},
+  {t: 33.1, file: 'dshow.mp4', from: 5.1, rate: 1.25, p: 0.6, q: 0.55, z: 1.15, label: '🚫 Not drinking'},
+  {t: 34.05, file: 'dshow.mp4', from: 7.1, rate: 1.25, p: 0.6, q: 0.55, z: 1.1, label: '🚿 Taking a shower'},
+  {t: 35.42, file: 'dshow.mp4', from: 9.7, rate: 1.25, p: 0.65, q: 0.45, z: 1.25, label: '💧 Drip drip drip'},
+  {t: 36.9, file: 'dshow.mp4', from: 12.1, rate: 1.25, p: 0.6, q: 0.5, z: 1.1, label: '🧘 And he stays'}];
 const bath: C16[] = [
-  {t: 51.14, file: 'dcat.mp4', from: 0, rate: 0.558, p: 0.4, q: 0.5, z: 1.0, label: '🐈 Three orange cats'},
-  {t: 53.29, file: 'dcat.mp4', from: 1.2, rate: 0.559, p: 0.4, q: 0.5, z: 1.05, label: '🛁 A big full bath'},
-  {t: 54.72, file: 'dcat.mp4', from: 2.0, rate: 0.488, p: 0.42, q: 0.3, z: 1.4, label: '🤏 Closer'},
-  {t: 56.36, file: 'dcat.mp4', from: 2.8, rate: 0.642, p: 0.42, q: 0.35, z: 1.7, label: '🤏 Closer...'},
-  {t: 57.45, file: 'dcat.mp4', from: 3.55, rate: 1.084, p: 0.5, q: 0.5, z: 1.05, label: '💦 SPLASH!'},
-  {t: 58.28, file: 'dcat.mp4', from: 4.5, rate: 0.576, p: 0.5, q: 0.5, z: 1.2, label: '😱 He is in the bath'},
-  {t: 59.93, file: 'dcat.mp4', from: 5.5, rate: 1.25, p: 0.45, q: 0.45, z: 1.2, label: '🧗 He climbs'},
-  {t: 60.97, file: 'dcat.mp4', from: 7.0, rate: 1.089, p: 0.5, q: 0.5, z: 1.2, label: '🛝 He slips'},
-  {t: 61.98, file: 'dcat.mp4', from: 8.2, rate: 0.797, p: 0.45, q: 0.45, z: 1.2, label: '🧗 Climbs again'},
-  {t: 63.36, file: 'dcat.mp4', from: 9.35, rate: 0.974, p: 0.5, q: 0.5, z: 1.0, label: '🙈 No help at all'},
-  {t: 65.26, file: 'dcat.mp4', from: 11.4, rate: 0.749, p: 0.4, q: 0.5, z: 1.0, label: '🎉 Out, and very wet'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 1.16, 1.89, 3.23];
+  {t: 38.27, file: 'dcat.mp4', from: 0, rate: 0.774, p: 0.4, q: 0.5, z: 1.0, label: '🐈 Three orange cats'},
+  {t: 39.82, file: 'dcat.mp4', from: 1.2, rate: 0.816, p: 0.4, q: 0.5, z: 1.05, label: '🛁 A big full bath'},
+  {t: 40.8, file: 'dcat.mp4', from: 2.0, rate: 0.63, p: 0.42, q: 0.3, z: 1.4, label: '🤏 Closer'},
+  {t: 42.07, file: 'dcat.mp4', from: 2.8, rate: 0.511, p: 0.42, q: 0.35, z: 1.7, label: '🤏 Closer...'},
+  {t: 43.44, file: 'dcat.mp4', from: 3.55, rate: 1.2, p: 0.5, q: 0.5, z: 1.05, label: '💦 SPLASH!'},
+  {t: 44.19, file: 'dcat.mp4', from: 4.5, rate: 0.856, p: 0.5, q: 0.5, z: 1.2, label: '😱 He is in the bath'},
+  {t: 45.3, file: 'dcat.mp4', from: 5.5, rate: 1.25, p: 0.45, q: 0.45, z: 1.2, label: '🧗 He climbs'},
+  {t: 46.2, file: 'dcat.mp4', from: 7.0, rate: 1.25, p: 0.5, q: 0.5, z: 1.2, label: '🛝 He slips'},
+  {t: 46.9, file: 'dcat.mp4', from: 8.2, rate: 1.196, p: 0.45, q: 0.45, z: 1.2, label: '🧗 Climbs again'},
+  {t: 47.82, file: 'dcat.mp4', from: 9.35, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '🙈 No help at all'},
+  {t: 49.3, file: 'dcat.mp4', from: 11.4, rate: 0.627, p: 0.4, q: 0.5, z: 1.0, label: '🎉 Out, and very wet'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.79, 1.3, 2.24];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.55, q: 0.5, z: 1.2, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.5, q: 0.4, z: 1.15, label: '', img: true},
@@ -141,7 +141,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 1.16
     <div style={{...big(268, Y, 96), transform: `scale(${pop(fr, -8)})`}}>4 PETS VS WATER</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 70.08 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 54.12 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#0f5fa8" /><Pill text="WORST WATER DAY?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · AIR SWIMMER', 55, 1.4], ['d2.jpg', '2 · LARA', 50, 1.0], ['d3.jpg', '3 · SHOWER CAT', 65, 1.0], ['d4.jpg', '4 · BATH CAT', 45, 1.1]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[55, 40, 45, 45][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -166,16 +166,16 @@ export const Fsu26: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[8.66, 13.59, 30.66, 35.11, 57.45, 60.97]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#0f5fa8" num="1" name="THE AIR SWIMMER" who="Stephane Blouin" charge="WATER LEVEL" verdict="STILL DRY 😎" vc="#b4520a" vt={20.14} cuts={air} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="LARA THE DIGGER" who="Nicholas Lovell" charge="WATER LEVEL" verdict="NOT GUILTY 😇" vc="#1d8b3f" vt={36.37} cuts={lara} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#0f5f6b" num="3" name="THE SHOWER CAT" who="Brandon Lee" charge="WATER LEVEL" verdict="SPA DAY 🚿" vc="#0f7f8b" vt={49.94} cuts={show} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#a8480f" num="4" name="THE BATH CAT" who="just me" charge="WATER LEVEL" verdict="VERY WET 💦" vc="#1a63d8" vt={65.56} cuts={bath} />)}
+    <Punch times={[6.29, 9.67, 22.4, 26.25, 43.44, 46.2]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#0f5fa8" num="1" name="THE AIR SWIMMER" who="Stephane Blouin" charge="WATER LEVEL" verdict="STILL DRY 😎" vc="#b4520a" vt={14.39} cuts={air} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="LARA THE DIGGER" who="Nicholas Lovell" charge="WATER LEVEL" verdict="NOT GUILTY 😇" vc="#1d8b3f" vt={27.32} cuts={lara} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#0f5f6b" num="3" name="THE SHOWER CAT" who="Brandon Lee" charge="WATER LEVEL" verdict="SPA DAY 🚿" vc="#0f7f8b" vt={37.30} cuts={show} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#a8480f" num="4" name="THE BATH CAT" who="just me" charge="WATER LEVEL" verdict="VERY WET 💦" vc="#1a63d8" vt={49.60} cuts={bath} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(38.58)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(22.75)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(65.56)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(29.65)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(17.30)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(49.60)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU26_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);
