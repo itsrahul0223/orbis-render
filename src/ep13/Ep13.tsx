@@ -90,7 +90,7 @@ const SC: any[] = [
   [Bill, {bg: 'clip:b77', cr: 'Parth Patel · Pexels', stage: 3}],
   [Num, {img: 'crowd', credit: 'fraboof · Hyderabad · CC BY-SA 2.0', k: 'SPREAD ACROSS THE COUNTRY', to: 30, pre: '~$', sub: 'for every single Indian'}],
   P('rupee', 'Monito · CC BY 2.0', 'You may not have seen that bill'),
-  [Multi, {title: 'You saw it here', credit: 'ReDHumus.Org, Bernard Gagnon · CC BY-SA · md Jahangir alam, Pexels', items: [['busin', 'BUS FARE', 0.7], ['clip:puri', 'PLATE OF FOOD', 1.7], ['market', 'PRICES', 3]]}],
+  [Multi, {title: 'You saw it here', credit: 'ReDHumus.Org, Bernard Gagnon · CC BY-SA · md Jahangir alam, Pexels', items: [['busin', 'BUS FARE', -0.4], ['clip:puri', 'PLATE OF FOOD', 1.7], ['market', 'PRICES', 3]]}],
   [Clip, {clip: 'heli', title: 'And it is not over', note: 'Shown: a US helicopter over the Strait of Hormuz, 2021', credit: 'US Marine Corps / DVIDS, public domain'}],
   [Ships, {head: 'Ships checked passing through Hormuz', foot: 'Week to 16 December 2026. Source: UKMTO via Al Jazeera'}],
   [Clip, {clip: 'tanker', k: 'UNDER GUARD', title: 'Oil is flowing better, at a price', note: 'Shown: a tanker in the Strait of Hormuz, 2023', credit: 'US Navy, public domain'}],
