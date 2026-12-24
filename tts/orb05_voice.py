@@ -4,7 +4,7 @@
 # Finished parts (tts/out/<lang>/partNN.wav) are kept and skipped on re-run, so a later re-run only fills the gaps.
 import os, json, base64, wave, time, urllib.request, urllib.error
 KEYS = [os.environ[n] for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3") if os.environ.get(n)]
-MODEL = os.environ.get("TTS_MODEL", "models/gemini-2.5-flash-preview-tts"); VOICE = os.environ.get("TTS_VOICE", "Charon")
+MODELS = os.environ.get("TTS_MODEL", "models/gemini-3.8-flash-tts models/gemini-2.5-pro-preview-tts models/gemini-2.5-flash-preview-tts").split(); MODEL = MODELS[0]; VOICE = os.environ.get("TTS_VOICE", "Charon")
 CH = int(os.environ.get("CHUNK", "1800"))
 STYLE = {
  "en": "VOICE SPEC (locked, same for every part): voice Charon. Accent: Indian English, North-Indian educated newsreader accent, consistent throughout. "
@@ -26,7 +26,7 @@ def chunks(lang):
 if __name__ == "__main__":
     assert KEYS, "no Gemini key secret set"; k = 0
     for lang in os.environ.get("LANGS", "en hi").split():
-        cs = chunks(lang); d = f"tts/out/{lang}"; os.makedirs(d, exist_ok=True); print(lang, "chunks:", [len(c) for c in cs], flush=True)
+        k = 0; MODEL = MODELS[0]; cs = chunks(lang); d = f"tts/out/{lang}"; os.makedirs(d, exist_ok=True); print(lang, "chunks:", [len(c) for c in cs], flush=True)
         for i, c in enumerate(cs):
             out = f"{d}/part{i:02d}.wav"
             if os.path.exists(out): continue
@@ -46,9 +46,11 @@ if __name__ == "__main__":
                     msg = e.read()[:160]
                     print("HTTP", e.code, "key", k, msg, flush=True)
                     if k + 1 < len(KEYS): k += 1; print("switching to key", k, flush=True); continue
+                    # One model per language, so the voice does not change inside a video.
+                    if i == 0 and MODELS.index(MODEL) + 1 < len(MODELS): MODEL = MODELS[MODELS.index(MODEL) + 1]; k = 0; print("switching to", MODEL, flush=True); continue
                     raise SystemExit(f"STOPPED at {lang} part {i}: all keys out of quota/error. Finished parts are committed; re-run after the daily reset.")
                 except Exception as e:
                     print("ERR", repr(e)[:160], flush=True); time.sleep(20); continue
             pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-            print("OK", lang, i, f"{len(pcm)/48000:.0f}s key{k}", flush=True); time.sleep(25)
+            print("OK", lang, i, f"{len(pcm)/48000:.0f}s key{k} {MODEL}", flush=True); time.sleep(25)
