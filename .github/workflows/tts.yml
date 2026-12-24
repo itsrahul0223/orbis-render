@@ -24,7 +24,7 @@ jobs:
           CHUNK: "900"
         timeout-minutes: 120
         run: |
-          TTS_MODELS="models/gemini-3.8-flash-tts models/gemini-2.5-flash-preview-tts" python tts/voice_st.py
+          TTS_MODELS="models/gemini-3.8-flash-tts" python tts/voice_st.py
       - name: trim + join
         run: pip install -q faster-whisper && export LANGS="en hi" && PYTHONPATH=tts python tts/trim_st.py && python tts/check_st.py
       - name: commit outputs (also after a quota stop, so finished parts are kept)
