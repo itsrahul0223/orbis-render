@@ -1,7 +1,7 @@
 import os,sys,json,base64,wave,time,urllib.request,urllib.error
 STYLE="Read aloud as an Indian male documentary narrator: deep, authoritative, serious and calm, natural Indian accent, Hindi mixed with English words. Read exactly the text and add nothing: "
 VOICE='Charon'
-def chunks(t,n=1000):
+def chunks(t,n=1300):
     out=[];cur=''
     for p in [x for x in t.replace('\n\n','\n').split('\n') if x.strip()]:
         if len(cur)+len(p)>n and cur: out.append(cur);cur=''
