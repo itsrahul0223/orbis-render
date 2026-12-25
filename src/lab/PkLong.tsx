@@ -426,7 +426,19 @@ const Anim: React.FC<{src: string; f: number}> = ({src, f}) => {
   const pt = (p: number[][], t: number) => { const k = Math.min(p.length - 2, Math.floor(t * (p.length - 1))); const u = t * (p.length - 1) - k; return [p[k][0] + (p[k + 1][0] - p[k][0]) * u, p[k][1] + (p[k + 1][1] - p[k][1]) * u]; };
   let c: React.ReactNode = null;
   const ring = (x: number, y: number, r: number, col: string, n = 2, d = 50) => Array.from({length: n}, (_, i) => <circle key={'r' + i} cx={x} cy={y} r={r * (0.5 + loop(i, n, d))} fill="none" stroke={col} strokeWidth="6" opacity={0.8 * (1 - loop(i, n, d))} />);
-  /*ANIM*/
+  const flow = (p: number[][], n: number, d: number, r: number, col = '#ff5a4a', jit = 26) => Array.from({length: n}, (_, i) => { const q = pt(p, loop(i, n, d)); return <circle key={'q' + i} cx={q[0] + jit * Math.sin(i * 2.7)} cy={q[1] + jit * Math.cos(i * 3.9)} r={r} fill={col} opacity={0.75} />; });
+  if (src === 'K06') c = <>{flow([[1454, 173], [1430, 380], [1390, 560], [1345, 760], [1325, 925]], 14, 40, 11)}{glow(1105, 545, 150, '#ff9a6a')}{glow(1640, 545, 150, '#ff9a6a')}</>;
+  if (src === 'K07') c = <>{flow([[780, 1070], [930, 840], [1110, 640], [1400, 440], [1690, 350]], 16, 60, 13, '#ffd24a', 60)}</>;
+  if (src === 'K08') c = <>{flow([[800, 550], [1000, 555], [1190, 565]], 10, 110, 12, '#ff5a4a', 40)}{flow([[1230, 568], [1400, 560]], 2, 90, 9, '#ff5a4a', 6)}{ring(1240, 570, 120, '#ff8a8a')}</>;
+  if (src === 'K14') c = <>{glow(1388, 752, 190, '#ff2a2a', 5)}{ring(1388, 752, 230, '#ff6b6b')}</>;
+  if (src === 'K04') c = glow(1373, 530, 120, '#ffc04a', 9);
+  if (src === 'K16') c = <>{glow(1147, 829, 90, '#ff2a2a', 5)}{ring(1147, 829, 120, '#ff6b6b')}</>;
+  if (src === 'K17') c = ring(1590, 795, 150, '#ffd24a');
+  if (src === 'K18') c = ring(1532, 434, 110, '#ff8a8a');
+  if (src === 'K21') c = ring(1325, 602, 130, '#ff8a8a');
+  if (src === 'K24') c = ring(1253, 434, 130, '#7be3a0');
+  if (src === 'K25') c = glow(1615, 410, 170, '#7be3a0', 9);
+  if (src === 'K31') c = <>{glow(1253, 347, 150, '#7be3a0', 9)}{glow(1590, 347, 150, '#7be3a0', 9)}</>;
   return c ? <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}><defs><radialGradient id="hg" cx="35%" cy="30%"><stop offset="0" stopColor="#fff" /><stop offset=".45" stopColor="#b9c2cb" /><stop offset="1" stopColor="#4a525b" /></radialGradient><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28" /></filter></defs>{c}</svg> : null;
 };
 const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
