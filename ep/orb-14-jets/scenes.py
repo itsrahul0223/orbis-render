@@ -109,7 +109,7 @@ S=[
 ('One. Get the Tejas','एक। Tejas',C('ts',126.8,'Get the Tejas moving',k='ONE')),
 ('The engine maker is','engine बनाने वाली',D('Bars',('gw',96),head='Engines from GE',items=[['Sent by December 2026',.8,GO,'16 in total',.1],['Expected from 2027',1,G,'about 20 a year',1.2]],foot='Source: Indian Defence News')),
 ('In December 2026, the Air','दिसंबर 2026 में वायुसेना',D('Parked',('a23b',30),head='First five jets cleared for handover',n=5,lit=5,step=.3,foot='December 2026, with some work still left',sub='5 cleared')),
-('even though some work','हालाँकि उन पर',C('sh',28,'Some work was still left',note='Shown: US Air Force technicians')),
+('even though some work','हालाँकि उन पर',C('mt',17.5,'Some work was still left',note='Shown: Indian Air Force ground crew')),
 ('It wants a full','मार्च के अंत',D('Parked',('a23b',39),head='Goal: a full squadron by the end of March 2027',n=18,lit=5,step=.05,foot='Illustration. Green: the five cleared jets')),
 ('Two. Buy time with','दो। पैसे से',P('rafte',J,'Buy time with money','TWO','Shown: a French Rafale beside a Tejas, October 2026')),
 ('India is negotiating','India एक सौ चौदह',D('Bars',('raf',2),head='The Rafale deal under discussion',items=[['Total',1,B,'114 jets',.3],['Built in India',.825,G,'94 jets',2.6]],foot='Source: Business Today')),

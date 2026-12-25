@@ -99,7 +99,7 @@ const SC: any[] = [
   [Clip, {clip: "c48", credit: "A1C Nathaniel Jackson, USAF / DVIDS", title: "Get the Tejas moving", k: "ONE"}],
   [Bars, {bg: "clip:c49", cr: "US 5th Fleet / DVIDS", head: "Engines from GE", items: [["Sent by December 2026", 0.8, "#ffb347", "16 in total", 0.1], ["Expected from 2027", 1, "#6ff0a0", "about 20 a year", 1.2]], foot: "Source: Indian Defence News"}],
   [Parked, {bg: "clip:c50", cr: "Aubree Owens / DVIDS", head: "First five jets cleared for handover", n: 5, lit: 5, step: 0.3, foot: "December 2026, with some work still left", sub: "5 cleared"}],
-  [Clip, {clip: "c51", credit: "Margaret Engebretson / DVIDS", title: "Some work was still left", note: "Shown: US Air Force technicians"}],
+  [Clip, {clip: "c51", credit: "Patrick Boyle / DVIDS", title: "Some work was still left", note: "Shown: Indian Air Force ground crew"}],
   [Parked, {bg: "clip:c52", cr: "Aubree Owens / DVIDS", head: "Goal: a full squadron by the end of March 2027", n: 18, lit: 5, step: 0.05, foot: "Illustration. Green: the five cleared jets"}],
   [Photo, {img: "rafte", credit: "A1C Nathaniel Jackson, USAF / DVIDS", title: "Buy time with money", k: "TWO", note: "Shown: a French Rafale beside a Tejas, October 2026"}],
   [Bars, {bg: "clip:c53", cr: "Giannis Brakopoulos · Pexels", head: "The Rafale deal under discussion", items: [["Total", 1, "#4fb6ff", "114 jets", 0.3], ["Built in India", 0.825, "#6ff0a0", "94 jets", 2.6]], foot: "Source: Business Today"}],
