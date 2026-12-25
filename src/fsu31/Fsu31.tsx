@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.27, T2 = 18.21, T3 = 32.73, T4 = 47.47, T_OUT = 62.88;
+const T1 = 4.02, T2 = 15.72, T3 = 28.59, T4 = 40.4, T_OUT = 54.19;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,50 +89,50 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'DRAMA ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const clip1: C16[] = [
-  {t: 4.27, file: 'kbam.mp4', from: 0.4, rate: 0.642, p: 0.5, q: 0.25, z: 1.0, label: '🐈 Hello, cat'},
-  {t: 5.36, file: 'kbam.mp4', from: 1.15, rate: 0.646, p: 0.5, q: 0.25, z: 1.0, label: '👋 This is Bam Bam'},
-  {t: 6.83, file: 'kbam.mp4', from: 2.15, rate: 0.445, p: 0.5, q: 0.25, z: 1.0, label: '🚶 Walk time'},
-  {t: 8.74, file: 'kbam.mp4', from: 3.05, rate: 0.452, p: 0.5, q: 0.4, z: 1.0, label: '🎀 The leash is on'},
-  {t: 10.29, file: 'kbam.mp4', from: 3.8, rate: 1.111, p: 0.5, q: 0.2, z: 1.0, label: '🎭 Goodbye, world!'},
-  {t: 11.91, file: 'kbam.mp4', from: 6.6, rate: 1.25, p: 0.5, q: 0.12, z: 1.0, label: '🦵 No legs'},
-  {t: 12.88, file: 'kbam.mp4', from: 8.4, rate: 1.2, p: 0.5, q: 0.12, z: 1.0, label: '🦴 No bones'},
-  {t: 13.88, file: 'kbamb.mp4', from: 1.0, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '🛑 Nothing works'},
-  {t: 15.09, file: 'kbamb.mp4', from: 43.0, rate: 0.848, p: 0.5, q: 0.15, z: 1.0, label: '✂️ The leash is off'},
-  {t: 16.74, file: 'kbamb.mp4', from: 44.6, rate: 0.748, p: 0.5, q: 0.32, z: 1.0, label: '✨ A miracle!'}];
+  {t: 4.02, file: 'kbam.mp4', from: 0.4, rate: 0.7, p: 0.5, q: 0.25, z: 1.0, label: '🐈 Hello, cat'},
+  {t: 5.02, file: 'kbam.mp4', from: 1.15, rate: 0.731, p: 0.5, q: 0.25, z: 1.0, label: '👋 This is Bam Bam'},
+  {t: 6.32, file: 'kbam.mp4', from: 2.15, rate: 0.509, p: 0.5, q: 0.25, z: 1.0, label: '🚶 Walk time'},
+  {t: 7.99, file: 'kbam.mp4', from: 3.05, rate: 0.769, p: 0.5, q: 0.4, z: 1.0, label: '🎀 The leash is on'},
+  {t: 8.9, file: 'kbam.mp4', from: 3.8, rate: 1.006, p: 0.5, q: 0.2, z: 1.0, label: '🎭 Goodbye, world!'},
+  {t: 10.69, file: 'kbam.mp4', from: 6.6, rate: 1.25, p: 0.5, q: 0.12, z: 1.0, label: '🦵 No legs'},
+  {t: 11.37, file: 'kbam.mp4', from: 8.4, rate: 1.25, p: 0.5, q: 0.12, z: 1.0, label: '🦴 No bones'},
+  {t: 12.05, file: 'kbamb.mp4', from: 1.0, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '🛑 Nothing works'},
+  {t: 13.0, file: 'kbamb.mp4', from: 43.0, rate: 1.25, p: 0.5, q: 0.15, z: 1.0, label: '✂️ The leash is off'},
+  {t: 13.7, file: 'kbamb.mp4', from: 44.6, rate: 0.545, p: 0.5, q: 0.32, z: 1.0, label: '✨ A miracle!'}];
 const clip2: C16[] = [
-  {t: 18.21, file: 'lparkb.mp4', from: 13.0, rate: 0.917, p: 0.8, q: 0.7, z: 1.8, label: '🐕 Hello, dog'},
-  {t: 19.3, file: 'lparkb.mp4', from: 14.1, rate: 1.0, p: 0.8, q: 0.62, z: 1.8, label: '🌳 Loves the park'},
-  {t: 21.2, file: 'lparkb.mp4', from: 0.2, rate: 1.014, p: 0.5, q: 0.6, z: 1.35, label: '🏠 Time to go home'},
-  {t: 23.37, file: 'lparkb.mp4', from: 11.8, rate: 1.25, p: 0.85, q: 0.75, z: 1.8, label: '🙅 No.'},
-  {t: 24.04, file: 'lpark.mp4', from: 2.0, rate: 1.25, p: 0.65, q: 0.55, z: 1.7, label: '🫸 Dad pushes'},
-  {t: 25.13, file: 'lpark.mp4', from: 18.0, rate: 1.25, p: 0.48, q: 0.6, z: 1.7, label: '🫷 Dad pulls'},
-  {t: 26.17, file: 'lpark.mp4', from: 22.6, rate: 1.075, p: 0.6, q: 0.6, z: 1.7, label: '🍜 A noodle'},
-  {t: 28.03, file: 'lparkb.mp4', from: 3.0, rate: 1.25, p: 0.5, q: 0.55, z: 1.4, label: '🤷 Dad gives up'},
-  {t: 29.29, file: 'lparkb.mp4', from: 20.2, rate: 0.973, p: 0.5, q: 0.6, z: 1.3, label: '🪵 A stick!'},
-  {t: 31.14, file: 'lparkb.mp4', from: 26.0, rate: 1.25, p: 0.45, q: 0.55, z: 1.3, label: '🏃 Let us go!'}];
+  {t: 15.72, file: 'lparkb.mp4', from: 13.0, rate: 1.0, p: 0.8, q: 0.7, z: 1.8, label: '🐕 Hello, dog'},
+  {t: 16.72, file: 'lparkb.mp4', from: 14.1, rate: 1.25, p: 0.8, q: 0.62, z: 1.8, label: '🌳 Loves the park'},
+  {t: 18.2, file: 'lparkb.mp4', from: 0.2, rate: 1.25, p: 0.5, q: 0.6, z: 1.35, label: '🏠 Time to go home'},
+  {t: 19.95, file: 'lparkb.mp4', from: 11.8, rate: 1.011, p: 0.85, q: 0.75, z: 1.8, label: '🙅 No.'},
+  {t: 20.84, file: 'lpark.mp4', from: 2.0, rate: 1.25, p: 0.65, q: 0.55, z: 1.7, label: '🫸 Dad pushes'},
+  {t: 21.65, file: 'lpark.mp4', from: 18.0, rate: 1.25, p: 0.48, q: 0.6, z: 1.7, label: '🫷 Dad pulls'},
+  {t: 22.45, file: 'lpark.mp4', from: 22.6, rate: 1.25, p: 0.6, q: 0.6, z: 1.7, label: '🍜 A noodle'},
+  {t: 24.05, file: 'lparkb.mp4', from: 3.0, rate: 1.25, p: 0.5, q: 0.55, z: 1.4, label: '🤷 Dad gives up'},
+  {t: 25.4, file: 'lparkb.mp4', from: 20.2, rate: 1.125, p: 0.5, q: 0.6, z: 1.3, label: '🪵 A stick!'},
+  {t: 27.0, file: 'lparkb.mp4', from: 26.0, rate: 1.25, p: 0.45, q: 0.55, z: 1.3, label: '🏃 Let us go!'}];
 const clip3: C16[] = [
-  {t: 32.73, file: 'lgoat.mp4', from: 10.0, rate: 0.769, p: 0.4, q: 0.5, z: 1.8, label: '🐐 Hello, goat'},
-  {t: 33.9, file: 'lgoat.mp4', from: 11.0, rate: 0.902, p: 0.45, q: 0.55, z: 1.9, label: '👋 This is Boo'},
-  {t: 35.12, file: 'lgoat.mp4', from: 12.9, rate: 0.952, p: 0.4, q: 0.55, z: 1.8, label: '🍽️ Dinner time'},
-  {t: 36.59, file: 'lgoat.mp4', from: 28.0, rate: 0.598, p: 0.4, q: 0.5, z: 1.1, label: '👇 One tiny step'},
-  {t: 38.93, file: 'lgoat.mp4', from: 29.45, rate: 0.833, p: 0.4, q: 0.5, z: 1.0, label: '🥁 Ready, steady...'},
-  {t: 39.95, file: 'lgoat.mp4', from: 30.35, rate: 1.25, p: 0.42, q: 0.45, z: 1.05, label: '💥 BOOM!'},
-  {t: 40.7, file: 'lgoat.mp4', from: 32.05, rate: 1.21, p: 0.42, q: 0.45, z: 1.1, label: '🐐 A fainting goat'},
-  {t: 42.56, file: 'lgoat.mp4', from: 34.4, rate: 0.751, p: 0.35, q: 0.45, z: 1.15, label: '✅ He is fine'},
-  {t: 44.69, file: 'lgoat.mp4', from: 59.2, rate: 1.25, p: 0.4, q: 0.45, z: 1.1, label: '💪 Up he gets'},
-  {t: 45.87, file: 'lgoat.mp4', from: 62.0, rate: 0.875, p: 0.4, q: 0.45, z: 1.1, label: '🍽️ Where is dinner?'}];
+  {t: 28.59, file: 'lgoat.mp4', from: 10.0, rate: 0.937, p: 0.4, q: 0.5, z: 1.8, label: '🐐 Hello, goat'},
+  {t: 29.55, file: 'lgoat.mp4', from: 11.0, rate: 0.957, p: 0.45, q: 0.55, z: 1.9, label: '👋 This is Boo'},
+  {t: 30.7, file: 'lgoat.mp4', from: 12.9, rate: 1.037, p: 0.4, q: 0.55, z: 1.8, label: '🍽️ Dinner time'},
+  {t: 32.05, file: 'lgoat.mp4', from: 28.0, rate: 0.704, p: 0.4, q: 0.5, z: 1.1, label: '👇 One tiny step'},
+  {t: 34.04, file: 'lgoat.mp4', from: 29.45, rate: 0.675, p: 0.4, q: 0.5, z: 1.0, label: '🥁 Ready, steady...'},
+  {t: 35.3, file: 'lgoat.mp4', from: 30.35, rate: 1.25, p: 0.42, q: 0.45, z: 1.05, label: '💥 BOOM!'},
+  {t: 35.99, file: 'lgoat.mp4', from: 32.05, rate: 1.25, p: 0.42, q: 0.45, z: 1.1, label: '🐐 A fainting goat'},
+  {t: 37.15, file: 'lgoat.mp4', from: 34.4, rate: 1.231, p: 0.35, q: 0.45, z: 1.15, label: '✅ He is fine'},
+  {t: 38.45, file: 'lgoat.mp4', from: 59.2, rate: 1.25, p: 0.4, q: 0.45, z: 1.1, label: '💪 Up he gets'},
+  {t: 39.24, file: 'lgoat.mp4', from: 62.0, rate: 1.207, p: 0.4, q: 0.45, z: 1.1, label: '🍽️ Where is dinner?'}];
 const clip4: C16[] = [
-  {t: 47.47, file: 'llima.mp4', from: 0, rate: 0.973, p: 0.5, q: 0.5, z: 1.1, label: '🐕 The last one'},
-  {t: 48.6, file: 'llima.mp4', from: 1.2, rate: 0.982, p: 0.5, q: 0.5, z: 1.25, label: '🩹 A very bad leg'},
-  {t: 50.84, file: 'llimc.mp4', from: 3.5, rate: 1.218, p: 0.4, q: 0.5, z: 1.2, label: '🦵 Look at that limp'},
-  {t: 52.4, file: 'llimc.mp4', from: 5.8, rate: 1.25, p: 0.55, q: 0.2, z: 1.15, label: '😢 So sad'},
-  {t: 53.32, file: 'llimc.mp4', from: 8.0, rate: 1.25, p: 0.53, q: 0.4, z: 1.5, label: '👂 Somebody says...'},
-  {t: 54.53, file: 'llimc.mp4', from: 11.0, rate: 1.25, p: 0.53, q: 0.45, z: 1.9, label: '❓ WALK?!'},
-  {t: 55.28, file: 'llimb.mp4', from: 3.6, rate: 0.573, p: 0.45, q: 0.5, z: 1.0, label: '🤯 The leg is fixed!'},
-  {t: 57.2, file: 'llimb.mp4', from: 10.2, rate: 1.25, p: 0.4, q: 0.5, z: 1.0, label: '💨 It runs!'},
-  {t: 58.16, file: 'llimb.mp4', from: 67.6, rate: 1.227, p: 0.45, q: 0.5, z: 1.1, label: '🎀 Its own leash!'},
-  {t: 60.36, file: 'llimb.mp4', from: 14.3, rate: 0.992, p: 0.45, q: 0.35, z: 1.15, label: '🏆 And the Oscar goes to...'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86, 1.63, 2.46];
+  {t: 40.4, file: 'llima.mp4', from: 0, rate: 1.134, p: 0.5, q: 0.5, z: 1.1, label: '🐕 The last one'},
+  {t: 41.37, file: 'llima.mp4', from: 1.2, rate: 1.189, p: 0.5, q: 0.5, z: 1.25, label: '🩹 A very bad leg'},
+  {t: 43.22, file: 'llimc.mp4', from: 3.5, rate: 1.25, p: 0.4, q: 0.5, z: 1.2, label: '🦵 Look at that limp'},
+  {t: 44.19, file: 'llimc.mp4', from: 5.8, rate: 0.992, p: 0.55, q: 0.2, z: 1.15, label: '😢 So sad'},
+  {t: 45.4, file: 'llimc.mp4', from: 8.0, rate: 1.25, p: 0.53, q: 0.4, z: 1.5, label: '👂 Somebody says...'},
+  {t: 46.49, file: 'llimc.mp4', from: 11.0, rate: 1.25, p: 0.53, q: 0.45, z: 1.9, label: '❓ WALK?!'},
+  {t: 47.1, file: 'llimb.mp4', from: 3.6, rate: 0.846, p: 0.45, q: 0.5, z: 1.0, label: '🤯 The leg is fixed!'},
+  {t: 48.4, file: 'llimb.mp4', from: 10.2, rate: 1.25, p: 0.4, q: 0.5, z: 1.0, label: '💨 It runs!'},
+  {t: 48.99, file: 'llimb.mp4', from: 67.6, rate: 1.25, p: 0.45, q: 0.5, z: 1.1, label: '🎀 Its own leash!'},
+  {t: 50.72, file: 'llimb.mp4', from: 14.3, rate: 0.72, p: 0.45, q: 0.35, z: 1.15, label: '🏆 And the Oscar goes to...'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.79, 1.82, 2.62];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.5, q: 0.12, z: 1.0, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.78, q: 0.55, z: 1.7, label: '', img: true},
@@ -143,7 +143,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86
     <div style={{...big(268, Y, 104), transform: `scale(${pop(fr, -8)})`}}>4 DRAMA QUEENS</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 65.16 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 55.82 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#7a1550" /><Pill text="BIGGEST DRAMA?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · BAM BAM', 50, 1.0], ['d2.jpg', '2 · PARK DOG', 78, 1.8], ['d3.jpg', '3 · BOO', 40, 1.2], ['d4.jpg', '4 · BAD LEG', 50, 1.2]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[12, 55, 50, 50][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -159,7 +159,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = 1610;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 19.51 && t < 27.31 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 17.02 && t < 24.82 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 
@@ -168,16 +168,16 @@ export const Fsu31: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[10.29, 16.74, 31.14, 39.95, 55.28, 60.36]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#1f5a6b" num="1" name="BAM BAM" who="MiddleAgedGamer_" charge="DRAMA LEVEL" verdict="NO WALK 🙅" vc="#137a96" vt={16.74} cuts={clip1} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="THE PARK DOG" who="wipandco" charge="DRAMA LEVEL" verdict="STICK POWER 🪵" vc="#1d8b3f" vt={31.14} cuts={clip2} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#7a4a12" num="3" name="BOO THE GOAT" who="Exotic Animal Experience" charge="DRAMA LEVEL" verdict="EVERY TIME 🐐" vc="#a8650a" vt={44.89} cuts={clip3} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#4a2f8a" num="4" name="THE BAD LEG" who="Gerald Wakimoto" charge="DRAMA LEVEL" verdict="BEST ACTOR 🏆" vc="#5a3fd0" vt={60.56} cuts={clip4} />)}
+    <Punch times={[8.9, 13.7, 27.0, 35.3, 47.1, 50.72]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#1f5a6b" num="1" name="BAM BAM" who="MiddleAgedGamer_" charge="DRAMA LEVEL" verdict="NO WALK 🙅" vc="#137a96" vt={13.7} cuts={clip1} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="THE PARK DOG" who="wipandco" charge="DRAMA LEVEL" verdict="STICK POWER 🪵" vc="#1d8b3f" vt={27.0} cuts={clip2} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#7a4a12" num="3" name="BOO THE GOAT" who="Exotic Animal Experience" charge="DRAMA LEVEL" verdict="EVERY TIME 🐐" vc="#a8650a" vt={38.65} cuts={clip3} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#4a2f8a" num="4" name="THE BAD LEG" who="Gerald Wakimoto" charge="DRAMA LEVEL" verdict="BEST ACTOR 🏆" vc="#5a3fd0" vt={50.92} cuts={clip4} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(33.93)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(19.61)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(60.56)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(29.79)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(17.12)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(50.92)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU31_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);

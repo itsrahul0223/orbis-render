@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.57, T2 = 20.62, T3 = 35.4, T4 = 48.3, T_OUT = 65.35;
+const T1 = 3.4, T2 = 15.86, T3 = 29.0, T4 = 39.64, T_OUT = 54.78;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,49 +89,49 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'MIRROR ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const clip1: C16[] = [
-  {t: 4.57, file: 'mlab.mp4', from: 4.2, rate: 0.917, p: 0.15, q: 0.4, z: 1.1, label: '🐕 Hello, Labrador'},
-  {t: 5.66, file: 'mlab.mp4', from: 9.0, rate: 0.923, p: 0.25, q: 0.55, z: 1.1, label: '👋 This is Buddy'},
-  {t: 6.96, file: 'mlab.mp4', from: 12.6, rate: 0.628, p: 0.35, q: 0.4, z: 1.1, label: '🪞 A mirror!'},
-  {t: 8.95, file: 'mlabb.mp4', from: 4.1, rate: 1.25, p: 0.42, q: 0.4, z: 1.05, label: '😮 Another dog!'},
-  {t: 10.08, file: 'mlabb.mp4', from: 19.0, rate: 0.99, p: 0.35, q: 0.5, z: 1.1, label: '👃 Sniff sniff'},
-  {t: 12.1, file: 'mlabb.mp4', from: 25.0, rate: 0.899, p: 0.4, q: 0.45, z: 1.4, label: '👃 Same nose'},
-  {t: 13.88, file: 'mlabb.mp4', from: 36.0, rate: 0.876, p: 0.42, q: 0.45, z: 1.2, label: '🔵 Same blue collar'},
-  {t: 15.82, file: 'mlabb.mp4', from: 41.0, rate: 1.105, p: 0.5, q: 0.5, z: 1.05, label: '🤔 Thinking'},
-  {t: 17.63, file: 'mlabb.mp4', from: 49.2, rate: 1.25, p: 0.38, q: 0.35, z: 1.2, label: '👆 Up there?'},
-  {t: 19.44, file: 'mlabb.mp4', from: 54.0, rate: 1.25, p: 0.4, q: 0.45, z: 1.05, label: '🤷 Nobody there'}];
+  {t: 3.4, file: 'mlab.mp4', from: 4.2, rate: 1.136, p: 0.15, q: 0.4, z: 1.1, label: '🐕 Hello, Labrador'},
+  {t: 4.28, file: 'mlab.mp4', from: 9.0, rate: 1.2, p: 0.25, q: 0.55, z: 1.1, label: '👋 This is Buddy'},
+  {t: 5.28, file: 'mlab.mp4', from: 12.6, rate: 0.977, p: 0.35, q: 0.4, z: 1.1, label: '🪞 A mirror!'},
+  {t: 6.56, file: 'mlabb.mp4', from: 4.1, rate: 1.25, p: 0.42, q: 0.4, z: 1.05, label: '😮 Another dog!'},
+  {t: 7.84, file: 'mlabb.mp4', from: 19.0, rate: 1.25, p: 0.35, q: 0.5, z: 1.1, label: '👃 Sniff sniff'},
+  {t: 9.28, file: 'mlabb.mp4', from: 25.0, rate: 1.25, p: 0.4, q: 0.45, z: 1.4, label: '👃 Same nose'},
+  {t: 10.24, file: 'mlabb.mp4', from: 36.0, rate: 0.842, p: 0.42, q: 0.45, z: 1.2, label: '🔵 Same blue collar'},
+  {t: 12.26, file: 'mlabb.mp4', from: 41.0, rate: 1.25, p: 0.5, q: 0.5, z: 1.05, label: '🤔 Thinking'},
+  {t: 13.4, file: 'mlabb.mp4', from: 49.2, rate: 1.25, p: 0.38, q: 0.35, z: 1.2, label: '👆 Up there?'},
+  {t: 14.82, file: 'mlabb.mp4', from: 54.0, rate: 1.25, p: 0.4, q: 0.45, z: 1.05, label: '🤷 Nobody there'}];
 const clip2: C16[] = [
-  {t: 20.62, file: 'mkit.mp4', from: 0, rate: 0.833, p: 0.42, q: 0.6, z: 1.3, label: '🐈 Hello, kitten'},
-  {t: 21.7, file: 'mkitb.mp4', from: 5.0, rate: 1.005, p: 0.42, q: 0.45, z: 1.4, label: '😾 A rival!'},
-  {t: 23.69, file: 'mkit.mp4', from: 0.95, rate: 0.587, p: 0.42, q: 0.4, z: 1.4, label: '🥊 Paws up!'},
-  {t: 25.48, file: 'mkit.mp4', from: 3.2, rate: 0.8, p: 0.4, q: 0.45, z: 1.0, label: '🚀 He jumps'},
-  {t: 26.48, file: 'mkit.mp4', from: 4.05, rate: 0.5, p: 0.45, q: 0.4, z: 1.0, label: '🪞 It jumps too'},
-  {t: 28.38, file: 'mkit.mp4', from: 5.5, rate: 1.048, p: 0.42, q: 0.5, z: 1.6, label: '🫸 Push'},
-  {t: 29.43, file: 'mkit.mp4', from: 6.7, rate: 1.119, p: 0.42, q: 0.5, z: 1.6, label: '🫷 Push back!'},
-  {t: 30.77, file: 'mkitb.mp4', from: 23.6, rate: 1.25, p: 0.38, q: 0.6, z: 1.2, label: '🥷 Sneaky walk'},
-  {t: 32.41, file: 'mkitb.mp4', from: 26.2, rate: 0.915, p: 0.42, q: 0.4, z: 1.0, label: '🦸 Flying attack!'},
-  {t: 34.05, file: 'mkitb.mp4', from: 31.0, rate: 1.185, p: 0.35, q: 0.5, z: 1.0, label: '🤝 A draw'}];
+  {t: 15.86, file: 'mkit.mp4', from: 0, rate: 0.849, p: 0.42, q: 0.6, z: 1.3, label: '🐈 Hello, kitten'},
+  {t: 16.92, file: 'mkitb.mp4', from: 5.0, rate: 1.25, p: 0.42, q: 0.45, z: 1.4, label: '😾 A rival!'},
+  {t: 17.98, file: 'mkit.mp4', from: 0.95, rate: 0.441, p: 0.42, q: 0.4, z: 1.4, label: '🥊 Paws up!'},
+  {t: 20.36, file: 'mkit.mp4', from: 3.2, rate: 0.909, p: 0.4, q: 0.45, z: 1.0, label: '🚀 He jumps'},
+  {t: 21.24, file: 'mkit.mp4', from: 4.05, rate: 0.651, p: 0.45, q: 0.4, z: 1.0, label: '🪞 It jumps too'},
+  {t: 22.7, file: 'mkit.mp4', from: 5.5, rate: 1.038, p: 0.42, q: 0.5, z: 1.6, label: '🫸 Push'},
+  {t: 23.76, file: 'mkit.mp4', from: 6.7, rate: 1.154, p: 0.42, q: 0.5, z: 1.6, label: '🫷 Push back!'},
+  {t: 25.06, file: 'mkitb.mp4', from: 23.6, rate: 1.25, p: 0.38, q: 0.6, z: 1.2, label: '🥷 Sneaky walk'},
+  {t: 26.42, file: 'mkitb.mp4', from: 26.2, rate: 0.962, p: 0.42, q: 0.4, z: 1.0, label: '🦸 Flying attack!'},
+  {t: 27.98, file: 'mkitb.mp4', from: 31.0, rate: 1.25, p: 0.35, q: 0.5, z: 1.0, label: '🤝 A draw'}];
 const clip3: C16[] = [
-  {t: 35.4, file: 'mpar.mp4', from: 0, rate: 0.94, p: 0.5, q: 0.45, z: 1.1, label: '🦜 Hello, parrot'},
-  {t: 36.57, file: 'mpar.mp4', from: 1.2, rate: 0.936, p: 0.55, q: 0.45, z: 1.1, label: '🤝 A new friend'},
-  {t: 38.6, file: 'mpar.mp4', from: 7.0, rate: 1.029, p: 0.5, q: 0.6, z: 1.1, label: '🗣️ Blah blah blah'},
-  {t: 40.35, file: 'mpar.mp4', from: 12.0, rate: 0.939, p: 0.6, q: 0.6, z: 1.4, label: '🤐 Says nothing'},
-  {t: 42.16, file: 'mparb.mp4', from: 6.6, rate: 1.071, p: 0.6, q: 0.45, z: 1.1, label: '🔍 Behind the mirror?'},
-  {t: 44.4, file: 'mparb.mp4', from: 9.2, rate: 1.25, p: 0.6, q: 0.45, z: 1.3, label: '🤷 Nobody there'},
-  {t: 45.95, file: 'mparb.mp4', from: 17.0, rate: 0.917, p: 0.55, q: 0.45, z: 1.1, label: '😌 Never mind'},
-  {t: 47.04, file: 'mparb.mp4', from: 18.2, rate: 1.25, p: 0.55, q: 0.5, z: 1.2, label: '💋 One big kiss!'}];
+  {t: 29.0, file: 'mpar.mp4', from: 0, rate: 1.038, p: 0.5, q: 0.45, z: 1.1, label: '🦜 Hello, parrot'},
+  {t: 30.06, file: 'mpar.mp4', from: 1.2, rate: 1.203, p: 0.55, q: 0.45, z: 1.1, label: '🤝 A new friend'},
+  {t: 31.64, file: 'mpar.mp4', from: 7.0, rate: 1.059, p: 0.5, q: 0.6, z: 1.1, label: '🗣️ Blah blah blah'},
+  {t: 33.34, file: 'mpar.mp4', from: 12.0, rate: 1.25, p: 0.6, q: 0.6, z: 1.4, label: '🤐 Says nothing'},
+  {t: 34.7, file: 'mparb.mp4', from: 6.6, rate: 1.25, p: 0.6, q: 0.45, z: 1.1, label: '🔍 Behind the mirror?'},
+  {t: 36.36, file: 'mparb.mp4', from: 9.2, rate: 1.25, p: 0.6, q: 0.45, z: 1.3, label: '🤷 Nobody there'},
+  {t: 37.6, file: 'mparb.mp4', from: 17.0, rate: 1.25, p: 0.55, q: 0.45, z: 1.1, label: '😌 Never mind'},
+  {t: 38.38, file: 'mparb.mp4', from: 18.2, rate: 1.25, p: 0.55, q: 0.5, z: 1.2, label: '💋 One big kiss!'}];
 const clip4: C16[] = [
-  {t: 48.3, file: 'mcata.mp4', from: 2.4, rate: 0.973, p: 0.2, q: 0.5, z: 1.15, label: '🐈 The last one'},
-  {t: 49.43, file: 'mcata.mp4', from: 3.6, rate: 0.714, p: 0.2, q: 0.5, z: 1.25, label: '👋 This is Yumi'},
-  {t: 50.69, file: 'mcata.mp4', from: 5.0, rate: 0.965, p: 0.32, q: 0.5, z: 1.1, label: '💻 A cat in the laptop!'},
-  {t: 52.97, file: 'mcatb.mp4', from: 1.0, rate: 1.101, p: 0.5, q: 0.4, z: 1.05, label: '👀 She stares'},
-  {t: 54.06, file: 'mcatb.mp4', from: 4.0, rate: 1.045, p: 0.6, q: 0.35, z: 1.4, label: '👀 It stares back'},
-  {t: 55.4, file: 'mcatb.mp4', from: 14.0, rate: 1.053, p: 0.4, q: 0.5, z: 1.05, label: '📈 Back goes up'},
-  {t: 56.92, file: 'mcatb.mp4', from: 27.0, rate: 1.25, p: 0.4, q: 0.5, z: 1.1, label: '👣 One step back'},
-  {t: 58.22, file: 'mcatb.mp4', from: 34.6, rate: 1.124, p: 0.35, q: 0.55, z: 1.1, label: '⚠️ The chair is ending'},
-  {t: 60.89, file: 'mcatb.mp4', from: 39.05, rate: 0.632, p: 0.05, q: 0.6, z: 1.0, label: '😱 OH NO!'},
-  {t: 61.76, file: 'mcatb.mp4', from: 39.7, rate: 0.567, p: 0.5, q: 0.5, z: 1.0, label: '🪑 Bye bye, Yumi'},
-  {t: 63.17, file: 'mcata.mp4', from: 9.0, rate: 0.917, p: 0.25, q: 0.5, z: 1.15, label: '✅ She is fine'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86, 1.42, 2.76];
+  {t: 39.64, file: 'mcata.mp4', from: 2.4, rate: 1.0, p: 0.2, q: 0.5, z: 1.15, label: '🐈 The last one'},
+  {t: 40.74, file: 'mcata.mp4', from: 3.6, rate: 0.978, p: 0.2, q: 0.5, z: 1.25, label: '👋 This is Yumi'},
+  {t: 41.66, file: 'mcata.mp4', from: 5.0, rate: 1.25, p: 0.32, q: 0.5, z: 1.1, label: '💻 A cat in the laptop!'},
+  {t: 43.4, file: 'mcatb.mp4', from: 1.0, rate: 1.111, p: 0.5, q: 0.4, z: 1.05, label: '👀 She stares'},
+  {t: 44.48, file: 'mcatb.mp4', from: 4.0, rate: 1.148, p: 0.6, q: 0.35, z: 1.4, label: '👀 It stares back'},
+  {t: 45.7, file: 'mcatb.mp4', from: 14.0, rate: 0.93, p: 0.4, q: 0.5, z: 1.05, label: '📈 Back goes up'},
+  {t: 47.42, file: 'mcatb.mp4', from: 27.0, rate: 1.25, p: 0.4, q: 0.5, z: 1.1, label: '👣 One step back'},
+  {t: 48.42, file: 'mcatb.mp4', from: 34.6, rate: 1.25, p: 0.35, q: 0.55, z: 1.1, label: '⚠️ The chair is ending'},
+  {t: 50.46, file: 'mcatb.mp4', from: 39.05, rate: 0.519, p: 0.05, q: 0.6, z: 1.0, label: '😱 OH NO!'},
+  {t: 51.52, file: 'mcatb.mp4', from: 39.7, rate: 0.635, p: 0.5, q: 0.5, z: 1.0, label: '🪑 Bye bye, Yumi'},
+  {t: 52.78, file: 'mcata.mp4', from: 9.0, rate: 1.0, p: 0.25, q: 0.5, z: 1.15, label: '✅ She is fine'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.66, 1.18, 2.06];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.5, q: 0.4, z: 1.05, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.42, q: 0.5, z: 1.02, label: '', img: true},
@@ -142,7 +142,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86
     <div style={{...big(268, Y, 96), transform: `scale(${pop(fr, -8)})`}}>4 PETS VS MIRROR</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 67.21 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 56.04 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#14508f" /><Pill text="WHO LOST?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · BUDDY', 45, 1.0], ['d2.jpg', '2 · THE KITTEN', 62, 1.3], ['d3.jpg', '3 · THE PARROT', 55, 1.1], ['d6.jpg', '4 · YUMI', 22, 1.2]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[45, 50, 55, 50][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -158,7 +158,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = 1610;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 21.92 && t < 29.72 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 17.16 && t < 24.96 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 
@@ -167,16 +167,16 @@ export const Fsu30: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[8.95, 23.69, 32.41, 47.04, 60.89]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#7a4a12" num="1" name="BUDDY" who="Furry Friend" charge="CONFUSION" verdict="TWO BUDDIES? 🐶" vc="#a8650a" vt={19.64} cuts={clip1} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1f5a6b" num="2" name="THE BOXING KITTEN" who="Holley Muraco" charge="CONFUSION" verdict="IT IS A DRAW 🥊" vc="#137a96" vt={34.15} cuts={clip2} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE PARROT" who="Pablo 2.0" charge="CONFUSION" verdict="BEST FRIENDS 💋" vc="#1d8b3f" vt={47.44} cuts={clip3} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#6b2020" num="4" name="YUMI" who="pluscachangeable" charge="CONFUSION" verdict="MIRROR WINS 🏆" vc="#b02a2a" vt={61.86} cuts={clip4} />)}
+    <Punch times={[6.56, 17.98, 26.42, 38.38, 50.46]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#7a4a12" num="1" name="BUDDY" who="Furry Friend" charge="CONFUSION" verdict="TWO BUDDIES? 🐶" vc="#a8650a" vt={15.02} cuts={clip1} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1f5a6b" num="2" name="THE BOXING KITTEN" who="Holley Muraco" charge="CONFUSION" verdict="IT IS A DRAW 🥊" vc="#137a96" vt={28.08} cuts={clip2} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE PARROT" who="Pablo 2.0" charge="CONFUSION" verdict="BEST FRIENDS 💋" vc="#1d8b3f" vt={38.78} cuts={clip3} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#6b2020" num="4" name="YUMI" who="pluscachangeable" charge="CONFUSION" verdict="MIRROR WINS 🏆" vc="#b02a2a" vt={51.62} cuts={clip4} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(36.60)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(22.02)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(61.86)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(30.20)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(17.26)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(51.62)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU30_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);

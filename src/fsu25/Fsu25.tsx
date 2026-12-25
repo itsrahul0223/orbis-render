@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.66, T2 = 20.28, T3 = 35.25, T4 = 50.39, T_OUT = 66.13;
+const T1 = 4.08, T2 = 16.72, T3 = 29.16, T4 = 41.32, T_OUT = 53.37;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,45 +89,45 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'DOOR ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const chap: C16[] = [
-  {t: 4.66, file: 'schap.mp4', from: 7.6, rate: 0.87, p: 0.5, q: 0.5, z: 1.0, label: '🐈 This is Chapsley'},
-  {t: 6.73, file: 'schap.mp4', from: 0, rate: 0.544, p: 0.5, q: 0.55, z: 1.0, label: '🚪 Time to go out'},
-  {t: 8.2, file: 'schap.mp4', from: 0.8, rate: 0.385, p: 0.5, q: 0.35, z: 1.25, label: '✅ Head: out'},
-  {t: 9.76, file: 'schap.mp4', from: 1.42, rate: 0.581, p: 0.5, q: 0.4, z: 1.2, label: '❌ Tummy: no'},
-  {t: 11.36, file: 'schap.mp4', from: 2.36, rate: 0.939, p: 0.5, q: 0.55, z: 1.1, label: '💃 Dancing leg'},
-  {t: 13.0, file: 'schap.mp4', from: 3.95, rate: 0.949, p: 0.6, q: 0.4, z: 1.15, label: '🆘 Tail says help'},
-  {t: 15.16, file: 'schap.mp4', from: 10.6, rate: 0.766, p: 0.5, q: 0.45, z: 1.1, label: '🍾 POP!'},
-  {t: 16.27, file: 'schap.mp4', from: 11.46, rate: 1.009, p: 0.5, q: 0.45, z: 1.35, label: '🎉 He is out'},
-  {t: 17.4, file: 'schap.mp4', from: 6.0, rate: 0.556, p: 0.5, q: 0.5, z: 1.05, label: '🔁 Happens all the time'}];
+  {t: 4.08, file: 'schap.mp4', from: 7.6, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '🐈 This is Chapsley'},
+  {t: 5.43, file: 'schap.mp4', from: 0, rate: 0.678, p: 0.5, q: 0.55, z: 1.0, label: '🚪 Time to go out'},
+  {t: 6.61, file: 'schap.mp4', from: 0.8, rate: 0.508, p: 0.5, q: 0.35, z: 1.25, label: '✅ Head: out'},
+  {t: 7.79, file: 'schap.mp4', from: 1.42, rate: 0.616, p: 0.5, q: 0.4, z: 1.2, label: '❌ Tummy: no'},
+  {t: 9.3, file: 'schap.mp4', from: 2.36, rate: 1.141, p: 0.5, q: 0.55, z: 1.1, label: '💃 Dancing leg'},
+  {t: 10.65, file: 'schap.mp4', from: 3.95, rate: 1.25, p: 0.6, q: 0.4, z: 1.15, label: '🆘 Tail says help'},
+  {t: 11.79, file: 'schap.mp4', from: 10.6, rate: 0.497, p: 0.5, q: 0.45, z: 1.1, label: '🍾 POP!'},
+  {t: 13.5, file: 'schap.mp4', from: 11.46, rate: 1.2, p: 0.5, q: 0.45, z: 1.35, label: '🎉 He is out'},
+  {t: 14.45, file: 'schap.mp4', from: 6.0, rate: 0.705, p: 0.5, q: 0.5, z: 1.05, label: '🔁 Happens all the time'}];
 const lab: C16[] = [
-  {t: 20.28, file: 'dlab.mp4', from: 0, rate: 0.854, p: 0.62, q: 0.5, z: 1.0, label: '🐕 A very polite dog'},
-  {t: 21.92, file: 'dlab.mp4', from: 1.45, rate: 1.017, p: 0.62, q: 0.5, z: 1.0, label: '⏳ Waiting for the door'},
-  {t: 24.33, file: 'dlab.mp4', from: 4.0, rate: 1.101, p: 0.5, q: 0.5, z: 1.0, label: '👀 Look again'},
-  {t: 25.42, file: 'dlab.mp4', from: 6.6, rate: 0.795, p: 0.45, q: 0.45, z: 1.0, label: '🚪 The door is OPEN'},
-  {t: 26.93, file: 'dlab.mp4', from: 8.0, rate: 0.897, p: 0.5, q: 0.6, z: 1.0, label: '🫥 No glass at all'},
-  {t: 28.49, file: 'dlab.mp4', from: 9.6, rate: 1.25, p: 0.6, q: 0.6, z: 1.0, label: '🌳 He looks outside'},
-  {t: 29.92, file: 'dlab.mp4', from: 20.0, rate: 0.443, p: 0.6, q: 0.45, z: 1.0, label: '🙏 Human, please'},
-  {t: 31.95, file: 'dlab.mp4', from: 12.0, rate: 1.157, p: 0.55, q: 0.6, z: 1.05, label: '⌛ Still waiting'},
-  {t: 33.16, file: 'dlab.mp4', from: 21.2, rate: 0.909, p: 0.5, q: 0.45, z: 1.0, label: '🎉 He walks out'}];
+  {t: 16.72, file: 'dlab.mp4', from: 0, rate: 1.085, p: 0.62, q: 0.5, z: 1.0, label: '🐕 A very polite dog'},
+  {t: 18.01, file: 'dlab.mp4', from: 1.45, rate: 1.25, p: 0.62, q: 0.5, z: 1.0, label: '⏳ Waiting for the door'},
+  {t: 19.87, file: 'dlab.mp4', from: 4.0, rate: 1.188, p: 0.5, q: 0.5, z: 1.0, label: '👀 Look again'},
+  {t: 20.88, file: 'dlab.mp4', from: 6.6, rate: 0.902, p: 0.45, q: 0.45, z: 1.0, label: '🚪 The door is OPEN'},
+  {t: 22.21, file: 'dlab.mp4', from: 8.0, rate: 1.186, p: 0.5, q: 0.6, z: 1.0, label: '🫥 No glass at all'},
+  {t: 23.39, file: 'dlab.mp4', from: 9.6, rate: 1.25, p: 0.6, q: 0.6, z: 1.0, label: '🌳 He looks outside'},
+  {t: 24.81, file: 'dlab.mp4', from: 20.0, rate: 0.698, p: 0.6, q: 0.45, z: 1.0, label: '🙏 Human, please'},
+  {t: 26.1, file: 'dlab.mp4', from: 12.0, rate: 1.25, p: 0.55, q: 0.6, z: 1.05, label: '⌛ Still waiting'},
+  {t: 26.61, file: 'dlab.mp4', from: 21.2, rate: 0.745, p: 0.5, q: 0.45, z: 1.0, label: '🎉 He walks out'}];
 const dog: C16[] = [
-  {t: 35.25, file: 'ddoga.mp4', from: 2.0, rate: 0.925, p: 0.45, q: 0.7, z: 1.3, label: '🐶 A bigger dog'},
-  {t: 36.98, file: 'ddoga.mp4', from: 3.7, rate: 0.725, p: 0.47, q: 0.6, z: 1.3, label: '🐈 The CAT door'},
-  {t: 39.05, file: 'ddoga.mp4', from: 5.3, rate: 0.759, p: 0.42, q: 0.5, z: 1.45, label: '🍑 Back half: stuck'},
-  {t: 41.29, file: 'ddoga.mp4', from: 7.05, rate: 0.982, p: 0.43, q: 0.55, z: 1.5, label: '🦵 Kick kick kick'},
-  {t: 42.97, file: 'ddogb.mp4', from: 0, rate: 0.699, p: 0.55, q: 0.5, z: 1.0, label: '👀 Now look outside'},
-  {t: 44.4, file: 'ddogb.mp4', from: 1.0, rate: 1.218, p: 0.5, q: 0.45, z: 1.1, label: '☀️ Front half: great day'},
-  {t: 47.11, file: 'ddoga.mp4', from: 9.6, rate: 1.024, p: 0.45, q: 0.6, z: 1.6, label: '😰 Inside: big problem'},
-  {t: 48.77, file: 'ddogb.mp4', from: 6.9, rate: 1.25, p: 0.52, q: 0.4, z: 1.25, label: '😁 Outside: big smile'}];
+  {t: 29.16, file: 'ddoga.mp4', from: 2.0, rate: 1.221, p: 0.45, q: 0.7, z: 1.3, label: '🐶 A bigger dog'},
+  {t: 30.47, file: 'ddoga.mp4', from: 3.7, rate: 0.949, p: 0.47, q: 0.6, z: 1.3, label: '🐈 The CAT door'},
+  {t: 32.05, file: 'ddoga.mp4', from: 5.3, rate: 1.156, p: 0.42, q: 0.5, z: 1.45, label: '🍑 Back half: stuck'},
+  {t: 33.52, file: 'ddoga.mp4', from: 7.05, rate: 1.25, p: 0.43, q: 0.55, z: 1.5, label: '🦵 Kick kick kick'},
+  {t: 34.77, file: 'ddogb.mp4', from: 0, rate: 0.84, p: 0.55, q: 0.5, z: 1.0, label: '👀 Now look outside'},
+  {t: 35.96, file: 'ddogb.mp4', from: 1.0, rate: 1.25, p: 0.5, q: 0.45, z: 1.1, label: '☀️ Front half: great day'},
+  {t: 38.16, file: 'ddoga.mp4', from: 9.6, rate: 1.25, p: 0.45, q: 0.6, z: 1.6, label: '😰 Inside: big problem'},
+  {t: 39.52, file: 'ddogb.mp4', from: 6.9, rate: 1.25, p: 0.52, q: 0.4, z: 1.25, label: '😁 Outside: big smile'}];
 const pug: C16[] = [
-  {t: 50.39, file: 'dpug.mp4', from: 0, rate: 0.863, p: 0.5, q: 0.6, z: 1.5, label: '🐶 A pug with a plan'},
-  {t: 52.07, file: 'dpug.mp4', from: 3.3, rate: 1.008, p: 0.5, q: 0.62, z: 1.8, label: '🥣 Take the bowl outside'},
-  {t: 54.65, file: 'dpug.mp4', from: 6.0, rate: 0.776, p: 0.48, q: 0.65, z: 2.0, label: '📏 Bowl bigger than hole'},
-  {t: 57.1, file: 'dpug.mp4', from: 17.0, rate: 1.077, p: 0.5, q: 0.6, z: 1.9, label: '⬆️ Tries high'},
-  {t: 58.4, file: 'dpug.mp4', from: 19.3, rate: 1.111, p: 0.48, q: 0.65, z: 1.9, label: '⬇️ Tries low'},
-  {t: 59.66, file: 'dpug.mp4', from: 21.3, rate: 1.037, p: 0.5, q: 0.62, z: 1.9, label: '🔁 Tries again'},
-  {t: 61.01, file: 'dpug.mp4', from: 23.6, rate: 0.87, p: 0.48, q: 0.62, z: 1.7, label: '🚶 Goes without it'},
-  {t: 63.31, file: 'dpug.mp4', from: 26.2, rate: 1.25, p: 0.5, q: 0.62, z: 1.9, label: '😳 Wait...'},
-  {t: 64.02, file: 'dpug.mp4', from: 27.5, rate: 1.25, p: 0.5, q: 0.62, z: 2.0, label: '😂 Back for the bowl'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 1.16, 1.71, 2.85];
+  {t: 41.32, file: 'dpug.mp4', from: 0, rate: 1.16, p: 0.5, q: 0.6, z: 1.5, label: '🐶 A pug with a plan'},
+  {t: 42.57, file: 'dpug.mp4', from: 3.3, rate: 1.25, p: 0.5, q: 0.62, z: 1.8, label: '🥣 Take the bowl outside'},
+  {t: 44.54, file: 'dpug.mp4', from: 6.0, rate: 1.098, p: 0.48, q: 0.65, z: 2.0, label: '📏 Bowl bigger than hole'},
+  {t: 46.27, file: 'dpug.mp4', from: 17.0, rate: 1.25, p: 0.5, q: 0.6, z: 1.9, label: '⬆️ Tries high'},
+  {t: 47.27, file: 'dpug.mp4', from: 19.3, rate: 1.25, p: 0.48, q: 0.65, z: 1.9, label: '⬇️ Tries low'},
+  {t: 48.23, file: 'dpug.mp4', from: 21.3, rate: 1.228, p: 0.5, q: 0.62, z: 1.9, label: '🔁 Tries again'},
+  {t: 49.37, file: 'dpug.mp4', from: 23.6, rate: 1.17, p: 0.48, q: 0.62, z: 1.7, label: '🚶 Goes without it'},
+  {t: 51.08, file: 'dpug.mp4', from: 26.2, rate: 1.25, p: 0.5, q: 0.62, z: 1.9, label: '😳 Wait...'},
+  {t: 51.43, file: 'dpug.mp4', from: 27.5, rate: 1.25, p: 0.5, q: 0.62, z: 2.0, label: '😂 Back for the bowl'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.97, 1.7, 2.88];
   const cuts: C16[] = [
     {t: ts[0], file: 's1.jpg', from: 0, p: 0.5, q: 0.5, z: 1.0, label: '', img: true},
     {t: ts[1], file: 'd1.jpg', from: 0, p: 0.45, q: 0.5, z: 1.0, label: '', img: true},
@@ -138,7 +138,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 1.16
     <div style={{...big(268, Y, 96), transform: `scale(${pop(fr, -8)})`}}>4 PETS VS DOORS</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 68.24 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 54.96 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#a8480f" /><Pill text="WORST DOOR DAY?" x={540} y={200} size={66} />
     {([['s1.jpg', '1 · CHAPSLEY', 50, 1.0], ['d1.jpg', '2 · POLITE DOG', 45, 1.0], ['d2.jpg', '3 · HALF OUT', 52, 1.0], ['d3.jpg', '4 · BOWL PUG', 50, 1.8]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[50, 45, 25, 62][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -163,16 +163,16 @@ export const Fsu25: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[15.46, 25.42, 41.29, 48.77, 57.1, 64.02]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="CHAPSLEY THE CAT" who="Victoria Chapman" charge="STUCK LEVEL" verdict="POPPED OUT 🍾" vc="#b4520a" vt={16.27} cuts={chap} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="THE POLITE DOG" who="Justin Monson" charge="STUCK LEVEL" verdict="IT WAS OPEN 🤦" vc="#1d8b3f" vt={33.66} cuts={lab} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#0f5f6b" num="3" name="HALF IN, HALF OUT" who="sandy suff" charge="STUCK LEVEL" verdict="HAPPY HALF 😁" vc="#0f7f8b" vt={49.17} cuts={dog} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#1a4fa0" num="4" name="THE BOWL PUG" who="kieren mctigue" charge="STUCK LEVEL" verdict="BOWL FIRST 🥣" vc="#1a63d8" vt={65.12} cuts={pug} />)}
+    <Punch times={[12.09, 20.88, 33.52, 39.52, 46.27, 51.43]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="CHAPSLEY THE CAT" who="Victoria Chapman" charge="STUCK LEVEL" verdict="POPPED OUT 🍾" vc="#b4520a" vt={13.5} cuts={chap} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d6b2f" num="2" name="THE POLITE DOG" who="Justin Monson" charge="STUCK LEVEL" verdict="IT WAS OPEN 🤦" vc="#1d8b3f" vt={27.11} cuts={lab} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#0f5f6b" num="3" name="HALF IN, HALF OUT" who="sandy suff" charge="STUCK LEVEL" verdict="HAPPY HALF 😁" vc="#0f7f8b" vt={39.92} cuts={dog} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#1a4fa0" num="4" name="THE BOWL PUG" who="kieren mctigue" charge="STUCK LEVEL" verdict="BOWL FIRST 🥣" vc="#1a63d8" vt={52.48} cuts={pug} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(36.45)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(21.68)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(65.12)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(30.36)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(18.12)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(52.48)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU25_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);

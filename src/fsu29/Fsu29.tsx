@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.74, T2 = 18.21, T3 = 33.16, T4 = 46.23, T_OUT = 60.52;
+const T1 = 3.98, T2 = 15.38, T3 = 28.26, T4 = 39.32, T_OUT = 52.2;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,43 +89,43 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'SLEEP ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const clip1: C16[] = [
-  {t: 4.74, file: 'zbowl.mp4', from: 0, rate: 0.367, p: 0.72, q: 0.55, z: 1.1, label: '🐶 A tiny bulldog'},
-  {t: 5.83, file: 'zbowl.mp4', from: 1.5, rate: 0.854, p: 0.55, q: 0.55, z: 1.05, label: '👑 This is Lord Brutus'},
-  {t: 7.47, file: 'zbowl.mp4', from: 3.0, rate: 0.69, p: 0.55, q: 0.5, z: 1.1, label: '🏠 First day home'},
-  {t: 9.5, file: 'zbowl.mp4', from: 7.0, rate: 0.526, p: 0.4, q: 0.5, z: 1.0, label: '💧 Face in the water'},
-  {t: 11.78, file: 'zbowl.mp4', from: 8.3, rate: 0.733, p: 0.4, q: 0.45, z: 1.15, label: '🌙 Good night!'},
-  {t: 13.28, file: 'zbowl.mp4', from: 9.5, rate: 0.591, p: 0.5, q: 0.5, z: 1.05, label: '😴 Asleep in the bowl'},
-  {t: 15.31, file: 'zbowl.mp4', from: 12.7, rate: 0.884, p: 0.45, q: 0.5, z: 1.0, label: '🥣 Water bowl?'},
-  {t: 16.78, file: 'zbowl.mp4', from: 15.9, rate: 0.629, p: 0.45, q: 0.5, z: 1.0, label: '🛏️ Or water bed?'}];
+  {t: 3.98, file: 'zbowl.mp4', from: 0, rate: 0.476, p: 0.72, q: 0.55, z: 1.1, label: '🐶 A tiny bulldog'},
+  {t: 4.82, file: 'zbowl.mp4', from: 1.5, rate: 1.148, p: 0.55, q: 0.55, z: 1.05, label: '👑 This is Lord Brutus'},
+  {t: 6.04, file: 'zbowl.mp4', from: 3.0, rate: 0.959, p: 0.55, q: 0.5, z: 1.1, label: '🏠 First day home'},
+  {t: 7.5, file: 'zbowl.mp4', from: 7.0, rate: 0.811, p: 0.4, q: 0.5, z: 1.0, label: '💧 Face in the water'},
+  {t: 8.98, file: 'zbowl.mp4', from: 8.3, rate: 0.534, p: 0.4, q: 0.45, z: 1.15, label: '🌙 Good night!'},
+  {t: 11.04, file: 'zbowl.mp4', from: 9.5, rate: 0.619, p: 0.5, q: 0.5, z: 1.05, label: '😴 Asleep in the bowl'},
+  {t: 12.98, file: 'zbowl.mp4', from: 12.7, rate: 1.25, p: 0.45, q: 0.5, z: 1.0, label: '🥣 Water bowl?'},
+  {t: 13.94, file: 'zbowl.mp4', from: 15.9, rate: 0.625, p: 0.45, q: 0.5, z: 1.0, label: '🛏️ Or water bed?'}];
 const clip2: C16[] = [
-  {t: 18.21, file: 'zkita.mp4', from: 0, rate: 0.917, p: 0.5, q: 0.45, z: 1.05, label: '🐱 Hello, kitten'},
-  {t: 19.3, file: 'zkita.mp4', from: 1.1, rate: 0.758, p: 0.5, q: 0.45, z: 1.35, label: '🙅 Not sleepy'},
-  {t: 21.28, file: 'zkita.mp4', from: 2.7, rate: 0.763, p: 0.5, q: 0.4, z: 1.7, label: '🙅 Not at all'},
-  {t: 22.46, file: 'zkita.mp4', from: 3.7, rate: 0.884, p: 0.5, q: 0.4, z: 2.0, label: '👀 Just resting his eyes'},
-  {t: 24.61, file: 'zkita.mp4', from: 5.7, rate: 0.957, p: 0.52, q: 0.45, z: 1.4, label: '😵 There goes his head'},
-  {t: 26.7, file: 'zkita.mp4', from: 7.8, rate: 1.119, p: 0.52, q: 0.45, z: 1.3, label: '✨ And he is back!'},
-  {t: 28.13, file: 'zkita.mp4', from: 9.5, rate: 1.079, p: 0.52, q: 0.4, z: 1.8, label: '🤫 Nobody saw that'},
-  {t: 29.52, file: 'zkitb.mp4', from: 1.5, rate: 1.25, p: 0.5, q: 0.45, z: 1.3, label: '😵 Oops, again!'},
-  {t: 30.76, file: 'zkitb.mp4', from: 6.0, rate: 1.083, p: 0.52, q: 0.45, z: 1.15, label: '🛌 Bring a pillow'}];
+  {t: 15.38, file: 'zkita.mp4', from: 0, rate: 0.926, p: 0.5, q: 0.45, z: 1.05, label: '🐱 Hello, kitten'},
+  {t: 16.46, file: 'zkita.mp4', from: 1.1, rate: 1.25, p: 0.5, q: 0.45, z: 1.35, label: '🙅 Not sleepy'},
+  {t: 17.64, file: 'zkita.mp4', from: 2.7, rate: 0.682, p: 0.5, q: 0.4, z: 1.7, label: '🙅 Not at all'},
+  {t: 18.96, file: 'zkita.mp4', from: 3.7, rate: 1.218, p: 0.5, q: 0.4, z: 2.0, label: '👀 Just resting his eyes'},
+  {t: 20.52, file: 'zkita.mp4', from: 5.7, rate: 1.163, p: 0.52, q: 0.45, z: 1.4, label: '😵 There goes his head'},
+  {t: 22.24, file: 'zkita.mp4', from: 7.8, rate: 1.096, p: 0.52, q: 0.45, z: 1.3, label: '✨ And he is back!'},
+  {t: 23.7, file: 'zkita.mp4', from: 9.5, rate: 1.21, p: 0.52, q: 0.4, z: 1.8, label: '🤫 Nobody saw that'},
+  {t: 24.94, file: 'zkitb.mp4', from: 1.5, rate: 1.197, p: 0.5, q: 0.45, z: 1.3, label: '😵 Oops, again!'},
+  {t: 26.36, file: 'zkitb.mp4', from: 6.0, rate: 1.25, p: 0.52, q: 0.45, z: 1.15, label: '🛌 Bring a pillow'}];
 const clip3: C16[] = [
-  {t: 33.16, file: 'zbed.mp4', from: 0, rate: 0.855, p: 0.62, q: 0.5, z: 1.0, label: '😼 What a face'},
-  {t: 34.33, file: 'zbed.mp4', from: 1.1, rate: 0.794, p: 0.62, q: 0.5, z: 1.1, label: '👋 This is Toonie'},
-  {t: 37.1, file: 'zbed.mp4', from: 3.4, rate: 1.03, p: 0.6, q: 0.5, z: 1.0, label: '❓ Where is Loonie?'},
-  {t: 38.75, file: 'zbed.mp4', from: 7.3, rate: 0.694, p: 0.35, q: 0.6, z: 1.05, label: '🛏️ Look at the bed'},
-  {t: 40.48, file: 'zbed.mp4', from: 8.55, rate: 0.742, p: 0.28, q: 0.5, z: 1.5, label: '🙃 Upside down'},
-  {t: 42.03, file: 'zbed.mp4', from: 9.75, rate: 0.625, p: 0.27, q: 0.62, z: 2.5, label: '🐾 Little paws!'},
-  {t: 43.87, file: 'zbed.mp4', from: 10.95, rate: 0.699, p: 0.33, q: 0.6, z: 1.2, label: '😴 Loonie is in there'}];
+  {t: 28.26, file: 'zbed.mp4', from: 0, rate: 0.926, p: 0.62, q: 0.5, z: 1.0, label: '😼 What a face'},
+  {t: 29.34, file: 'zbed.mp4', from: 1.1, rate: 1.009, p: 0.62, q: 0.5, z: 1.1, label: '👋 This is Toonie'},
+  {t: 31.52, file: 'zbed.mp4', from: 3.4, rate: 1.0, p: 0.6, q: 0.5, z: 1.0, label: '❓ Where is Loonie?'},
+  {t: 33.22, file: 'zbed.mp4', from: 7.3, rate: 1.111, p: 0.35, q: 0.6, z: 1.05, label: '🛏️ Look at the bed'},
+  {t: 34.3, file: 'zbed.mp4', from: 8.55, rate: 0.777, p: 0.28, q: 0.5, z: 1.5, label: '🙃 Upside down'},
+  {t: 35.78, file: 'zbed.mp4', from: 9.75, rate: 0.719, p: 0.27, q: 0.62, z: 2.5, label: '🐾 Little paws!'},
+  {t: 37.38, file: 'zbed.mp4', from: 10.95, rate: 0.851, p: 0.33, q: 0.6, z: 1.2, label: '😴 Loonie is in there'}];
 const clip4: C16[] = [
-  {t: 46.23, file: 'zlab.mp4', from: 0, rate: 0.885, p: 0.57, q: 0.45, z: 1.05, label: '🐕 Good dog'},
-  {t: 47.36, file: 'zlab.mp4', from: 1.1, rate: 0.905, p: 0.57, q: 0.45, z: 1.15, label: '🦮 Two long walks'},
-  {t: 49.68, file: 'zlab.mp4', from: 5.0, rate: 0.879, p: 0.6, q: 0.45, z: 1.1, label: '💂 On guard'},
-  {t: 51.5, file: 'zlab.mp4', from: 7.3, rate: 0.893, p: 0.58, q: 0.38, z: 1.9, label: '😪 Eyes closing'},
-  {t: 53.18, file: 'zlab.mp4', from: 12.2, rate: 0.828, p: 0.54, q: 0.42, z: 1.6, label: '📉 Head dropping'},
-  {t: 54.87, file: 'zlab.mp4', from: 13.62, rate: 0.715, p: 0.5, q: 0.5, z: 1.2, label: '🌲 TIMBER!'},
-  {t: 56.1, file: 'zlab.mp4', from: 14.52, rate: 0.519, p: 0.5, q: 0.55, z: 1.25, label: '💥 Down she goes'},
-  {t: 57.41, file: 'zlab.mp4', from: 15.25, rate: 0.629, p: 0.5, q: 0.5, z: 1.2, label: '😳 Back up!'},
-  {t: 58.92, file: 'zlab.mp4', from: 16.3, rate: 1.125, p: 0.5, q: 0.25, z: 1.25, label: '😇 "I was not sleeping!"'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86, 1.67, 2.93];
+  {t: 39.32, file: 'zlab.mp4', from: 0, rate: 0.909, p: 0.57, q: 0.45, z: 1.05, label: '🐕 Good dog'},
+  {t: 40.42, file: 'zlab.mp4', from: 1.1, rate: 1.117, p: 0.57, q: 0.45, z: 1.15, label: '🦮 Two long walks'},
+  {t: 42.3, file: 'zlab.mp4', from: 5.0, rate: 1.039, p: 0.6, q: 0.45, z: 1.1, label: '💂 On guard'},
+  {t: 43.84, file: 'zlab.mp4', from: 7.3, rate: 0.974, p: 0.58, q: 0.38, z: 1.9, label: '😪 Eyes closing'},
+  {t: 45.38, file: 'zlab.mp4', from: 12.2, rate: 0.722, p: 0.54, q: 0.42, z: 1.6, label: '📉 Head dropping'},
+  {t: 47.32, file: 'zlab.mp4', from: 13.62, rate: 0.786, p: 0.5, q: 0.5, z: 1.2, label: '🌲 TIMBER!'},
+  {t: 48.44, file: 'zlab.mp4', from: 14.52, rate: 0.515, p: 0.5, q: 0.55, z: 1.25, label: '💥 Down she goes'},
+  {t: 49.76, file: 'zlab.mp4', from: 15.25, rate: 0.766, p: 0.5, q: 0.5, z: 1.2, label: '😳 Back up!'},
+  {t: 51.0, file: 'zlab.mp4', from: 16.3, rate: 1.25, p: 0.5, q: 0.25, z: 1.25, label: '😇 "I was not sleeping!"'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.64, 1.36, 2.68];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.7, q: 0.6, z: 1.1, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.5, q: 0.4, z: 1.3, label: '', img: true},
@@ -136,7 +136,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86
     <div style={{...big(268, Y, 100), transform: `scale(${pop(fr, -8)})`}}>4 PETS VS SLEEP</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 62.46 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 53.92 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#2a2470" /><Pill text="SLEEPIEST PET?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · LORD BRUTUS', 70, 1.2], ['d2.jpg', '2 · THE KITTEN', 50, 1.4], ['d3.jpg', '3 · TOONIE + LOONIE', 68, 1.0], ['d5.jpg', '4 · CALLIE', 57, 1.3]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[60, 45, 45, 40][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -152,7 +152,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = 1610;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 19.51 && t < 27.31 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 16.68 && t < 24.48 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 
@@ -161,16 +161,16 @@ export const Fsu29: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[11.78, 24.61, 29.52, 42.03, 54.87]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#7a4a12" num="1" name="LORD BRUTUS" who="CamacooVideos" charge="SLEEP LEVEL" verdict="WATER BED 🛏️" vc="#a8650a" vt={16.78} cuts={clip1} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1f5a6b" num="2" name="THE SLEEPY KITTEN" who="Kenneth Chan" charge="SLEEP LEVEL" verdict="NEEDS A PILLOW 🛌" vc="#137a96" vt={30.76} cuts={clip2} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#4a2f8a" num="3" name="TOONIE AND LOONIE" who="mysmellycatvideos" charge="SLEEP LEVEL" verdict="WRONG WAY UP 🙃" vc="#5a3fd0" vt={43.87} cuts={clip3} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#6b2020" num="4" name="CALLIE" who="ssbooker" charge="SLEEP LEVEL" verdict="WIDE AWAKE 😇" vc="#b02a2a" vt={59.22} cuts={clip4} />)}
+    <Punch times={[8.98, 20.52, 24.94, 35.78, 47.32]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#7a4a12" num="1" name="LORD BRUTUS" who="CamacooVideos" charge="SLEEP LEVEL" verdict="WATER BED 🛏️" vc="#a8650a" vt={13.94} cuts={clip1} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1f5a6b" num="2" name="THE SLEEPY KITTEN" who="Kenneth Chan" charge="SLEEP LEVEL" verdict="NEEDS A PILLOW 🛌" vc="#137a96" vt={26.36} cuts={clip2} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#4a2f8a" num="3" name="TOONIE AND LOONIE" who="mysmellycatvideos" charge="SLEEP LEVEL" verdict="WRONG WAY UP 🙃" vc="#5a3fd0" vt={37.38} cuts={clip3} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#6b2020" num="4" name="CALLIE" who="ssbooker" charge="SLEEP LEVEL" verdict="WIDE AWAKE 😇" vc="#b02a2a" vt={51.3} cuts={clip4} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(34.36)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(19.61)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(59.22)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(29.46)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(16.78)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(51.3)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU29_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);

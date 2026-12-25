@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.57, T2 = 20.4, T3 = 33.52, T4 = 47.92, T_OUT = 61.83;
+const T1 = 3.62, T2 = 16.12, T3 = 27.52, T4 = 39.62, T_OUT = 51.92;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,45 +89,45 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'SNOW ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const clip1: C16[] = [
-  {t: 4.57, file: 'wchar.mp4', from: 12.0, rate: 1.101, p: 0.7, q: 0.45, z: 1.05, label: '🐶 Look at that face'},
-  {t: 5.66, file: 'wchar.mp4', from: 13.3, rate: 1.007, p: 0.72, q: 0.45, z: 1.15, label: '👋 This is Charlie'},
-  {t: 7.05, file: 'wchar.mp4', from: 3.9, rate: 1.163, p: 0.5, q: 0.45, z: 1.05, label: '🤔 Thinking about it'},
-  {t: 9.2, file: 'wchar.mp4', from: 14.95, rate: 1.071, p: 0.35, q: 0.5, z: 1.15, label: '🐾 One step out'},
-  {t: 10.46, file: 'wchar.mp4', from: 16.4, rate: 0.87, p: 0.45, q: 0.45, z: 1.05, label: '🪜 Down the stairs'},
-  {t: 11.84, file: 'wchar.mp4', from: 17.9, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '❄️ Into the snow'},
-  {t: 13.15, file: 'wchar.mp4', from: 23.5, rate: 1.136, p: 0.62, q: 0.5, z: 1.2, label: '🏃 Nope! Back to the door'},
-  {t: 15.88, file: 'wchar.mp4', from: 36.2, rate: 1.244, p: 0.45, q: 0.5, z: 1.05, label: '🚪 Open the door!'},
-  {t: 17.97, file: 'wchar.mp4', from: 39.8, rate: 0.638, p: 0.45, q: 0.6, z: 1.15, label: '🏠 Back inside'}];
+  {t: 3.62, file: 'wchar.mp4', from: 12.0, rate: 1.25, p: 0.7, q: 0.45, z: 1.05, label: '🐶 Look at that face'},
+  {t: 4.38, file: 'wchar.mp4', from: 13.3, rate: 1.25, p: 0.72, q: 0.45, z: 1.15, label: '👋 This is Charlie'},
+  {t: 4.9, file: 'wchar.mp4', from: 3.9, rate: 1.25, p: 0.5, q: 0.45, z: 1.05, label: '🤔 Thinking about it'},
+  {t: 6.82, file: 'wchar.mp4', from: 14.95, rate: 1.184, p: 0.35, q: 0.5, z: 1.15, label: '🐾 One step out'},
+  {t: 7.96, file: 'wchar.mp4', from: 16.4, rate: 0.984, p: 0.45, q: 0.45, z: 1.05, label: '🪜 Down the stairs'},
+  {t: 9.18, file: 'wchar.mp4', from: 17.9, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '❄️ Into the snow'},
+  {t: 10.36, file: 'wchar.mp4', from: 23.5, rate: 1.25, p: 0.62, q: 0.5, z: 1.2, label: '🏃 Nope! Back to the door'},
+  {t: 12.08, file: 'wchar.mp4', from: 36.2, rate: 1.25, p: 0.45, q: 0.5, z: 1.05, label: '🚪 Open the door!'},
+  {t: 13.54, file: 'wchar.mp4', from: 39.8, rate: 0.601, p: 0.45, q: 0.6, z: 1.15, label: '🏠 Back inside'}];
 const clip2: C16[] = [
-  {t: 20.4, file: 'wcatb.mp4', from: 1.35, rate: 0.963, p: 0.65, q: 0.55, z: 1.1, label: '🐈‍⬛ A quiet cat'},
-  {t: 21.49, file: 'wcatb.mp4', from: 2.45, rate: 0.652, p: 0.72, q: 0.55, z: 1.1, label: '😇 Just sitting'},
-  {t: 23.56, file: 'wcatb.mp4', from: 3.85, rate: 0.446, p: 0.7, q: 0.5, z: 1.2, label: '😇 So innocent'},
-  {t: 25.24, file: 'wcatb.mp4', from: 4.62, rate: 0.331, p: 0.5, q: 0.5, z: 1.4, label: '👀 Watch the paws'},
-  {t: 26.84, file: 'wcatb.mp4', from: 5.2, rate: 0.403, p: 0.52, q: 0.4, z: 1.15, label: '⚪ A snowball!'},
-  {t: 28.7, file: 'wcatb.mp4', from: 6.0, rate: 1.154, p: 0.6, q: 0.3, z: 1.0, label: '⚾ And the throw!'},
-  {t: 30.0, file: 'wcata.mp4', from: 2.0, rate: 1.115, p: 0.5, q: 0.4, z: 1.05, label: '🔁 One more throw'},
-  {t: 31.3, file: 'wcata.mp4', from: 7.0, rate: 0.991, p: 0.48, q: 0.5, z: 1.4, label: '💨 Tail up, bye'}];
+  {t: 16.12, file: 'wcatb.mp4', from: 1.35, rate: 1.221, p: 0.65, q: 0.55, z: 1.1, label: '🐈‍⬛ A quiet cat'},
+  {t: 16.98, file: 'wcatb.mp4', from: 2.45, rate: 0.877, p: 0.72, q: 0.55, z: 1.1, label: '😇 Just sitting'},
+  {t: 18.52, file: 'wcatb.mp4', from: 3.85, rate: 0.528, p: 0.7, q: 0.5, z: 1.2, label: '😇 So innocent'},
+  {t: 19.94, file: 'wcatb.mp4', from: 4.62, rate: 0.327, p: 0.5, q: 0.5, z: 1.4, label: '👀 Watch the paws'},
+  {t: 21.56, file: 'wcatb.mp4', from: 5.2, rate: 0.937, p: 0.52, q: 0.4, z: 1.15, label: '⚪ A snowball!'},
+  {t: 22.36, file: 'wcatb.mp4', from: 6.0, rate: 0.962, p: 0.6, q: 0.3, z: 1.0, label: '⚾ And the throw!'},
+  {t: 23.92, file: 'wcata.mp4', from: 2.0, rate: 0.954, p: 0.5, q: 0.4, z: 1.05, label: '🔁 One more throw'},
+  {t: 25.44, file: 'wcata.mp4', from: 7.0, rate: 1.058, p: 0.48, q: 0.5, z: 1.4, label: '💨 Tail up, bye'}];
 const clip3: C16[] = [
-  {t: 33.52, file: 'wball.mp4', from: 0, rate: 0.812, p: 0.55, q: 0.55, z: 1.1, label: '🐕 Hello there'},
-  {t: 34.69, file: 'wball.mp4', from: 1.0, rate: 0.435, p: 0.55, q: 0.45, z: 1.35, label: '🎾 Ready to play'},
-  {t: 36.76, file: 'wball.mp4', from: 1.95, rate: 0.5, p: 0.7, q: 0.45, z: 1.1, label: '⚪ One snowball'},
-  {t: 38.36, file: 'wball.mp4', from: 2.85, rate: 0.649, p: 0.5, q: 0.5, z: 1.5, label: '🧍 Waiting...'},
-  {t: 39.67, file: 'wball.mp4', from: 4.05, rate: 0.727, p: 0.62, q: 0.6, z: 1.25, label: '🚀 What a jump!'},
-  {t: 40.88, file: 'wball.mp4', from: 4.95, rate: 0.771, p: 0.33, q: 0.3, z: 1.8, label: '❓ Where is it?'},
-  {t: 43.02, file: 'wball.mp4', from: 6.7, rate: 0.71, p: 0.35, q: 0.3, z: 2.1, label: '⚪ White ball'},
-  {t: 44.57, file: 'wball.mp4', from: 7.85, rate: 0.737, p: 0.4, q: 0.35, z: 1.5, label: '⬜ White snow'},
-  {t: 46.13, file: 'wball.mp4', from: 9.05, rate: 0.754, p: 0.37, q: 0.3, z: 2.3, label: '🔍 Good luck'}];
+  {t: 27.52, file: 'wball.mp4', from: 0, rate: 1.08, p: 0.55, q: 0.55, z: 1.1, label: '🐕 Hello there'},
+  {t: 28.4, file: 'wball.mp4', from: 1.0, rate: 0.776, p: 0.55, q: 0.45, z: 1.35, label: '🎾 Ready to play'},
+  {t: 29.56, file: 'wball.mp4', from: 1.95, rate: 0.421, p: 0.7, q: 0.45, z: 1.1, label: '⚪ One snowball'},
+  {t: 31.46, file: 'wball.mp4', from: 2.85, rate: 0.685, p: 0.5, q: 0.5, z: 1.5, label: '🧍 Waiting...'},
+  {t: 32.7, file: 'wball.mp4', from: 4.05, rate: 0.677, p: 0.62, q: 0.6, z: 1.25, label: '🚀 What a jump!'},
+  {t: 34.0, file: 'wball.mp4', from: 4.95, rate: 0.948, p: 0.33, q: 0.3, z: 1.8, label: '❓ Where is it?'},
+  {t: 35.74, file: 'wball.mp4', from: 6.7, rate: 0.821, p: 0.35, q: 0.3, z: 2.1, label: '⚪ White ball'},
+  {t: 37.08, file: 'wball.mp4', from: 7.85, rate: 0.943, p: 0.4, q: 0.35, z: 1.5, label: '⬜ White snow'},
+  {t: 38.3, file: 'wball.mp4', from: 9.05, rate: 1.023, p: 0.37, q: 0.3, z: 2.3, label: '🔍 Good luck'}];
 const clip4: C16[] = [
-  {t: 47.92, file: 'wbull.mp4', from: 0, rate: 0.973, p: 0.52, q: 0.38, z: 1.8, label: '❓ Who is that?'},
-  {t: 49.05, file: 'wbull.mp4', from: 1.2, rate: 1.0, p: 0.53, q: 0.38, z: 2.0, label: '👀 Something white'},
-  {t: 51.65, file: 'wbull.mp4', from: 5.0, rate: 1.081, p: 0.55, q: 0.35, z: 2.2, label: '⛄ A snowman?'},
-  {t: 53.13, file: 'wbull.mp4', from: 10.2, rate: 0.929, p: 0.53, q: 0.45, z: 1.6, label: '🐶 It is a bulldog!'},
-  {t: 54.96, file: 'wbull.mp4', from: 25.0, rate: 1.25, p: 0.55, q: 0.35, z: 2.0, label: '🐇 Hop hop hop'},
-  {t: 56.82, file: 'wbull.mp4', from: 28.0, rate: 1.151, p: 0.52, q: 0.35, z: 1.4, label: '📏 Closer'},
-  {t: 58.21, file: 'wbull.mp4', from: 29.8, rate: 1.204, p: 0.52, q: 0.45, z: 1.2, label: '📏 And closer'},
-  {t: 59.29, file: 'wbull.mp4', from: 31.3, rate: 1.25, p: 0.54, q: 0.55, z: 1.0, label: '🚨 TOO CLOSE!'},
-  {t: 60.34, file: 'wbull.mp4', from: 34.45, rate: 1.25, p: 0.55, q: 0.45, z: 1.0, label: '👃 Hello, big nose'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86, 1.42, 2.76];
+  {t: 39.62, file: 'wbull.mp4', from: 0, rate: 1.25, p: 0.52, q: 0.38, z: 1.8, label: '❓ Who is that?'},
+  {t: 40.48, file: 'wbull.mp4', from: 1.2, rate: 1.193, p: 0.53, q: 0.38, z: 2.0, label: '👀 Something white'},
+  {t: 42.66, file: 'wbull.mp4', from: 5.0, rate: 1.25, p: 0.55, q: 0.35, z: 2.2, label: '⛄ A snowman?'},
+  {t: 43.9, file: 'wbull.mp4', from: 10.2, rate: 0.876, p: 0.53, q: 0.45, z: 1.6, label: '🐶 It is a bulldog!'},
+  {t: 45.84, file: 'wbull.mp4', from: 25.0, rate: 1.25, p: 0.55, q: 0.35, z: 2.0, label: '🐇 Hop hop hop'},
+  {t: 47.18, file: 'wbull.mp4', from: 28.0, rate: 1.25, p: 0.52, q: 0.35, z: 1.4, label: '📏 Closer'},
+  {t: 47.8, file: 'wbull.mp4', from: 29.8, rate: 0.739, p: 0.52, q: 0.45, z: 1.2, label: '📏 And closer'},
+  {t: 49.56, file: 'wbull.mp4', from: 31.3, rate: 1.25, p: 0.54, q: 0.55, z: 1.0, label: '🚨 TOO CLOSE!'},
+  {t: 50.62, file: 'wbull.mp4', from: 34.45, rate: 1.25, p: 0.55, q: 0.45, z: 1.0, label: '👃 Hello, big nose'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.6, 1.12, 2.22];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.68, q: 0.5, z: 1.0, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.62, q: 0.4, z: 1.05, label: '', img: true},
@@ -138,7 +138,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86
     <div style={{...big(268, Y, 100), transform: `scale(${pop(fr, -8)})`}}>4 PETS VS SNOW</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 63.9 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 53.36 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#14508f" /><Pill text="BEST SNOW DAY?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · CHARLIE', 62, 1.0], ['d2.jpg', '2 · SNOWBALL CAT', 58, 1.0], ['d3.jpg', '3 · LOST BALL', 60, 1.0], ['d4.jpg', '4 · BIG NOSE', 55, 1.15]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[45, 40, 45, 60][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -154,7 +154,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = 1610;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 21.70 && t < 29.50 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 17.42 && t < 25.22 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 
@@ -163,16 +163,16 @@ export const Fsu28: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[13.15, 26.84, 28.7, 39.67, 53.13, 59.29]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="CHARLIE THE BULLDOG" who="Thomas Miller" charge="SNOW LEVEL" verdict="SOFA WINS 🛋️" vc="#b4520a" vt={19.1} cuts={clip1} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#4a2f8a" num="2" name="THE SNOWBALL CAT" who="iTom151" charge="SNOW LEVEL" verdict="CAT 1, HUMAN 0 ⚾" vc="#5a3fd0" vt={30.6} cuts={clip2} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE LOST SNOWBALL" who="Through Brianna’s Camera" charge="SNOW LEVEL" verdict="STILL LOOKING 🔍" vc="#1d8b3f" vt={46.43} cuts={clip3} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#14508f" num="4" name="THE SNOW BULLDOG" who="bobshometoday" charge="SNOW LEVEL" verdict="BIG NOSE 👃" vc="#1a63d8" vt={60.64} cuts={clip4} />)}
+    <Punch times={[10.36, 21.56, 22.36, 32.7, 43.9, 49.56]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="CHARLIE THE BULLDOG" who="Thomas Miller" charge="SNOW LEVEL" verdict="SOFA WINS 🛋️" vc="#b4520a" vt={14.68} cuts={clip1} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#4a2f8a" num="2" name="THE SNOWBALL CAT" who="iTom151" charge="SNOW LEVEL" verdict="CAT 1, HUMAN 0 ⚾" vc="#5a3fd0" vt={24.52} cuts={clip2} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE LOST SNOWBALL" who="Through Brianna’s Camera" charge="SNOW LEVEL" verdict="STILL LOOKING 🔍" vc="#1d8b3f" vt={38.6} cuts={clip3} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#14508f" num="4" name="THE SNOW BULLDOG" who="bobshometoday" charge="SNOW LEVEL" verdict="BIG NOSE 👃" vc="#1a63d8" vt={50.92} cuts={clip4} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(34.72)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(21.80)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(60.64)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(28.72)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(17.52)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(50.92)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU28_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);

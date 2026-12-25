@@ -60,7 +60,7 @@ const big = (top: number, c = Y, size = 112): React.CSSProperties => ({position:
 const Head: React.FC<{small: string; text: string}> = ({small, text}) => (<><Pill text={small} x={540} y={170} size={40} c="#fff" /><Pill text={text} x={540} y={258} size={70} d={4} rot={2} /></>);
 
 
-const T1 = 4.79, T2 = 17.4, T3 = 33.27, T4 = 45.23, T_OUT = 60.55;
+const T1 = 4.28, T2 = 15.7, T3 = 27.9, T4 = 38.46, T_OUT = 50.44;
 type C16 = {t: number; file: string; from: number; rate?: number; p: number; q: number; z: number; label: string; img?: boolean; fx?: string};
 const arOf = (n: string) => (n[0] === 'k' ? 608 / 1080 : n[0] === 's' ? 1 : 16 / 9);
 const V16: React.FC<{c: C16; d: number; w: number; h: number}> = ({c, d, w, h}) => { const fr = useCurrentFrame(); const ar = arOf(c.file); const z = c.z * (1 + 0.08 * fr / d); const bh = Math.max(h, w / ar), bw = bh * ar;
@@ -89,43 +89,43 @@ const Seg: React.FC<{a: number; b: number; bg: string; num: string; name: string
     <Sequence from={0} durationInFrames={24}><Stamp text={'THIEF ' + num} x={330} y={1140} c={R} size={86} /></Sequence>
     <Sequence from={f(vt) - f(a)}><Stamp text={verdict} x={560} y={1120} c={vc} size={96} /></Sequence></AbsoluteFill>); };
 const clip1: C16[] = [
-  {t: 4.79, file: 'tbread.mp4', from: 17.4, rate: 1.25, p: 0.45, q: 0.45, z: 1.05, label: '🥪 Snack time'},
-  {t: 5.88, file: 'tbread.mp4', from: 10.0, rate: 1.07, p: 0.55, q: 0.5, z: 1.25, label: '🥖 One bread roll'},
-  {t: 8.03, file: 'tbread.mp4', from: 13.5, rate: 0.773, p: 0.2, q: 0.35, z: 1.5, label: '👀 The cat wants it'},
-  {t: 9.84, file: 'tbread.mp4', from: 0.8, rate: 1.25, p: 0.38, q: 0.4, z: 1.1, label: '🐾 Here comes the paw'},
-  {t: 11.44, file: 'tbread.mp4', from: 2.95, rate: 1.25, p: 0.5, q: 0.45, z: 1.25, label: '😳 Excuse me?'},
-  {t: 12.49, file: 'tbread.mp4', from: 5.4, rate: 1.25, p: 0.38, q: 0.4, z: 1.1, label: '🐾 The paw is back'},
-  {t: 14.09, file: 'tbread.mp4', from: 15.0, rate: 1.211, p: 0.38, q: 0.45, z: 1.1, label: '🐈 The WHOLE cat'},
-  {t: 15.99, file: 'tbread.mp4', from: 7.7, rate: 1.25, p: 0.5, q: 0.45, z: 1.2, label: '😅 Eat fast, sir'}];
+  {t: 4.28, file: 'tbread.mp4', from: 17.4, rate: 1.25, p: 0.45, q: 0.45, z: 1.05, label: '🥪 Snack time'},
+  {t: 5.18, file: 'tbread.mp4', from: 10.0, rate: 1.0, p: 0.55, q: 0.5, z: 1.25, label: '🥖 One bread roll'},
+  {t: 7.48, file: 'tbread.mp4', from: 13.5, rate: 1.045, p: 0.2, q: 0.35, z: 1.5, label: '👀 The cat wants it'},
+  {t: 8.82, file: 'tbread.mp4', from: 0.8, rate: 1.25, p: 0.38, q: 0.4, z: 1.1, label: '🐾 Here comes the paw'},
+  {t: 10.22, file: 'tbread.mp4', from: 2.95, rate: 1.25, p: 0.5, q: 0.45, z: 1.25, label: '😳 Excuse me?'},
+  {t: 11.48, file: 'tbread.mp4', from: 5.4, rate: 1.25, p: 0.38, q: 0.4, z: 1.1, label: '🐾 The paw is back'},
+  {t: 12.6, file: 'tbread.mp4', from: 15.0, rate: 1.25, p: 0.38, q: 0.45, z: 1.1, label: '🐈 The WHOLE cat'},
+  {t: 14.0, file: 'tbread.mp4', from: 7.7, rate: 1.118, p: 0.5, q: 0.45, z: 1.2, label: '😅 Eat fast, sir'}];
 const clip2: C16[] = [
-  {t: 17.4, file: 'tkeysb.mp4', from: 19.6, rate: 1.25, p: 0.6, q: 0.5, z: 1.1, label: '🦜 The suspect'},
-  {t: 18.49, file: 'tkeysb.mp4', from: 21.5, rate: 1.061, p: 0.6, q: 0.45, z: 1.3, label: '🦜 This is Gertie'},
-  {t: 20.47, file: 'tkeysa.mp4', from: 0, rate: 0.979, p: 0.65, q: 0.5, z: 1.05, label: '🔑 Stolen house keys'},
-  {t: 22.41, file: 'tkeysa.mp4', from: 2.9, rate: 1.25, p: 0.65, q: 0.5, z: 1.2, label: '🔎 Checking them'},
-  {t: 23.79, file: 'tkeysa.mp4', from: 5.1, rate: 1.25, p: 0.68, q: 0.45, z: 1.3, label: '😬 Biting them'},
-  {t: 25.14, file: 'tkeysa.mp4', from: 17.8, rate: 1.043, p: 0.65, q: 0.5, z: 1.15, label: '🧀 The fridge key?'},
-  {t: 27.25, file: 'tkeysb.mp4', from: 3.9, rate: 1.25, p: 0.55, q: 0.5, z: 1.1, label: '🏠 Off to the cage'},
-  {t: 29.36, file: 'tkeysb.mp4', from: 13.7, rate: 0.606, p: 0.7, q: 0.6, z: 1.1, label: '✋ Human takes them'},
-  {t: 31.34, file: 'tkeysb.mp4', from: 23.7, rate: 1.25, p: 0.6, q: 0.45, z: 1.15, label: '🤨 Is she sorry?'}];
+  {t: 15.7, file: 'tkeysb.mp4', from: 19.6, rate: 1.25, p: 0.6, q: 0.5, z: 1.1, label: '🦜 The suspect'},
+  {t: 16.5, file: 'tkeysb.mp4', from: 21.5, rate: 1.25, p: 0.6, q: 0.45, z: 1.3, label: '🦜 This is Gertie'},
+  {t: 18.0, file: 'tkeysa.mp4', from: 0, rate: 1.25, p: 0.65, q: 0.5, z: 1.05, label: '🔑 Stolen house keys'},
+  {t: 19.52, file: 'tkeysa.mp4', from: 2.9, rate: 1.25, p: 0.65, q: 0.5, z: 1.2, label: '🔎 Checking them'},
+  {t: 20.54, file: 'tkeysa.mp4', from: 5.1, rate: 1.25, p: 0.68, q: 0.45, z: 1.3, label: '😬 Biting them'},
+  {t: 21.42, file: 'tkeysa.mp4', from: 17.8, rate: 1.25, p: 0.65, q: 0.5, z: 1.15, label: '🧀 The fridge key?'},
+  {t: 22.74, file: 'tkeysb.mp4', from: 3.9, rate: 1.25, p: 0.55, q: 0.5, z: 1.1, label: '🏠 Off to the cage'},
+  {t: 24.28, file: 'tkeysb.mp4', from: 13.7, rate: 0.75, p: 0.7, q: 0.6, z: 1.1, label: '✋ Human takes them'},
+  {t: 25.88, file: 'tkeysb.mp4', from: 23.7, rate: 1.25, p: 0.6, q: 0.45, z: 1.15, label: '🤨 Is she sorry?'}];
 const clip3: C16[] = [
-  {t: 33.27, file: 'tbed.mp4', from: 2.0, rate: 1.25, p: 0.45, q: 0.45, z: 1.0, label: '🛏️ One bed, two pets'},
-  {t: 34.44, file: 'tbed.mp4', from: 4.4, rate: 0.904, p: 0.6, q: 0.4, z: 1.35, label: '🐶 The owner of the bed'},
-  {t: 36.21, file: 'tbed.mp4', from: 11.5, rate: 0.867, p: 0.2, q: 0.35, z: 1.7, label: '🐱 Not the owner'},
-  {t: 37.94, file: 'tbed.mp4', from: 6.4, rate: 1.25, p: 0.55, q: 0.5, z: 1.2, label: '😴 Trying to sleep'},
-  {t: 39.8, file: 'tbed.mp4', from: 13.1, rate: 0.769, p: 0.3, q: 0.35, z: 1.4, label: '🧠 The cat has a plan'},
-  {t: 41.49, file: 'tbed.mp4', from: 15.5, rate: 1.25, p: 0.42, q: 0.35, z: 1.4, label: '🐾 Paw on the face!'},
-  {t: 43.13, file: 'tbed.mp4', from: 19.5, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🤔 Whose bed now?'}];
+  {t: 27.9, file: 'tbed.mp4', from: 2.0, rate: 1.25, p: 0.45, q: 0.45, z: 1.0, label: '🛏️ One bed, two pets'},
+  {t: 28.84, file: 'tbed.mp4', from: 4.4, rate: 0.988, p: 0.6, q: 0.4, z: 1.35, label: '🐶 The owner of the bed'},
+  {t: 30.46, file: 'tbed.mp4', from: 11.5, rate: 1.042, p: 0.2, q: 0.35, z: 1.7, label: '🐱 Not the owner'},
+  {t: 31.9, file: 'tbed.mp4', from: 6.4, rate: 1.25, p: 0.55, q: 0.5, z: 1.2, label: '😴 Trying to sleep'},
+  {t: 33.62, file: 'tbed.mp4', from: 13.1, rate: 1.0, p: 0.3, q: 0.35, z: 1.4, label: '🧠 The cat has a plan'},
+  {t: 34.92, file: 'tbed.mp4', from: 15.5, rate: 1.25, p: 0.42, q: 0.35, z: 1.4, label: '🐾 Paw on the face!'},
+  {t: 36.56, file: 'tbed.mp4', from: 19.5, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🤔 Whose bed now?'}];
 const clip4: C16[] = [
-  {t: 45.23, file: 'kstela.mp4', from: 31.4, rate: 0.929, p: 0.5, q: 0.5, z: 1.0, label: '🐶 The big boss'},
-  {t: 46.36, file: 'kstela.mp4', from: 21.0, rate: 0.672, p: 0.6, q: 0.4, z: 1.0, label: '👋 This is Stella'},
-  {t: 47.7, file: 'kstela.mp4', from: 22.3, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🛋️ She steals pillows'},
-  {t: 49.34, file: 'kstela.mp4', from: 25.0, rate: 1.25, p: 0.55, q: 0.38, z: 1.05, label: '1️⃣ One from here'},
-  {t: 50.64, file: 'kstela.mp4', from: 0.9, rate: 1.25, p: 0.5, q: 0.42, z: 1.05, label: '2️⃣ One from there'},
-  {t: 51.98, file: 'kstela.mp4', from: 15.2, rate: 1.25, p: 0.5, q: 0.35, z: 1.0, label: '🟢 Even the big one'},
-  {t: 53.84, file: 'kstelb.mp4', from: 10.4, rate: 1.25, p: 0.5, q: 0.42, z: 1.0, label: '🙋 Hello, I was using that!'},
-  {t: 56.14, file: 'kstelb.mp4', from: 16.0, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🌙 Same crime, at night'},
-  {t: 58.02, file: 'kstelb.mp4', from: 19.0, rate: 1.087, p: 0.5, q: 0.45, z: 1.0, label: '🏦 The pillow bank'}];
-const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86, 1.42, 2.97];
+  {t: 38.46, file: 'kstela.mp4', from: 31.4, rate: 1.25, p: 0.5, q: 0.5, z: 1.0, label: '🐶 The big boss'},
+  {t: 39.18, file: 'kstela.mp4', from: 21.0, rate: 0.978, p: 0.6, q: 0.4, z: 1.0, label: '👋 This is Stella'},
+  {t: 40.1, file: 'kstela.mp4', from: 22.3, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🛋️ She steals pillows'},
+  {t: 41.76, file: 'kstela.mp4', from: 25.0, rate: 1.25, p: 0.55, q: 0.38, z: 1.05, label: '1️⃣ One from here'},
+  {t: 42.74, file: 'kstela.mp4', from: 0.9, rate: 1.25, p: 0.5, q: 0.42, z: 1.05, label: '2️⃣ One from there'},
+  {t: 43.6, file: 'kstela.mp4', from: 15.2, rate: 1.25, p: 0.5, q: 0.35, z: 1.0, label: '🟢 Even the big one'},
+  {t: 44.84, file: 'kstelb.mp4', from: 10.4, rate: 1.25, p: 0.5, q: 0.42, z: 1.0, label: '🙋 Hello, I was using that!'},
+  {t: 46.82, file: 'kstelb.mp4', from: 16.0, rate: 1.25, p: 0.5, q: 0.4, z: 1.05, label: '🌙 Same crime, at night'},
+  {t: 48.56, file: 'kstelb.mp4', from: 19.0, rate: 1.25, p: 0.5, q: 0.45, z: 1.0, label: '🏦 The pillow bank'}];
+const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.78, 1.32, 2.82];
   const cuts: C16[] = [
     {t: ts[0], file: 'd1.jpg', from: 0, p: 0.42, q: 0.45, z: 1.1, label: '', img: true},
     {t: ts[1], file: 'd2.jpg', from: 0, p: 0.62, q: 0.5, z: 1.15, label: '', img: true},
@@ -136,7 +136,7 @@ const Hook: React.FC = () => { const fr = useCurrentFrame(); const ts = [0, 0.86
     <div style={{...big(268, Y, 112), transform: `scale(${pop(fr, -8)})`}}>4 PET THIEVES</div>
     {[1, 2, 3, 4].map(n => <Sequence key={n} from={f(ts[n - 1])}><Pill text={String(n)} x={150 + n * 156} y={1545} size={56} c={[P, G, Y, '#fff'][n - 1]} /></Sequence>)}
   </AbsoluteFill>); };
-const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 62.37 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
+const Outro: React.FC = () => { const fr = useCurrentFrame(); const t = fr / FPS; const fol = 51.72 - T_OUT; const press = t > fol + 0.5 && t < fol + 0.75;
   return (<AbsoluteFill><Bg c="#7a1236" /><Pill text="BEST THIEF?" x={540} y={200} size={66} />
     {([['d1.jpg', '1 · BREAD CAT', 38, 1.0], ['d2.jpg', '2 · GERTIE', 68, 1.0], ['d3.jpg', '3 · BED CAT', 35, 1.1], ['d4.jpg', '4 · STELLA', 50, 1.0]] as [string, string, number, number][]).map(([file, n, px, z], i) => <div key={i} style={{position: 'absolute', left: 50 + (i % 2) * 500, top: 290 + Math.floor(i / 2) * 420, width: 480, height: 400, borderRadius: 34, overflow: 'hidden', border: `8px solid ${[P, G, Y, '#fff'][i]}`, transform: `scale(${pop(fr, i * 3)}) rotate(${(i % 2 ? 1 : -1) * 1.2}deg)`}}>
       <Img src={A(file)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${px}% 52%`, transformOrigin: `${px}% ${[45, 45, 45, 35][i]}%`, transform: `scale(${z + fr * 0.0006})`}} />
@@ -152,7 +152,7 @@ const Captions: React.FC = () => { const fr = useCurrentFrame(); const t = fr / 
   const gi = GROUPS.findIndex(g => t >= W[g[0]].s - 0.05 && t < W[g[g.length - 1]].e + 0.2); if (gi < 0) return null;
   const grp = GROUPS[gi]; const cur = grp.filter(i => W[i].s <= t).pop() ?? grp[0];
   const top = 1610;
-  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 18.70 && t < 26.50 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
+  return (<div style={{position: 'absolute', left: 50, right: 50, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 44, fontFamily: F, fontWeight: 800, fontSize: grp.reduce((n, i) => n + W[i].w.length, 0) > 17 && t > 17.00 && t < 24.80 ? 62 : 80, lineHeight: 1.1, whiteSpace: 'nowrap', color: '#fff', WebkitTextStroke: '10px #12062B', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
     {grp.map(i => { const on = i === cur; const sp = on ? spring({frame: fr - f(W[i].s), fps: FPS, config: {damping: 8, stiffness: 220, mass: 0.5}}) : 1;
       return <span key={i} style={{display: 'inline-block', color: on ? Y : '#fff', opacity: W[i].s <= t + 0.03 ? 1 : 0, transform: `scale(${on ? 1 + 0.12 * Math.min(1, sp) : 1})`}}>{W[i].w.replace(/[.,?!]/g, '')}</span>; })}</div>); };
 
@@ -161,16 +161,16 @@ export const Fsu27: React.FC = () => {
   const cuts = [T1, T2, T3, T4, T_OUT];
   return (<AbsoluteFill style={{background: INK}}>
     <Audio src={A('mix.wav')} />
-    <Punch times={[11.44, 14.09, 23.79, 41.69, 51.98, 53.84]}>{S(0, T1, <Hook />)}
-      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="THE BREAD CAT" who="Brisben" charge="CRIME LEVEL" verdict="ALMOST GOT IT 🐾" vc="#b4520a" vt={16.19} cuts={clip1} />)}
-      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d4f8a" num="2" name="GERTIE THE KEY THIEF" who="Gertie The African Grey" charge="CRIME LEVEL" verdict="NOT SORRY 😎" vc="#1a63d8" vt={32.6} cuts={clip2} />)}
-      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE BED THIEF" who="theconformed" charge="CRIME LEVEL" verdict="CAT WINS 😼" vc="#1d8b3f" vt={44.0} cuts={clip3} />)}
-      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#7a1236" num="4" name="STELLA THE PILLOW THIEF" who="Dog Named Stella" charge="CRIME LEVEL" verdict="PILLOW BANK 🏦" vc="#a01648" vt={59.28} cuts={clip4} />)}
+    <Punch times={[10.22, 12.6, 20.54, 35.12, 43.6, 44.84]}>{S(0, T1, <Hook />)}
+      {S(T1, T2, <Seg a={T1} b={T2} bg="#8a3a12" num="1" name="THE BREAD CAT" who="Brisben" charge="CRIME LEVEL" verdict="ALMOST GOT IT 🐾" vc="#b4520a" vt={14.2} cuts={clip1} />)}
+      {S(T2, T3, <Seg a={T2} b={T3} bg="#1d4f8a" num="2" name="GERTIE THE KEY THIEF" who="Gertie The African Grey" charge="CRIME LEVEL" verdict="NOT SORRY 😎" vc="#1a63d8" vt={26.84} cuts={clip2} />)}
+      {S(T3, T4, <Seg a={T3} b={T4} bg="#1d6b2f" num="3" name="THE BED THIEF" who="theconformed" charge="CRIME LEVEL" verdict="CAT WINS 😼" vc="#1d8b3f" vt={37.3} cuts={clip3} />)}
+      {S(T4, T_OUT, <Seg a={T4} b={T_OUT} bg="#7a1236" num="4" name="STELLA THE PILLOW THIEF" who="Dog Named Stella" charge="CRIME LEVEL" verdict="PILLOW BANK 🏦" vc="#a01648" vt={49.52} cuts={clip4} />)}
       {S(T_OUT, END, <Outro />)}</Punch>
     {cuts.map(x => <Sequence key={x} from={f(x) - 2} durationInFrames={9}><Flash /></Sequence>)}
-    <Sequence from={f(34.47)} durationInFrames={f(3.2)}><Mid /></Sequence>
-    <Sequence from={f(18.80)} durationInFrames={f(7.6)}><Qr /></Sequence>
-    <Sequence from={f(59.28)} durationInFrames={24}><Confetti /></Sequence>
+    <Sequence from={f(29.10)} durationInFrames={f(3.2)}><Mid /></Sequence>
+    <Sequence from={f(17.10)} durationInFrames={f(7.6)}><Qr /></Sequence>
+    <Sequence from={f(49.52)} durationInFrames={24}><Confetti /></Sequence>
     <Logo /><Captions />
     <div style={{position: 'absolute', left: 0, bottom: 0, height: 14, width: `${(useCurrentFrame() / FSU27_TOTAL) * 100}%`, background: `linear-gradient(90deg, ${Y}, ${P})`}} />
   </AbsoluteFill>);
