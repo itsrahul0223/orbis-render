@@ -4,7 +4,7 @@ import {FontLoader, GOLD, GOLD2, INK, TEAL, RED} from '../lumina/kit';
 import {FontLoader2} from '../hba1c/kit';
 const IS = 'IS', SG = 'SG';
 export const DR_FPS = 30;
-export const DR_DUR = 183.9;
+export const DR_DUR = 183.4;
 export const DR_FRAMES = Math.round(DR_DUR * DR_FPS);
 const AMB = '#ffb347';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -41,28 +41,28 @@ export const SHOTS: Shot[] = [
   {a: 84.80, b: 86.90, ov: 'title', ss: 0, src: 'B09', t: "Cuff on", t2: "just above the elbow"},
   {a: 86.90, b: 89.00, ov: 'none', ss: 0, src: 'D:twice'},
   {a: 89.00, b: 90.80, ov: 'title', ss: 0, src: 'V:6929044', t: "Write both down", t2: "in a diary"},
-  {a: 90.80, b: 98.80, ov: 'none', ss: 0, src: 'D:week'},
-  {a: 98.80, b: 105.30, ov: 'title', ss: 0, src: 'B10', t: "Cuff too small?", t2: "can add up to 10 points"},
-  {a: 105.30, b: 107.20, ov: 'title', ss: 0, src: 'B11', t: "Upper-arm machine", t2: "is the one to buy"},
-  {a: 107.20, b: 110.10, ov: 'title', ss: 0, src: 'V:9058182', t: "Wrist or finger type", t2: "is less reliable"},
-  {a: 110.10, b: 113.70, ov: 'title', ss: 0, src: 'V:4352132', t: "Once a year", t2: "match it with the doctor's machine"},
-  {a: 113.70, b: 121.00, ov: 'none', ss: 0, src: 'D:n135'},
-  {a: 121.00, b: 132.00, ov: 'none', ss: 0, src: 'D:clinic'},
-  {a: 132.00, b: 137.80, ov: 'title', ss: 0, src: 'B12', t: "Reading normal?", t2: "do not stop the pills on your own"},
-  {a: 137.80, b: 140.00, ov: 'title', ss: 0, src: 'B13', t: "Often no symptoms", t2: "high BP stays silent", qr: true},
-  {a: 140.00, b: 142.10, ov: 'title', ss: 0, src: 'V:4684304', t: "Villages of Maharashtra", t2: "one large study"},
-  {a: 142.10, b: 144.40, ov: 'none', ss: 0, src: 'D:third'},
-  {a: 144.40, b: 147.30, ov: 'title', ss: 0, src: 'B14', t: "Check it", t2: "but check it right", sub: true},
-  {a: 147.30, b: 153.00, ov: 'none', ss: 0, src: 'D:n180'},
-  {a: 153.00, b: 155.50, ov: 'none', ss: 0, src: 'D:ring1'},
-  {a: 155.50, b: 158.60, ov: 'title', ss: 0, src: 'B15', t: "Still that high?", t2: "speak to a doctor at once"},
-  {a: 158.60, b: 162.00, ov: 'title', ss: 0, src: 'V:8774547', t: "Chest pain?", t2: "or short of breath"},
-  {a: 162.00, b: 166.70, ov: 'title', ss: 0, src: 'B16', t: "Numb arm or leg?", t2: "trouble speaking or seeing"},
-  {a: 166.70, b: 169.80, ov: 'title', ss: 0, src: 'V:8944419', t: "Call 108", t2: "go to hospital now"},
-  {a: 169.80, b: 172.70, ov: 'title', ss: 0, src: 'B17', t: "Check your elders", t2: "today, the right way", qr: true},
-  {a: 172.70, b: 175.80, ov: 'none', ss: 0, src: 'D:comment'},
-  {a: 175.80, b: 178.70, ov: 'title', ss: 0, src: 'B18', t: "Send it", t2: "to your family group", sub: true},
-  {a: 178.70, b: 183.90, ov: 'end2', ss: 0, src: 'DX'},
+  {a: 90.80, b: 98.30, ov: 'none', ss: 0, src: 'D:week'},
+  {a: 98.30, b: 104.85, ov: 'title', ss: 0, src: 'B10', t: "Cuff too small?", t2: "can add up to 10 points"},
+  {a: 104.85, b: 106.75, ov: 'title', ss: 0, src: 'B11', t: "Upper-arm machine", t2: "is the one to buy"},
+  {a: 106.75, b: 109.65, ov: 'title', ss: 0, src: 'V:9058182', t: "Wrist or finger type", t2: "is less reliable"},
+  {a: 109.65, b: 113.25, ov: 'title', ss: 0, src: 'V:4352132', t: "Once a year", t2: "match it with the doctor's machine"},
+  {a: 113.25, b: 120.55, ov: 'none', ss: 0, src: 'D:n135'},
+  {a: 120.55, b: 131.50, ov: 'none', ss: 0, src: 'D:clinic'},
+  {a: 131.50, b: 137.30, ov: 'title', ss: 0, src: 'B12', t: "Reading normal?", t2: "do not stop the pills on your own"},
+  {a: 137.30, b: 139.50, ov: 'title', ss: 0, src: 'B13', t: "Often no symptoms", t2: "high BP stays silent", qr: true},
+  {a: 139.50, b: 141.60, ov: 'title', ss: 0, src: 'V:4684304', t: "Villages of Maharashtra", t2: "one large study"},
+  {a: 141.60, b: 143.90, ov: 'none', ss: 0, src: 'D:third'},
+  {a: 143.90, b: 146.80, ov: 'title', ss: 0, src: 'B14', t: "Check it", t2: "but check it right", sub: true},
+  {a: 146.80, b: 152.50, ov: 'none', ss: 0, src: 'D:n180'},
+  {a: 152.50, b: 155.00, ov: 'none', ss: 0, src: 'D:ring1'},
+  {a: 155.00, b: 158.10, ov: 'title', ss: 0, src: 'B15', t: "Still that high?", t2: "speak to a doctor at once"},
+  {a: 158.10, b: 161.50, ov: 'title', ss: 0, src: 'V:8774547', t: "Chest pain?", t2: "or short of breath"},
+  {a: 161.50, b: 166.20, ov: 'title', ss: 0, src: 'B16', t: "Numb arm or leg?", t2: "trouble speaking or seeing"},
+  {a: 166.20, b: 169.30, ov: 'title', ss: 0, src: 'V:8944419', t: "Call 108", t2: "go to hospital now"},
+  {a: 169.30, b: 172.20, ov: 'title', ss: 0, src: 'B17', t: "Check your elders", t2: "today, the right way", qr: true},
+  {a: 172.20, b: 175.30, ov: 'none', ss: 0, src: 'D:comment'},
+  {a: 175.30, b: 178.20, ov: 'title', ss: 0, src: 'B18', t: "Send it", t2: "to your family group", sub: true},
+  {a: 178.20, b: 183.40, ov: 'end2', ss: 0, src: 'DX'},
 ];
 
 const Glass: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
