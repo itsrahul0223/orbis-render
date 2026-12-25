@@ -4,7 +4,7 @@ import {FontLoader, GOLD, GOLD2, INK, TEAL, RED} from '../lumina/kit';
 import {FontLoader2} from '../hba1c/kit';
 const IS = 'IS', SG = 'SG';
 export const DR_FPS = 30;
-export const DR_DUR = 184.9;
+export const DR_DUR = 181.4;
 export const DR_FRAMES = Math.round(DR_DUR * DR_FPS);
 const AMB = '#ffb347';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -15,51 +15,51 @@ type Shot = {a: number; b: number; src: string; ss: number; ov: Ov; t?: string; 
 // src: L1..L10 Flow clips from one reference image (8 s), X animated backdrop
 const Cap = ({x, y, r = 0}: {x: number; y: number; r?: number}) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect x="-110" y="-45" width="220" height="90" rx="45" fill="#fff" /><path d="M0 -45 H65 A45 45 0 0 1 65 45 H0 Z" fill="#d61f30" /></g>;
 export const SHOTS: Shot[] = [
-  {a: 0.00, b: 1.13, ov: 'title', ss: 0, src: 'E01', t: "A red eye"},
-  {a: 1.13, b: 2.92, ov: 'title', ss: 0, src: 'E02', t: "A drop from the chemist", t2: "no prescription asked"},
-  {a: 2.92, b: 4.51, ov: 'title', ss: 0, src: 'V:5944680', t: "Clear in two days", t2: "looks like a cure"},
-  {a: 4.51, b: 8.52, ov: 'none', ss: 0, src: 'D:fade'},
-  {a: 8.52, b: 12.33, ov: 'title', ss: 0, src: 'V:5995138', t: "47 children", t2: "eye hospital, Chitrakoot"},
-  {a: 12.33, b: 16.08, ov: 'title', ss: 0, src: 'E03', t: "Steroid drops", t2: "used for eye allergy"},
-  {a: 16.08, b: 19.89, ov: 'none', ss: 0, src: 'D:kids'},
-  {a: 19.89, b: 26.78, ov: 'none', ss: 0, src: 'D:three'},
-  {a: 26.78, b: 31.12, ov: 'title', ss: 0, src: 'E04', t: "Read the bottle", t2: "the small \"composition\" line"},
-  {a: 31.12, b: 39.05, ov: 'none', ss: 0, src: 'D:names'},
-  {a: 39.05, b: 46.59, ov: 'none', ss: 0, src: 'D:combo'},
-  {a: 46.59, b: 49.42, ov: 'title', ss: 1.6, src: 'V:6658290', t: "Why it feels so good"},
-  {a: 49.42, b: 52.65, ov: 'none', ss: 0, src: 'D:calm'},
-  {a: 52.65, b: 55.16, ov: 'title', ss: 0, src: 'E05', t: "The cause may stay", t2: "only the redness is gone"},
-  {a: 55.16, b: 57.54, ov: 'title', ss: 0, src: 'V:7299471', t: "Meanwhile, inside", t2: "something else can begin", sub: true},
-  {a: 57.54, b: 61.88, ov: 'none', ss: 0, src: 'D:drain'},
-  {a: 61.88, b: 67.59, ov: 'none', ss: 0, src: 'D:block'},
-  {a: 67.59, b: 72.06, ov: 'title', ss: 0, src: 'E06', t: "Pressure on the eye nerve", t2: "the cable from eye to brain"},
-  {a: 72.06, b: 75.02, ov: 'title', ss: 0, src: 'E07', t: "Glaucoma", t2: "\"kala motiya\""},
-  {a: 75.02, b: 80.79, ov: 'none', ss: 0, src: 'D:weeks'},
-  {a: 80.79, b: 83.23, ov: 'title', ss: 0, src: 'E08', t: "No pain", t2: "so nobody notices"},
-  {a: 83.23, b: 88.29, ov: 'none', ss: 0, src: 'D:tunnel'},
-  {a: 88.29, b: 90.99, ov: 'title', ss: 0, src: 'E09', t: "Lost sight", t2: "does not come back"},
-  {a: 90.99, b: 96.11, ov: 'title', ss: 0, src: 'E10', t: "If a herpes virus is there", t2: "a steroid lets it spread"},
-  {a: 96.11, b: 101.23, ov: 'title', ss: 0, src: 'E11', t: "A permanent scar", t2: "on the clear front of the eye"},
-  {a: 101.23, b: 105.57, ov: 'title', ss: 0, src: 'V:8657614', t: "Not only the chemist", t2: "an honest fact"},
-  {a: 105.57, b: 113.96, ov: 'none', ss: 0, src: 'D:third'},
-  {a: 113.96, b: 119.34, ov: 'title', ss: 0, src: 'E12', t: "The same old prescription", t2: "used again for months", qr: true},
-  {a: 119.34, b: 121.91, ov: 'title', ss: 0, src: 'E22', t: "No pressure check", t2: "ever"},
-  {a: 121.91, b: 124.74, ov: 'none', ss: 0, src: 'D:five'},
-  {a: 124.74, b: 131.23, ov: 'step', ss: 0, src: 'E13', t: "Cold compress", n: 1, lb: 'STEP'},
-  {a: 131.23, b: 134.78, ov: 'step', ss: 0, src: 'E14', t: "Lenses out, no rubbing", n: 2, lb: 'STEP'},
-  {a: 134.78, b: 137.88, ov: 'step', ss: 0, src: 'E15', t: "No old or borrowed drops", n: 3, lb: 'STEP'},
-  {a: 137.88, b: 141.56, ov: 'step', ss: 0, src: 'E16', t: "Ask: is there a steroid in this?", n: 4, lb: 'STEP'},
-  {a: 141.56, b: 148.18, ov: 'none', ss: 0, src: 'D:ask'},
-  {a: 148.18, b: 154.15, ov: 'title', ss: 0, src: 'E17', t: "It can also save sight", t2: "after surgery or eye inflammation"},
-  {a: 154.15, b: 157.77, ov: 'title', ss: 0, src: 'E18', t: "Do not stop suddenly", t2: "if a doctor prescribed it"},
-  {a: 157.77, b: 159.49, ov: 'title', ss: 0, src: 'E19', t: "Strong eye pain", t2: "danger sign"},
-  {a: 159.49, b: 160.56, ov: 'title', ss: 0, src: 'V:9902183', t: "Light hurts", t2: "danger sign"},
-  {a: 160.56, b: 161.69, ov: 'title', ss: 0, src: 'V:6543215', t: "Blurred sight", t2: "danger sign"},
-  {a: 161.69, b: 165.90, ov: 'none', ss: 0, src: 'D:halo'},
-  {a: 165.90, b: 168.28, ov: 'title', ss: 0, src: 'V:5995549', t: "Eye doctor, the same day", t2: "do not wait"},
-  {a: 168.28, b: 173.92, ov: 'none', ss: 0, src: 'D:comment'},
-  {a: 173.92, b: 178.91, ov: 'title', ss: 0, src: 'E20', t: "Send it to that home", t2: "a child with eye allergy", sub: true},
-  {a: 178.91, b: 184.92, ov: 'end2', ss: 0, src: 'DX'},
+  {a: 0.00, b: 1.69, ov: 'title', ss: 0, src: 'E01', t: "A red eye"},
+  {a: 1.69, b: 2.68, ov: 'title', ss: 0, src: 'E02', t: "A drop from the chemist", t2: "no prescription asked"},
+  {a: 2.68, b: 5.26, ov: 'title', ss: 0, src: 'V:5944680', t: "Clear in two days", t2: "looks like a cure"},
+  {a: 5.26, b: 9.54, ov: 'none', ss: 0, src: 'D:fade'},
+  {a: 9.54, b: 14.16, ov: 'title', ss: 0, src: 'V:5995138', t: "47 children", t2: "eye hospital, Chitrakoot"},
+  {a: 14.16, b: 17.50, ov: 'title', ss: 0, src: 'E03', t: "Steroid drops", t2: "used for eye allergy"},
+  {a: 17.50, b: 21.82, ov: 'none', ss: 0, src: 'D:kids'},
+  {a: 21.82, b: 29.59, ov: 'none', ss: 0, src: 'D:three'},
+  {a: 29.59, b: 33.98, ov: 'title', ss: 0, src: 'E04', t: "Read the bottle", t2: "the small \"composition\" line"},
+  {a: 33.98, b: 44.58, ov: 'none', ss: 0, src: 'D:names'},
+  {a: 44.58, b: 51.56, ov: 'none', ss: 0, src: 'D:combo'},
+  {a: 51.56, b: 54.20, ov: 'title', ss: 1.6, src: 'V:6658290', t: "Why it feels so good"},
+  {a: 54.20, b: 58.00, ov: 'none', ss: 0, src: 'D:calm'},
+  {a: 58.00, b: 60.39, ov: 'title', ss: 0, src: 'E05', t: "The cause may stay", t2: "only the redness is gone"},
+  {a: 60.39, b: 63.01, ov: 'title', ss: 0, src: 'V:7299471', t: "Meanwhile, inside", t2: "something else can begin", sub: true},
+  {a: 63.01, b: 66.90, ov: 'none', ss: 0, src: 'D:drain'},
+  {a: 66.90, b: 72.04, ov: 'none', ss: 0, src: 'D:block'},
+  {a: 72.04, b: 75.91, ov: 'title', ss: 0, src: 'E06', t: "Pressure on the eye nerve", t2: "the cable from eye to brain"},
+  {a: 75.91, b: 79.22, ov: 'title', ss: 0, src: 'E07', t: "Glaucoma", t2: "\"kala motiya\""},
+  {a: 79.22, b: 84.27, ov: 'none', ss: 0, src: 'D:weeks'},
+  {a: 84.27, b: 87.57, ov: 'title', ss: 0, src: 'E08', t: "No pain", t2: "so nobody notices"},
+  {a: 87.57, b: 92.63, ov: 'none', ss: 0, src: 'D:tunnel'},
+  {a: 92.63, b: 95.25, ov: 'title', ss: 0, src: 'E09', t: "Lost sight", t2: "does not come back"},
+  {a: 95.25, b: 101.38, ov: 'title', ss: 0, src: 'E10', t: "If a herpes virus is there", t2: "a steroid lets it spread"},
+  {a: 101.38, b: 107.13, ov: 'title', ss: 0, src: 'E11', t: "A permanent scar", t2: "on the clear front of the eye"},
+  {a: 107.13, b: 111.82, ov: 'title', ss: 0, src: 'V:8657614', t: "Not only the chemist", t2: "an honest fact"},
+  {a: 111.82, b: 117.76, ov: 'none', ss: 0, src: 'D:third'},
+  {a: 117.76, b: 124.54, ov: 'title', ss: 0, src: 'E12', t: "The same old prescription", t2: "used again for months", qr: true},
+  {a: 124.54, b: 126.85, ov: 'title', ss: 0, src: 'E22', t: "No pressure check", t2: "ever"},
+  {a: 126.85, b: 129.50, ov: 'none', ss: 0, src: 'D:five'},
+  {a: 129.50, b: 135.24, ov: 'step', ss: 0, src: 'E13', t: "Cold compress", n: 1, lb: 'STEP'},
+  {a: 135.24, b: 138.95, ov: 'step', ss: 0, src: 'E14', t: "Lenses out, no rubbing", n: 2, lb: 'STEP'},
+  {a: 138.95, b: 141.68, ov: 'step', ss: 0, src: 'E15', t: "No old or borrowed drops", n: 3, lb: 'STEP'},
+  {a: 141.68, b: 144.92, ov: 'step', ss: 0, src: 'E16', t: "Ask: is there a steroid in this?", n: 4, lb: 'STEP'},
+  {a: 144.92, b: 150.24, ov: 'none', ss: 0, src: 'D:ask'},
+  {a: 150.24, b: 155.55, ov: 'title', ss: 0, src: 'E17', t: "It can also save sight", t2: "after surgery or eye inflammation"},
+  {a: 155.55, b: 158.50, ov: 'title', ss: 0, src: 'E18', t: "Do not stop suddenly", t2: "if a doctor prescribed it"},
+  {a: 158.50, b: 160.10, ov: 'title', ss: 0, src: 'E19', t: "Strong eye pain", t2: "danger sign"},
+  {a: 160.10, b: 160.81, ov: 'title', ss: 0, src: 'V:9902183', t: "Light hurts", t2: "danger sign"},
+  {a: 160.81, b: 161.72, ov: 'title', ss: 0, src: 'V:6543215', t: "Blurred sight", t2: "danger sign"},
+  {a: 161.72, b: 165.05, ov: 'none', ss: 0, src: 'D:halo'},
+  {a: 165.05, b: 166.59, ov: 'title', ss: 0, src: 'V:5995549', t: "Eye doctor, the same day", t2: "do not wait"},
+  {a: 166.59, b: 171.16, ov: 'none', ss: 0, src: 'D:comment'},
+  {a: 171.16, b: 175.50, ov: 'title', ss: 0, src: 'E20', t: "Send it to that home", t2: "a child with eye allergy", sub: true},
+  {a: 175.50, b: 181.45, ov: 'end2', ss: 0, src: 'DX'},
 ];
 
 const Glass: React.FC<{style?: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
@@ -223,7 +223,7 @@ const Diagram: React.FC<{kind: string; f: number}> = ({kind, f}) => {
   if (kind === 'fade') { const r = interpolate(f, [30, 115], [900, 150], clamp); return <AbsoluteFill style={{background: '#000'}}><AbsoluteFill style={{WebkitMaskImage: `radial-gradient(circle at 70% 52%, #000 ${r * 0.55}px, transparent ${r}px)`, maskImage: `radial-gradient(circle at 70% 52%, #000 ${r * 0.55}px, transparent ${r}px)`}}><Img src={staticFile('ed/E23.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill>{head('It can take your sight', 'quietly, without pain', '#ff8a8a')}</AbsoluteFill>; }
   if (kind === 'kids') { const n = Math.round(interpolate(f, [50, 100], [0, 17], clamp)); return wrap(<>{head(n ? `${n} of 47` : '47 children', 'were already blind', '#ff8a8a')}{svg(Array.from({length: 47}, (_, i) => person(960 + (i % 10) * 92, 250 + Math.floor(i / 10) * 135, 0.62, i < n ? '#ff6b6b' : `rgba(243,236,220,${0.85 * sp(f, i * 0.6)})`, i)))}<div style={{position: 'absolute', left: 930, top: 920, fontFamily: SG, fontSize: 32, color: INK, opacity: 0.8}}>All had steroid glaucoma. Blind by WHO definition.</div></>); }
   if (kind === 'three') return wrap(<>{head('In this video', 'watch till the end')}{cards(['The names to look for', 'What happens inside', 'What to do for a red eye'], [34, 80, 124])}</>);
-  if (kind === 'names') return wrap(<>{head('Find these names', 'any one means steroid', '#ff8a8a')}{cards(['Dexamethasone', 'Betamethasone', 'Prednisolone', 'Fluorometholone', 'Loteprednol'], [4, 32, 60, 88, 118], 170, 150)}</>);
+  if (kind === 'names') return wrap(<>{head('Find these names', 'any one means steroid', '#ff8a8a')}{cards(['Dexamethasone', 'Betamethasone', 'Prednisolone', 'Fluorometholone', 'Loteprednol'], [2, 50, 92, 146, 172], 170, 150)}</>);
   if (kind === 'combo') { const hl = interpolate(f, [50, 90], [0, 1], clamp); return wrap(<>{head('Two in one bottle', 'antibiotic + steroid', '#ffb35a')}<div style={{position: 'absolute', left: 940, top: 240, width: 850, borderRadius: 30, background: 'linear-gradient(160deg,#f7f7f4,#cfd3d8)', padding: '44px 50px', fontFamily: SG, color: '#1b1c20', boxShadow: '0 40px 90px rgba(0,0,0,.6)', transform: `rotate(-2deg) translateY(${(1 - sp(f, 2)) * 80}px)`}}><div style={{fontWeight: 800, fontSize: 54}}>Your eye drops</div><div style={{fontSize: 32, opacity: 0.7, marginBottom: 26}}>Composition</div><div style={{fontWeight: 700, fontSize: 50, padding: '12px 14px'}}>Antibiotic ... 0.3%</div><div style={{position: 'relative', fontWeight: 700, fontSize: 50, padding: '12px 14px'}}><div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${hl * 100}%`, background: '#ff9d9d', borderRadius: 10}} /><span style={{position: 'relative'}}>Dexamethasone ... 0.1%</span></div></div><div style={{position: 'absolute', left: 940, top: 780, fontFamily: SG, fontSize: 34, color: INK, opacity: 0.8}}>Example label</div></>); }
   if (kind === 'calm') { const k = interpolate(f, [24, 80], [1, 0.06], clamp); return wrap(<>{head('Swelling goes down', 'redness and itching go')}{svg(<><path d="M960 540 Q1370 200 1780 540 Q1370 880 960 540 z" fill="#f7f1ea" /><g opacity={k} stroke="#d61f30" strokeWidth="9" fill="none" strokeLinecap="round"><path d="M1000 540 q60 -30 100 -4 t90 -20" /><path d="M1040 600 q50 -10 80 14 t80 -8" /><path d="M1060 480 q50 24 90 -6 t60 6" /><path d="M1740 540 q-60 -30 -100 -4 t-90 -20" /><path d="M1700 600 q-50 -10 -80 14 t-80 -8" /><path d="M1690 480 q-50 24 -90 -6 t-60 6" /></g><circle cx="1370" cy="540" r="150" fill="#6b3f22" /><circle cx="1370" cy="540" r="70" fill="#120c08" /><circle cx="1325" cy="490" r="26" fill="#fff" opacity=".85" /><path d="M960 540 Q1370 200 1780 540" stroke="#2a1a12" strokeWidth="20" fill="none" /></>)}</>); }
   if (kind === 'drain' || kind === 'block') { const b2 = kind === 'block'; const c = b2 ? interpolate(f, [36, 80], [0, 1], clamp) : 0; const pr = b2 ? interpolate(f, [90, 160], [0, 1], clamp) : 0; return wrap(<>{b2 ? head('The drain gets blocked', 'pressure goes up', '#ff8a8a') : head('Fluid flows out', 'through a tiny mesh')}{eyeCut(<><circle cx="1390" cy="540" r={300 + 26 * pr} fill="none" stroke="#ff4d4d" strokeWidth={22 * pr} opacity={pr} />{Array.from({length: 7}, (_, i) => { const p = ((f * 1.1 + i * 14.3) % 100) / 100; const e2 = c > 0.6 ? Math.min(p, 0.62) : p; const x = 1190 - Math.sin(e2 * 3.1) * 95 - (e2 > 0.7 ? (e2 - 0.7) * 260 : 0); return <circle key={i} cx={x} cy={600 - e2 * 260} r="14" fill="#4fb4ff" stroke="#fff" strokeWidth="3" />; })}{Array.from({length: 4}, (_, i) => <rect key={i} x={1108 + i * 11} y={378 + i * 2} width="5" height="44" fill={c > 0.5 ? '#ff4d4d' : '#ffe9a8'} />)}<path d="M930 250 L1095 380" stroke="#fff" strokeWidth="5" /><text x="930" y="230" fontSize="44" fontWeight="700" fill={c > 0.5 ? '#ff8a8a' : INK} fontFamily={SG}>{c > 0.5 ? 'Blocked' : 'Drain'}</text></>)}</>); }
