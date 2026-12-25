@@ -1,0 +1,11 @@
+{
+  "script": {"gemini_retention_score": null, "chat": "https://gemini.google.com/app/8c17f5e6b4629c25", "hook_seconds": 30},
+  "style_frames": {"gemini_score": null, "chat": "", "date": ""},
+  "stills_review": {"score": null, "by": "", "must_fix_open": null, "chat": ""},
+  "packaging": {"title_score": 9, "thumbnail_score": null, "description_score": null,
+                "chat": "", "thumbnail": "thumb.jpg", "description_file": "description.txt"},
+  "upload": {"channel_id_verified": "UCXpFxSdrrqU3oIL41l4SCZA", "expected_channel_id": "UCXpFxSdrrqU3oIL41l4SCZA",
+             "checklist": {"ai_label": true, "not_for_kids": true, "category": "Education", "language": "English (United States)", "location": "United States"}},
+  "audio_checked_by_ear": false,
+  "waivers": []
+}
