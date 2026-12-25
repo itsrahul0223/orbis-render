@@ -1,0 +1,55 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Exceptional consistency across accent, timbre, cadence, and documentary tone. Pronunciation of proper nouns, figures, and technical terms seamlessly matches the reference.",
+  "part": 1
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B exhibits excellent consistency with Audio A across voice identity, accent, pacing, and pronunciation.",
+  "part": 2
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B shows exceptional consistency with Audio A across all parameters. The voice timbre, measured documentary pace, articulation of numbers and proper nouns, and North Indian English accent are identical.",
+  "part": 3
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B is exceptionally consistent with Audio A across all parameters. The voice timbre, Indian English accent, measured documentary pacing, and pronunciation of technical names and figures match seamlessly.",
+  "part": 4
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 9,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B shows exceptional consistency with Audio A across all metrics. Tone, delivery, Indian English accentuation (including proper nouns like 'Tejas'), and audio processing/timbre match seamlessly.",
+  "part": 5
+ }
+]

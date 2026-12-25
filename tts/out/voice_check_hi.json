@@ -1,0 +1,37 @@
+[
+ {
+  "part": 0,
+  "accent": 10,
+  "pace": 10,
+  "pronunciation": 10,
+  "flagged": [],
+  "note": "reference"
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B exhibits excellent consistency with Audio A across all parameters, maintaining identical vocal timbre, natural Hindi diction, English loanword pronunciation, and steady documentary pacing.",
+  "part": 1
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B exhibits excellent consistency with Audio A across all parameters, maintaining the same measured documentary tone, vocal timbre, pronunciation standards, and natural Delhi Hindi accent.",
+  "part": 2
+ },
+ {
+  "accent": 10,
+  "pronunciation": 10,
+  "pace": 10,
+  "voice": 10,
+  "flagged": [],
+  "note": "Audio B perfectly matches Audio A in voice identity, timbre, accent, pronunciation of numbers and English loanwords, and documentary pacing.",
+  "part": 3
+ }
+]
