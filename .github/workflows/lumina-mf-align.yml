@@ -14,7 +14,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install faster-whisper
       - run: |
-          python3 tools/lumina/seg_parts.py ep/lumina-mf/voice_raw.mp3 ep/lumina-mf/seg_parts.json
+          python3 tools/lumina/seg_parts.py ep/lumina-mf/voice_raw.mp3 ep/lumina-mf/seg_g1.json 44 56 5 && python3 tools/lumina/seg_parts.py ep/lumina-mf/voice_raw.mp3 ep/lumina-mf/seg_g2.json 64 74 5 && python3 tools/lumina/seg_parts.py ep/lumina-mf/voice_raw.mp3 ep/lumina-mf/seg_g3.json 171 178 5
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add ep/lumina-mf/*.json
