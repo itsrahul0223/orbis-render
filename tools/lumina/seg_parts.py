@@ -14,3 +14,4 @@ for a in range(int(start * SR), min(int(end * SR), len(audio)), int(step * SR)):
     words = [[round(t + w.start, 2), round(t + w.end, 2), w.word] for s in seg for w in (s.words or [])]
     res.append({'from': t, 'words': words})
 json.dump(res, open(sys.argv[2], 'w'), ensure_ascii=False)
+# gaps
