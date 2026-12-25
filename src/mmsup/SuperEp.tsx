@@ -6,7 +6,7 @@ import {Slide, SubButton, ShareButton, QrAd} from '../mmret/scenesE';
 import {T, Pop, Box, Shop, Bar, Person, Slot, Phone, Tick, Cross, Arrow, Coin, NAVY, DIM, PAPER, INK} from './kit';
 import timing from './timing.json';
 
-export const SUPEREP_TOTAL_S = 262;
+export const SUPEREP_TOTAL_S = 242;
 export const SUPEREP_TOTAL = SUPEREP_TOTAL_S * FPS;
 const ST = timing.lines as number[];
 const SHOTS = timing.shots as unknown as [number, number, string, number][];
