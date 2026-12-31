@@ -1,5 +1,5 @@
 {
- "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter Dog (Speaker1): a very calm, lazy golden retriever, deep slow deadpan voice.\nCharacter Husky (Speaker2): an outraged dramatic husky, shouting, voice cracking with injustice.\nCharacter Man (Speaker2): a man loudly imitating a cat meow, a real long cat meow.\n\nTRANSCRIPT:\nSpeaker1: Pool? What pool?\nSpeaker1: I live here now.\nSpeaker1: Send snacks.\nSpeaker2: No? No?! I pay rent here!\nSpeaker2: Okay, I don't pay rent. But I have feelings!\nSpeaker2: MEOW!\nSpeaker2: Meow.",
+ "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter Dog (Speaker1): a very calm, lazy golden retriever, deep slow deadpan voice.\nCharacter Husky (Speaker2): an outraged dramatic husky, shouting, voice cracking with injustice.\n\nTRANSCRIPT:\nSpeaker1: Pool? What pool?\nSpeaker1: I live here now.\nSpeaker1: Send snacks.\nSpeaker2: No? No?! I pay rent here!\nSpeaker2: Okay, I don't pay rent. But I have feelings!",
  "voices": [
   "Charon",
   "Fenrir"
@@ -9,8 +9,6 @@
   "I live here now.",
   "Send snacks.",
   "No? No?! I pay rent here!",
-  "Okay, I don't pay rent. But I have feelings!",
-  "MEOW!",
-  "Meow."
+  "Okay, I don't pay rent. But I have feelings!"
  ]
 }

@@ -1,0 +1,10 @@
+{
+ "prompt": "A comedian imitates a cat, very loud and long, then a second time short and sarcastic, with a two second pause between them. Say only the cat sounds:\n\nMeeeeooooow!\n\nMeow.",
+ "voices": [
+  "Fenrir"
+ ],
+ "lines": [
+  "MEOW!",
+  "Meow."
+ ]
+}
