@@ -1,0 +1,14 @@
+{
+ "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter Lady (Speaker1): a furious old lady cat at a restaurant door, nasal and demanding.\nCharacter Grump (Speaker2): a grumpy, gravelly, just-woken-up old cat, offended.\n\nTRANSCRIPT:\nSpeaker1: Hello? I ordered dinner at six! It is six oh one!\nSpeaker1: Get me the manager!\nSpeaker2: What is wrong with you?!\nSpeaker2: Wait. Is that what I sound like?\nSpeaker2: I will remember this.",
+ "voices": [
+  "Gacrux",
+  "Algenib"
+ ],
+ "lines": [
+  "Hello? I ordered dinner at six! It is six oh one!",
+  "Get me the manager!",
+  "What is wrong with you?!",
+  "Wait. Is that what I sound like?",
+  "I will remember this."
+ ]
+}

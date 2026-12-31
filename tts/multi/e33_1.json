@@ -1,0 +1,15 @@
+{
+ "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter Shepherd (Speaker1): a big happy dog, deep voice, then slowly horrified.\nCharacter Tiger (Speaker2): an angry cat screaming in the bath like an opera villain, very dramatic.\n\nTRANSCRIPT:\nSpeaker1: Best day ever! Is it the park? The beach?\nSpeaker1: Wait. I know this place. That is the vet!\nSpeaker1: One star. Turn the car around!\nSpeaker2: No. No! Nooooo!\nSpeaker2: I came in dry! I want to leave dry!\nSpeaker2: Zero stars!",
+ "voices": [
+  "Charon",
+  "Fenrir"
+ ],
+ "lines": [
+  "Best day ever! Is it the park? The beach?",
+  "Wait. I know this place. That is the vet!",
+  "One star. Turn the car around!",
+  "No. No! Nooooo!",
+  "I came in dry! I want to leave dry!",
+  "Zero stars!"
+ ]
+}

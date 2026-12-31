@@ -1,0 +1,16 @@
+{
+ "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter Puppy (Speaker1): a tiny excited puppy, high child-like cartoon voice, then shocked.\nCharacter Queen (Speaker2): a posh snobbish lady cat food critic, then screaming, then posh again.\n\nTRANSCRIPT:\nSpeaker1: Ooh, a ball!\nSpeaker1: Ew! It bit me! One star!\nSpeaker2: Mmm. Very creamy.\nSpeaker2: My brain! My brain!\nSpeaker2: One star. Terrible.\nSpeaker2: One more spoon, please.\nSpeaker2: Five stars.",
+ "voices": [
+  "Leda",
+  "Gacrux"
+ ],
+ "lines": [
+  "Ooh, a ball!",
+  "Ew! It bit me! One star!",
+  "Mmm. Very creamy.",
+  "My brain! My brain!",
+  "One star. Terrible.",
+  "One more spoon, please.",
+  "Five stars."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter N (Speaker1): a fast, playful, commanding short-form video host.\n\nTRANSCRIPT:\nThis cat wakes him up every day. Today, he gets revenge.\nBut first, three pets who argue back!\nNumber four! Get out of the pool!\nTime to go home!\nNumber three! This cat has a complaint!\nNumber two! Somebody told this husky no.\nAnd number one! Revenge.\nStep one. Let the cat sleep. Step two...\nSo, who won? Follow, and send this to your alarm clock!",
+ "voices": [
+  "Puck"
+ ],
+ "lines": [
+  "This cat wakes him up every day. Today, he gets revenge.",
+  "But first, three pets who argue back!",
+  "Number four! Get out of the pool!",
+  "Time to go home!",
+  "Number three! This cat has a complaint!",
+  "Number two! Somebody told this husky no.",
+  "And number one! Revenge.",
+  "Step one. Let the cat sleep. Step two...",
+  "So, who won? Follow, and send this to your alarm clock!"
+ ]
+}
