@@ -52,7 +52,7 @@ const SC: any[] = [
   [Swap, {head: "Change just one number", a: "700 km", b: "3,500 km"}],
   [RMap, {head: "The same map, with 3,500 kilometres", cam0: [1500, 520, 0.75], cam1: [1180, 560, 0.6], circ: ["sea700", "sea3500", -2, 0.3], ride: ["bobn", null, "sub"], foot: "Circles drawn for scale"}],
   [RMap, {head: "It can stay in the northern Bay of Bengal", cam0: [1676, 640, 1.2], cam1: [1640, 680, 1.9], labels: [["BAY OF BENGAL", 1790, 805, 42, "#9fd8ff", 0.3]], ride: ["bobn", null, "sub"], pts: [["visak", "Visakhapatnam", 1]], circ: ["dot0", null, -2], foot: "Illustration, not a real position"}],
-  [Clip, {clip: "c20", credit: "US Navy / DVIDS", title: "India’s own ships around it", note: "Shown: INS Shakti, Exercise Malabar 2020"}],
+  [Clip, {clip: "c20", credit: "US Navy / DVIDS", title: "Close to its coast, with its own ships", note: "Shown: INS Shakti, Exercise Malabar 2020"}],
   [Clip, {clip: "c21", credit: "US Navy / DVIDS", title: "And India’s own aircraft", note: "Shown: an Indian Navy P-8I"}],
   [RMap, {head: "All of Pakistan, most of China", cam0: [1180, 500, 0.6], cam1: [1180, 420, 0.6], circ: ["sea3500", null, -2], ride: ["bobn", null, "sub"], hi: [["PAK", "#b63a34"], ["CHN", "#b63a34"]], pts: [["islamabad", "Islamabad", 0.6], ["beijing", "Beijing", 1.4]], foot: "Researchers’ estimate: Nuclear Notebook 2026"}],
   [Clip, {clip: "c22", credit: "US Navy / DVIDS", title: "Not faster. Not quieter.", note: "Shown: a US Navy submarine"}],
