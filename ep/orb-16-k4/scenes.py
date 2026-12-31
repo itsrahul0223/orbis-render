@@ -18,6 +18,8 @@ DV=lambda f,cr='US Navy / DVIDS',flt='':(f'k4/{f}',flt,cr)
 LB='crop=640:360:0:0'
 DV=lambda f,cr='US Navy / DVIDS',flt='':(f'k4/{f}',flt,cr)
 LB='crop=640:360:0:0'
+DV=lambda f,cr='US Navy / DVIDS',flt='':(f'k4/{f}',flt,cr)
+LB='crop=640:360:0:0'
 SRC={'cork':PX(8967895,''),'eleph':PX(9983862,''),'dark':PX(4916726,''),'foam':PX(36426742,''),'truck':PX(13001921,''),'flag':PX(12122571,''),'news':PX(7263305,''),'news2':PX(19494259,'','gblur=sigma=5'),
  'tun':PX(37854833,''),'beach':PX(14118513,''),'coast':PX(31298142,''),'hill':PX(20277761,''),'batt':PX(3771711,''),'phone':PX(18877213,''),'think':PX(4718410,''),'under':PX(854357,''),'delhi':PX(20794145,''),'deep':PX(32515216,''),
  'dish':PX(4590191,''),'weld':PX(38415765,''),'hide':PX(5263822,''),'tunin':PX(16035050,''),'shal':PX(13408629,''),'apron':PX(33418128,''),'sat':PX(41906440,'')}
@@ -87,6 +89,7 @@ S=[
 ('The missile is about','missile करीब',D('Tall',None,head='As tall as a four floor building',foot='Drawing, sizes approximate')),
 ('And it weighs about','और वज़न करीब',C('eleph',8.5,'And it weighs about 17 tons',big='17 tons')),
 ('You cannot light a','submarine के अंदर rocket',D('Shot',None,head='You cannot light a rocket inside',a=0,b=0,fire=True,foot='Simplified drawing')),
+('The fire would destroy','आग उस नली',D('Deep',None,head='It would destroy the tube, and maybe the boat',mode='sink',foot='Simplified drawing')),
 ('So the first push','इसलिए पहला धक्का',D('Shot',None,head='The first push is not fire. It is gas.',a=0,b=.35,gas=True,tag=[['GAS',900,760,'#dff3ff',.8]],foot='Simplified drawing')),
 ('Think of a cork','bottle के ढक्कन',C('cork',0,'Think of a cork in a bottle')),
 ('High pressure gas','तेज़ दबाव वाली',D('Shot',None,head='Gas throws the missile out of its tube',a=.35,b=1.1,gas=True,foot='Simplified drawing')),
@@ -94,7 +97,7 @@ S=[
 ('Then a small motor','फिर नाक के पास',D('Shot',None,head='A small motor near the nose pulls it up',a=1.32,b=2.0,nose=True,tag=[['SMALL MOTOR',640,480,GO,.4]],foot='Simplified drawing')),
 ('It breaks out of','वह समुद्र से बाहर',C('tri',12.3,'It breaks out of the sea',note='Shown: a US Navy missile test')),
 ('The small motor drops','छोटी motor गिर',D('Shot',None,head='The small motor drops away',a=3,b=3.06,drop=True,foot='Simplified drawing')),
-('And now, in open air','और अब, खुली हवा',D('Shot',None,head='In open air, the main engine lights',a=3.06,b=3.9,main=True,d=.5,foot='Simplified drawing')),
+('And now, in open air','और अब, खुली हवा',D('Shot',None,head='In open air, the main engine lights',a=3.06,b=3.9,main=True,bald=True,d=.5,foot='Simplified drawing')),
 ('All of that has to','यह सब कुछ ही',D('Steps',('foam',0),head='All in a few seconds, in the right order',items=['GAS PUSH','NOSE MOTOR','OUT OF THE SEA','MAIN ENGINE'])),
 ('If you enjoy seeing','अगर आपको यह',C('dive',572,'Follow for how things really work',note=US)),
 ('Because now we come','क्योंकि अब वह',C('ctl',243,'The part most videos skip',k='NEXT',note=US)),

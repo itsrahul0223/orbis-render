@@ -62,6 +62,7 @@ const SC: any[] = [
   [Tall, {head: "As tall as a four floor building", foot: "Drawing, sizes approximate"}],
   [Clip, {clip: "c26", credit: "Pexels", title: "And it weighs about 17 tons", big: "17 tons"}],
   [Shot, {head: "You cannot light a rocket inside", a: 0, b: 0, fire: true, foot: "Simplified drawing"}],
+  [Deep, {head: "It would destroy the tube, and maybe the boat", mode: "sink", foot: "Simplified drawing"}],
   [Shot, {head: "The first push is not fire. It is gas.", a: 0, b: 0.35, gas: true, tag: [["GAS", 900, 760, "#dff3ff", 0.8]], foot: "Simplified drawing"}],
   [Clip, {clip: "c27", credit: "Pexels", title: "Think of a cork in a bottle"}],
   [Shot, {head: "Gas throws the missile out of its tube", a: 0.35, b: 1.1, gas: true, foot: "Simplified drawing"}],
@@ -69,7 +70,7 @@ const SC: any[] = [
   [Shot, {head: "A small motor near the nose pulls it up", a: 1.32, b: 2.0, nose: true, tag: [["SMALL MOTOR", 640, 480, "#ffb347", 0.4]], foot: "Simplified drawing"}],
   [Clip, {clip: "c28", credit: "US Navy / DVIDS", title: "It breaks out of the sea", note: "Shown: a US Navy missile test"}],
   [Shot, {head: "The small motor drops away", a: 3, b: 3.06, drop: true, foot: "Simplified drawing"}],
-  [Shot, {head: "In open air, the main engine lights", a: 3.06, b: 3.9, main: true, d: 0.5, foot: "Simplified drawing"}],
+  [Shot, {head: "In open air, the main engine lights", a: 3.06, b: 3.9, main: true, bald: true, d: 0.5, foot: "Simplified drawing"}],
   [Steps, {bg: "clip:c29", cr: "Pexels", head: "All in a few seconds, in the right order", items: ["GAS PUSH", "NOSE MOTOR", "OUT OF THE SEA", "MAIN ENGINE"]}],
   [Clip, {clip: "c30", credit: "US Navy / DVIDS", title: "Follow for how things really work", note: "Shown: a US Navy submarine"}],
   [Clip, {clip: "c31", credit: "US Navy / DVIDS", title: "The part most videos skip", k: "NEXT", note: "Shown: a US Navy submarine"}],
@@ -125,7 +126,7 @@ const SC: any[] = [
 const AT = timing.starts as number[];
 const from = (i: number) => (i < AT.length ? Math.round(AT[i] * F) : EP16);
 if (SC.length !== AT.length) throw new Error(`scenes ${SC.length} vs timing ${AT.length}`);
-const NUDGE = 61, QR = 63;
+const NUDGE = 62, QR = 64;
 const X = 8; // frames of overlap: each scene dissolves in over the end of the one before
 const Fade: React.FC<{on: boolean; children: React.ReactNode}> = ({on, children}) => <AbsoluteFill style={{opacity: on ? interpolate(useCurrentFrame(), [0, X], [0, 1], {extrapolateRight: 'clamp'}) : 1}}>{children}</AbsoluteFill>;
 export const Ep16: React.FC = () => (<AbsoluteFill style={{background: '#050b1a'}}>

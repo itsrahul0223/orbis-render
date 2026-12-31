@@ -20,7 +20,7 @@ for k in range(int(T['total']/C)+1):
     a=int(k*C*SR); b=min(N,a+n); bed[:,a:b]+=P[k%4][:,:b-a]
 w=int(.7*SR); u=np.arange(w)/w; wh=lp(R.standard_normal(w),900)*np.sin(np.pi*u)**2; wh=wh/np.abs(wh).max()*.10
 h=int(1.4*SR); v=np.arange(h)/SR; bo=np.sin(2*np.pi*(48*v+10*(1-np.exp(-v*9))))*np.exp(-v*3.6)*.30
-CH=('Let\'s start with the date','Problem number two','Then why was this','The second change is','And then there is the smartest','Imagine you are playing','There is one more','Now, if this idea','So will India face','And India is not','So let\'s put it all','So the next time'); hits=0
+CH=('First, why does India','But not every submarine','India already had','Now change just one','So how do you fire something','It breaks out of','And now, in open air','India did not start','Then came the harder','So is the K Four ready',"Now let's look at",'But this is not the end','So, what is real, and','Because that is the strange'); hits=0
 for s,c in zip(st,scenes.S):
     if c[0].startswith(CH) and s>.4: a=int((s-.35)*SR); bed[:,a:a+w]+=wh; hits+=1
     if c[2].startswith('[Num') or 'big' in c[2]: a=int((s+.25)*SR); bed[:,a:a+h]+=bo; hits+=1
