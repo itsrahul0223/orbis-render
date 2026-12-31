@@ -16,7 +16,7 @@ type Shot = {a: number; b: number; src: string; ss: number; ov: Ov; t?: string; 
 const Cap = ({x, y, r = 0}: {x: number; y: number; r?: number}) => <g transform={`translate(${x} ${y}) rotate(${r})`}><rect x="-110" y="-45" width="220" height="90" rx="45" fill="#fff" /><path d="M0 -45 H65 A45 45 0 0 1 65 45 H0 Z" fill="#d61f30" /></g>;
 export const SHOTS: Shot[] = [
   {a: 0, b: 4.0, ov: 'title', ss: 0, src: 'K01', t: "31 years old", t2: "fever and body pain"},
-  {a: 4.0, b: 6.2, ov: 'title', ss: 0, src: 'V:8657652', t: "No prescription", t2: "a painkiller from the store"},
+  {a: 4.0, b: 6.2, ov: 'title', ss: 0, src: 'K32', t: "No prescription", t2: "a painkiller from the store"},
   {a: 6.2, b: 8.4, ov: 'none', ss: 0, src: 'D:count'},
   {a: 8.4, b: 10.5, ov: 'title', ss: 0, src: 'K02', t: "Both kidneys failed", t2: "reported from Indore, 2026"},
   {a: 10.5, b: 12.3, ov: 'title', ss: 0, src: 'K03', t: "1 year of dialysis", t2: "a machine cleaned his blood"},
@@ -441,6 +441,11 @@ const Anim: React.FC<{src: string; f: number}> = ({src, f}) => {
   if (src === 'K31') c = <>{glow(1253, 347, 150, '#7be3a0', 9)}{glow(1590, 347, 150, '#7be3a0', 9)}</>;
   return c ? <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}><defs><radialGradient id="hg" cx="35%" cy="30%"><stop offset="0" stopColor="#fff" /><stop offset=".45" stopColor="#b9c2cb" /><stop offset="1" stopColor="#4a525b" /></radialGradient><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28" /></filter></defs>{c}</svg> : null;
 };
+const DustFg: React.FC<{f: number}> = ({f}) => {
+  const r = (n: number) => { const x = Math.sin(n * 91.7) * 43758.5453; return x - Math.floor(x); };
+  const m = (v: number, n: number) => ((v % n) + n) % n;
+  return <svg viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0, mixBlendMode: 'screen'}}>{Array.from({length: 26}, (_, i) => { const big = i % 5 === 0; const q = big ? 16 + 22 * r(i) : 2 + 3 * r(i); return <circle key={i} cx={m(r(i + 7) * 2000 + f * (big ? 1.5 : 0.5) + 14 * Math.sin(f / 28 + i), 2000) - 40} cy={m(r(i + 3) * 1160 - f * (big ? 1.1 : 0.6), 1160) - 40} r={q} fill="#ffcf8a" opacity={(big ? 0.07 : 0.4) * (0.6 + 0.4 * Math.sin(f / 16 + i * 2))} style={big ? {filter: 'blur(6px)'} : undefined} />; })}</svg>;
+};
 const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const f = useCurrentFrame(); const e = Easing.inOut(Easing.sin)(Math.min(1, f / Math.max(1, len)));
   if (s.src.startsWith('V:')) {
@@ -472,8 +477,9 @@ const Footage: React.FC<{s: Shot; len: number}> = ({s, len}) => {
   const x = left ? 0 : k === 2 ? 18 - 36 * e : k === 3 ? -18 + 36 * e : 0;
   return (
     <AbsoluteFill style={{background: '#0b0c0f', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `translateX(${x + (s.src === 'R16' ? 7 * Math.sin(f * 1.9) : 0)}px) translateY(${s.src === 'R16' ? 4 * Math.sin(f * 2.7) : 0}px) scale(${z})${s.src === 'DX' ? ' scaleX(-1)' : ''}`, transformOrigin: s.src === 'R5' ? '60% 100%' : s.src === 'DX' ? '50% 50%' : ['K11', 'K12', 'K27', 'K30'].includes(s.src) ? '70% 0%' : '70% 58%', filter: 'contrast(1.06) saturate(1.05)'}}><Img src={staticFile(`pk/${s.src}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /><Anim src={s.src} f={f} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: `translateX(${x + (s.src === 'R16' ? 7 * Math.sin(f * 1.9) : 0)}px) translateY(${s.src === 'R16' ? 4 * Math.sin(f * 2.7) : 0}px) scale(${z})${s.src === 'DX' ? ' scaleX(-1)' : ''}`, transformOrigin: s.src === 'R5' ? '60% 100%' : s.src === 'DX' ? '50% 50%' : ['K11', 'K12', 'K27', 'K30'].includes(s.src) ? '70% 0%' : '70% 58%', filter: 'contrast(1.06) saturate(1.05)'}}>{/^[KBME]\d+$/.test(s.src) ? <OffthreadVideo src={staticFile(`pk/p${s.src}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <Img src={staticFile(`pk/${s.src}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}<Anim src={s.src} f={f} /></AbsoluteFill>
       {s.src === 'R5' && <div style={{position: 'absolute', left: 900, top: 690, width: 420, height: 420, background: 'radial-gradient(circle, rgba(255,60,60,.75), rgba(255,60,60,0) 65%)', mixBlendMode: 'screen', opacity: 0.45 + 0.35 * Math.sin(f / 5)}} />}
+      <DustFg f={f + Math.round(s.a * 30)} />
       {LOW.includes(s.src) && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(11,12,15,0) 45%, rgba(11,12,15,.85) 85%)'}} />}
       <AbsoluteFill style={{background: 'linear-gradient(135deg, rgba(255,170,90,.12), rgba(40,150,160,.16))', mixBlendMode: 'soft-light'}} />
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(11,12,15,.8) 0%, rgba(11,12,15,.4) 45%, rgba(11,12,15,0) 70%)', opacity: LOW.includes(s.src) ? 0.35 : 1}} />
@@ -537,14 +543,17 @@ export const PkLong: React.FC = () => {
   );
 };
 
-export const PkThumb: React.FC = () => (
-  <AbsoluteFill style={{background: '#05090c', overflow: 'hidden'}}>
+export const PkThumb: React.FC = () => {
+  const X = ({x, y, s}: {x: number; y: number; s: number}) => <svg viewBox="0 0 100 100" style={{position: 'absolute', left: x, top: y, width: s, height: s, filter: 'drop-shadow(0 6px 8px rgba(0,0,0,.6))'}}><path d="M14 14 L86 86 M86 14 L14 86" stroke="#fff" strokeWidth="26" strokeLinecap="round" /><path d="M14 14 L86 86 M86 14 L14 86" stroke="#e5122a" strokeWidth="18" strokeLinecap="round" /></svg>;
+  return (
+  <AbsoluteFill style={{background: 'radial-gradient(ellipse at 62% 40%, #b3202c 0%, #5c0d16 55%, #1d0407 100%)', overflow: 'hidden'}}>
     <FontLoader /><FontLoader2 />
-    <Img src={staticFile('pk/K02.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'translateX(20px) scale(1.12)', transformOrigin: '70% 40%', filter: 'contrast(1.14) saturate(1.15)'}} />
-    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(5,9,12,.96) 0%, rgba(5,9,12,.8) 40%, rgba(5,9,12,0) 66%)'}} />
-    <div style={{position: 'absolute', left: 45, top: 55, fontFamily: SG, fontWeight: 800, fontSize: 56, color: '#fff', background: '#d61f30', padding: '8px 26px', borderRadius: 14}}>AGE 31</div>
-    <div style={{position: 'absolute', left: 45, top: 180, fontFamily: SG, fontWeight: 800, fontSize: 118, lineHeight: 1.02, color: '#fff', textShadow: '0 8px 0 rgba(0,0,0,.6)'}}>13 PAIN<br />KILLERS</div>
-    <div style={{position: 'absolute', left: 45, top: 470, fontFamily: SG, fontWeight: 800, fontSize: 90, lineHeight: 1.15, color: '#ffd36e', textShadow: '0 6px 0 rgba(0,0,0,.6)'}}>BOTH KIDNEYS<br />FAILED</div>
-    <Img src={staticFile('emblem.png')} style={{position: 'absolute', right: 30, bottom: 26, width: 72, height: 101}} />
-  </AbsoluteFill>
-);
+    <Img src={staticFile('pk/TH1.jpg')} style={{position: 'absolute', width: 1500, left: 0, top: -10, mixBlendMode: 'lighten', filter: 'brightness(1.32) contrast(1.12) saturate(1.15)', WebkitMaskImage: 'linear-gradient(90deg, transparent 46%, #000 56%, #000 90%, transparent 97%)'}} />
+    <div style={{position: 'absolute', left: 372, top: 330, width: 430, height: 360, overflow: 'hidden', borderRadius: 26, border: '7px solid #ffd21f', boxShadow: '0 20px 50px rgba(0,0,0,.6)'}}><Img src={staticFile('pk/K02.jpg')} style={{position: 'absolute', width: 860, left: -432, top: -34, filter: 'brightness(1.5) contrast(1.15) saturate(1.3)'}} /></div>
+    <div style={{position: 'absolute', left: 36, top: 330, width: 312, height: 360, overflow: 'hidden', borderRadius: 26, border: '7px solid #fff', boxShadow: '0 20px 50px rgba(0,0,0,.6)'}}><Img src={staticFile('pk/K23.jpg')} style={{position: 'absolute', width: 760, left: -372, top: -52, filter: 'brightness(1.4) contrast(1.08)'}} /></div>
+    <X x={88} y={400} s={210} />
+    <div style={{position: 'absolute', left: 36, top: 24, fontFamily: SG, fontWeight: 800, fontSize: 98, lineHeight: 1, color: '#14151a', background: '#ffd21f', padding: '10px 28px 16px', borderRadius: 18, whiteSpace: 'nowrap'}}>4 PAINKILLERS</div>
+    <div style={{position: 'absolute', left: 36, top: 176, fontFamily: SG, fontWeight: 800, fontSize: 76, lineHeight: 1, color: '#fff', background: '#e5122a', padding: '10px 28px 14px', borderRadius: 18, whiteSpace: 'nowrap'}}>KIDNEY DAMAGE?</div>
+    <div style={{position: 'absolute', right: 18, top: 18, width: 92, height: 112, borderRadius: 18, background: 'rgba(10,4,6,.82)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Img src={staticFile('emblem.png')} style={{width: 62, height: 87}} /></div>
+  </AbsoluteFill>);
+};
