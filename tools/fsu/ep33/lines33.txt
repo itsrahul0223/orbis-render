@@ -1,0 +1,20 @@
+N|This dog just realized where the car is going!
+N|Pets, leaving one star reviews!
+N|Number four! One lemon.
+Puppy|Ooh, a ball!
+Puppy|Ew! It bit me! One star!
+N|Number three! One warm bath.
+Tiger|No. No! Nooooo!
+Tiger|I came in dry! I want to leave dry!
+Tiger|Zero stars!
+N|Number two! Free ice cream.
+Queen|Mmm. Very creamy.
+Queen|My brain! My brain!
+Queen|One star. Terrible.
+Queen|One more spoon, please.
+Queen|Five stars.
+N|And number one! A nice car ride.
+Shepherd|Best day ever! Is it the park? The beach?
+Shepherd|Wait. I know this place. That is the vet!
+Shepherd|One star. Turn the car around!
+N|What gets one star at your house? Follow for more!
