@@ -26,7 +26,10 @@ import {St07, ST07_FRAMES} from './st07/Video';
 import {St08, ST08_FRAMES} from './st08/Video';
 import {St09, ST09_FRAMES} from './st09/Video';
 import {St10, ST10_FRAMES} from './st10/Video';
-import {St11, ST11_FRAMES} from './st11/Video';
+import {St10L, ST10L_FRAMES} from './st10L/Long';
+import {St12L, ST12L_FRAMES} from './st12L/Long';
+import {St09L, ST09L_FRAMES} from './st09L/Long';
+import {St11L, ST11L_FRAMES} from './st11/Long';
 
 const Gfx: React.FC<{name: string; p?: any}> = ({name, p}) => {
   const Comp = G[name];
@@ -42,7 +45,10 @@ export const Root: React.FC = () => (
       <Composition id="St08" component={St08} width={1920} height={1080} fps={30} durationInFrames={ST08_FRAMES} />
       <Composition id="St09" component={St09} width={1920} height={1080} fps={30} durationInFrames={ST09_FRAMES} />
       <Composition id="St10" component={St10} width={1920} height={1080} fps={30} durationInFrames={ST10_FRAMES} />
-      <Composition id="St11" component={St11} width={1920} height={1080} fps={30} durationInFrames={ST11_FRAMES} />
+      <Composition id="St10L" component={St10L} width={1920} height={1080} fps={30} durationInFrames={ST10L_FRAMES} />
+      <Composition id="St12L" component={St12L} width={1920} height={1080} fps={30} durationInFrames={ST12L_FRAMES} />
+      <Composition id="St09L" component={St09L} width={1920} height={1080} fps={30} durationInFrames={ST09L_FRAMES} />
+      <Composition id="St11" component={St11L} width={1920} height={1080} fps={30} durationInFrames={ST11L_FRAMES} />
       <Composition id="St05" component={St05} width={1920} height={1080} fps={30} durationInFrames={ST05_FRAMES} />
     <Composition id="St03" component={St03} width={1920} height={1080} fps={30} durationInFrames={ST03_FRAMES} />
     <Composition id="MathProto" component={Proto} width={W} height={H} fps={FPS} durationInFrames={720} />

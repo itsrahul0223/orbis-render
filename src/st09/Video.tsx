@@ -30,12 +30,12 @@ const P: React.FC<{n: string; t: number; text?: string; sub?: string; credit?: s
   </AbsoluteFill>
 );
 
-const Space: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode; hue?: number}> = ({t, children, svg, hue}) => (
+export const Space: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode; hue?: number}> = ({t, children, svg, hue}) => (
   <AbsoluteFill><Bg t={t} hue={hue} /><svg width={W} height={H} style={{position: 'absolute'}}>{svg}</svg>{children}</AbsoluteFill>
 );
 /** festival look for calendar scenes: maroon, slow sun rays, drifting kites (same as the thumbnail) */
 const KITES = Array.from({length: 7}, (_, i) => ({x: random('kx' + i) * W, y: 80 + random('ky' + i) * 860, s: 0.28 + random('ks' + i) * 0.35, v: 10 + random('kv' + i) * 22}));
-const Fest: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode}> = ({t, children, svg}) => (
+export const Fest: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode}> = ({t, children, svg}) => (
   <AbsoluteFill style={{overflow: 'hidden', background: 'radial-gradient(1300px 900px at 50% 46%, #8a1c12, #3d0a08 62%, #180404)'}}>
     <div style={{position: 'absolute', left: -700, top: -1120, width: 3320, height: 3320, transform: `rotate(${t * 2.2}deg)`, background: 'repeating-conic-gradient(from 0deg, rgba(255,190,40,0.075) 0 6deg, transparent 6deg 12deg)'}} />
     <svg width={W} height={H} style={{position: 'absolute'}}>
@@ -51,14 +51,14 @@ const Big: React.FC<{t: number; top?: string; big: string; size?: number; color?
   </Fest>
 );
 
-const Earth: React.FC<{x: number; y: number; r: number; k?: string}> = ({x, y, r, k = 'e'}) => (
+export const Earth: React.FC<{x: number; y: number; r: number; k?: string}> = ({x, y, r, k = 'e'}) => (
   <g transform={`translate(${x},${y})`}>
     <clipPath id={`ec${k}`}><circle r={r} /></clipPath>
     <circle r={r * 1.05} fill="none" stroke="#5AA9FF" strokeOpacity={0.35} strokeWidth={r * 0.07} />
     <image href={staticFile('st09/img/earth.jpg')} x={-r} y={-r} width={r * 2} height={r * 2} clipPath={`url(#ec${k})`} />
   </g>
 );
-const Sun: React.FC<{x: number; y: number; r: number; t?: number}> = ({x, y, r, t = 0}) => (
+export const Sun: React.FC<{x: number; y: number; r: number; t?: number}> = ({x, y, r, t = 0}) => (
   <g transform={`translate(${x},${y})`}>
     <circle r={r * 2.4} fill="#ffb020" opacity={0.1 + 0.03 * Math.sin(t * 3)} /><circle r={r * 1.6} fill="#ffb020" opacity={0.2} />
     {Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={-r * 1.25} x2={0} y2={-r * 1.6} stroke="#ffd257" strokeWidth={r * 0.1} strokeLinecap="round" transform={`rotate(${i * 30 + t * 8})`} />)}
@@ -66,7 +66,7 @@ const Sun: React.FC<{x: number; y: number; r: number; t?: number}> = ({x, y, r, 
   </g>
 );
 /** wall-calendar page, the recurring object of this video */
-const Page: React.FC<{x: number; y: number; day: string; mon?: string; yr?: string; s?: number; rot?: number; col?: string; o?: number}> = ({x, y, day, mon = 'JANUARY', yr, s = 1, rot = 0, col = '#E5484D', o = 1}) => (
+export const Page: React.FC<{x: number; y: number; day: string; mon?: string; yr?: string; s?: number; rot?: number; col?: string; o?: number}> = ({x, y, day, mon = 'JANUARY', yr, s = 1, rot = 0, col = '#E5484D', o = 1}) => (
   <div style={{position: 'absolute', left: x - 200, top: y - 230, width: 400, height: 460, transform: `scale(${s}) rotate(${rot}deg)`, opacity: o, borderRadius: 26, overflow: 'hidden', background: 'linear-gradient(#ffffff,#e9edf5)', boxShadow: '0 40px 90px rgba(0,0,0,0.6)'}}>
     <div style={{height: 112, background: col, color: '#fff', fontFamily: HEAD, fontWeight: 700, fontSize: 56, textAlign: 'center', lineHeight: '112px', letterSpacing: 3}}>{mon}</div>
     {[90, 296].map((q) => <div key={q} style={{position: 'absolute', left: q, top: -14, width: 18, height: 52, borderRadius: 9, background: '#aeb8c8'}} />)}
@@ -141,7 +141,7 @@ const Crossing: React.FC<{t: number}> = ({t}) => (
   </Space>
 );
 /** Earth goes round, the line of sight sweeps the far stars */
-const Sight: React.FC<{t: number}> = ({t}) => {
+export const Sight: React.FC<{t: number}> = ({t}) => {
   const a = 2.5 - t * 0.35, ex = 960 + Math.cos(a) * 250, ey = 590 + Math.sin(a) * 160, d = Math.hypot(960 - ex, 590 - ey), fx = 960 + ((960 - ex) / d) * 700, fy = 590 + ((590 - ey) / d) * 340;
   return (
     <Space t={t} svg={<>
@@ -178,7 +178,7 @@ const OneYear: React.FC<{t: number}> = ({t}) => (
   </Fest>
 );
 /** axis cone shared by the toy top and Earth */
-const Wob: React.FC<{t: number; who: 'top' | 'earth' | 'pull' | 'turn' | 'name'; text: string; sub?: string}> = ({t, who, text, sub}) => {
+export const Wob: React.FC<{t: number; who: 'top' | 'earth' | 'pull' | 'turn' | 'name'; text: string; sub?: string}> = ({t, who, text, sub}) => {
   const a = t * (who === 'turn' ? 1.7 : who === 'top' ? 2 : 1.3), tilt = who === 'top' ? 17 : 23.4, cx = 960, cy = who === 'top' ? 800 : 640, L = who === 'top' ? 430 : 330;
   const rx = Math.sin((tilt * Math.PI) / 180) * L, tx = Math.cos(a) * rx, ty = -Math.cos((tilt * Math.PI) / 180) * L + Math.sin(a) * rx * 0.28, ang = (Math.atan2(tx, -ty) * 180) / Math.PI;
   const yr = Math.round(26000 * ez(0.2, 3, t, (x) => x));

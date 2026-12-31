@@ -5,7 +5,7 @@ import {Fonts, Logo, Captions, Vignette, SubPill, QrAd, Label, Arrow, SENT, FPS,
 const N = SENT.length;
 export const ST10_FRAMES = Math.ceil((SENT[N - 1][2] + 3) * FPS);
 const dur = (i: number) => (i + 1 < N ? SENT[i + 1][1] : SENT[i][2] + 3) - SENT[i][1];
-const ELEC = '#6FE3FF';
+export const ELEC = '#6FE3FF';
 
 const Title: React.FC<{text?: string; sub?: string; credit?: string; t: number}> = ({text, sub, credit, t}) => (
   <>
@@ -31,7 +31,7 @@ const P: React.FC<{n: string; t: number; text?: string; sub?: string; credit?: s
 
 /** winter-night stage for drawn scenes: indigo, soft bokeh, fine snow. warm=fuel scenes */
 const SNOW = Array.from({length: 60}, (_, i) => ({x: random('sx' + i) * W, y: random('sy' + i) * H, r: 1.5 + random('sr' + i) * 3.5, v: 24 + random('sv' + i) * 40, p: random('sp' + i) * 6}));
-const Stage: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode; warm?: boolean; dark?: boolean}> = ({t, children, svg, warm, dark}) => (
+export const Stage: React.FC<{t: number; children?: React.ReactNode; svg?: React.ReactNode; warm?: boolean; dark?: boolean}> = ({t, children, svg, warm, dark}) => (
   <AbsoluteFill style={{overflow: 'hidden', background: dark ? 'radial-gradient(1100px 700px at 50% 55%, #0d1430, #02040a 75%)' : warm ? 'radial-gradient(1300px 900px at 50% 50%, #8a3b12, #3a1208 60%, #160504)' : 'radial-gradient(1300px 900px at 50% 46%, #2b3fa8, #141d5c 55%, #070a24)'}}>
     <svg width={W} height={H} style={{position: 'absolute'}}>
       {!dark && Array.from({length: 7}, (_, i) => <circle key={i} cx={(random('bo' + i) * W + t * 9) % W} cy={random('bp' + i) * H} r={70 + random('bq' + i) * 130} fill={warm ? '#ffb45c' : '#8fb4ff'} opacity={0.06} />)}
@@ -50,7 +50,7 @@ const Arc: React.FC<{x1: number; y1: number; x2: number; y2: number; t: number; 
     <polyline points={line('m', 0.34)} stroke={ELEC} strokeWidth={w * 3.4} opacity={0.35} /><polyline points={line('m', 0.34)} stroke="#fff" strokeWidth={w} /><polyline points={line('n', 0.55)} stroke={ELEC} strokeWidth={w * 0.5} />
   </g>;
 };
-const El: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 15, o = 1}) => <g opacity={o} transform={`translate(${x},${y})`}><circle r={r * 1.9} fill={ELEC} opacity={0.22} /><circle r={r} fill={ELEC} /><rect x={-r * 0.55} y={-r * 0.13} width={r * 1.1} height={r * 0.26} fill="#062338" /></g>;
+export const El: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 15, o = 1}) => <g opacity={o} transform={`translate(${x},${y})`}><circle r={r * 1.9} fill={ELEC} opacity={0.22} /><circle r={r} fill={ELEC} /><rect x={-r * 0.55} y={-r * 0.13} width={r * 1.1} height={r * 0.26} fill="#062338" /></g>;
 
 /** the one character of this video: teal cap, mustard sweater, always the same. feet at 0,0, about 640 tall, faces right */
 const CH = [[0, -330], [-34, -270], [36, -262], [2, -210], [-46, -350], [44, -345], [-22, -150], [24, -140], [-24, -80], [26, -70], [0, -400], [-52, -400], [50, -398], [-10, -235], [-58, -300], [60, -300], [-40, -205], [42, -200], [-22, -30], [24, -25]];
@@ -99,7 +99,7 @@ const Big: React.FC<{t: number; top?: string; big: string; size?: number; color?
     <div style={{position: 'absolute', left: 0, right: 0, top: 410, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: size, color, transform: `scale(${0.7 + 0.3 * pop(t, 0.05)})`, opacity: ez(0, 0.25, t), textShadow: `0 0 60px ${color}66`}}>{big}</div>
   </Stage>
 );
-const T: React.FC<{t: number; a: string; b?: string; at?: number; y?: number; col?: string}> = ({t, a, b, at = 0, y = 110, col = C.ice}) => <><Label x={0} y={y} align="center" text={a} at={at} abs={t + 0.15} size={82} font={HEAD} color={col} />{b && <Label x={0} y={y + 104} align="center" text={b} at={at + 0.3} abs={t} size={44} color={C.amber} />}</>;
+export const T: React.FC<{t: number; a: string; b?: string; at?: number; y?: number; col?: string}> = ({t, a, b, at = 0, y = 110, col = C.ice}) => <><Label x={0} y={y} align="center" text={a} at={at} abs={t + 0.15} size={82} font={HEAD} color={col} />{b && <Label x={0} y={y + 104} align="center" text={b} at={at + 0.3} abs={t} size={44} color={C.amber} />}</>;
 const X: React.FC<{x: number; y: number; r: number; p: number}> = ({x, y, r, p}) => p > 0 ? <g transform={`translate(${x},${y}) scale(${p})`} stroke={C.red} strokeWidth={26} strokeLinecap="round"><path d={`M${-r} ${-r} L${r} ${r} M${r} ${-r} L${-r} ${r}`} /></g> : null;
 const Txt: React.FC<{x: number; y: number; s?: number; c?: string; children: React.ReactNode; f?: string; o?: number}> = ({x, y, s = 44, c = C.ice, children, f = 'IN', o = 1}) => <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={700} fill={c} opacity={o} fontFamily={`${f},sans-serif`}>{children}</text>;
 
@@ -132,9 +132,9 @@ const OnCarpet: React.FC<{t: number}> = ({t}) => <Stage t={t} svg={<><rect x={0}
 const Watch: React.FC<{t: number}> = ({t}) => { const p = ez(0.4, dur(7) - 0.4, t, (x) => x), a = p * Math.PI * 2; return (
   <Stage t={t} svg={<g transform="translate(560,590)"><rect x={-26} y={-330} width={52} height={60} rx={10} fill="#d7dde8" /><circle r={270} fill="#eef2f8" /><circle r={232} fill="#0b1138" /><path d={`M0 0 L0 -220 A220 220 0 ${a > Math.PI ? 1 : 0} 1 ${Math.sin(a) * 220} ${-Math.cos(a) * 220}Z`} fill={C.amber} opacity={0.9} />{Array.from({length: 10}, (_, i) => <line key={i} x1={0} y1={-220} x2={0} y2={-192} stroke="#fff" strokeWidth={8} transform={`rotate(${i * 36})`} />)}<circle r={104} fill="#0b1138" /><Txt x={0} y={40} s={112} f="CD">10</Txt></g>}>
     <Label x={960} y={400} text="A 10 second trick" at={0.1} abs={t} size={94} font={HEAD} /><Label x={960} y={530} text="that stops the shock" at={0.6} abs={t} size={64} color={C.amber} /><Label x={960} y={630} text="At the end of this video" at={0.9} abs={t} size={44} color={ELEC} /></Stage>); };
-const Atom: React.FC<{x: number; y: number; s: number; t: number; big?: boolean}> = ({x, y, s, t, big}) => <g transform={`translate(${x},${y}) scale(${s})`}>{[0, 60, 120].map((a, i) => { const q = t * 2.2 + i * 2; return <g key={a} transform={`rotate(${a})`}><ellipse rx={230} ry={78} fill="none" stroke="#8fb4ff" strokeOpacity={0.6} strokeWidth={big ? 4 : 10} /><El x={Math.cos(q) * 230} y={Math.sin(q) * 78} r={big ? 19 : 30} /></g>; })}{[[0, -24], [22, 12], [-22, 12], [0, 2]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={26} fill={i % 2 ? '#ff7a6b' : '#ffc24a'} />)}</g>;
+export const Atom: React.FC<{x: number; y: number; s: number; t: number; big?: boolean}> = ({x, y, s, t, big}) => <g transform={`translate(${x},${y}) scale(${s})`}>{[0, 60, 120].map((a, i) => { const q = t * 2.2 + i * 2; return <g key={a} transform={`rotate(${a})`}><ellipse rx={230} ry={78} fill="none" stroke="#8fb4ff" strokeOpacity={0.6} strokeWidth={big ? 4 : 10} /><El x={Math.cos(q) * 230} y={Math.sin(q) * 78} r={big ? 19 : 30} /></g>; })}{[[0, -24], [22, 12], [-22, 12], [0, 2]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={26} fill={i % 2 ? '#ff7a6b' : '#ffc24a'} />)}</g>;
 const Lens: React.FC<{t: number}> = ({t}) => <AbsoluteFill><P n="room" t={t} credit="Photo: Kinna2, CC BY-SA 4.0" /><AbsoluteFill style={{background: 'rgba(4,9,22,0.35)'}} /><svg width={W} height={H} style={{position: 'absolute'}}><g transform={`translate(${760 + t * 90},600) scale(${pop(t, 0.2)})`}><rect x={250} y={250} width={70} height={260} rx={30} fill="#2a2f3d" transform="rotate(-45 285 250)" /><clipPath id="lz"><circle r={330} /></clipPath><circle r={330} fill="#0a1040" /><g clipPath="url(#lz)">{Array.from({length: 25}, (_, i) => <Atom key={i} x={-320 + (i % 5) * 160} y={-320 + Math.floor(i / 5) * 160} s={0.27} t={t + i} />)}</g><circle r={330} fill="none" stroke="#e9eefb" strokeWidth={26} /></g></svg><T t={t} a="Everything is made of atoms" y={70} /></AbsoluteFill>;
-const OneAtom: React.FC<{t: number}> = ({t}) => <Stage t={t} svg={<><Atom x={960} y={600} s={1.5 * pop(t, 0)} t={t} big /><path d="M1420 420 L1330 480" stroke={ELEC} strokeWidth={6} /></>}><T t={t} a="Every atom carries electrons" y={70} /><Label x={1430} y={370} text="Electrons" at={0.8} abs={t} size={50} color={ELEC} /></Stage>;
+export const OneAtom: React.FC<{t: number}> = ({t}) => <Stage t={t} svg={<><Atom x={960} y={600} s={1.5 * pop(t, 0)} t={t} big /><path d="M1420 420 L1330 480" stroke={ELEC} strokeWidth={6} /></>}><T t={t} a="Every atom carries electrons" y={70} /><Label x={1430} y={370} text="Electrons" at={0.8} abs={t} size={50} color={ELEC} /></Stage>;
 const Rub: React.FC<{t: number}> = ({t}) => { const D = dur(10), q = Math.sin(t * 5) * 90; return (
   <Stage t={t} svg={<><g transform={`translate(${q},0)`}><rect x={460} y={330} width={1000} height={210} rx={30} fill="#E2607A" />{Array.from({length: 12}, (_, i) => <path key={i} d={`M${490 + i * 80} 350 q30 90 0 170`} stroke="#c84863" strokeWidth={10} fill="none" />)}</g><g transform={`translate(${-q},0)`}><rect x={460} y={545} width={1000} height={210} rx={30} fill="#F2B233" />{Array.from({length: 12}, (_, i) => <path key={i} d={`M${490 + i * 80} 565 q-30 90 0 170`} stroke="#d0901a" strokeWidth={10} fill="none" />)}</g>
     {Array.from({length: 10}, (_, i) => { const s = D * 0.3 + i * D * 0.055, p = ez(s, s + 0.7, t); return <El key={i} x={540 + i * 92 + q * (1 - 2 * p)} y={440 + p * 215 - Math.sin(p * Math.PI) * 30} r={24} />; })}</>}>
