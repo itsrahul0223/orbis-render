@@ -1,15 +1,15 @@
 {
- "prompt": "Comedy voice acting for a funny pet video. Perform each line in character, short and punchy, with a clear one second pause after every line. Speak only the lines after the label.\nCharacter N (Speaker1): a fast, playful, commanding short-form video host.\n\nTRANSCRIPT:\nThis cat is about to regret ice cream.\nPets, leaving one star reviews!\nNumber four! One lemon.\nNumber three! A nice car ride.\nNumber two! One warm bath.\nAnd number one! Free ice cream.\nWhat gets one star at your house? Follow for more!",
+ "prompt": "Read these lines aloud as a fast, playful, commanding host of a funny pet video, with a short pause between lines:\n\nThis dog just realized where the car is going!\nPets, leaving one star reviews!\nNumber four! One lemon.\nNumber three! One warm bath.\nNumber two! Free ice cream.\nAnd number one! A nice car ride.\nWhat gets one star at your house? Follow for more!",
  "voices": [
   "Puck"
  ],
  "lines": [
-  "This cat is about to regret ice cream.",
+  "This dog just realized where the car is going!",
   "Pets, leaving one star reviews!",
   "Number four! One lemon.",
-  "Number three! A nice car ride.",
-  "Number two! One warm bath.",
-  "And number one! Free ice cream.",
+  "Number three! One warm bath.",
+  "Number two! Free ice cream.",
+  "And number one! A nice car ride.",
   "What gets one star at your house? Follow for more!"
  ]
 }
